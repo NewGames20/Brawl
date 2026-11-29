@@ -9328,136 +9328,311 @@ function bbConfirm(message){return new Promise(resolve=>{
 .hero-card[data-i="8"][data-new="true"]{border-color:#ffd75c88}
 </style>
 
-<!-- ===== BRAWLBOUND CLOUD ACCOUNT (Supabase) ===== -->
+
+<!-- ===== BRAWLBOUND CLOUD ACCOUNT + LEADERBOARD (Supabase) ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-#cloud-btn{position:fixed;top:10px;right:10px;z-index:99990;font:800 13px Outfit,system-ui,sans-serif;color:#fff;background:#2a2740;border:2px solid #0b0a14;border-bottom-width:4px;border-radius:10px;padding:7px 12px;cursor:pointer;display:none}
-#cloud-btn:active{transform:translateY(2px);border-bottom-width:2px}
-#cloud-modal{position:fixed;inset:0;z-index:99995;display:none;align-items:center;justify-content:center;background:rgba(5,4,10,.75);font-family:Outfit,system-ui,sans-serif}
-#cloud-modal.show{display:flex}
-#cloud-modal.locked{background:radial-gradient(circle at 50% 30%,#2a1f3d,#09080c 70%);z-index:99999}
-#cloud-box{width:min(340px,92vw);background:#1b1930;border:3px solid #0b0a14;border-radius:16px;padding:18px;color:#fff;box-shadow:0 8px 0 #0b0a14}
-#cloud-box h2{font-size:22px;margin-bottom:4px}
-#cloud-sub{font-size:13px;color:#9d99ad;margin-bottom:8px}
-#cloud-box input{width:100%;margin:5px 0;padding:10px;border-radius:9px;border:2px solid #0b0a14;background:#0f0e1a;color:#fff;font-size:15px;user-select:text}
-#cloud-box button{margin:6px 6px 0 0;padding:9px 14px;border-radius:9px;border:2px solid #0b0a14;border-bottom-width:4px;background:#ff5533;color:#fff;font-weight:800;cursor:pointer}
-#cloud-box button.alt{background:#3a3658}
-#cloud-msg{margin-top:8px;font-size:13px;color:#ffd27a;min-height:18px}
+#bbg{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;overflow:hidden;font-family:'Outfit',system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#5b2a86 0%,#2b1850 38%,#0d0a1c 80%)}
+#bbg.show{display:flex}
+#bbg.soft{background:rgba(6,4,14,.82)}
+#bbg .ember{position:absolute;bottom:-20px;width:8px;height:8px;border-radius:50%;background:#ffb042;box-shadow:0 0 12px 4px rgba(255,120,40,.7);opacity:0;animation:bbrise linear infinite}
+@keyframes bbrise{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh) scale(.3);opacity:0}}
+#bbg .card{position:relative;width:min(400px,92vw);max-height:94vh;overflow:auto;background:linear-gradient(#2c2552,#1d1838);border:4px solid #0b0816;border-radius:22px;padding:22px 20px 20px;box-shadow:0 10px 0 #0b0816,0 20px 50px rgba(0,0,0,.55)}
+#bbg .logo{font:900 40px/1 'Outfit',sans-serif;letter-spacing:1px;text-align:center;transform:skew(-4deg);background:linear-gradient(#fff3b0,#ffb042 55%,#ff5533);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #0b0816;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #0b0816)}
+#bbg .tag{text-align:center;font-size:13px;font-weight:700;color:#b9b3d6;margin:8px 0 14px}
+#bbg .tabs{display:flex;gap:6px;margin-bottom:12px}
+#bbg .tab{flex:1;padding:10px 0;border-radius:12px;border:3px solid #0b0816;border-bottom-width:5px;background:#3a3466;color:#cfc9ec;font:900 14px 'Outfit',sans-serif;cursor:pointer}
+#bbg .tab.on{background:#3db8f5;color:#06223a}
+#bbg label{display:block;font-size:12px;font-weight:800;color:#b9b3d6;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.6px}
+#bbg input{width:100%;padding:12px;border-radius:12px;border:3px solid #0b0816;background:#120f27;color:#fff;font:700 16px 'Outfit',sans-serif;outline:none;user-select:text}
+#bbg input:focus{border-color:#3db8f5}
+#bbg .big{width:100%;margin-top:16px;padding:14px;border-radius:14px;border:4px solid #0b0816;border-bottom-width:7px;background:linear-gradient(#ffd54a,#ff9a1f);color:#2a1300;font:900 20px 'Outfit',sans-serif;letter-spacing:.5px;cursor:pointer;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+#bbg .big:active{transform:translateY(3px);border-bottom-width:4px}
+#bbg .big.green{background:linear-gradient(#7af0a8,#2fc476);color:#052414}
+#bbg .big.dark{background:#3a3466;color:#fff;font-size:16px;text-shadow:none}
+#bbg .msg{min-height:20px;margin-top:10px;font-size:13px;font-weight:700;color:#ffd27a;text-align:center}
+#bbg .msg.ok{color:#7af0a8}
+#bbg .link{display:block;margin:10px auto 0;background:none;border:0;color:#8fd3ff;font:700 13px 'Outfit',sans-serif;cursor:pointer;text-decoration:underline}
+#bbg .row{display:flex;gap:8px}
+#bbg .row .big{margin-top:12px}
+#bbg h3{font:900 24px 'Outfit',sans-serif;text-align:center;margin-bottom:4px}
+#bbg .sub{text-align:center;font-size:13px;color:#b9b3d6;font-weight:600;margin-bottom:6px}
+#bbg .stat{display:flex;justify-content:space-around;margin:12px 0;gap:6px}
+#bbg .stat div{flex:1;background:#120f27;border:3px solid #0b0816;border-radius:12px;padding:8px 4px;text-align:center}
+#bbg .stat b{display:block;font:900 22px 'Outfit',sans-serif;color:#ffd54a}
+#bbg .stat span{font-size:11px;font-weight:800;color:#b9b3d6;text-transform:uppercase}
+#bbg table{width:100%;border-collapse:separate;border-spacing:0 5px;font-weight:700;font-size:14px}
+#bbg th{font-size:11px;color:#b9b3d6;text-transform:uppercase;text-align:left;padding:0 8px}
+#bbg td{background:#120f27;padding:9px 8px}
+#bbg td:first-child{border-radius:10px 0 0 10px;font-weight:900;width:44px}
+#bbg td:last-child{border-radius:0 10px 10px 0}
+#bbg tr.me td{background:#3a2d7a;outline:0;box-shadow:inset 0 2px 0 #ffd54a,inset 0 -2px 0 #ffd54a}
+#bbg tr.gold td:first-child{color:#ffd54a}#bbg tr.silver td:first-child{color:#d6dbe6}#bbg tr.bronze td:first-child{color:#e29a5a}
+#bbg .hint{font-size:11px;color:#8d87ad;text-align:center;margin-top:8px;font-weight:600}
+#bb-btns{position:fixed;top:10px;right:10px;z-index:99990;display:none;gap:8px;font-family:'Outfit',system-ui,sans-serif}
+#bb-btns button{padding:9px 14px;border-radius:12px;border:3px solid #0b0816;border-bottom-width:5px;background:#3a3466;color:#fff;font:900 14px 'Outfit',sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+#bb-btns button.gold{background:linear-gradient(#ffd54a,#ff9a1f);color:#2a1300}
+#bb-btns button:active{transform:translateY(2px);border-bottom-width:3px}
 </style>
-<button id="cloud-btn">Account</button>
-<div id="cloud-modal" class="show locked"><div id="cloud-box">
-<h2 id="cloud-title">BRAWLBOUND</h2>
-<div id="cloud-sub">Loading...</div>
-<div id="cloud-form" style="display:none">
-<input id="cl-email" type="email" placeholder="Email" autocomplete="email">
-<input id="cl-pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
-<button id="cl-in">Sign in</button><button id="cl-up" class="alt">Create account</button>
-</div>
-<div id="cloud-in" style="display:none">
-<div id="cl-who" style="margin-bottom:6px"></div>
-<button id="cl-up-now">Save now</button><button id="cl-out" class="alt">Sign out</button><button id="cl-x2" class="alt">Close</button>
-</div>
-<div id="cloud-msg"></div>
-<button id="cl-offline" class="alt" style="display:none">Play offline (no cloud save)</button>
-</div></div>
+<div id="bb-btns"><button id="bb-lb-btn" class="gold">&#127942; Leaderboard</button><button id="bb-acct-btn">Account</button></div>
+<div id="bbg" class="show"><div class="card" id="bb-card"><div class="logo">BRAWLBOUND</div><div class="tag">Loading...</div></div></div>
 <script>
 (function(){
 const URL_='https://yquszuufulozgcockqdr.supabase.co',KEY_='sb_publishable_uZpU0X5ynA_hFiZ_3mCrpA_JZ3vrheA';
-const SKEY='bb_account_single_v2',OWN='bb_cloud_owner',LAST='bb_cloud_lasthash';
+const ACC='bb_account_single_v2',QM='bb_qm_stats_v1',PEND='bb_qm_pending',OWN='bb_cloud_owner',LAST='bb_cloud_lasthash',CLAIM='bb_claimed_name';
+const SETTINGS=['bb_ai_difficulty','bb_audio_master_on_v2','bb_audio_music_on_v2','bb_audio_sfx_on_v2','bb_gfx','bb_sens'];
 const $=id=>document.getElementById(id);
-const modal=$('cloud-modal');
-['keydown','keyup','keypress'].forEach(ev=>modal.addEventListener(ev,e=>e.stopPropagation()));
-const msg=t=>{$('cloud-msg').textContent=t||'';};
+const gate=$('bbg'),card=$('bb-card');
 const LS={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}},del:k=>{try{localStorage.removeItem(k);}catch(e){}}};
-const local=()=>LS.get(SKEY)||'';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hash=str=>{let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return String(h);};
-function lock(on,sub){
- modal.classList.toggle('locked',on);modal.classList.toggle('show',true);
- if(sub!==undefined)$('cloud-sub').textContent=sub;
+const canon=o=>{if(o===null||typeof o!=='object')return JSON.stringify(o);if(Array.isArray(o))return '['+o.map(canon).join(',')+']';return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}';};
+['keydown','keyup','keypress'].forEach(ev=>gate.addEventListener(ev,e=>e.stopPropagation()));
+for(let i=0;i<22;i++){const e=document.createElement('span');e.className='ember';e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(5+Math.random()*7)+'s';e.style.animationDelay=(-Math.random()*10)+'s';e.style.transform='scale('+(.5+Math.random())+')';gate.appendChild(e);}
+function panel(html,soft){card.innerHTML=html;gate.classList.add('show');gate.classList.toggle('soft',!!soft);}
+const logo='<div class="logo">BRAWLBOUND</div>';
+function hide(){gate.classList.remove('show');}
+function setMsg(t,ok){const m=$('bb-msg');if(m){m.textContent=t||'';m.classList.toggle('ok',!!ok);}}
+
+function readQM(){try{const q=JSON.parse(LS.get(QM)||'{}');return{k:q.k|0,d:q.d|0,w:q.w|0,m:q.m|0};}catch(e){return{k:0,d:0,w:0,m:0};}}
+function localBundle(){
+ const raw=LS.get(ACC);if(!raw)return null;
+ let account;try{account=JSON.parse(raw);}catch(e){return null;}
+ const settings={};SETTINGS.forEach(k=>{const v=LS.get(k);if(v!==null)settings[k]=v;});
+ return{v:2,account:account,settings:settings,qm:readQM()};
 }
-function hide(){modal.classList.remove('show');modal.classList.remove('locked');}
+function writeBundle(b){
+ LS.set(ACC,JSON.stringify(b.account));
+ SETTINGS.forEach(k=>{if(b.settings&&b.settings[k]!==undefined)LS.set(k,String(b.settings[k]));});
+ LS.set(QM,JSON.stringify(b.qm||{k:0,d:0,w:0,m:0}));
+}
+function normCloud(d){if(!d)return null;if(d.v===2)return d;return{v:2,account:d,settings:{},qm:{k:0,d:0,w:0,m:0}};}
+function wipeLocal(){[ACC,'bb_accounts_v1',QM,PEND,LAST,CLAIM].concat(SETTINGS).forEach(LS.del);}
+
 if(!window.supabase){
- $('cloud-sub').textContent='Could not reach the account server.';
- $('cl-offline').style.display='inline-block';$('cl-offline').onclick=hide;return;
+ panel(logo+'<div class="tag">Could not reach the account server.</div><button class="big dark" id="bb-off">Play offline (no cloud save)</button>');
+ $('bb-off').onclick=hide;return;
 }
 const sbc=window.supabase.createClient(URL_,KEY_);
-let user=null,busy=false,handling=false;
-function showSignedOut(){
- $('cloud-btn').style.display='none';$('cloud-form').style.display='block';$('cloud-in').style.display='none';
- $('cloud-title').textContent='BRAWLBOUND';lock(true,'Sign in or create an account to play. Your progress is saved to your account.');
-}
-function showSignedIn(){
- $('cloud-btn').style.display='block';$('cloud-form').style.display='none';$('cloud-in').style.display='block';
- $('cloud-title').textContent='Account';$('cl-who').textContent='Signed in as '+user.email;$('cloud-sub').textContent='';
-}
+let user=null,busy=false,handling=false,claimed=null,recovering=false;
+
 async function upload(force){
- if(!user||busy)return;const cur=local();if(!cur)return;
- if(!force&&hash(cur)===LS.get(LAST))return;
- let data;try{data=JSON.parse(cur);}catch(e){return;}
+ if(!user||busy)return true;const b=localBundle();if(!b)return true;
+ const h=hash(canon(b));if(!force&&h===LS.get(LAST))return true;
  busy=true;
- const {error}=await sbc.from('cloud_saves').upsert({user_id:user.id,data:data,updated_at:new Date().toISOString()});
+ const {error}=await sbc.from('cloud_saves').upsert({user_id:user.id,data:b,updated_at:new Date().toISOString()});
  busy=false;
- if(error){msg('Save failed: '+error.message);return false;}
- LS.set(OWN,user.id);LS.set(LAST,hash(cur));msg('Saved.');return true;
+ if(error){console.warn('cloud save failed',error.message);return false;}
+ LS.set(OWN,user.id);LS.set(LAST,h);return true;
 }
-function takeCloud(data){
- const str=JSON.stringify(data);
+function takeCloud(b){
  const n=Number(sessionStorage.getItem('bb_reload_guard')||0);
- if(n>=2){msg('Reload loop stopped.');hide();return;}
+ if(n>=2){hide();return;}
  sessionStorage.setItem('bb_reload_guard',String(n+1));
- LS.set(SKEY,str);LS.set(OWN,user.id);LS.set(LAST,hash(str));
+ writeBundle(b);LS.set(OWN,user.id);LS.set(LAST,hash(canon(b)));
  location.reload();
 }
+
+/* ---------- sign-in screen ---------- */
+let tab='in';
+function showAuth(note){
+ const up=tab==='up';
+ panel(logo+'<div class="tag">Brawl. Collect. Climb the board.</div>'+
+ '<div class="tabs"><button class="tab '+(up?'':'on')+'" id="t-in">SIGN IN</button><button class="tab '+(up?'on':'')+'" id="t-up">NEW ACCOUNT</button></div>'+
+ '<label>Email</label><input id="a-email" type="email" autocomplete="email" placeholder="you@example.com">'+
+ '<label>Password</label><input id="a-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="6+ characters">'+
+ (up?'<label>Confirm password</label><input id="a-pass2" type="password" autocomplete="new-password" placeholder="Type it again">':'')+
+ '<button class="big" id="a-go">'+(up?'CREATE ACCOUNT':'PLAY!')+'</button>'+
+ (up?'':'<button class="link" id="a-forgot">Forgot password?</button>')+
+ '<div class="msg" id="bb-msg"></div>');
+ if(note)setMsg(note);
+ $('t-in').onclick=()=>{tab='in';showAuth();};$('t-up').onclick=()=>{tab='up';showAuth();};
+ const go=async()=>{
+  const email=$('a-email').value.trim(),pw=$('a-pass').value;
+  if(!/^\S+@\S+\.\S+$/.test(email))return setMsg('Enter a valid email.');
+  if(pw.length<6)return setMsg('Password needs at least 6 characters.');
+  if(up&&pw!==$('a-pass2').value)return setMsg('Passwords do not match.');
+  setMsg(up?'Creating your account...':'Signing in...',true);
+  if(up){
+   const {data,error}=await sbc.auth.signUp({email,password:pw});
+   if(error)return setMsg(error.message);
+   if(!data.session)return setMsg('Almost there! Check your email to confirm, then sign in.',true);
+  }else{
+   const {error}=await sbc.auth.signInWithPassword({email,password:pw});
+   if(error)return setMsg(error.message);
+  }
+ };
+ $('a-go').onclick=go;
+ ['a-email','a-pass','a-pass2'].forEach(id=>{const el=$(id);if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')go();});});
+ if(!up)$('a-forgot').onclick=async()=>{
+  const email=$('a-email').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return setMsg('Type your email above first.');
+  const {error}=await sbc.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  setMsg(error?error.message:'Reset link sent. Check your email.',!error);
+ };
+}
+function showNewPassword(){
+ panel(logo+'<h3>New password</h3><div class="sub">Choose a new password for your account.</div><label>New password</label><input id="np" type="password" autocomplete="new-password"><button class="big green" id="np-go">SAVE PASSWORD</button><div class="msg" id="bb-msg"></div>');
+ $('np-go').onclick=async()=>{const pw=$('np').value;if(pw.length<6)return setMsg('At least 6 characters.');const {error}=await sbc.auth.updateUser({password:pw});if(error)return setMsg(error.message);recovering=false;setMsg('Password updated!',true);setTimeout(()=>afterLogin(),600);};
+}
+
+/* ---------- username screen ---------- */
+function showUsername(note,renaming){
+ panel(logo+'<h3>'+(renaming?'Pick a new name':'Choose your name')+'</h3><div class="sub">This is your name on the leaderboard and in matches. 3-16 characters.</div>'+
+ '<label>Username</label><input id="u-name" maxlength="16" autocomplete="nickname" placeholder="e.g. EmberKing">'+
+ '<button class="big green" id="u-go">LET\'S BRAWL!</button><div class="msg" id="bb-msg"></div><button class="link" id="u-out">Sign out</button>');
+ if(note)setMsg(note);
+ const go=async()=>{
+  const r=typeof validateUsername==='function'?validateUsername($('u-name').value):{ok:true,value:$('u-name').value.trim()};
+  if(!r.ok)return setMsg(r.error);
+  setMsg('Checking name...',true);
+  const {error}=await sbc.rpc('claim_username',{p_name:r.value});
+  if(error)return setMsg(/name_taken/.test(error.message)?'That name is already taken. Try another!':error.message);
+  claimed=r.value;LS.set(CLAIM,user.id+':'+r.value.toLowerCase());
+  try{
+   const p=activeProfile();
+   if(p){p.username=r.value;saveAccountBook();try{syncProfileIdentity();updateEconomyDisplays();}catch(e){}}
+   else{
+    const owned={};for(const c of SHOP_CATEGORIES)owned[c.key]=['default'];
+    const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('acct_'+Math.random().toString(36).slice(2,12));
+    const prof=normalizeStoredProfile({id,username:r.value,shinies:0,owned,equipped:{...DEFAULT_COSMETIC_SELECTION,weaponSkins:{},championSkins:{},auras:{}},lastDailyDate:'',unlockedChampions:[]});
+    accountBook.profiles.push(prof);
+    if(!activateAccount(prof)){return setMsg('Could not start your profile. Try a different name.');}
+   }
+  }catch(e){console.error(e);return setMsg('Something went wrong creating your profile.');}
+  await upload(true);hide();flushPending();
+ };
+ $('u-go').onclick=go;$('u-name').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+ $('u-out').onclick=signOut;setTimeout(()=>{const n=$('u-name');if(n)n.focus();},50);
+}
+async function ensureUsername(){
+ let p=null;try{p=activeProfile();}catch(e){}
+ if(!p){showUsername();return;}
+ const key=user.id+':'+p.username.toLowerCase();
+ if(LS.get(CLAIM)===key){claimed=p.username;hide();flushPending();return;}
+ const {error}=await sbc.rpc('claim_username',{p_name:p.username});
+ if(error){showUsername(/name_taken/.test(error.message)?'The name "'+p.username+'" is taken by another player. Pick a new one.':error.message,true);return;}
+ claimed=p.username;LS.set(CLAIM,key);hide();flushPending();
+}
+
+/* ---------- sync on login ---------- */
 async function afterLogin(){
- if(handling)return;handling=true;
+ if(handling||recovering)return;handling=true;
  try{
-  showSignedIn();lock(true,'Loading your account...');
+  panel(logo+'<div class="tag">Loading your account...</div>');
   const {data,error}=await sbc.from('cloud_saves').select('data').eq('user_id',user.id).maybeSingle();
-  if(error){lock(true,'');msg('Error: '+error.message);$('cloud-in').style.display='block';$('cl-x2').style.display='none';return;}
-  let cur=local();const owner=LS.get(OWN);
+  if(error){panel(logo+'<div class="tag">Could not load your save: '+esc(error.message)+'</div><button class="big dark" id="rt">Try again</button><button class="link" id="so">Sign out</button>');$('rt').onclick=()=>{handling=false;afterLogin();};$('so').onclick=signOut;return;}
+  let cur=localBundle();const owner=LS.get(OWN);
   const foreign=!!cur&&!!owner&&owner!==user.id;
-  if(foreign){cur='';}
-  if(!data){
-   if(cur&&!foreign){await upload(true);hide();}
-   else if(foreign){LS.del(SKEY);LS.set(OWN,user.id);LS.del(LAST);sessionStorage.setItem('bb_reload_guard','0');location.reload();return;}
-   else{LS.set(OWN,user.id);hide();}
-   return;
+  if(foreign){wipeLocal();cur=null;}
+  const cloud=data?normCloud(data.data):null;
+  if(!cloud){
+   if(cur){await upload(true);}
+   else if(foreign){LS.set(OWN,user.id);sessionStorage.setItem('bb_reload_guard','0');location.reload();return;}
+   LS.set(OWN,user.id);await ensureUsername();return;
   }
-  const cloudStr=JSON.stringify(data.data);
-  if(!cur||foreign){takeCloud(data.data);return;}
-  if(cur===cloudStr){LS.set(OWN,user.id);LS.set(LAST,hash(cur));sessionStorage.setItem('bb_reload_guard','0');hide();return;}
+  if(!cur){takeCloud(cloud);return;}
+  const cs=canon(cloud),ls=canon(cur);
+  if(cs===ls){LS.set(OWN,user.id);LS.set(LAST,hash(ls));sessionStorage.setItem('bb_reload_guard','0');await ensureUsername();return;}
   if(owner===user.id){
-   if(hash(cur)!==LS.get(LAST)){await upload(true);hide();}
-   else takeCloud(data.data);
+   if(hash(ls)!==LS.get(LAST)){await upload(true);await ensureUsername();}
+   else takeCloud(cloud);
    return;
   }
-  if(confirm('A cloud save was found for this account. OK = load the cloud save. Cancel = replace it with the progress on this device.'))takeCloud(data.data);
-  else{await upload(true);hide();}
+  if(confirm('A cloud save was found for this account. OK = load the cloud save. Cancel = replace it with the progress on this device.'))takeCloud(cloud);
+  else{await upload(true);await ensureUsername();}
  }finally{handling=false;}
 }
-$('cloud-btn').onclick=()=>{if(document.pointerLockElement)document.exitPointerLock();showSignedIn();modal.classList.add('show');modal.classList.remove('locked');};
-$('cl-x2').onclick=hide;
-$('cl-in').onclick=async()=>{msg('Signing in...');const {error}=await sbc.auth.signInWithPassword({email:$('cl-email').value.trim(),password:$('cl-pass').value});if(error)msg(error.message);};
-$('cl-up').onclick=async()=>{msg('Creating account...');const {data,error}=await sbc.auth.signUp({email:$('cl-email').value.trim(),password:$('cl-pass').value});if(error)msg(error.message);else if(!data.session)msg('Check your email to confirm, then sign in.');};
-$('cl-up-now').onclick=()=>upload(true);
-$('cl-out').onclick=async()=>{
- msg('Signing out...');
- try{await upload(true);}catch(e){}
- await sbc.auth.signOut();
- LS.del(SKEY);LS.del('bb_accounts_v1');LS.del(LAST);LS.set(OWN,'none');
+
+/* ---------- account panel ---------- */
+function showAccount(){
+ if(document.pointerLockElement)document.exitPointerLock();
+ const q=readQM();const kd=(q.k/Math.max(1,q.d)).toFixed(2);
+ let nm='';try{nm=activeProfile().username;}catch(e){}
+ panel('<h3>'+esc(nm||'Account')+'</h3><div class="sub">'+esc(user?user.email:'')+'</div>'+
+ '<div class="stat"><div><b>'+kd+'</b><span>K/D</span></div><div><b>'+q.w+'</b><span>Wins</span></div><div><b>'+q.m+'</b><span>Matches</span></div></div>'+
+ '<div class="row"><button class="big green" id="ac-save">SAVE NOW</button><button class="big dark" id="ac-close">CLOSE</button></div>'+
+ '<button class="link" id="ac-out">Sign out</button><div class="msg" id="bb-msg"></div><div class="hint">Quick Match stats only. Progress, settings and cosmetics are saved to your account automatically.</div>',true);
+ $('ac-close').onclick=hide;
+ $('ac-save').onclick=async()=>{setMsg('Saving...',true);const ok=await upload(true);setMsg(ok?'Saved!':'Save failed. Try again.',ok);};
+ $('ac-out').onclick=signOut;
+}
+async function signOut(){
+ try{await flushPending();await upload(true);}catch(e){}
+ try{await sbc.auth.signOut();}catch(e){}
+ wipeLocal();LS.set(OWN,'none');
  sessionStorage.setItem('bb_reload_guard','0');
  location.reload();
-};
+}
+
+/* ---------- leaderboard ---------- */
+async function showLeaderboard(){
+ if(document.pointerLockElement)document.exitPointerLock();
+ panel('<h3>&#127942; Quick Match Leaderboard</h3><div class="sub">Ranked by K/D, then wins</div><div class="msg" id="bb-msg">Loading...</div>',true);
+ const {data,error}=await sbc.rpc('get_leaderboard',{p_limit:50});
+ if(error){setMsg('Could not load: '+error.message);card.insertAdjacentHTML('beforeend','<button class="big dark" id="lb-x">CLOSE</button>');$('lb-x').onclick=hide;return;}
+ const rows=(data||[]).map(r=>{
+  const cls=r.is_me?'me ':'';const medal=r.pos===1?'gold':r.pos===2?'silver':r.pos===3?'bronze':'';
+  return '<tr class="'+cls+medal+'"><td>#'+r.pos+'</td><td>'+esc(r.username)+(r.is_me?' (you)':'')+'</td><td>'+Number(r.kd).toFixed(2)+'</td><td>'+r.wins+'</td></tr>';
+ }).join('');
+ panel('<h3>&#127942; Quick Match Leaderboard</h3><div class="sub">Ranked by K/D, then wins</div>'+
+ (rows?'<table><tr><th>#</th><th>Player</th><th>K/D</th><th>Wins</th></tr>'+rows+'</table>':'<div class="sub" style="margin:18px 0">No one is ranked yet. Finish a Quick Match to get on the board!</div>')+
+ '<button class="big dark" id="lb-x">CLOSE</button><div class="hint">K/D is kills per death, rounded to 2 decimals.</div>',true);
+ $('lb-x').onclick=hide;
+}
+
+/* ---------- Quick Match result tracking ---------- */
+function queueResult(kills,died,won){
+ let q=[];try{q=JSON.parse(LS.get(PEND)||'[]');}catch(e){}
+ q.push({k:kills,d:died?1:0,w:won?1:0});LS.set(PEND,JSON.stringify(q.slice(-50)));
+ const s=readQM();s.k+=kills;s.d+=died?1:0;s.w+=won?1:0;s.m+=1;LS.set(QM,JSON.stringify(s));
+}
+async function flushPending(){
+ if(!user)return;let q=[];try{q=JSON.parse(LS.get(PEND)||'[]');}catch(e){}
+ if(!q.length)return;
+ try{const p=activeProfile();if(p&&claimed&&p.username!==claimed){const r=await sbc.rpc('claim_username',{p_name:p.username});if(!r.error)claimed=p.username;}}catch(e){}
+ while(q.length){
+  const it=q[0];
+  const {data,error}=await sbc.rpc('submit_qm_result',{p_kills:it.k,p_died:!!it.d,p_won:!!it.w});
+  if(error||data===false)break;
+  q.shift();
+ }
+ LS.set(PEND,JSON.stringify(q));
+}
+function hookResults(){
+ if(typeof showResultScreen!=='function'||window.__bbHooked)return false;
+ const orig=showResultScreen;window.__bbHooked=true;
+ window.showResultScreen=function(isVictory,winnerId,stats){
+  try{
+   if(state!=='result'&&matchIsQuickMatch&&!demoActive&&pl&&pl.netId===myNetId&&Array.isArray(stats)){
+    const me=stats.find(x=>x.id===myNetId);
+    if(me)queueResult(Math.max(0,Math.round(Number(me.k)||0)),!!me.dead,!!isVictory);
+   }
+  }catch(e){console.warn(e);}
+  const out=orig.apply(this,arguments);
+  setTimeout(()=>{flushPending();upload(false);},1500);
+  return out;
+ };
+ return true;
+}
+if(!hookResults()){const t=setInterval(()=>{if(hookResults())clearInterval(t);},500);}
+
+/* ---------- wiring ---------- */
+$('bb-lb-btn').onclick=showLeaderboard;$('bb-acct-btn').onclick=showAccount;
+setInterval(()=>{
+ let show=false;try{show=!!user&&state==='menu'&&!gate.classList.contains('show');}catch(e){}
+ $('bb-btns').style.display=show?'flex':'none';
+},400);
 sbc.auth.onAuthStateChange((ev,session)=>{
  const was=user;user=session?session.user:null;
- if(!user){showSignedOut();return;}
+ if(ev==='PASSWORD_RECOVERY'){recovering=true;setTimeout(showNewPassword,0);return;}
+ if(!user){if(ev!=='INITIAL_SESSION'||true)showAuth();return;}
  if(!was||was.id!==user.id)setTimeout(afterLogin,0);
 });
-sbc.auth.getSession().then(({data})=>{if(!data.session)showSignedOut();});
-setInterval(()=>{if(user&&!handling)upload(false);},15000);
+sbc.auth.getSession().then(({data})=>{if(!data.session&&!user)showAuth();});
+setInterval(()=>{if(user&&!handling&&!recovering){upload(false);flushPending();}},15000);
 window.addEventListener('beforeunload',()=>{if(user&&!handling)upload(false);});
 })();
 </script>
-<!-- ===== END CLOUD ACCOUNT ===== -->
+<!-- ===== END CLOUD ACCOUNT + LEADERBOARD ===== -->
 </body>
 </html>
