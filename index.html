@@ -8853,7 +8853,11 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "rework",
-      "text": "HP / SPEED: Bruno 285 / 110; Captain Oink 205 / 140; Mango 145 / 180; Chef Sizzle 135 / 155; Quackbot 105 / 190; Mycelis 175 / 150; Sir Dentley 230 / 130; Jackpot 155 / 165; Patch 185 / 175; Tether 165 / 155."
+      "text": "HP / SPEED: Bruno 285 / 108; Captain Oink 205 / 137; Mango 145 / 180; Chef Sizzle 135 / 153; Quackbot 105 / 190; Mycelis 175 / 147; Sir Dentley 230 / 128; Jackpot 155 / 163; Patch 185 / 172; Tether 165 / 155."
+    },
+    {
+      "type": "buff",
+      "text": "Patch: base speed increased to 172 for a mobile all-rounder. Quackbot: 105 HP and 190 speed. No champion starts below 105 HP; Squire remains a separate unarmored form."
     },
     {
       "type": "buff",
@@ -9323,5 +9327,91 @@ function bbConfirm(message){return new Promise(resolve=>{
 .hc-rarity.hc-new.patch-new,.cd-rarity.cd-new.patch-new,.hero-card[data-i="8"] .hc-rarity.hc-new.patch-new{color:#382700!important;background:#ffdb63!important;border-color:#ffeaa1!important;box-shadow:0 0 12px #ffd75c33!important}
 .hero-card[data-i="8"][data-new="true"]{border-color:#ffd75c88}
 </style>
+
+<!-- ===== BRAWLBOUND CLOUD SAVE (Supabase) ===== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+#cloud-btn{position:fixed;top:10px;right:10px;z-index:99990;font:800 13px Outfit,system-ui,sans-serif;color:#fff;background:#2a2740;border:2px solid #0b0a14;border-bottom-width:4px;border-radius:10px;padding:7px 12px;cursor:pointer}
+#cloud-btn:active{transform:translateY(2px);border-bottom-width:2px}
+#cloud-modal{position:fixed;inset:0;z-index:99995;display:none;align-items:center;justify-content:center;background:rgba(5,4,10,.75);font-family:Outfit,system-ui,sans-serif}
+#cloud-modal.show{display:flex}
+#cloud-box{width:min(340px,92vw);background:#1b1930;border:3px solid #0b0a14;border-radius:16px;padding:18px;color:#fff;box-shadow:0 8px 0 #0b0a14}
+#cloud-box h2{font-size:20px;margin-bottom:10px}
+#cloud-box input{width:100%;margin:5px 0;padding:10px;border-radius:9px;border:2px solid #0b0a14;background:#0f0e1a;color:#fff;font-size:15px;user-select:text}
+#cloud-box button{margin:6px 6px 0 0;padding:9px 14px;border-radius:9px;border:2px solid #0b0a14;border-bottom-width:4px;background:#ff5533;color:#fff;font-weight:800;cursor:pointer}
+#cloud-box button.alt{background:#3a3658}
+#cloud-msg{margin-top:8px;font-size:13px;color:#9d99ad;min-height:18px}
+</style>
+<button id="cloud-btn">Sign in</button>
+<div id="cloud-modal"><div id="cloud-box">
+<h2 id="cloud-title">Cloud Save</h2>
+<div id="cloud-form">
+<input id="cl-email" type="email" placeholder="Email" autocomplete="email">
+<input id="cl-pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+<button id="cl-in">Sign in</button><button id="cl-up" class="alt">Create account</button><button id="cl-x1" class="alt">Close</button>
+</div>
+<div id="cloud-in" style="display:none">
+<div id="cl-who" style="margin-bottom:6px"></div>
+<button id="cl-up-now">Save now</button><button id="cl-down" class="alt">Load cloud save</button><button id="cl-out" class="alt">Sign out</button><button id="cl-x2" class="alt">Close</button>
+</div>
+<div id="cloud-msg"></div>
+</div></div>
+<script>
+(function(){
+const URL_='https://yquszuufulozgcockqdr.supabase.co',KEY_='sb_publishable_uZpU0X5ynA_hFiZ_3mCrpA_JZ3vrheA',SKEY='bb_account_single_v2';
+if(!window.supabase){console.warn('Supabase library failed to load');return;}
+const sbc=window.supabase.createClient(URL_,KEY_);
+const $=id=>document.getElementById(id);
+let user=null,lastSent=null,busy=false;
+const msg=t=>{$('cloud-msg').textContent=t||'';};
+const local=()=>{try{return localStorage.getItem(SKEY)||'';}catch(e){return '';}};
+function ui(){
+ $('cloud-btn').textContent=user?'Cloud: on':'Sign in';
+ $('cloud-form').style.display=user?'none':'block';$('cloud-in').style.display=user?'block':'none';
+ $('cl-who').textContent=user?('Signed in as '+user.email):'';
+}
+function open_(){if(document.pointerLockElement)document.exitPointerLock();$('cloud-modal').classList.add('show');ui();}
+function close_(){$('cloud-modal').classList.remove('show');}
+['keydown','keyup','keypress'].forEach(ev=>$('cloud-modal').addEventListener(ev,e=>e.stopPropagation()));
+async function upload(force){
+ if(!user||busy)return;const cur=local();if(!cur||(!force&&cur===lastSent))return;
+ let data;try{data=JSON.parse(cur);}catch(e){return;}
+ busy=true;
+ const {error}=await sbc.from('cloud_saves').upsert({user_id:user.id,data:data,updated_at:new Date().toISOString()});
+ busy=false;
+ if(error){msg('Save failed: '+error.message);}else{lastSent=cur;msg('Saved to cloud.');}
+}
+async function download(){
+ const {data,error}=await sbc.from('cloud_saves').select('data').eq('user_id',user.id).maybeSingle();
+ if(error){msg('Load failed: '+error.message);return false;}
+ if(!data){msg('No cloud save yet.');return false;}
+ try{localStorage.setItem(SKEY,JSON.stringify(data.data));}catch(e){msg('Could not write local save.');return false;}
+ msg('Loaded. Reloading...');setTimeout(()=>location.reload(),600);return true;
+}
+async function afterLogin(){
+ const {data,error}=await sbc.from('cloud_saves').select('data').eq('user_id',user.id).maybeSingle();
+ if(error){msg('Error: '+error.message+' (did you create the cloud_saves table?)');return;}
+ if(!data){await upload(true);return;}
+ const cloudStr=JSON.stringify(data.data);
+ if(cloudStr===local()){lastSent=cloudStr;msg('Cloud save is up to date.');return;}
+ if(!local()||confirm('A cloud save was found. OK = load the cloud save (replaces this device). Cancel = keep this device and overwrite the cloud.')){await download();}
+ else{await upload(true);}
+}
+$('cloud-btn').onclick=open_;$('cl-x1').onclick=close_;$('cl-x2').onclick=close_;
+$('cl-in').onclick=async()=>{msg('Signing in...');const {error}=await sbc.auth.signInWithPassword({email:$('cl-email').value.trim(),password:$('cl-pass').value});if(error)msg(error.message);};
+$('cl-up').onclick=async()=>{msg('Creating account...');const {data,error}=await sbc.auth.signUp({email:$('cl-email').value.trim(),password:$('cl-pass').value});if(error)msg(error.message);else if(!data.session)msg('Check your email to confirm, then sign in.');};
+$('cl-out').onclick=async()=>{await sbc.auth.signOut();msg('Signed out.');};
+$('cl-up-now').onclick=()=>upload(true);
+$('cl-down').onclick=()=>{if(confirm('Replace this device\'s save with the cloud save?'))download();};
+sbc.auth.onAuthStateChange((ev,session)=>{
+ const was=user;user=session?session.user:null;ui();
+ if(user&&(!was||was.id!==user.id))setTimeout(afterLogin,0);
+});
+sbc.auth.getSession().then(({data})=>{if(data.session){user=data.session.user;ui();setTimeout(afterLogin,0);}});
+setInterval(()=>upload(false),15000);
+window.addEventListener('beforeunload',()=>{upload(false);});
+})();
+</script>
+<!-- ===== END CLOUD SAVE ===== -->
 </body>
 </html>
