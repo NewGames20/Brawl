@@ -972,7 +972,7 @@ const HEROES = [
 
 HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",role:"Gambler",roleCol:"#f2c14e",hp:160,sp:165,col:0x8c3d39,cd:0.6,
  a1n:"Roll the Dice",a1cd:9,a2n:"All In",a2cd:16,a3cd:1,melee:false,atkRange:500,
- ad:"Fire every 0.6 seconds. Each bullet rolls its own damage: 5, 10, 15, 20, 25 or 30.",
+ ad:"Fire every 0.6 seconds. Each bullet rolls its own damage: 10 is the most common roll, then 15, 20, 5, 25 and 30.",
  a1d:"Roll a visible die: 1 takes 15 damage; 2 slows you by 40% for 2 seconds; 3 heals 25; 4 grants 35% speed for 3 seconds; 5 absorbs 40 damage; 6 (a little more likely than the others) heals 40, boosts speed, and guarantees 30-damage bullets for your next 3 shots.",
  a2d:"Wager 20% of your current HP. For 7 seconds, move 25% faster and every bullet rolls 15, 20, 25 or 30 damage. Every kill heals twice the original wager and restarts the 7-second window without another wager. Payouts can exceed max HP until damage removes the excess; normal healing cannot refill excess HP.",
  d:"A high-variance gunslinger whose every bullet is a gamble. Roll the dice for a boost, or wager health for a short all-in burst."
@@ -1004,14 +1004,15 @@ const CHAMPION_RADII=[19,17,14.5,15,13,15.5,16.5,16,16,15.5,14.5];
 const SHINY_REWARDS = { daily: 100, kill: 15, win: 75 };
 
 const DAILY_POOL=[
- {id:"play1",event:"matches",target:1,reward:50,text:"Finish 1 Quick Match"},
-  {id:"play2",event:"matches",target:2,reward:80,text:"Finish 2 Quick Matches"},
- {id:"play3",event:"matches",target:3,reward:115,text:"Finish 3 Quick Matches"},
- {id:"kill4",event:"kills",target:4,reward:75,text:"Get 4 Quick Match eliminations"},
- {id:"kill7",event:"kills",target:7,reward:115,text:"Get 7 Quick Match eliminations"},
-  {id:"win1",event:"wins",target:1,reward:90,text:"Win 1 Quick Match"},
- {id:"win2",event:"wins",target:2,reward:115,text:"Win 2 Quick Matches"},
- {id:"win3",event:"wins",target:3,reward:165,text:"Win 3 Quick Matches"}
+ {id:"play1",event:"matches",target:1,reward:40,text:"Finish 1 Quick Match"},
+ {id:"play2",event:"matches",target:2,reward:90,text:"Finish 2 Quick Matches"},
+ {id:"play3",event:"matches",target:3,reward:150,text:"Finish 3 Quick Matches"},
+ {id:"kill4",event:"kills",target:4,reward:70,text:"Get 4 Quick Match eliminations"},
+ {id:"kill7",event:"kills",target:7,reward:130,text:"Get 7 Quick Match eliminations"},
+ {id:"kill10",event:"kills",target:10,reward:200,text:"Get 10 Quick Match eliminations"},
+ {id:"win1",event:"wins",target:1,reward:110,text:"Win 1 Quick Match"},
+ {id:"win2",event:"wins",target:2,reward:240,text:"Win 2 Quick Matches"},
+ {id:"win3",event:"wins",target:3,reward:400,text:"Win 3 Quick Matches"}
 ];
 
 const CRATE_RARITY_ODDS = [
@@ -1228,7 +1229,7 @@ const ACCOUNT_STORAGE_KEY = "bb_account_single_v2";
 
 const COSMETIC_HERO_COUNT = HEROES.length;
 
-const MENU_ANNOUNCEMENT = "PHOENIX IS HERE · NEW LOOK · TETHER PULLS REWORKED";
+const MENU_ANNOUNCEMENT = "PHOENIX IS HERE · NEW LOOK · LEADERBOARDS";
 const NAMEPLATE_CATEGORIES = [
   { key: "nameColors", label: "Nametag Colors", cratePrice: 250, crateName: "Prismatic Color Crate", crateIcon: "\ud83c\udf08", items: [
     { id: "ember-soul", name: "Ember Soul", rarity: "Common", color: { from: "#fff0a6", to: "#ff552e" } },
@@ -1283,7 +1284,7 @@ const SKIN_CATEGORIES = [
 ];
 // BB_FONT_CRATE_REVEAL_V1
 // BB_DUPLICATE_REFUNDS_V1
-NAMEPLATE_CATEGORIES.push({key:"nameFonts",label:"Nametag Fonts",cratePrice:120,crateName:"Letterpress Font Crate",crateIcon:"Aa",items:[
+NAMEPLATE_CATEGORIES.push({key:"nameFonts",label:"Nametag Fonts",cratePrice:150,crateName:"Letterpress Font Crate",crateIcon:"Aa",items:[
  {id:"font-mono",name:"Terminal",rarity:"Common",family:"'Courier New',monospace",weight:800},
  {id:"font-serif",name:"Royal Serif",rarity:"Common",family:"Georgia,serif",weight:800},
  {id:"font-trebuchet",name:"Trailblazer",rarity:"Uncommon",family:"'Trebuchet MS',sans-serif",weight:800},
@@ -1312,7 +1313,7 @@ for(let hero=0;hero<HEROES.length;hero++){
 }
 SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').cratePrice=500;
 SKIN_CATEGORIES.find(c=>c.key==='championSkins').cratePrice=600;
-SKIN_CATEGORIES.push({key:'auras',label:'Champion Auras',cratePrice:400,crateName:'Aura Crate',crateIcon:'✧',items:HEROES.flatMap((h,hero)=>[
+SKIN_CATEGORIES.push({key:'auras',label:'Champion Auras',cratePrice:350,crateName:'Aura Crate',crateIcon:'✧',items:HEROES.flatMap((h,hero)=>[
  ['ember','Ember Halo','Common','#ff834f'],['frost','Frost Orbit','Uncommon','#77dfff'],['jade','Jade Circuit','Rare','#5effb6'],['void','Void Crown','Epic','#c78aff'],['solar','Solar Sovereign','Legendary','#ffe489']
 ].map(([id,name,rarity,color])=>({id:`aura-${id}-${hero}`,hero,name:`${name} — ${h.n}`,rarity,base:'#111522',accent:color,glow:color}))) });
 PATCH_UPDATES.version='BRAWLBOUND v1.3.3 · AURA & BALANCE UPDATE';
@@ -1570,7 +1571,7 @@ function claimDailyShinies() {
 function accountToolbarHTML() {
   const profile = activeProfile();
   const summary = profile ? `\ud83d\udc64 ${usernameTagHTML(profile.username,getNameplateCosmeticIds(profile))} \u00b7 <span class="wallet">\u2728 ${profile.shinies} Shinies</span>` : "Create an account to save your Shinies";
-  return `<div class="account-toolbar"><span id="account-summary">${summary}</span><button class="lobby-btn" onclick="openAccountModal()">Account</button><button class="lobby-btn" onclick="openDailyChallenges()">\ud83d\udcc5 Daily Challenges</button><button class="lobby-btn" onclick="openInventory()">Inventory</button><button class="lobby-btn action-accent" onclick="openShop()">\u2728 Shinies Shop</button></div>`;
+  return `<div class="account-toolbar"><span id="account-summary">${summary}</span><button class="lobby-btn" onclick="openAccountModal()">Account</button><button class="lobby-btn" onclick="openDailyChallenges()">\ud83d\udcc5 Challenges</button><button class="lobby-btn" onclick="openInventory()">Inventory</button><button class="lobby-btn action-accent" onclick="openShop()">\u2728 Shinies Shop</button></div>`;
 }
 
 function renderAccountModal(){
@@ -2018,21 +2019,49 @@ function dailySelection(date=localDayKey()){
 }
 function progressDaily(event){
  if(!matchIsQuickMatch||!pl||pl.netId!==myNetId||demoActive)return;
- const daily=dailyState();if(!daily)return;daily.progress[event]=(daily.progress[event]||0)+1;saveAccountBook();
+ const daily=dailyState();if(!daily)return;daily.progress[event]=(daily.progress[event]||0)+1;saveAccountBook();try{bbWeeklyProgress(event);}catch(e){}
 }
 function claimDailyChallenge(id){
  const profile=activeProfile(),daily=dailyState(profile),c=dailySelection().find(c=>c.id===id);
  if(!daily||!c||daily.claimed.includes(id)||(daily.progress[c.event]||0)<c.target)return;
- daily.claimed.push(id);profile.shinies+=c.reward;saveAccountBook();updateEconomyDisplays();showEconomyToast(`Daily challenge: +${c.reward} Shinies`);renderDailyChallenges();
+ daily.claimed.push(id);profile.shinies+=c.reward;saveAccountBook();updateEconomyDisplays();showEconomyToast(`Challenge: +${c.reward} Shinies`);renderDailyChallenges();
+}
+
+// ===== Weekly challenge =====
+const WEEKLY_POOL=[
+ {id:"w_wins",event:"wins",target:15,reward:3000,text:"Win 15 Quick Matches this week"},
+ {id:"w_kills",event:"kills",target:80,reward:2500,text:"Get 80 Quick Match eliminations this week"},
+ {id:"w_matches",event:"matches",target:40,reward:2000,text:"Finish 40 Quick Matches this week"},
+ {id:"w_kills2",event:"kills",target:120,reward:3500,text:"Get 120 Quick Match eliminations this week"}
+];
+function bbWeekStart(d=new Date()){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+function bbWeekKey(d=new Date()){const s=bbWeekStart(d);return s.getFullYear()+"-"+String(s.getMonth()+1).padStart(2,"0")+"-"+String(s.getDate()).padStart(2,"0");}
+function bbWeeklyCurrent(){const s=bbWeekStart(),weekNo=Math.floor(s.getTime()/604800000);return WEEKLY_POOL[weekNo%WEEKLY_POOL.length];}
+function bbWeeklyState(){
+ let st=null;try{st=JSON.parse(localStorage.getItem("bb_weekly")||"null");}catch(e){}
+ const key=bbWeekKey();
+ if(!st||st.week!==key){st={week:key,progress:{kills:0,matches:0,wins:0},claimed:false};try{localStorage.setItem("bb_weekly",JSON.stringify(st));}catch(e){}}
+ return st;
+}
+function bbWeeklyProgress(event){const st=bbWeeklyState();st.progress[event]=(st.progress[event]||0)+1;try{localStorage.setItem("bb_weekly",JSON.stringify(st));}catch(e){}}
+function claimWeeklyChallenge(){
+ const profile=activeProfile(),st=bbWeeklyState(),c=bbWeeklyCurrent();
+ if(!profile||st.claimed||(st.progress[c.event]||0)<c.target)return;
+ st.claimed=true;try{localStorage.setItem("bb_weekly",JSON.stringify(st));}catch(e){}
+ profile.shinies+=c.reward;saveAccountBook();updateEconomyDisplays();showEconomyToast(`Weekly challenge: +${c.reward} Shinies!`);renderDailyChallenges();
+}
+function bbWeeklyHTML(){
+ const st=bbWeeklyState(),c=bbWeeklyCurrent(),p=Math.min(c.target,st.progress[c.event]||0),next=new Date(bbWeekStart().getTime()+7*86400000),mins=Math.max(1,Math.ceil((next-Date.now())/60000)),d=Math.floor(mins/1440),hh=Math.floor((mins%1440)/60);
+ return `<div class="bb-weekly"><div class="bb-weekly-head"><span>\u2b50 WEEKLY CHALLENGE</span><i>changes in ${d}d ${hh}h</i></div><div class="bb-weekly-text">${c.text}</div><div class="bb-weekly-reward">\u2728 ${c.reward.toLocaleString()} Shinies</div><progress max="${c.target}" value="${p}"></progress><span class="bb-weekly-count">${p} / ${c.target}</span><button class="economy-action primary" onclick="claimWeeklyChallenge()" ${st.claimed||p<c.target?"disabled":""}>${st.claimed?"CLAIMED":p>=c.target?"CLAIM REWARD!":"IN PROGRESS"}</button></div>`;
 }
 function renderDailyChallenges(){
  const daily=dailyState(),profile=activeProfile(),next=new Date();next.setHours(24,0,0,0);
  const minutes=Math.max(1,Math.ceil((next-Date.now())/60000));
- document.getElementById("economy-title").textContent="Daily Challenges";
- document.getElementById("economy-body").innerHTML=`${profile?usernameTagHTML(profile.username,getNameplateCosmeticIds(profile)):""}<p class="economy-note">Quick Matches only. Resets at local midnight, in ${Math.floor(minutes/60)}h ${minutes%60}m. Claim rewards before the reset.</p><div class="shop-grid">${daily?dailySelection().map(c=>{
+ document.getElementById("economy-title").textContent="Challenges";
+ document.getElementById("economy-body").innerHTML=`${profile?usernameTagHTML(profile.username,getNameplateCosmeticIds(profile)):""}<p class="economy-note">Quick Matches only. Daily challenges reset at local midnight, in ${Math.floor(minutes/60)}h ${minutes%60}m. Claim rewards before the reset.</p><div class="shop-grid">${daily?dailySelection().map(c=>{
  const p=Math.min(c.target,daily.progress[c.event]||0),claimed=daily.claimed.includes(c.id);
  return `<div class="shop-item"><div class="shop-item-name">${c.text}</div><div class="shop-item-price">\u2728 ${c.reward} Shinies</div><progress max="${c.target}" value="${p}" aria-label="${c.text}"></progress><span>${p} / ${c.target}</span><button class="economy-action primary" onclick="claimDailyChallenge('${c.id}')" ${claimed||p<c.target?"disabled":""}>${claimed?"CLAIMED":"CLAIM REWARD"}</button></div>`;
- }).join(""):"Create an account first."}</div>`;
+ }).join(""):"Create an account first."}</div>${profile?bbWeeklyHTML():""}`;
 }
 function openDailyChallenges(){if(!requireLocalAccount())return;economyModalView="daily";renderEconomyModal();}
 setInterval(()=>{if(document.getElementById("economy-modal").classList.contains("show")&&economyModalView==="daily")renderDailyChallenges();},10000);
@@ -2041,8 +2070,8 @@ setInterval(()=>{if(document.getElementById("economy-modal").classList.contains(
 // scale = render resolution (1 = full). Lower presets also drop shadows, extra light, dust, sparks, glows and flame particles.
 const GFX = {
   low:    { scale: 0.58, shadow: 0,   soft: false, rim: false, dust: 0,   sparks: 0,   glow: false, grid: false, amb: 0.9 },
-  medium: { scale: 0.85, shadow: 512, soft: false, rim: true,  dust: 70,  sparks: 0.6, glow: true,  grid: true,  amb: 0.72 },
-  high:   { scale: 1.0, shadow: 1536,soft: true,  rim: true,  dust: 150, sparks: 1,   glow: true,  grid: true,  amb: 0.72 }
+  medium: { scale: 0.85, shadow: 512, soft: false, rim: true,  dust: 40,  sparks: 0.6, glow: true,  grid: true,  amb: 0.72 },
+  high:   { scale: 1.0, shadow: 1280,soft: true,  rim: true,  dust: 80, sparks: 1,   glow: true,  grid: true,  amb: 0.72 }
 };
 let gfxLevel="high";
 if(!GFX[gfxLevel]) gfxLevel = "high";
@@ -3597,10 +3626,11 @@ function applyWeaponSkin(weapon, item, heroIndex) {
 var bbOutlineMats={};
 function bbOutlineMat(t){const k=t.toFixed(2);if(!bbOutlineMats[k])bbOutlineMats[k]=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{th:{value:t}},vertexShader:'uniform float th;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position+normalize(normal)*th,1.0);}',fragmentShader:'void main(){gl_FragColor=vec4(0.10,0.09,0.10,1.0);}'});return bbOutlineMats[k];}
 var bbBoxOutMat_=null;function bbBoxMat(){return bbBoxOutMat_||(bbBoxOutMat_=new THREE.MeshBasicMaterial({color:0x1a1a1c,side:THREE.BackSide}));}
+function bbTrimShadows(root){root.traverse(o=>{if(o.isMesh&&o.castShadow&&o.geometry){const g0=o.geometry;if(!g0.boundingSphere)g0.computeBoundingSphere();if(g0.boundingSphere&&g0.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)<4.2)o.castShadow=false;}});}
 function bbOutline(root,th){
  th=th||.9;const list=[];
  if(typeof gfxLevel!=='undefined'&&gfxLevel==='low')return;
- root.traverse(o=>{if(o.isMesh&&!o.userData.bbOutline&&!o.userData.bbNoOutline&&o.material&&!Array.isArray(o.material)&&o.material.isMeshToonMaterial&&!o.material.transparent&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.normal){const g0=o.geometry;if(!g0.boundingSphere)g0.computeBoundingSphere();if(g0.boundingSphere&&g0.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)>=3.2)list.push(o);}});
+ root.traverse(o=>{if(o.isMesh&&!o.userData.bbOutline&&!o.userData.bbNoOutline&&o.material&&!Array.isArray(o.material)&&o.material.isMeshToonMaterial&&!o.material.transparent&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.normal){const g0=o.geometry;if(!g0.boundingSphere)g0.computeBoundingSphere();if(g0.boundingSphere&&g0.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)>=4.6)list.push(o);}});
  for(const o of list){
   const p=o.geometry.parameters;let ol;
   if(o.geometry.type==='BoxGeometry'&&p){ol=new THREE.Mesh(o.geometry,bbBoxMat());ol.scale.set((p.width+th*2)/p.width,(p.height+th*2)/p.height,(p.depth+th*2)/p.depth);}
@@ -3748,7 +3778,7 @@ function createDetailedHeroModel(heroIndex, isPlayer, isShowcase = false, player
 
   addChampionAura(grp,skinItemFor("auras",heroIndex,{equipped:skinSelection}));
   applyChampionModelSize(grp,heroIndex);
-  bbOutline(grp,.9);
+  bbTrimShadows(grp);bbOutline(grp,.9);
   scene.add(grp);
   return grp;
 }
@@ -4364,7 +4394,7 @@ function jackpotDieResultText(value) {
 }
 
 function applyJackpotDieResult(entity,value) {
-  if(value===1)hurt(entity,hasUp(entity,7,1)?8:15,0,0,null);
+  if(value===1){if(hasUp(entity,7,1)){entity.hp=Math.min(entity.mhp,entity.hp+10);spawnDamageNumber(entity.x,entity.z,"+10 HP","#45d988");}else hurt(entity,15,0,0,null);}
   else if(value===2)entity.jackpotSlowT=2;
   else if(value===3){entity.hp=Math.min(Math.max(entity.mhp,entity.hp),entity.hp+25);spawnDamageNumber(entity.x,entity.z,"+25 HP","#45d988");}
   else if(value===4)entity.speedBoost=Math.max(entity.speedBoost||0,3);
@@ -4577,7 +4607,7 @@ function hurt(t, rawDmg, a, kb, attacker = null, damageType = "impact") {
     t.chan = 0; // any damage interrupts re-armouring
   }
   if(rawDmg>0&&attacker&&attacker!==t)t.medkitT=0;
-  if(hasUp(t,0,4))kb*=.75;
+  if(hasUp(t,0,4))kb*=.6;
   if(t.upShields&&rawDmg>0){for(const q of t.upShields){if(q.until<=matchTime)continue;const n=Math.min(q.amount,rawDmg);q.amount-=n;rawDmg-=n;}t.upShields=t.upShields.filter(q=>q.until>matchTime&&q.amount>0);}
   t.hp -= rawDmg;
   if(rawDmg>0&&attacker&&areEnemies(attacker,t)&&t.hp>0&&t.hp<t.mhp*.3&&hasUp(t,4,3)&&upProc(t,'thrusters',15))upBoost(t,.15,1.5);
@@ -4729,7 +4759,7 @@ function melee(e, rng, d, kb, noReflect) {
       if(h.owner !== e && Math.hypot(hx, hz) < rng + 14 && Math.abs(ha) <= halfArc) { h.hp -= d; spawnSparks(h.x, h.z, 0xaab2c0, 3); }
     }
   }
-  if(!hammerHit&&hasUp(e,0,0)){spawnMeleeSector(e,rng+25,.3,0x9ce0ff);for(const t of E){const dx=t.x-e.x,dz=t.z-e.z,angle=Math.atan2(Math.sin(Math.atan2(dz,dx)-e.a),Math.cos(Math.atan2(dz,dx)-e.a));if(!t.dead&&areEnemies(e,t)&&Math.hypot(dx,dz)>rng+t.r&&Math.hypot(dx,dz)<rng+25+t.r&&Math.abs(angle)<.3&&hasLOS(e.x,e.z,t.x,t.z))hurt(t,6,Math.atan2(dz,dx),0,e);}}
+  if(!hammerHit&&hasUp(e,0,0)){spawnMeleeSector(e,rng+40,.3,0x9ce0ff);for(const t of E){const dx=t.x-e.x,dz=t.z-e.z,angle=Math.atan2(Math.sin(Math.atan2(dz,dx)-e.a),Math.cos(Math.atan2(dz,dx)-e.a));if(!t.dead&&areEnemies(e,t)&&Math.hypot(dx,dz)>rng+t.r&&Math.hypot(dx,dz)<rng+40+t.r&&Math.abs(angle)<.3&&hasLOS(e.x,e.z,t.x,t.z))hurt(t,10,Math.atan2(dz,dx),0,e);}}
   if(!noReflect) reflect(e, rng);
 }
 
@@ -4742,7 +4772,7 @@ function reflect(e,r){
   if(Math.abs(da)>meleeHalfArc(e))continue;
   spawn3DRing(p.x,p.z,20,0xffffff);
   const speed=Math.hypot(p.vx,p.vz)*1.1;
-  if(hasUp(e,0,3)&&areEnemies(e,p.o)&&upProc(e,'reflect',5))e.hp=Math.min(e.mhp,e.hp+6);
+  if(hasUp(e,0,3)&&areEnemies(e,p.o)&&upProc(e,'reflect',5))e.hp=Math.min(e.mhp,e.hp+12);
   p.vx=Math.cos(e.a)*speed;p.vz=Math.sin(e.a)*speed;p.o=e;p.hit.clear();p.life=Math.min(p.life+0.3,1.2);orientProjectile(p);
  }
 }
@@ -4757,7 +4787,7 @@ function orientProjectile(p){
 
 function shot(e, a, o) {
  const normal=!!e.executingBasicAttack;o={...o,normal};
- if(normal&&hasUp(e,8,3))o={...o,s:o.s*1.15,life:o.life/1.15};
+ if(normal&&hasUp(e,8,3))o={...o,s:o.s*1.25,life:o.life/1.25};
  if(normal&&hasUp(e,3,1))o={...o,d:32,pierce:1};
  if(e.executingBasicAttack&&e.upWeaponDamage)o={...o,d:o.d*e.upWeaponDamage};
 
@@ -4861,7 +4891,7 @@ function executeAttack(e){e.executingBasicAttack=true;try{return executeBasicAtt
 function executeBasicAttack(e) {
  if(e.tetherSpring)return;
  if(e.ci===10){e.c1=HEROES[10].cd;shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:5,kb:0,life:.42,falloff:true});Snd.play('shoot');return;}
- if(e.ci===9){if(P.some(p=>p.t==='yoyo'&&p.o===e))return;e.c1=HEROES[9].cd;shot(e,e.a,{t:'yoyo',s:235,d:5,kb:0,life:4,unreflectable:true});Snd.play('bounce');return;}
+ if(e.ci===9){if(P.some(p=>p.t==='yoyo'&&p.o===e))return;e.c1=hasUp(e,9,4)?.9:HEROES[9].cd;shot(e,e.a,{t:'yoyo',s:235,d:5,kb:0,life:4,unreflectable:true});Snd.play('bounce');return;}
  if(e.ci===8){if(e.liveGrenade)return;e.c1=.6;shot(e,e.a,{t:"s",s:550,d:12,kb:35,life:1});Snd.play("shoot");return;}
 
   if(jackpotCoinBlocksAttack(e)) return;
@@ -4875,8 +4905,8 @@ function executeBasicAttack(e) {
     e.jackpotLoaded=null;
     e.jackpotCoinT=0;
     if(hasAutoHead)e.jackpotAutoHeads--;
-    const rolls=hasUp(e,7,2)?[10,15,20,25,30]:[5,10,15,20,25,30];
-    let damage=e.jackpotAllInT>0?[15,20,25,30][Math.floor(Math.random()*4)]:rolls[Math.floor(Math.random()*rolls.length)];
+    const wt=[[10,22],[15,20],[20,18],[5,16],[25,14],[30,12]].filter(w=>!(hasUp(e,7,2)&&w[0]===5));
+    let damage;if(e.jackpotAllInT>0)damage=[15,20,25,30][Math.floor(Math.random()*4)];else{let tot=0;for(const w of wt)tot+=w[1];let r=Math.random()*tot;damage=wt[wt.length-1][0];for(const w of wt){r-=w[1];if(r<=0){damage=w[0];break;}}}
     if(hasAutoHead)damage=Math.max(damage,30);
     if(hasUp(e,7,0)&&e.jackpotAllInT<=0)e.c1=.5;
     if(damage>=30&&hasUp(e,7,4)&&upProc(e,'aces',3))e.hp=Math.min(e.mhp,e.hp+5);
@@ -4983,7 +5013,7 @@ function executeAbility1(e) {
     e.c2 = c.a1cd;
     spawn3DRing(e.x, e.z, 28, 0x36c0eb);
     if(hasUp(e,4,0))e.c2=5.5;
-    if(hasUp(e,4,1)){if(e.upDecoy)disposeHierarchy(e.upDecoy.mesh);const mesh=createDetailedHeroModel(4,false,true);mesh.position.set(e.x,0,e.z);mesh.rotation.y=-e.a+Math.PI/2;mesh.traverse(n=>{if(n.isMesh){n.material=n.material.clone();n.material.transparent=true;n.material.opacity=.55;}});e.upDecoy={mesh,life:.8};}
+    if(hasUp(e,4,1)){if(e.upDecoy)disposeHierarchy(e.upDecoy.mesh);const mesh=createDetailedHeroModel(4,false,true);mesh.position.set(e.x,0,e.z);mesh.rotation.y=-e.a+Math.PI/2;mesh.traverse(n=>{if(n.isMesh){n.material=n.material.clone();n.material.transparent=true;n.material.opacity=.55;}});e.upDecoy={mesh,life:1.2};}
     for(let i = 0; i < 15; i++) {
       const step=11*(hasUp(e,4,0)?.85:1);
       const nx = e.x + Math.cos(e.a)*step, nz = e.z + Math.sin(e.a)*step;
@@ -5097,24 +5127,24 @@ function executeAbility2(e) {
   if(e.ci===JACKPOT.hero) {
     const wager=e.hp*JACKPOT.wagerFraction;
     e.hp-=wager;
-    e.jackpotWager=wager;e.jackpotAllInT=JACKPOT.allInDuration+(hasUp(e,7,3)?.5:0);e.jackpotAllInPaid=false;
+    e.jackpotWager=wager;e.jackpotAllInT=JACKPOT.allInDuration+(hasUp(e,7,3)?1.5:0);e.jackpotAllInPaid=false;
     spawnDamageNumber(e.x,e.z,"-"+Math.round(wager)+" WAGER","#ff8b79");
     spawn3DRing(e.x,e.z,34,0xf2c14e);
     return;
   }
   if(e.ci === 6) {if(hasUp(e,6,1))e.c3=9.5;dentleyLunge(e); return; }
   if(e.ci === 0) {
-    e.chargeT = hasUp(e,0,1)?.384:.32;if(hasUp(e,0,1))e.c3=15; 
+    e.chargeT = hasUp(e,0,1)?.4:.32; 
     e.chargeVx = Math.cos(e.a) * 460;
     e.chargeVz = Math.sin(e.a) * 460;
     spawn3DRing(e.x, e.z, 32, 0x8c5835);
   } else if(e.ci === 1) {
     if(hasUp(e,1,3))e.upReloadUntil=matchTime+3;if(hasUp(e,1,4))e.c3=11;
     shot(e, e.a, {
-      t:"cannonball", s:420, d:hasUp(e,1,1)?22:25, kb:440, life:0.9,
+      t:"cannonball", s:420, d:25, kb:440, life:0.9,
       onDeath: (bx, bz) => {
         shakeIfNearby(bx, bz, 8, 220);
-        const radius=hasUp(e,1,1)?92:80;spawn3DRing(bx, bz, radius, 0xff9933);if(hasUp(e,1,4)&&Math.hypot(e.x-bx,e.z-bz)<radius&&!e.dead)upMove(e,Math.atan2(e.z-bz,e.x-bx),35*(1-Math.min(1,Math.hypot(e.x-bx,e.z-bz)/radius)));
+        const radius=hasUp(e,1,1)?96:80;spawn3DRing(bx, bz, radius, 0xff9933);if(hasUp(e,1,4)&&Math.hypot(e.x-bx,e.z-bz)<radius&&!e.dead)upMove(e,Math.atan2(e.z-bz,e.x-bx),35*(1-Math.min(1,Math.hypot(e.x-bx,e.z-bz)/radius)));
         if(!isMultiplayer || isLobbyLeader) {
           for(const t of E) {
             const targetPos = getCombatPosition(t, e);
@@ -5283,7 +5313,7 @@ function updateChain(e, dt) {
     if(e === pl || e.ai) {
       moveChampion(e,cs*CHAIN.pullSelfSpd*dt,sn*CHAIN.pullSelfSpd*dt);
     }
-    if(Math.hypot(c.tx-e.x,c.tz-e.z)<=e.r+6){if(hasUp(e,1,0))upBoost(e,.15,1.5);done=true;}else if(c.t>.7)done=true;
+    if(Math.hypot(c.tx-e.x,c.tz-e.z)<=e.r+6){if(hasUp(e,1,0))upBoost(e,.25,2);done=true;}else if(c.t>.7)done=true;
   } else if(c.phase === "pullEnemy") {
     const t = c.target;
     if(!t || t.dead) {
@@ -7266,7 +7296,7 @@ function updateHusks(dt) {
     if(e.ci !== 6 || e.form !== 1 || e.dead || !e.husk) { e.chan = 0; continue; }
     if(Math.hypot(e.x - e.husk.x, e.z - e.husk.z) <= BALANCE_PATCH.dentley.rearmRange && e.moveSpd < 14 && e.stun <= 0) {
       e.chan += dt;
-      if(e.chan >= (hasUp(e,6,3)?1.25:BALANCE_PATCH.dentley.rearmTime)) rearm(e);
+      if(e.chan >= (hasUp(e,6,3)?1:BALANCE_PATCH.dentley.rearmTime)) rearm(e);
     } else e.chan = 0;
   }
 }
@@ -7962,12 +7992,12 @@ function createPatchGrenadeMesh(warning=true){
 function startGrenadeFuseSound(g){if(g.o!==pl||isSpectating)return;try{Snd.ensure();if(!Snd.ctx||!Snd.sfxGain)return;const c=Snd.ctx,buffer=c.createBuffer(1,Math.floor(c.sampleRate*.4),c.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.4;const src=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();src.buffer=buffer;src.loop=true;filter.type='highpass';filter.frequency.value=1700;gain.gain.value=.09;src.connect(filter);filter.connect(gain);gain.connect(Snd.sfxGain);src.start();g.fuseAudio={src,filter,gain};crateTone(1700,.06);}catch(err){console.warn('Grenade audio',err);}}
 function stopGrenadeFuseSound(g){if(!g.fuseAudio)return;try{g.fuseAudio.src.stop();g.fuseAudio.src.disconnect();g.fuseAudio.filter.disconnect();g.fuseAudio.gain.disconnect();}catch(_){}g.fuseAudio=null;}
 function beginPatchGrenade(e){if(e.dead||e.stun>0||e.c4>0||e.liveGrenade||startupAbilityCooldownRemaining()>0||state!=='play'||hostVisibilityPaused)return;e.c4=12;e.medkitT=0;const mesh=createPatchGrenadeMesh();scene.add(mesh);const now=performance.now(),g={o:e,held:true,...patchThrowOrigin(e),vx:0,vy:0,vz:0,deadline:now+3000,mesh,lastBeep:now,lastTime:now};e.liveGrenade=g;liveGrenades.push(g);startGrenadeFuseSound(g);}
-function launchVelocity(e){const p=(e===pl?verticalAim:e.verticalAim)?(e===pl?pitch:e.pitch||0):.34,speed=260*(hasUp(e,8,4)?1.2:1);return {vx:Math.cos(e.a)*speed*Math.cos(p),vz:Math.sin(e.a)*speed*Math.cos(p),vy:speed*Math.sin(p)};}
+function launchVelocity(e){const p=(e===pl?verticalAim:e.verticalAim)?(e===pl?pitch:e.pitch||0):.34,speed=260*(hasUp(e,8,4)?1.35:1);return {vx:Math.cos(e.a)*speed*Math.cos(p),vz:Math.sin(e.a)*speed*Math.cos(p),vy:speed*Math.sin(p)};}
 function releasePatchGrenade(e,drop=false){const g=e.liveGrenade;if(!g)return;stopGrenadeFuseSound(g);e.liveGrenade=null;g.held=false;Object.assign(g,drop?{x:e.x,y:(e.y||0)+20,z:e.z}:patchThrowOrigin(e));g.lastTime=performance.now();if(!drop&&g.deadline>g.lastTime)Object.assign(g,launchVelocity(e));}
 function requestGrenadeRelease(drop=false){if(!pl?.liveGrenade)return;sendPatchInput(true,drop);releasePatchGrenade(pl,drop);drawGrenadePreview(null);syncPatchCookingView();}
 function advanceGrenade(g,dt){g.physicsRemainder=(g.physicsRemainder||0)+Math.max(0,dt);let collided=false;while(g.physicsRemainder>=.008-1e-10){grenadeStep(g,.008);collided=collided||g.collided;g.physicsRemainder=Math.max(0,g.physicsRemainder-.008);}g.collided=collided;}
 function grenadeStep(g,dt){g.collided=false;g.vy-=190*dt;for(const [axis,v] of [['x','vx'],['y','vy'],['z','vz']]){const old=g[axis];g[axis]+=g[v]*dt;if(terrainAt(g.x,g.y,g.z,4)){g.collided=true;g[axis]=old;g[v]*=-.48;if(axis==='y'){g.vx*=.78;g.vz*=.78;if(Math.abs(g.vy)<8)g.vy=0;}}}}
-function explodePatch(g){if(g.exploded)return;g.exploded=true;stopGrenadeFuseSound(g);if(g.o.liveGrenade===g)g.o.liveGrenade=null;const radius=85*(hasUp(g.o,8,2)?1.15:1),damage=hasUp(g.o,8,2)?23:25;spawn3DRing(g.x,g.z,radius,0xffb568);spawnSparks(g.x,g.z,0xffbb66,18);Snd.play('explosion');if(!isMultiplayer||isLobbyLeader)for(const e of E){if(e.dead||(e!==g.o&&!areEnemies(g.o,e)))continue;const d=Math.hypot(e.x-g.x,e.z-g.z,(e.y||0)+16-g.y);if(d<radius&&blastLOS(g,e))hurt(e,damage*(1-d/radius),Math.atan2(e.z-g.z,e.x-g.x),100*(1-d/radius),g.o,'explosion');}disposeHierarchy(g.mesh);}
+function explodePatch(g){if(g.exploded)return;g.exploded=true;stopGrenadeFuseSound(g);if(g.o.liveGrenade===g)g.o.liveGrenade=null;const radius=85*(hasUp(g.o,8,2)?1.2:1),damage=25;spawn3DRing(g.x,g.z,radius,0xffb568);spawnSparks(g.x,g.z,0xffbb66,18);Snd.play('explosion');if(!isMultiplayer||isLobbyLeader)for(const e of E){if(e.dead||(e!==g.o&&!areEnemies(g.o,e)))continue;const d=Math.hypot(e.x-g.x,e.z-g.z,(e.y||0)+16-g.y);if(d<radius&&blastLOS(g,e))hurt(e,damage*(1-d/radius),Math.atan2(e.z-g.z,e.x-g.x),100*(1-d/radius),g.o,'explosion');}disposeHierarchy(g.mesh);}
 
 function clearPatchGrenades(){patchGrenadeKeyHeld=false;for(const e of E){if(e.upEvents){for(const q of e.upEvents)disposeHierarchy(q.mesh);e.upEvents=[];}if(e.upDecoy){disposeHierarchy(e.upDecoy.mesh);e.upDecoy=null;}}for(const g of liveGrenades){stopGrenadeFuseSound(g);g.o.liveGrenade=null;disposeHierarchy(g.mesh);}liveGrenades.length=0;for(const obj of [previewLine,previewMarker,previewEndMarker,patchHandGrenade])if(obj)disposeHierarchy(obj);previewLine=previewMarker=previewEndMarker=patchHandGrenade=null;document.getElementById('grenade-cook-status')?.remove();cacheTerrain();}
 function drawGrenadePreview(e){
@@ -8004,10 +8034,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){patchGrena
 window.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)||state!=='play')return;if(ev.code==='KeyC'&&!ev.repeat){verticalAim=!verticalAim;if(pl)pl.verticalAim=verticalAim;sendPatchInput(false,false);}});
 
 const UPGRADE_NAMES=[["Shockwave Hammer", "Freight Train", "Double Slam", "Return to Sender", "Moving Mountain"], ["Boarding Hook", "Heavy Cannonball", "Scrap Shield", "Quick Reload", "Blast Jump"], ["Fresh Peel", "Long Return", "Slipstream", "Fruit Shield", "Delayed Harvest"], ["Extra Sauce", "Meatball Skewer", "Backdraft Express", "Takeout Order", "Boiling Point"], ["Quick Blink", "Afterimage", "Extended Barrage", "Emergency Thrusters", "Target Lock"], ["Quick Cultivation", "Overgrowth", "Mushroom Shelter", "Spreading Spores", "Forest Footwork"], ["Walking Fortress", "Longer Lunge", "Second Wind", "Quick Repairs", "Royal Release"], ["Quick Draw", "Safe Bet", "Lucky Streak", "Extended Credit", "Pocket Aces"], ["Field Dressing", "Extended Stim", "Blast Radius", "Field Tuning", "Long Throw"]];
-const UPGRADE_DESCRIPTIONS=[["A missed swing sends a short 6-damage wave 25 units beyond hammer reach. No knockback, no wall penetration, and no repeat hits on hammer targets.", "Charge travels 20% farther. Cooldown: 15s instead of 14s. Damage and stun unchanged.", "Slam deals 12 damage. A warned second blast after 0.7s covers half the radius for 6 damage, with no stun or knockback.", "Reflecting an enemy projectile heals 6 HP. Once per 5s. No overheal.", "Incoming knockback reduced by 25%. Damage, stuns, roots, hooks and other forced movement unchanged."], ["Completing a wall hook grants +15% movement speed for 1.5s. Enemy hooks do not activate it.", "Cannonball explosion radius +15%. Direct damage: 22 instead of 25. Explosion damage unchanged.", "Completing an enemy pull grants a 10-damage shield for 2s. Missed and interrupted hooks grant nothing.", "After Cannonball, fire a normal attack within 3s for 20% less recovery. Existing attack cooldown is not reset.", "Your Cannonball explosion pushes you away by up to 35 units without self-damage. Walls stop movement. Cannonball cooldown: 11s."], ["Peel cooldown: 10s. Trap lifetime: 4s. Only one active peel.", "Normal bananas travel 15% farther before returning. Attack cooldown: 0.9s. Damage unchanged.", "An enemy triggering your peel grants +15% movement speed for 1.5s.", "A returning normal banana hitting an enemy grants an 8-damage shield for 2s. Once per 6s. Cluster bananas excluded.", "Cluster Bomb releases four bananas immediately, then two warned bananas after 0.7s. Delayed bananas deal 11 damage each."], ["Marinara lasts 4s, but deals 20% less damage per second (8 DPS). Slow unchanged.", "Normal meatballs deal 32 damage to the first enemy and pierce once for 10 damage to another. Walls stop them.", "Backdraft travels 15% farther and spreads its five flame patches along the longer route. Cooldown: 9.5s instead of 9s.", "A normal meatball hitting an enemy grants +10% movement speed for 1s. Once per 3s.", "Marinara ends with a warned 6-damage burst in its existing area. Cooldown: 8.5s. No added stun or knockback."], ["Blink cooldown: 5.5s. Travel distance reduced by 15%. Still one charge.", "Blink leaves a stationary decoy for 0.8s. It flickers after 0.3s and has no collision, attack absorption or health bar.", "Barrage fires eight darts for 7 damage each. The extra dart extends the sequence at the same firing rate.", "Enemy damage leaving you alive below 30% HP grants +15% movement speed for 1.5s. Once per 15s.", "Four consecutive normal darts hitting the same enemy reduce remaining Blink cooldown by 0.5s. Misses or another target reset progress. Once per 6s."], ["Spore Pod cooldown: 6s, starting on trigger or expiry. Untriggered lifetime: 4s. One active pod.", "Root Entangle burst radius +15%. Cooldown: 10s. Damage and root duration unchanged.", "A pod triggering on an enemy grants a 10-damage shield for 2s, once per pod.", "A triggered pod leaves a visible cloud for 1.5s. Previously missed enemies receive 10 poison damage over 5s and a 30% slow for 3s. Once per enemy per pod; cannot stack with its original poison.", "A direct Root Entangle hit grants +15% movement speed for 1.5s. Burst-only hits do not count."], ["Shield Guard slows movement by 15% instead of 25%. Attacks and other abilities remain blocked.", "Counter Lunge travels 15% farther. Cooldown: 9.5s. Damage, charge spending and stun unchanged.", "Armor break starts Squire at 70 HP instead of 60. Armor HP and rearming health unchanged.", "Rearming takes 1.25s instead of 1.5s. Taking damage still interrupts it.", "Successful early Guard release grants an 8-damage shield for 1.5s. Natural expiry grants nothing."], ["Attack interval is 0.5s instead of 0.6s. Damage rolls unchanged. Not active during All In.", "Rolling a 1 deals 8 self-damage instead of 15. No shield. Other results unchanged.", "Bullets never roll 5 damage; they roll 10 to 30 instead.", "Initial All In duration: 7.5s instead of 7s. Eliminations reset it to the normal 7s.", "A 30-damage bullet heals you for 5 HP. Once per 3s."], ["Medkit heals 42 HP over 2s. Cooldown: 15s. Enemy damage interrupts remaining healing.", "Stim lasts 3.5s. Cooldown: 12s. Movement speed remains +35%.", "Grenade blast radius +15%, maximum damage 23 instead of 25. Falloff uses the larger radius, including self-damage.", "Blaster projectile speed +15%; lifetime reduced to preserve maximum range. Damage and attack interval unchanged.", "Grenade throw speed +20%. Damage, fuse and explosion radius unchanged."]];
+const UPGRADE_DESCRIPTIONS=[["A missed swing sends a 10-damage wave 40 units beyond hammer reach. No knockback, no wall penetration, and no repeat hits on hammer targets.", "Charge travels 25% farther. Cooldown, damage and stun unchanged.", "Slam deals 12 damage. A warned second blast after 0.7s covers half the radius for 6 damage, with no stun or knockback.", "Reflecting an enemy projectile heals 12 HP. Once per 5s. No overheal.", "Incoming knockback reduced by 40%. Damage, stuns, roots, hooks and other forced movement unchanged."], ["Completing a wall hook grants +25% movement speed for 2s. Enemy hooks do not activate it.", "Cannonball explosion radius +20%. Damage unchanged.", "Completing an enemy pull grants a 10-damage shield for 2s. Missed and interrupted hooks grant nothing.", "After Cannonball, fire a normal attack within 3s for 20% less recovery. Existing attack cooldown is not reset.", "Your Cannonball explosion pushes you away by up to 35 units without self-damage. Walls stop movement. Cannonball cooldown: 11s."], ["Peel cooldown: 10s. Trap lifetime: 4s. Only one active peel.", "Normal bananas travel 15% farther before returning. Attack cooldown: 0.9s. Damage unchanged.", "An enemy triggering your peel grants +25% movement speed for 2s.", "A returning normal banana hitting an enemy grants an 8-damage shield for 2s. Once per 6s. Cluster bananas excluded.", "Cluster Bomb releases four bananas immediately, then two warned bananas after 0.7s. Delayed bananas deal 11 damage each."], ["Marinara lasts 4s, but deals 20% less damage per second (8 DPS). Slow unchanged.", "Normal meatballs deal 32 damage to the first enemy and pierce once for 10 damage to another. Walls stop them.", "Backdraft travels 15% farther and spreads its five flame patches along the longer route. Cooldown: 9.5s instead of 9s.", "A normal meatball hitting an enemy grants +15% movement speed for 1.5s. Once per 3s.", "Marinara ends with a warned 6-damage burst in its existing area. Cooldown: 8.5s. No added stun or knockback."], ["Blink cooldown: 5.5s. Travel distance reduced by 15%. Still one charge.", "Blink leaves a stationary decoy for 1.2s. It flickers after 0.3s and has no collision, attack absorption or health bar.", "Barrage fires eight darts for 7 damage each. The extra dart extends the sequence at the same firing rate.", "Enemy damage leaving you alive below 30% HP grants +15% movement speed for 1.5s. Once per 15s.", "Four consecutive normal darts hitting the same enemy reduce remaining Blink cooldown by 0.5s. Misses or another target reset progress. Once per 6s."], ["Spore Pod cooldown: 6s, starting on trigger or expiry. Untriggered lifetime: 4s. One active pod.", "Root Entangle burst radius +15%. Cooldown: 10s. Damage and root duration unchanged.", "A pod triggering on an enemy grants a 10-damage shield for 2s, once per pod.", "A triggered pod leaves a visible cloud for 1.5s. Previously missed enemies receive 10 poison damage over 5s and a 30% slow for 3s. Once per enemy per pod; cannot stack with its original poison.", "A direct Root Entangle hit grants +15% movement speed for 1.5s. Burst-only hits do not count."], ["Shield Guard slows movement by 15% instead of 25%. Attacks and other abilities remain blocked.", "Counter Lunge travels 15% farther. Cooldown: 9.5s. Damage, charge spending and stun unchanged.", "Armor break starts Squire at 70 HP instead of 60. Armor HP and rearming health unchanged.", "Rearming takes 1s instead of 1.5s. Taking damage still interrupts it.", "Successful early Guard release grants an 8-damage shield for 1.5s. Natural expiry grants nothing."], ["Attack interval is 0.5s instead of 0.6s. Damage rolls unchanged. Not active during All In.", "Rolling a 1 heals you for 10 HP instead of hurting you. Other results unchanged.", "Bullets never roll 5 damage; they roll 10 to 30 instead.", "Initial All In duration: 8.5s instead of 7s. Eliminations reset it to the normal 7s.", "A 30-damage bullet heals you for 5 HP. Once per 3s."], ["Medkit heals 42 HP over 2s. Cooldown: 15s. Enemy damage interrupts remaining healing.", "Stim lasts 3.5s. Cooldown: 12s. Movement speed remains +35%.", "Grenade blast radius +20%. Maximum damage unchanged. Falloff uses the larger radius, including self-damage.", "Blaster projectile speed +25%; lifetime reduced to preserve maximum range. Damage and attack interval unchanged.", "Grenade throw speed +35%. Damage, fuse and explosion radius unchanged."]];
 UPGRADE_NAMES.push(['Long String','Reinforced Anchor','Spring Shoes','Soft Landing','Quick Spool']);
 UPGRADE_NAMES.push(['Hot Rounds','Wide Embers','Quick Flare','Second Spark','Cinder Armor']);
-UPGRADE_DESCRIPTIONS.push(['Yo-yo range: 250 instead of 225. Damage and stun unchanged.','Anchors have 65 HP instead of 50. No extra yanks or duration.','Wall-bounce speed bonus lasts 2s instead of 1.5s.','Recoil Spring grants an 8 HP shield for 1.5s. No invulnerability.','Yo-yo return speed +10%. Damage and stun unchanged.']);
+UPGRADE_DESCRIPTIONS.push(['Yo-yo range: 250 instead of 225. Damage and stun unchanged.','Anchors have 65 HP instead of 50. No extra yanks or duration.','Wall-bounce speed bonus lasts 2.5s instead of 1.5s.','Recoil Spring grants a 14 HP shield for 1.5s. No invulnerability.','Yo-yo attack interval is 0.9s instead of 1.15s. Damage and stun unchanged.']);
 UPGRADE_DESCRIPTIONS.push(['Ember SMG damage drop-off starts 30% farther away. Damage per bullet unchanged.','Flare Dash trail is 28 units wide instead of 20. Damage unchanged.','Flare Dash cooldown: 6.5s instead of 8s.','Every Rebirth activation window is 1 second longer.','Rebirth revives you with 65% max HP instead of 50%.']);
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
@@ -8240,7 +8270,7 @@ function upd(dt) {
           e.slow = 0.4;
           hurt(e, 19 * dt, Math.atan2(targetPos.z - z.z, targetPos.x - z.x), 25, z.owner);
         } else if(z.kind === "peel") {
-          e.stun = 1.7;if(hasUp(z.owner,2,2))upBoost(z.owner,.15,1.5);
+          e.stun = 1.7;if(hasUp(z.owner,2,2))upBoost(z.owner,.25,2);
           hurt(e, BALANCE_PATCH.mango.peelDamage, Math.atan2(targetPos.z - z.z, targetPos.x - z.x), 150, z.owner);
           spawn3DRing(z.x, z.z, 34, 0xffe853);
           z.life = 0;
@@ -8573,7 +8603,7 @@ function upd(dt) {
           p.hit.add(t);
           hurt(t, p.falloff?p.d*phxFalloff(p):p.d, Math.atan2(p.vz, p.vx), p.kb, p.o, "projectile");
           if(p.normal&&hasUp(p.o,2,3)&&!p.out&&upProc(p.o,'fruitShield',6))upShield(p.o,8,2);
-          if(p.normal&&hasUp(p.o,3,3)&&upProc(p.o,'takeout',3))upBoost(p.o,.1,1);
+          if(p.normal&&hasUp(p.o,3,3)&&upProc(p.o,'takeout',3))upBoost(p.o,.15,1.5);
           if(p.t==='vine'&&hasUp(p.o,5,4))upBoost(p.o,.15,1.5);
           if(p.normal&&hasUp(p.o,4,4)){const o=p.o;o.lockCount=o.lockTarget===t?(o.lockCount||0)+1:1;o.lockTarget=t;p.lockHit=true;if(o.lockCount>=4){if(upProc(o,'targetLock',6))o.c2=Math.max(0,o.c2-.5);o.lockCount=0;}}
           if(p.pierce>0){p.pierce--;p.d=10;continue;}
@@ -8947,7 +8977,7 @@ function tickTetherSpring(e,dt){
   const q=e.tetherSpring,step=Math.min(remain,Math.max(0,q.duration-q.t));
   const before=tetherSpringCurve(q.t/q.duration);q.t=Math.min(q.duration,q.t+step);remain-=step;
   if(q.phase==='wind'){
-   if(q.t>=q.duration-1e-8){q.phase='launch';q.t=0;q.duration=.35;q.travel=0;e.kx=0;e.kz=0;if(simulate&&hasUp(e,9,3))upShield(e,8,1.5);Snd.play('bounce');}
+   if(q.t>=q.duration-1e-8){q.phase='launch';q.t=0;q.duration=.35;q.travel=0;e.kx=0;e.kz=0;if(simulate&&hasUp(e,9,3))upShield(e,14,1.5);Snd.play('bounce');}
    else break;
   }else{
    let distance=q.distance*(tetherSpringCurve(q.t/q.duration)-before),collision=false;
@@ -8957,7 +8987,7 @@ function tickTetherSpring(e,dt){
      collision=true;
      if(!q.bounced){const bx=blocked(e.x+vx*d,e.z,e.r),bz=blocked(e.x,e.z+vz*d,e.r);let rx=bx?-vx:vx,rz=bz?-vz:vz;if(!bx&&!bz){rx=-vx;rz=-vz;}
       q.a=Math.atan2(rz,rx);q.bounced=true;q.phase='bounce';q.t=0;q.duration=.25;q.distance=70;q.travel=0;
-      e.springUntil=matchTime+(hasUp(e,9,2)?2:1.5);spawn3DRing(e.x,e.z,22,0xffe1a9);Snd.play('bounce');
+      e.springUntil=matchTime+(hasUp(e,9,2)?2.5:1.5);spawn3DRing(e.x,e.z,22,0xffe1a9);Snd.play('bounce');
      }else finishTetherSpring(e);
      break;
     }
@@ -9109,13 +9139,60 @@ function syncTetherAnchors(list){
  for(let i=tetherAnchors.length-1;i>=0;i--)if(!seen.has(tetherAnchors[i].id)){disposeHierarchy(tetherAnchors[i].mesh);tetherAnchors.splice(i,1);}
 }
 function toyEventState(time=matchTime){const event=Math.floor(Math.max(0,time)/14),phase=((time%14)+14)%14;let h=(arenaLayoutSeed^Math.imul(event+1,2654435761))>>>0;h=Math.imul(h^(h>>>16),2246822507)>>>0;return {event,phase,index:h%3,warning:phase>=9&&phase<11,pulse:phase>=11};}
+let toyDrop=null;
+function toySites(def,event){
+ let s=(arenaLayoutSeed^Math.imul(event+7,2654435761))>>>0;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
+ const out=[];
+ for(let n=0;n<3;n++){let best=null;
+  for(let t=0;t<50;t++){const x=90+rnd()*(W-180),z=90+rnd()*(H-180);
+   const bad=def.cover.some(r=>x>r[0]-36&&x<r[0]+r[2]+36&&z>r[1]-36&&z<r[1]+r[3]+36)||def.voids.some(r=>x>r[0]-30&&x<r[0]+r[2]+30&&z>r[1]-30&&z<r[1]+r[3]+30)||out.some(o=>Math.hypot(o[0]-x,o[1]-z)<120);
+   if(!bad){best=[x,z];break;}}
+  out.push(best||[W*(.3+.2*n),H*.5]);}
+ return out;
+}
+function toyClearDrop(){if(!toyDrop)return;for(const s of toyDrop.sites){disposeHierarchy(s.grp);}toyDrop=null;}
 function updateToyEvent(){
- const def=MAPS[selectedMapIndex];if(def.id!=='toybox'||state!=='play'||demoActive)return;const ev=toyEventState();
- for(let i=0;i<toyEventVisuals.length;i++){const v=toyEventVisuals[i],active=i===ev.index;v.ring.material.opacity=active&&ev.warning?.2+.3*Math.abs(Math.sin(matchTime*8)):active&&ev.phase>=11&&ev.phase<11.5?.6:0;v.lid.rotation.z=active&&ev.phase>=11&&ev.phase<12?-1.1:0;v.label.visible=active&&ev.warning;}
- if(ev.pulse&&toyLastEvent!==ev.event){toyLastEvent=ev.event;const [x,z]=def.toyPads[ev.index];spawn3DRing(x,z,95,0xffd86c);Snd.play('bounce');if(!isMultiplayer||isLobbyLeader)for(const e of E)if(!e.dead&&Math.hypot(e.x-x,e.z-z)<95+e.r&&hasLOS(x,z,e.x,e.z)){const a=Math.atan2(e.z-z,e.x-x);e.kx=(e.kx||0)+Math.cos(a)*190;e.kz=(e.kz||0)+Math.sin(a)*190;}}
+ const def=MAPS[selectedMapIndex];if(def.id!=='toybox'||state!=='play'||demoActive){if(toyDrop)toyClearDrop();return;}
+ const ev=toyEventState();
+ if(ev.phase>=8&&ev.phase<12&&(!toyDrop||toyDrop.event!==ev.event)&&toyLastEvent!==ev.event){
+  toyClearDrop();
+  const cols=[0xe5473b,0xf2c23a,0x3f8fe0,0x4cc26a],letters=['A','B','C'],sites=toySites(def,ev.event).map(([x,z],i)=>{
+   const grp=new THREE.Group();grp.position.set(x,0,z);
+   const disc=new THREE.Mesh(new THREE.CircleGeometry(54,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff3b30,transparent:true,opacity:.25,depthWrite:false}));disc.position.y=.8;
+   const ring=new THREE.Mesh(new THREE.RingGeometry(45,54,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:.9,depthWrite:false}));ring.position.y=1.2;
+   const block=new THREE.Mesh(new THREE.BoxGeometry(46,46,46),new THREE.MeshStandardMaterial({color:cols[(ev.event+i)%4]}));block.position.y=320;
+   const lbl=makeTextSprite(letters[i],'#ffffff',60);lbl.scale.set(30,15,1);lbl.position.set(0,0,24);block.add(lbl);
+   const warn=makeTextSprite('DROP ZONE','#ffd23a',34);warn.material.depthTest=false;warn.position.y=16;warn.scale.set(44,22,1);
+   grp.add(disc,ring,block,warn);mapGroup.add(grp);
+   if(typeof bbBoxOutline==='function')bbBoxOutline(block,46,46,46,1.6);
+   return {x,z,grp,disc,ring,block,warn};
+  });
+  toyDrop={event:ev.event,sites,impacted:false};
+  try{showAnnouncer('\ud83e\uddf1 TOY BLOCKS INCOMING!');Snd.play('bounce');}catch(e){}
+ }
+ if(!toyDrop)return;
+ if(toyDrop.event!==ev.event){toyClearDrop();return;}
+ const u=Math.max(0,Math.min(1,(ev.phase-8)/3));
+ if(!toyDrop.impacted){
+  const pulse=.5+.5*Math.sin(matchTime*(6+u*14));
+  for(const s of toyDrop.sites){s.ring.material.opacity=.55+.45*pulse;s.disc.material.opacity=.14+.28*u*pulse+.1*u;s.block.position.y=22+298*(1-u*u);s.block.rotation.y=u*.6;s.warn.visible=ev.phase<10.8;}
+ }
+ if(ev.phase>=11&&!toyDrop.impacted){
+  toyDrop.impacted=true;toyLastEvent=ev.event;
+  for(const s of toyDrop.sites){
+   s.block.visible=false;s.warn.visible=false;
+   spawn3DRing(s.x,s.z,60,0xffd23a);spawn3DRing(s.x,s.z,38,0xff5a3a);spawnSparks(s.x,s.z,0xffd86c,16);shakeIfNearby(s.x,s.z,9,260);
+   if(!isMultiplayer||isLobbyLeader)for(const e of E){
+    if(e.dead)continue;const d=Math.hypot(e.x-s.x,e.z-s.z);
+    if(d<56+e.r){const a=Math.atan2(e.z-s.z,e.x-s.x);hurt(e,22,a,260,null);if(!e.dead)e.stun=Math.max(e.stun||0,.5);}
+   }
+  }
+  Snd.play('death');
+ }
+ if(ev.phase>=11.8||ev.phase<8)toyClearDrop();
 }
 function buildArenaDetails(def){
- toyEventVisuals=[];toyLastEvent=-1;
+ toyEventVisuals=[];toyLastEvent=-1;toyDrop=null;
  const metal=new THREE.MeshStandardMaterial({color:0x9eaeb3,metalness:.7,roughness:.4}),wood=new THREE.MeshStandardMaterial({color:0x765235,roughness:.85}),dark=new THREE.MeshStandardMaterial({color:0x252d32,roughness:.7});
  for(let i=0;i<def.cover.length;i++){const [x,z,w,d]=def.cover[i];const mat=new THREE.MeshBasicMaterial({color:def.id==='toybox'?0xe4ba72:0x758587,transparent:true,opacity:.18,depthWrite:false});const g=new THREE.Mesh(new THREE.PlaneGeometry(w+14,d+14),mat);g.rotation.x=-Math.PI/2;g.position.set(x+w/2,.12,z+d/2);mapGroup.add(g);
   if(def.id==='conveyor'){for(const side of [-1,1])for(const dx of [-w*.35,w*.35]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(3,3,3,10),dark);wheel.rotation.z=Math.PI/2;wheel.position.set(x+w/2+dx,5,z+d/2+side*d*.38);mapGroup.add(wheel);}arenaBox(x+w*.7,52,z+d*.25,18,1.2,12,wood);}
@@ -9128,7 +9205,7 @@ function buildArenaDetails(def){
   else{arenaBox(x,25,-23,48,50,22,wood);for(const y of [8,25,42]){arenaBox(x,y,-23,46,2,24,wood);for(let k=0;k<3;k++){const m=new THREE.MeshStandardMaterial({color:[0x7da798,0xd48b6b,0xe0c26c][(i+k)%3],roughness:.7});arenaBox(x-14+k*14,y+6,-22,10,10,10,m);}}}
  }
  if(def.id==='bbq')for(let i=0;i<14;i++){const bulb=new THREE.Mesh(new THREE.SphereGeometry(2.2,8,6),new THREE.MeshBasicMaterial({color:0xffd493}));bulb.position.set(45+i*(W-90)/13,88-Math.sin(i/13*Math.PI)*12,H+8);mapGroup.add(bulb);}
- if(def.id==='toybox')for(const [x,z] of def.toyPads){const mat=new THREE.MeshStandardMaterial({color:0x9671ad,metalness:.2,roughness:.5});arenaBox(x,1,z,24,2,24,mat);const lid=new THREE.Mesh(new THREE.BoxGeometry(24,1.5,24),new THREE.MeshStandardMaterial({color:0xebbf61}));lid.position.set(x,2.5,z);mapGroup.add(lid);const ring=new THREE.Mesh(new THREE.RingGeometry(93,95,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffdb7e,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));ring.position.set(x,1.3,z);mapGroup.add(ring);const label=makeTextSprite('POP! MOVE AWAY','#ffda90',25);label.material.depthTest=true;label.position.set(x,25,z);label.visible=false;mapGroup.add(label);toyEventVisuals.push({ring,lid,label});}
+ if(false&&def.id==='toybox')for(const [x,z] of def.toyPads){const mat=new THREE.MeshStandardMaterial({color:0x9671ad,metalness:.2,roughness:.5});arenaBox(x,1,z,24,2,24,mat);const lid=new THREE.Mesh(new THREE.BoxGeometry(24,1.5,24),new THREE.MeshStandardMaterial({color:0xebbf61}));lid.position.set(x,2.5,z);mapGroup.add(lid);const ring=new THREE.Mesh(new THREE.RingGeometry(93,95,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffdb7e,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));ring.position.set(x,1.3,z);mapGroup.add(ring);const label=makeTextSprite('POP! MOVE AWAY','#ffda90',25);label.material.depthTest=true;label.position.set(x,25,z);label.visible=false;mapGroup.add(label);toyEventVisuals.push({ring,lid,label});}
 }
 
 // Initial launch
@@ -9285,9 +9362,15 @@ const VERSION_UPDATES = {
   "NAMETAGS: Every nametag cosmetic redesigned in the cartoon style, with glossy pills, bold outlines and new border icons.",
   "CRATES: Caches are now Crates. Opening one plays a real crate animation, then a slower, punchier spin with a rarity celebration.",
   "MENUS: The arena vote, round upgrade picker and this Updates panel now match the rest of the game. The menu background lost its purple tint.",
-  "PERFORMANCE: Fewer outlines on tiny parts, a single draw call for the map lights, and lighter shadows.",
+  "PERFORMANCE: Smoother gameplay with fewer outlines and shadows on tiny parts, a single draw call for the map lights and lighter dust.",
   "ARENAS: Colors toned down so the maps are easier on the eyes.",
-  "SHOP: Jackpot now costs 750 Shinies and Phoenix costs 1,000. Patch no longer shows a Rare tag."
+  "TUTORIAL: Finish it once on any account to earn 500 Shinies. Existing players can do it from Account.",
+  "THANK YOU GIFT: Everyone gets a one-time celebration screen and a free 1,000 Shinies for being part of the Brawlbound journey.",
+  "CHALLENGES: Daily Challenges are now just Challenges. The three daily challenges pay different amounts based on how long they take, and a new hard Weekly Challenge pays thousands of Shinies and changes every week.",
+  "LEADERBOARD: Glowing animated gold for 1st place, silver for 2nd and bronze for 3rd, plus a much bigger Leaderboard button.",
+  "TOYBOX TROUBLE: The jack-in-the-box pads are gone. Every 14 seconds three giant toy blocks drop on marked zones with a loud warning, a countdown and a big crash.",
+  "UPGRADES: Round upgrades rebalanced so weaker picks are worth taking and the odd ones make sense.",
+  "SHOP: Jackpot now costs 750 Shinies and Phoenix costs 1,000. Nametag Fonts crates now cost 150 Shinies (was 120) and Champion Auras crates cost 350 (was 400). Patch no longer shows a Rare tag."
 ],
   "champions": [
   {
@@ -9769,13 +9852,13 @@ function bbConfirm(message){return new Promise(resolve=>{
 #bb-btns button.gold{background:linear-gradient(#ffd54a,#ff9a1f);color:#2a1300}
 #bb-btns button:active{transform:translateY(2px);border-bottom-width:3px}
 </style>
-<div id="bb-btns"><button id="bb-lb-btn" class="gold">&#127942; Leaderboard</button></div>
+<div id="bb-btns"><button id="bb-lb-btn" class="gold"><span class="lbb-ico">&#127942;</span> LEADERBOARD</button></div>
 <div id="bbg" class="show"><div class="card" id="bb-card"><div class="logo">BRAWLBOUND</div><div class="tag">Loading...</div></div></div>
 <script>
 (function(){
 const URL_='https://yquszuufulozgcockqdr.supabase.co',KEY_='sb_publishable_uZpU0X5ynA_hFiZ_3mCrpA_JZ3vrheA';
 const ACC='bb_account_single_v2',QM='bb_qm_stats_v1',PEND='bb_qm_pending',OWN='bb_cloud_owner',LAST='bb_cloud_lasthash',CLAIM='bb_claimed_name';
-const SETTINGS=['bb_daily','bb_tutorial_done','bb_ai_difficulty','bb_audio_master_on_v2','bb_audio_music_on_v2','bb_audio_sfx_on_v2','bb_gfx','bb_sens'];
+const SETTINGS=['bb_weekly','bb_journey','bb_tutorial_paid','bb_daily','bb_tutorial_done','bb_ai_difficulty','bb_audio_master_on_v2','bb_audio_music_on_v2','bb_audio_sfx_on_v2','bb_gfx','bb_sens'];
 const $=id=>document.getElementById(id);
 const gate=$('bbg'),card=$('bb-card');
 const LS={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}},del:k=>{try{localStorage.removeItem(k);}catch(e){}}};
@@ -9784,7 +9867,7 @@ const hash=str=>{let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCod
 const canon=o=>{if(o===null||typeof o!=='object')return JSON.stringify(o);if(Array.isArray(o))return '['+o.map(canon).join(',')+']';return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}';};
 ['keydown','keyup','keypress'].forEach(ev=>gate.addEventListener(ev,e=>e.stopPropagation()));
 for(let i=0;i<22;i++){const e=document.createElement('span');e.className='ember';e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(5+Math.random()*7)+'s';e.style.animationDelay=(-Math.random()*10)+'s';e.style.transform='scale('+(.5+Math.random())+')';gate.appendChild(e);}
-function panel(html,soft){card.innerHTML=html;gate.classList.add('show');gate.classList.toggle('soft',!!soft);}
+function panel(html,soft){card.innerHTML=html;card.classList.remove('wide');gate.classList.add('show');gate.classList.toggle('soft',!!soft);}
 const logo='<div class="logo">BRAWLBOUND</div>';
 function hide(){gate.classList.remove('show');}
 function setMsg(t,ok){const m=$('bb-msg');if(m){m.textContent=t||'';m.classList.toggle('ok',!!ok);}}
@@ -9942,6 +10025,32 @@ async function afterLogin(){
 }
 
 
+
+/* ---------- one-time thank-you gift ---------- */
+function maybeJourney(){
+ let p=null;try{p=activeProfile();}catch(e){}
+ if(!p||!user||LS.get('bb_journey')==='1'||gate.classList.contains('show'))return false;
+ showJourney();return true;
+}
+function showJourney(){
+ panel('<div class="tut-ico" style="font-size:76px">\ud83c\udf89</div><h3 class="jr-title">THANK YOU FOR BEING HERE!</h3><div class="sub tut-txt" style="min-height:0">You are part of the Brawlbound journey. As a thank you, everyone gets a free gift:</div><div class="dr-chest idle" id="jr-gift">'+bbCrateHTML('\ud83c\udf81')+'</div><div class="dr-amount" id="jr-amt">+1000 \u2728</div><button class="big" id="jr-go">CLAIM MY 1,000 SHINIES!</button>');
+ gate.classList.remove('soft');
+ for(let i=0;i<46;i++){const c=document.createElement('i');c.className='jr-bit';c.style.left=(Math.random()*100)+'%';c.style.background=['#ffd54a','#ff6a8a','#5fd0ff','#7af0a8','#fff'][i%5];c.style.animationDelay=(Math.random()*2.4)+'s';c.style.animationDuration=(2.4+Math.random()*2)+'s';gate.appendChild(c);setTimeout(()=>c.remove(),6500);}
+ $('jr-go').onclick=()=>{
+  const btn=$('jr-go');if(btn.dataset.done){hide();setTimeout(maybeDaily,200);return;}
+  btn.dataset.done='1';btn.disabled=true;
+  const cr=$('jr-gift').querySelector('.bbc-crate');cr.style.animation='bbcShake .7s linear both';
+  try{[300,360,420,480,540].forEach((f,i)=>setTimeout(()=>{try{crateTone(f,.1);}catch(e){}},i*130));}catch(e){}
+  setTimeout(()=>{
+   cr.style.animation='';cr.classList.add('open');
+   try{Snd.play('pickup');[523,659,784,1046].forEach((f,i)=>setTimeout(()=>crateTone(f,.16),i*80));}catch(e){}
+   for(let i=0;i<30;i++){const c=document.createElement('i');c.className='dr-coin';const a=Math.random()*Math.PI*2,dd=100+Math.random()*190;c.style.setProperty('--dx',Math.cos(a)*dd+'px');c.style.setProperty('--dy',(Math.sin(a)*dd-70)+'px');c.style.animationDelay=(Math.random()*.25)+'s';card.appendChild(c);setTimeout(()=>c.remove(),1600);}
+   if(LS.get('bb_journey')!=='1'){LS.set('bb_journey','1');try{awardShinies(1000,'Thank you',false);}catch(e){console.warn(e);}upload(true);}
+   btn.disabled=false;btn.textContent="LET'S GO!";
+  },750);
+ };
+}
+
 /* ---------- daily reward ---------- */
 const DAILY_REWARDS=[100,125,150,175,200,250,500];
 function dayKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -9949,6 +10058,7 @@ function readDaily(){try{return JSON.parse(LS.get('bb_daily')||'{}')||{};}catch(
 function maybeDaily(){
  let p=null;try{p=activeProfile();}catch(e){}
  if(!p||!user||gate.classList.contains('show'))return false;
+ if(LS.get('bb_journey')!=='1'){return maybeJourney();}
  const today=dayKey(new Date()),d=readDaily();
  if(d.last===today)return false;
  let n=1;
@@ -9997,7 +10107,7 @@ function showAccount(){
  '<div class="stat"><div><b>'+kd+'</b><span>K/D</span></div><div><b>'+q.w+'</b><span>Wins</span></div><div><b>'+q.m+'</b><span>Matches</span></div></div>'+
  (rows?'<div class="sub" style="margin-top:4px">Quick Match by champion</div><table class="hero-stats"><tr><th>Champion</th><th>Played</th><th>K/D</th></tr>'+rows+'</table>':'<div class="hint">Play Quick Matches to see your stats for each champion.</div>')+
  '<div class="row"><button class="big green" id="ac-save">SAVE NOW</button><button class="big dark" id="ac-close">CLOSE</button></div>'+
- '<div class="row" style="justify-content:center;gap:16px"><button class="link" id="ac-name">Change name</button><button class="link" id="ac-tut">Replay tutorial</button><button class="link" id="ac-out">Sign out</button></div><div class="msg" id="bb-msg"></div>',true);
+ '<div class="row" style="justify-content:center;gap:16px"><button class="link" id="ac-name">Change name</button><button class="link" id="ac-tut">'+(LS.get('bb_tutorial_paid')!=='1'?'Do the tutorial (+500 \u2728)':'Replay tutorial')+'</button><button class="link" id="ac-out">Sign out</button></div><div class="msg" id="bb-msg"></div>',true);
  $('ac-close').onclick=hide;
  $('ac-save').onclick=async()=>{setMsg('Saving...',true);const ok=await upload(true);setMsg(ok?'Saved!':'Save failed. Try again.',ok);};
  $('ac-name').onclick=()=>showUsername('',true);
@@ -10015,18 +10125,18 @@ const TUT=[
 ];
 function showTutorial(fromAccount){
  let i=0;
- const finish=(practice)=>{LS.set('bb_tutorial_done','1');upload(true);hide();if(practice&&typeof launchSoloMatch==='function')setTimeout(()=>launchSoloMatch(),150);else if(!fromAccount)setTimeout(maybeDaily,250);};
+ const finish=(practice,completed)=>{LS.set('bb_tutorial_done','1');if(completed&&LS.get('bb_tutorial_paid')!=='1'){LS.set('bb_tutorial_paid','1');try{awardShinies(500,'Tutorial',false);showEconomyToast('Tutorial complete: +500 Shinies!');}catch(e){}}upload(true);hide();if(practice&&typeof launchSoloMatch==='function')setTimeout(()=>launchSoloMatch(),150);else if(!fromAccount)setTimeout(maybeDaily,250);};
  const draw=()=>{
   const s=TUT[i],last=i===TUT.length-1;
   panel('<div class="tut-ico">'+s[0]+'</div><h3>'+s[1]+'</h3><div class="sub tut-txt">'+s[2]+'</div>'+
-  '<div class="tut-dots">'+TUT.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('')+'</div>'+
+  (LS.get('bb_tutorial_paid')!=='1'?'<div class="tut-reward">\ud83c\udf81 Finish the tutorial to earn <b>500 \u2728 Shinies</b>!</div>':'')+'<div class="tut-dots">'+TUT.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('')+'</div>'+
   (last?'<button class="big green" id="t-prac">TRY A PRACTICE MATCH</button><button class="big" id="t-done">I\'M READY!</button>':'<div class="row">'+(i>0?'<button class="big dark" id="t-back">BACK</button>':'')+'<button class="big" id="t-next">NEXT</button></div>')+
   '<button class="link" id="t-skip">Skip tutorial</button>');
   if($('t-back'))$('t-back').onclick=()=>{i--;draw();};
   if($('t-next'))$('t-next').onclick=()=>{i++;draw();};
-  if($('t-prac'))$('t-prac').onclick=()=>finish(true);
-  if($('t-done'))$('t-done').onclick=()=>finish(false);
-  $('t-skip').onclick=()=>finish(false);
+  if($('t-prac'))$('t-prac').onclick=()=>finish(true,true);
+  if($('t-done'))$('t-done').onclick=()=>finish(false,true);
+  $('t-skip').onclick=()=>finish(false,false);
  };
  draw();
 }
@@ -10041,16 +10151,18 @@ async function signOut(){
 /* ---------- leaderboard ---------- */
 async function showLeaderboard(){
  if(document.pointerLockElement)document.exitPointerLock();
- panel('<h3>&#127942; Quick Match Leaderboard</h3><div class="sub">Ranked by K/D, then wins</div><div class="msg" id="bb-msg">Loading...</div>',true);
+ panel('<h3>&#127942; LEADERBOARD</h3><div class="sub">Quick Match &middot; ranked by K/D, then wins</div><div class="msg" id="bb-msg">Loading...</div>',true);card.classList.add('wide');
  const {data,error}=await sbc.rpc('get_leaderboard',{p_limit:50});
  if(error){setMsg('Could not load: '+error.message);card.insertAdjacentHTML('beforeend','<button class="big dark" id="lb-x">CLOSE</button>');$('lb-x').onclick=hide;return;}
+ const medals={1:'\ud83d\udc51',2:'\ud83e\udd48',3:'\ud83e\udd49'};
  const rows=(data||[]).map(r=>{
-  const cls=r.is_me?'me ':'';const medal=r.pos===1?'gold':r.pos===2?'silver':r.pos===3?'bronze':'';
-  return '<tr class="'+cls+medal+'"><td>#'+r.pos+'</td><td>'+esc(r.username)+(r.is_me?' (you)':'')+'</td><td>'+Number(r.kd).toFixed(2)+'</td><td>'+r.wins+'</td></tr>';
+  const cls='lb-row'+(r.pos<=3?' r'+r.pos:'')+(r.is_me?' me':'');
+  const rank=medals[r.pos]||('#'+r.pos);
+  return '<div class="'+cls+'"><span class="lb-rank">'+rank+'</span><span class="lb-name">'+esc(r.username)+(r.is_me?' <small>(you)</small>':'')+'</span><span class="lb-kd">'+Number(r.kd).toFixed(2)+'<em>K/D</em></span><span class="lb-w">'+r.wins+'<em>wins</em></span></div>';
  }).join('');
- panel('<h3>&#127942; Quick Match Leaderboard</h3><div class="sub">Ranked by K/D, then wins</div>'+
- (rows?'<table><tr><th>#</th><th>Player</th><th>K/D</th><th>Wins</th></tr>'+rows+'</table>':'<div class="sub" style="margin:18px 0">No one is ranked yet. Finish a Quick Match to get on the board!</div>')+
- '<button class="big dark" id="lb-x">CLOSE</button><div class="hint">K/D is kills per death, rounded to 2 decimals.</div>',true);
+ panel('<h3>&#127942; LEADERBOARD</h3><div class="sub">Quick Match &middot; ranked by K/D, then wins</div>'+
+ (rows?'<div class="lb-list">'+rows+'</div>':'<div class="sub" style="margin:18px 0">No one is ranked yet. Finish a Quick Match to take the crown!</div>')+
+ '<button class="big dark" id="lb-x">CLOSE</button><div class="hint">K/D is kills per death, rounded to 2 decimals. Climb to #1 and wear the crown!</div>',true);card.classList.add('wide');
  $('lb-x').onclick=hide;
 }
 
@@ -10304,6 +10416,53 @@ window.addEventListener('beforeunload',()=>{if(user&&!handling)upload(false);});
 #bbg .dr-streak{text-align:center;font:400 15px 'Lilita One',sans-serif;color:#ff9a1f;text-shadow:0 2px 0 #140a24;margin-top:2px}
 #bbg .dr-coin{position:absolute;left:50%;top:48%;width:22px;height:22px;margin:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83a 60%,#e08a00);border:3px solid #140a24;opacity:0;animation:drCoin 1.1s ease-out forwards;pointer-events:none;z-index:3}
 @keyframes drCoin{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(540deg)}}
+
+#bbg .card.wide{width:min(580px,94vw)}
+#bbg .lb-list{display:flex;flex-direction:column;gap:7px;max-height:56vh;overflow-y:auto;padding:6px 4px 8px;margin:6px 0 2px}
+#bbg .lb-row{position:relative;display:grid;grid-template-columns:56px 1fr 78px 64px;align-items:center;gap:6px;padding:8px 14px;border-radius:14px;background:#1c1738;border:3px solid #140a24;font:700 15px 'Outfit',sans-serif;color:#e6defa}
+#bbg .lb-row em{display:block;font:700 9px 'Outfit',sans-serif;font-style:normal;color:#8d87ad;text-transform:uppercase;letter-spacing:.8px}
+#bbg .lb-rank{font:400 17px 'Lilita One',sans-serif;color:#b9b3d6;text-align:center}
+#bbg .lb-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bbg .lb-name small{opacity:.7;font-weight:600}
+#bbg .lb-kd,#bbg .lb-w{text-align:center;font-family:'Lilita One',sans-serif;font-weight:400;font-size:17px}
+#bbg .lb-row.me{box-shadow:inset 0 0 0 2px #5fd0ff}
+#bbg .lb-row.r1{padding:18px 16px;margin:2px 0 6px;border-color:#7a4a00;color:#3a2000;background:linear-gradient(110deg,#ffe27a,#ffb42a,#fff6c0,#ffb42a,#ffe27a);background-size:300% 100%;animation:lbShine 2.8s linear infinite;box-shadow:0 0 0 3px #fff3b0,0 0 28px rgba(255,200,60,.95);transform:scale(1.03);font-size:22px}
+#bbg .lb-row.r1 .lb-rank{font-size:38px;animation:lbCrown 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 3px 0 rgba(120,70,0,.6))}
+#bbg .lb-row.r1 .lb-name{font:400 28px 'Lilita One',sans-serif;text-shadow:0 2px 0 rgba(255,255,255,.55)}
+#bbg .lb-row.r1 .lb-kd,#bbg .lb-row.r1 .lb-w{font-size:26px;color:#3a2000}
+#bbg .lb-row.r1 em{color:#7a4a00}
+#bbg .lb-row.r1::before,#bbg .lb-row.r1::after{content:'\2726';position:absolute;color:#fff;font-size:20px;animation:lbTwinkle 1.2s ease-in-out infinite}
+#bbg .lb-row.r1::before{left:62px;top:4px}
+#bbg .lb-row.r1::after{right:150px;bottom:3px;animation-delay:.6s}
+#bbg .lb-row.r2{padding:13px 15px;background:linear-gradient(110deg,#eef1f8,#aab4c8,#f4f6fb);border-color:#5a6378;color:#1f2433;box-shadow:0 0 14px rgba(200,210,235,.55);font-size:18px}
+#bbg .lb-row.r2 .lb-rank{font-size:28px}
+#bbg .lb-row.r2 .lb-name{font:400 21px 'Lilita One',sans-serif}
+#bbg .lb-row.r2 .lb-kd,#bbg .lb-row.r2 .lb-w{color:#1f2433;font-size:20px}
+#bbg .lb-row.r2 em{color:#4a5368}
+#bbg .lb-row.r3{padding:11px 15px;background:linear-gradient(110deg,#f0b27a,#c27a42,#f4c391);border-color:#5e3414;color:#3a1c06;box-shadow:0 0 8px rgba(214,140,80,.45);font-size:16px}
+#bbg .lb-row.r3 .lb-rank{font-size:24px}
+#bbg .lb-row.r3 .lb-name{font:400 18px 'Lilita One',sans-serif}
+#bbg .lb-row.r3 .lb-kd,#bbg .lb-row.r3 .lb-w{color:#3a1c06}
+#bbg .lb-row.r3 em{color:#6b3a14}
+@keyframes lbShine{to{background-position:-300% 0}}
+@keyframes lbCrown{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-5px) rotate(6deg)}}
+@keyframes lbTwinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+#bb-btns{top:14px!important;right:14px!important}
+#bb-btns button.gold{font:400 20px 'Lilita One',sans-serif!important;letter-spacing:1px;padding:13px 26px!important;border-radius:18px!important;border-width:4px!important;border-bottom-width:7px!important;color:#3a1c00!important;text-shadow:0 1px 0 rgba(255,255,255,.55);background:linear-gradient(#fff3a0,#ffc83a 45%,#ff9a1f)!important;box-shadow:0 0 0 3px rgba(255,243,176,.9),0 0 26px rgba(255,200,60,.85)!important;animation:lbBtn 1.5s ease-in-out infinite;position:relative;overflow:hidden}
+#bb-btns button.gold .lbb-ico{display:inline-block;font-size:24px;animation:lbCrown 1s ease-in-out infinite alternate}
+#bb-btns button.gold::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:lbSweep 2.6s ease-in-out infinite}
+@keyframes lbBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes lbSweep{0%{left:-60%}55%,100%{left:140%}}
+#bbg .tut-reward{text-align:center;font:600 14px 'Outfit',sans-serif;color:#ffe27a;background:#241c48;border:3px solid #ffd54a;border-radius:12px;padding:6px 10px;margin:4px 0}
+#bbg .tut-reward b{font-family:'Lilita One',sans-serif;font-weight:400;color:#ffd54a}
+#bbg .jr-title{font:400 28px 'Lilita One',sans-serif!important;color:#ffd93a;-webkit-text-stroke:3px #140a24;paint-order:stroke fill;text-shadow:0 4px 0 #140a24;line-height:1.1}
+#bbg .jr-bit{position:absolute;top:-20px;width:11px;height:16px;border:2px solid #140a24;opacity:.95;animation:jrFall linear infinite;pointer-events:none;z-index:1}
+@keyframes jrFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+.bb-weekly{margin-top:14px;padding:14px;border:4px solid #1a1420;border-radius:18px;background:linear-gradient(135deg,#ffe27a,#ff9a1f);color:#3a1c00;box-shadow:0 5px 0 #1a1420,0 0 22px rgba(255,200,60,.55);text-align:center}
+.bb-weekly-head{display:flex;justify-content:space-between;font:400 15px 'Lilita One',sans-serif}.bb-weekly-head i{font-style:normal;font-size:12px;opacity:.75}
+.bb-weekly-text{font:400 20px 'Lilita One',sans-serif;margin:6px 0 2px}
+.bb-weekly-reward{font:400 26px 'Lilita One',sans-serif;color:#7a2a00;margin-bottom:6px}
+.bb-weekly progress{width:100%;height:16px}.bb-weekly-count{display:block;font:700 12px 'Outfit',sans-serif;margin:3px 0 8px}
 /* effects */
 #bb-pull-fx{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0}
 #bb-pull-fx i{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,238,190,.75) 0deg 1.1deg,transparent 1.1deg 7deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 18%,#000 72%);mask-image:radial-gradient(circle at 50% 50%,transparent 18%,#000 72%)}
