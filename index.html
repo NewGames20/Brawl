@@ -986,7 +986,7 @@ HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role
  a1n:"Bungee Snare",a1cd:13,a1d:"Plant a visible, 50 HP anchor up to 150 units ahead. Waits 6s. Any enemy stepping into its visible 60-unit circle takes 10 damage and is tethered for 4s. Each enemy has their own tether timer. They can move within 60 units; crossing that boundary yanks them toward the center for 10 damage and a 0.9s stun. No yank-count limit; yanks on the same enemy are at least 1.2s apart. Enemies can destroy the anchor; its owner cannot damage it. One anchor per Tether. Solid cover blocks placement and pulls.",
  a2n:"Recoil Spring",a2cd:10,a2d:"Compress visibly for 0.25s, then release into a 130-unit spring launch over 0.35s. A wall collision creates a 70-unit rebound over 0.25s and grants +30% speed for 1.5s. Remain damageable throughout; stuns interrupt the wind-up or launch. Movement, attacks and other abilities are committed until release finishes. Walls stop unsafe travel.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and wall-bounce escape. Free for every player."});
 HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:180,col:0xe8552a,cd:.2,melee:false,atkRange:230,ab1Range:200,ab2Range:300,isNew:true,
- ad:"Fires fast, short-range bullets for 5 damage every 0.2 seconds (25 DPS). Damage drops off noticeably at longer distances.",
+ ad:"Fires fast, short-range bullets for 5 damage every 0.2 seconds. Damage drops off noticeably at longer distances.",
  a1n:"Flare Dash",a1cd:8,a1d:"Dash 110 units in your direction of movement over 0.25 seconds, leaving an ember trail for 3 seconds. Trail is 20 units wide. Enemies touching it take 5 damage every 0.5s. You are immune to your own embers. Damage stops once an enemy leaves the trail.",
  a2n:"Rebirth",a2cd:1,a2d:"Prepare a second life. If you are eliminated inside the activation window, you revive where you fell with 50% max HP (55), take 50% less damage for 1.5s, and release a fiery explosion with small knockback. Once per life. Windows shrink with each revival: 6s, 5s, 4s, 3s, 2s, then 1s. Resets every round.",
  d:"A fast-burning survivalist. Rain embers at close range, dash to lay down a burning trail, and bet on Rebirth to cheat elimination."});
@@ -1347,6 +1347,8 @@ const NAMEPLATE_EXTRA_ROW={
 };
 for(const [key,items] of Object.entries(NAMEPLATE_EXTRA_ROW))NAMEPLATE_CATEGORIES.find(c=>c.key===key).items.push(...items);
 
+const BB_SKIN_PAL={"bruno-sunforged": ["#c2561a", "#ffd24a", "#ff6a1a"], "bruno-starwarden": ["#2f6fd0", "#9ff0ff", "#3aa0ff"], "oink-abyssal": ["#0f8aa0", "#bff7ff", "#18d6ee"], "oink-admiral": ["#1b3f8f", "#ffd36a", "#4f86ff"], "mango-prism": ["#7a35c9", "#ffd44d", "#c15bff"], "mango-temple": ["#2f9a3a", "#ffe98a", "#7aff5a"], "sizzle-dragonfire": ["#c4231d", "#ffe06b", "#ff3d1e"], "sizzle-dragonchef": ["#188a86", "#ffe6a0", "#2fe0d0"], "quackbot-neon": ["#0aa5c0", "#c8fffb", "#00e5ff"], "quackbot-overdrive": ["#d02a7a", "#ffe0f0", "#ff4fa0"], "mycelis-mooncap": ["#6a2fa8", "#ff9bf4", "#b94dff"], "mycelis-oracle": ["#b52d2d", "#fff0e0", "#ff6a5a"], "dentley-sunblade": ["#c99a1c", "#fff0b0", "#ffc83a"], "dentley-dawnknight": ["#8a96aa", "#ffffff", "#b8d0ff"], "jackpot-house-edge": ["#12804a", "#ffd166", "#3dff9a"], "jackpot-high-roller": ["#b01c36", "#ffe09b", "#ff3a5a"], "patch-beacon": ["#e2dbc1", "#2fd4a4", "#18a07a"], "patch-nightwatch": ["#1f3550", "#ffb84a", "#ff8a1a"], "phoenix-solar": ["#e08a14", "#fff0a0", "#ff9a1a"], "phoenix-ashen": ["#4a5a78", "#9fe8ff", "#4aa8ff"], "mastery-weaponSkins-0": ["#e9e1c6", "#d9a21b", "#ffe27a"], "mastery-championSkins-0": ["#a3202f", "#ffcf5a", "#ff4a5a"], "mastery-weaponSkins-1": ["#12864f", "#d6ffe6", "#3dffa0"], "mastery-championSkins-1": ["#a02a86", "#ffd0f4", "#ff4fd2"], "mastery-weaponSkins-2": ["#f2d6e6", "#e0508f", "#ff7ab8"], "mastery-championSkins-2": ["#c47a14", "#fff0a0", "#ffb21e"], "mastery-weaponSkins-3": ["#2a2430", "#ffcf40", "#ffb000"], "mastery-championSkins-3": ["#5a2aa8", "#ffd9ff", "#b57aff"], "mastery-weaponSkins-4": ["#6fb81a", "#f4ffb0", "#b6ff2e"], "mastery-championSkins-4": ["#4b5868", "#e6f2ff", "#7fb8ff"], "mastery-weaponSkins-5": ["#3f8a3a", "#d8ffb0", "#8aff5a"], "mastery-championSkins-5": ["#1f3a8a", "#bfe0ff", "#5a9aff"], "mastery-weaponSkins-6": ["#1f4fb0", "#ffe27a", "#4f86ff"], "mastery-championSkins-6": ["#9c2a45", "#ffd0dc", "#ff5a85"], "mastery-weaponSkins-7": ["#2a1646", "#ffdc83", "#a855f7"], "mastery-championSkins-7": ["#e8c85a", "#fff6d0", "#ffe27a"], "mastery-weaponSkins-8": ["#e0701a", "#fff0c0", "#ffb040"], "mastery-championSkins-8": ["#cfe6f5", "#2a7fd0", "#5ab4ff"], "mastery-weaponSkins-9": ["#58b8f0", "#fff2c0", "#7ad4ff"], "mastery-championSkins-9": ["#d6382c", "#ffd93a", "#ff7a1a"], "mastery-weaponSkins-10": ["#18a070", "#c8ffe8", "#3dffb0"], "mastery-championSkins-10": ["#7a2fc0", "#ffd0ff", "#ff5af0"]};
+for(const cat of SKIN_CATEGORIES){if(cat.key!=='weaponSkins'&&cat.key!=='championSkins')continue;for(const it of cat.items){const p=BB_SKIN_PAL[it.id];if(p){it.base=p[0];it.accent=p[1];it.glow=p[2];}}}
 const SHOP_CATEGORIES = [...NAMEPLATE_CATEGORIES, ...SKIN_CATEGORIES];
 const USERNAME_FILTER_TERMS = ["fuck","shit","bitch","bastard","asshole","cunt","whore","slut","faggot","nigger","nigga","nazi","retard","kike","chink","tranny","pussy","penis","vagina","hitler","cocksucker","motherfucker","bullshit","porn","pedo","molest","dickhead","wanker","jerkoff","blowjob","handjob","cumshot","dildo","rapist","nigg","fagg","fuk","shiit"];
 const USERNAME_WHOLE_TERMS = ["ass","sex","fag","rape","kkk","cum","tit","tits","dick","dik","cock","fck","spic","hoe","anus","isis"];
@@ -5015,6 +5017,8 @@ function executeAbility1(e) {
     Zones.push({ kind: "marinara", x: placeX, z: placeZ, r: BALANCE_PATCH.sizzle.sauceRadius, life: hasUp(e,3,0)?4:BALANCE_PATCH.sizzle.sauceDuration, owner: e, mesh });
   } else if(e.ci === 4) {
     e.c2 = c.a1cd;
+    for(const sq of tetherAnchors){if(sq.bindings&&sq.bindings.length)sq.bindings=sq.bindings.filter(b=>b.target!==e);}
+    e.snareImmuneUntil=matchTime+1.2;
     spawn3DRing(e.x, e.z, 28, 0x36c0eb);
     if(hasUp(e,4,0))e.c2=5.5;
     if(hasUp(e,4,1)){if(e.upDecoy)disposeHierarchy(e.upDecoy.mesh);const mesh=createDetailedHeroModel(4,false,true);mesh.position.set(e.x,0,e.z);mesh.rotation.y=-e.a+Math.PI/2;mesh.traverse(n=>{if(n.isMesh){n.material=n.material.clone();n.material.transparent=true;n.material.opacity=.55;}});e.upDecoy={mesh,life:1.2};}
@@ -9098,7 +9102,7 @@ function tickTetherAnchors(dt){
     q.lastPositions=q.lastPositions||new Map();
     for(const t of E){
      const prev=q.lastPositions.get(t);q.lastPositions.set(t,{x:t.x,z:t.z});
-     if(t.dead||t.feintInvuln>0||(t.chain&&t.chain.inv)||!areEnemies(q.owner,t)||q.bindings.some(b=>b.target===t))continue;
+     if(t.dead||t.feintInvuln>0||(t.snareImmuneUntil||0)>matchTime||(t.chain&&t.chain.inv)||!areEnemies(q.owner,t)||q.bindings.some(b=>b.target===t))continue;
      if(tetherAnchorContact(q,t,prev)){
       hurt(t,10,Math.atan2(t.z-q.z,t.x-q.x),0,q.owner);
       if(t.dead)continue;
@@ -9369,6 +9373,9 @@ const VERSION_UPDATES = {
   "MENUS: The arena vote, round upgrade picker and this Updates panel now match the rest of the game. The menu background lost its purple tint.",
   "PERFORMANCE: Smoother gameplay with fewer outlines and shadows on tiny parts, a single draw call for the map lights and lighter dust.",
   "ARENAS: Colors toned down so the maps are easier on the eyes.",
+  "QUICK MATCH: Players can join a lobby that is already mid-match and watch until the next round.",
+  "SKINS: Weapon and champion skins in the shop and in champion challenges now each have their own color scheme.",
+  "LEADERBOARD: Season prizes are shown. The Quick Match board resets on December 17, 2026, and the #1 player on each champion earns a limited skin.",
   "SHOP: Guaranteed Patch purchases removed. Patch skins now come from crates only.",
   "WHAT'S NEW: A short popup now greets you after every update.",
   "COMING SOON: A new tab after Quick Match hints at a new game mode on the way.",
@@ -9429,6 +9436,10 @@ const VERSION_UPDATES = {
   {
     "type": "rework",
     "text": "Jackpot upgrades: Fast Flip, Lucky Escape and Cushion the Fall replaced by Quick Draw, Lucky Streak and Pocket Aces."
+  },
+  {
+    "type": "buff",
+    "text": "Quackbot: Blink now frees you from Tether's Bungee Snare (and briefly protects you from being snared again)."
   }
 ]
 };
@@ -10223,6 +10234,15 @@ async function signOut(){
 }
 
 /* ---------- leaderboard ---------- */
+function lbPrizeHTML(tab){
+ const end=new Date(2026,11,17,23,59,59),left=Math.ceil((end-Date.now())/86400000);
+ const when=left>0?'Resets <b>December 17, 2026</b> \u00b7 '+left+' day'+(left===1?'':'s')+' left':'This season has ended. Rewards are on the way!';
+ if(tab==='ch')return '<div class="lb-prizes"><div class="lb-reset">\u23f3 '+when+'</div><div class="lb-prize p1">\ud83c\udfc5 <b>#1 on each champion</b> wins a <b>limited skin</b> for that champion!</div></div>';
+ return '<div class="lb-prizes"><div class="lb-reset">\u23f3 '+when+'</div>'+
+ '<div class="lb-prize p1">\ud83e\udd47 <b>1st:</b> 2 free random crates \u00b7 1,000 \u2728 \u00b7 Legendary aura on a random champion \u00b7 Gold nametag</div>'+
+ '<div class="lb-prize p2">\ud83e\udd48 <b>2nd:</b> 1 free random crate \u00b7 500 \u2728 \u00b7 Silver nametag</div>'+
+ '<div class="lb-prize p3">\ud83e\udd49 <b>3rd:</b> 1 free random crate \u00b7 Bronze nametag</div></div>';
+}
 function lbRowsHTML(data){
  const medals={1:'\ud83d\udc51',2:'\ud83e\udd48',3:'\ud83e\udd49'};
  return (data||[]).map(r=>{
@@ -10237,7 +10257,7 @@ async function showLeaderboard(tab,hero){
  const tabs=()=>'<div class="lb-tabs"><button id="lbt-qm" class="'+(tab==='qm'?'on':'')+'">\u26a1 Quick Match</button><button id="lbt-ch" class="'+(tab==='ch'?'on':'')+'">\ud83d\udee1 Champions</button></div>';
  const bind=()=>{if($('lbt-qm'))$('lbt-qm').onclick=()=>showLeaderboard('qm');if($('lbt-ch'))$('lbt-ch').onclick=()=>showLeaderboard('ch');if($('lb-x'))$('lb-x').onclick=hide;};
  if(tab==='ch'&&hero==null){
-  panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">Pick a champion to see its best players</div><div class="lb-heroes">'+HEROES.map((c,i)=>'<button class="lb-hero" data-h="'+i+'"><span>'+c.e+'</span><b>'+esc(c.n)+'</b></button>').join('')+'</div><button class="big dark" id="lb-x">CLOSE</button>',true);
+  panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">Pick a champion to see its best players</div>'+lbPrizeHTML('ch')+'<div class="lb-heroes">'+HEROES.map((c,i)=>'<button class="lb-hero" data-h="'+i+'"><span>'+c.e+'</span><b>'+esc(c.n)+'</b></button>').join('')+'</div><button class="big dark" id="lb-x">CLOSE</button>',true);
   card.classList.add('wide');bind();
   card.querySelectorAll('.lb-hero').forEach(b=>b.onclick=()=>showLeaderboard('ch',+b.dataset.h));
   return;
@@ -10248,7 +10268,7 @@ async function showLeaderboard(tab,hero){
  const {data,error}=isHero?await sbc.rpc('get_hero_leaderboard',{p_hero:hero,p_limit:50}):await sbc.rpc('get_leaderboard',{p_limit:50});
  if(error){setMsg(isHero?'Champion rankings are not available yet.':'Could not load: '+error.message);card.insertAdjacentHTML('beforeend','<button class="big dark" id="lb-x">CLOSE</button>');bind();return;}
  const rows=lbRowsHTML(data);
- panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">'+title+'</div>'+
+ panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">'+title+'</div>'+lbPrizeHTML(tab)+
  (rows?'<div class="lb-list">'+rows+'</div>':'<div class="sub" style="margin:18px 0">'+(isHero?'No one is ranked on this champion yet. Play 5 Quick Matches with it to appear here!':'No one is ranked yet. Finish a Quick Match to take the crown!')+'</div>')+
  (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins. Needs 5 Quick Matches with this champion.':'K/D is kills per death, rounded to 2 decimals. Climb to #1 and wear the crown!')+'</div>',true);card.classList.add('wide');bind();
  if($('lb-back'))$('lb-back').onclick=()=>showLeaderboard('ch');
@@ -10576,6 +10596,15 @@ window.addEventListener('beforeunload',()=>{if(user&&!handling)upload(false);});
 #bbg .lb-heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;max-height:48vh;overflow-y:auto;margin:8px 0}
 #bbg .lb-hero{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:3px solid #140a24;border-bottom-width:5px;background:linear-gradient(#4a3f86,#352c63);color:#fff;cursor:pointer;font:400 14px 'Lilita One',sans-serif}
 #bbg .lb-hero span{font-size:28px}#bbg .lb-hero:hover{transform:translateY(-3px);background:linear-gradient(#6a5cc0,#4a3d95)}
+
+#bbg .lb-prizes{display:flex;flex-direction:column;gap:5px;margin:6px 0 4px;text-align:left}
+#bbg .lb-reset{text-align:center;font:400 14px 'Lilita One',sans-serif;color:#ffe27a;letter-spacing:.5px}
+#bbg .lb-reset b{color:#fff}
+#bbg .lb-prize{font:600 12px/1.35 'Outfit',sans-serif;padding:6px 10px;border-radius:10px;border:3px solid #140a24;color:#fff}
+#bbg .lb-prize b{font-family:'Lilita One',sans-serif;font-weight:400}
+#bbg .lb-prize.p1{background:linear-gradient(90deg,#8a5a00,#c98d00);border-color:#ffd54a}
+#bbg .lb-prize.p2{background:linear-gradient(90deg,#4a5368,#7a869c)}
+#bbg .lb-prize.p3{background:linear-gradient(90deg,#6b3a14,#a8643a)}
 /* effects */
 #bb-pull-fx{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0}
 #bb-pull-fx i{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,238,190,.75) 0deg 1.1deg,transparent 1.1deg 7deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 18%,#000 72%);mask-image:radial-gradient(circle at 50% 50%,transparent 18%,#000 72%)}
