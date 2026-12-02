@@ -9526,9 +9526,6 @@ const VERSION_UPDATES = {
   "MENUS: The arena vote, round upgrade picker and this Updates panel now match the rest of the game. The menu background lost its purple tint.",
   "PERFORMANCE: Smoother gameplay with fewer outlines and shadows on tiny parts, a single draw call for the map lights and lighter dust.",
   "ARENAS: Colors toned down so the maps are easier on the eyes.",
-  "QUICK MATCH: Joining a lobby is more reliable. Dead lobbies are skipped right away instead of making you wait.",
-  "LEADERBOARD: The champion boards have a Next Champion button to flip through every champion.",
-  "CHAMPIONS: Phoenix now shows his body size (Small), and the champion screen only shows body size.",
   "MENU: The champion showcase behind the menu now clears the walls around the stage and uses a higher camera, so you can always see the champion.",
   "BOTS: Beating bots now earns a few Shinies: +2 per elimination and +10 per win, up to 100 a day. Bots also fight smarter: they stick with a fight, sidestep shots, lead their aim and weave toward ranged players.",
   "ONLINE: A live counter shows how many players are on the site, and Quick Match offers bot play while you wait for an opponent.",
@@ -9572,7 +9569,19 @@ const VERSION_UPDATES = {
   },
 {
     "type": "nerf",
-    "text": "Quackbot: Barrage now has a visible 0.4s wind-up before the first dart. Blink now has a visible 0.3s wind-up before you teleport and leaves you standing still for 0.3s afterwards. Getting stunned during a wind-up cancels it."
+    "text": "Quackbot: Barrage now has a visible 0.4s wind-up before the first dart. An amber ring tightens around Quackbot and a line shows the firing lane. You can still move during the wind-up, but cannot attack or use other abilities."
+  },
+  {
+    "type": "nerf",
+    "text": "Quackbot: Blink now has a visible 0.3s wind-up before you teleport. A blue ring tightens around Quackbot and a line shows the Blink distance. You can still move during the wind-up, but cannot attack or use other abilities. The direction is where you are aiming when the teleport happens."
+  },
+  {
+    "type": "nerf",
+    "text": "Quackbot: After teleporting with Blink you must stand still for 0.3s. You can still turn, attack and use abilities during this time."
+  },
+  {
+    "type": "buff",
+    "text": "Quackbot: Getting stunned or pulled during a Blink or Barrage wind-up cancels it, and the ability's cooldown is not spent. Other players and bots can see the wind-up."
   },
   {
     "type": "buff",
@@ -9631,6 +9640,18 @@ const VERSION_UPDATES = {
     "text": "Phoenix: Rebirth now revives you with 65% max HP, then 10% less each time (minimum 35%). Windows go 6, 5, 4, 3, then 2s. Rebirth cannot be reused for 3s after a revival. Reviving creates a fire explosion that deals 15 damage, freezes you for 0.25s, then gives 75% damage reduction for 1s."
   },
 {
+    "type": "rework",
+    "text": "Champion Leaderboard: Added a Next Champion button between All Champions and Close, so you can flip through every champion's leaderboard."
+  },
+  {
+    "type": "rework",
+    "text": "Champion cards: Phoenix now shows his body size (Small). Every champion's card now shows only the body size, with the BBQ and Kitchen passage text removed."
+  },
+  {
+    "type": "rework",
+    "text": "Quick Match: Joining a lobby is more reliable. A lobby that no longer exists is skipped right away and cleared from the list, and each join attempt now times out after 4.5s (was 5s)."
+  },
+  {
     "type": "rework",
     "text": "PREVIOUS UPDATE: Phoenix added: 110 HP, speed 180, with Ember SMG, Flare Dash and Rebirth."
   },
