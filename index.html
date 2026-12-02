@@ -917,7 +917,7 @@ const HEROES = [
  {
    n:"Chef Sizzle", e:"\ud83e\uddd1\u200d\ud83c\udf73", w:"\ud83c\udf5d", wn:"Culinary Sniper Rifle",
    role: "Sniper", roleCol: "#d44722",
-   hp: 135, sp: 155, col: 0xededed, cd: 1.2,
+   hp: 135, sp: 155, col: 0xededed, cd: 1.15,
    a1n:"Marinara", a1cd: 7.5, a1d:"Place a 60-unit sauce pool 80 units ahead for 3 seconds. Enemies standing in it are slowed and take 10 damage per second.",
    a2n:"Backdraft", a2cd: 9,
    ad:"Fire a long-range meatball projectile for 35 damage and knockback. Its travel time rewards aiming where an opponent is moving.", a2d:"Burst backward to make space and leave five patches of flame along the retreat path. Each patch burns and slows enemies who cross it for a short time.",
@@ -927,9 +927,9 @@ const HEROES = [
    n:"Quackbot", e:"\ud83e\udd16", w:"\ud83e\udd86", wn:"Cybernetic Plasma Blaster",
    role: "Assassin", roleCol: "#2b9bc4",
    hp: 105, sp: 190, col: 0x309bb0, cd: 0.25,
-   a1n:"Blink", a1cd: 6.0, a1d:"Dash instantly forward in up to fifteen short steps. Walls stop the movement, so Blink can slip around cover but cannot pass through it.",
+   a1n:"Blink", a1cd: 6.0, a1d:"Winds up for 0.3 seconds (you can still move, but cannot attack or use abilities, and a stun cancels it), then dashes instantly forward in up to fifteen short steps. Walls stop the movement, so Blink can slip around cover but cannot pass through it. After teleporting you stand still for 0.3 seconds, though you can still attack and use abilities.",
    a2n:"Barrage", a2cd: BALANCE_PATCH.quackbot.barrageCooldown,
-   ad:"Fire quick plasma darts for 7 damage each with a tight, simple firing spread. Quackbot's short attack cooldown favors steady aim and repeated pressure over one large hit.", a2d:"Queue seven plasma darts in a rapid burst. Each dart deals 7.5 damage, letting the full stream punish a target who stays in the firing lane.",
+   ad:"Fire quick plasma darts for 7 damage each with a tight, simple firing spread. Quackbot's short attack cooldown favors steady aim and repeated pressure over one large hit.", a2d:"After a visible 0.4 second wind-up (a stun cancels it), queue seven plasma darts in a rapid burst. Each dart deals 7.5 damage, letting the full stream punish a target who stays in the firing lane.",
    melee: false, d:"A very fast but fragile assassin built around accurate, repeated shots. Blink changes position quickly, and Barrage adds a concentrated burst when an opponent is exposed. Quackbot relies on movement and timing to avoid trading hits with tougher champions."
  },
  {
@@ -970,7 +970,7 @@ const HEROES = [
 ];
 
 
-HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",role:"Gambler",roleCol:"#f2c14e",hp:160,sp:165,col:0x8c3d39,cd:0.7,
+HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",role:"Gambler",roleCol:"#f2c14e",hp:155,sp:165,col:0x8c3d39,cd:0.7,
  a1n:"Roll the Dice",a1cd:9,a2n:"All In",a2cd:16,a3cd:1,melee:false,atkRange:500,
  ad:"Fire every 0.7 seconds. Each bullet rolls its own damage: 10 is the most common roll, then 15, 20, 5, 25 and 30.",
  a1d:"Roll a visible die: 1 takes 15 damage; 2 slows you by 40% for 2 seconds; 3 heals 25; 4 grants 35% speed for 3 seconds; 5 absorbs 40 damage; 6 (a little more likely than the others) heals 40, boosts your speed, and makes your next 3 bullets each deal 30 damage.",
@@ -979,16 +979,16 @@ HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",r
 });
 
 
-HEROES.push({n:"Patch",e:"◈",w:"⌖",wn:"FIELD BLASTER",role:"Survivalist",roleCol:"#7cdbb0",hp:185,sp:175,col:0x527560,cd:.6,melee:false,atkRange:480,a1n:"Medkit",a1cd:13,a2n:"Stim",a2cd:11,a3n:"Cooked Grenade",a3cd:12,ad:"Accurate projectile: 12 damage every 0.6 seconds.",a1d:"Restore 30 HP over 4 seconds. Enemy damage interrupts healing. Cannot exceed maximum HP. Unavailable while cooking.",a2d:"Gain 35% movement speed for 3 seconds. Does not remove stuns or pass through obstacles.",a3d:"Hold F (or .) to cook; release to throw. The 3-second fuse never resets. Up to 30 damage with light distance falloff (it still deals 40% at the edge), modest knockback, and Patch takes only half damage from his own grenade; terrain bounces and cover blocking. Can kill Patch. Death drops the live grenade.",d:"A reliable survivalist. Find cover to heal, use Stim to reposition, and time a live grenade carefully. No passive or special resource."});
+HEROES.push({n:"Patch",e:"◈",w:"⌖",wn:"FIELD BLASTER",role:"Survivalist",roleCol:"#7cdbb0",hp:185,sp:175,col:0x527560,cd:.6,melee:false,atkRange:480,a1n:"Medkit",a1cd:13,a2n:"Stim",a2cd:11,a3n:"Cooked Grenade",a3cd:12,ad:"Accurate projectile: 12 damage every 0.6 seconds.",a1d:"Restore 30 HP over 4 seconds. Enemy damage interrupts healing. Cannot exceed maximum HP. Unavailable while cooking.",a2d:"Gain 35% movement speed for 3 seconds. Does not remove stuns or pass through obstacles.",a3d:"Hold F (or .) to cook; release to throw. The 3-second fuse never resets. 30 damage at the center, falling to 20 at the very edge of the blast, modest knockback, and Patch takes only half damage from his own grenade; terrain bounces and cover blocking. Can kill Patch. Death drops the live grenade.",d:"A reliable survivalist. Find cover to heal, use Stim to reposition, and time a live grenade carefully. No passive or special resource."});
 
 HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role:"Controler",roleCol:"#e6a963",hp:165,sp:155,col:0xc47845,cd:1.15,melee:false,atkRange:235,ab1Range:170,ab2Range:130,
  ad:"Throw one yo-yo up to 225 units. While outbound, touching its head OR attached string deals 5 damage every 0.3s, sharing one timer per enemy. It snaps back at 1600 speed (outbound: 235), dealing 15 damage and a 0.7s stun once per enemy touched by the returning head. The returning string deals no damage. Cover blocks both directions and clips the damaging string.",
  a1n:"Bungee Snare",a1cd:14,a1d:"Plant a visible, 50 HP anchor up to 150 units ahead. It takes 0.4s to finish placing, and during that time it cannot snare anyone (the circle visibly grows so players can react). Waits 6s. Any enemy stepping into its visible 70-unit circle takes 10 damage and is tethered for 4s. Each enemy has their own tether timer. They can move within 70 units; crossing that boundary yanks them toward the center for 10 damage and a 0.8s stun. No yank-count limit; yanks on the same enemy are at least 1.3s apart. Enemies can destroy the anchor; its owner cannot damage it. One anchor per Tether. Solid cover blocks placement and pulls.",
  a2n:"Recoil Spring",a2cd:10,a2d:"Compress visibly for 0.3s, then release into a 140-unit spring launch over 0.4s. A wall collision creates an 80-unit rebound over 0.35s and grants +30% speed for 2s. Remain damageable throughout; stuns interrupt the wind-up or launch. Movement, attacks and other abilities are committed until release finishes. Walls stop unsafe travel.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and wall-bounce escape. Free for every player."});
 HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:180,col:0xe8552a,cd:.2,melee:false,atkRange:230,ab1Range:200,ab2Range:300,isNew:true,
- ad:"Fires fast, short-range bullets for 6 damage every 0.2 seconds. Damage drops off at longer distances, down to a minimum of 3. Bullets travel a little shorter than before.",
- a1n:"Flare Dash",a1cd:8,a1d:"Dash 120 units in your direction of movement over 0.25 seconds, leaving an ember trail for 3 seconds. Trail is 25 units wide. Enemies touching it take 2 damage every 0.1s. You are immune to your own embers. Damage stops once an enemy leaves the trail.",
- a2n:"Rebirth",a2cd:1,a2d:"Prepare a second life. If you are eliminated inside the activation window, you revive where you fell and release a fiery explosion that deals 15 damage and knocks back anyone touching it. You are frozen for 0.25s, then take 75% less damage for 1s. Your first revival restores 75% max HP, and each later revival restores 10% less (minimum 35%). After a revival, Rebirth cannot be used again for 3s. Windows shrink with each revival: 6s, 5s, 4s, 3s, then 2s. Resets every round.",
+ ad:"Fires fast, short-range bullets for 6 damage every 0.2 seconds. Damage drops off at longer distances, down to a minimum of 3.",
+ a1n:"Flare Dash",a1cd:7,a1d:"Dash 120 units in your direction of movement over 0.25 seconds, leaving an ember trail for 3 seconds. Trail is 25 units wide. Enemies touching it take 2 damage every 0.1s. You are immune to your own embers. Damage stops once an enemy leaves the trail. For 1.5 seconds after dashing, your Ember SMG fires 20% faster.",
+ a2n:"Rebirth",a2cd:1,a2d:"Prepare a second life. If you are eliminated inside the activation window, you revive where you fell and release a fiery explosion that deals 15 damage and knocks back anyone touching it. You are frozen for 0.25s, then take 75% less damage for 1s. Your first revival restores 65% max HP, and each later revival restores 10% less (minimum 35%). After a revival, Rebirth cannot be used again for 3s. Windows shrink with each revival: 6s, 5s, 4s, 3s, then 2s. Resets every round.",
  d:"A fast-burning survivalist. Rain embers at close range, dash to lay down a burning trail, and bet on Rebirth to cheat elimination."});
 // Champion text is generated from the same settings as the real hitboxes.
 HEROES[0].ad=HEROES[0].ad.replace(/A \d+-degree(?: forward)?,/,`A ${COMBAT_SETTINGS.brunoAttackDegrees}-degree forward,`);
@@ -997,7 +997,7 @@ HEROES[6].ad=HEROES[6].ad.replace('Longsword: ',`Longsword: Attacks cover a ${CO
 
 const JACKPOT={hero:7,baseDamage:7,headsDamage:20,allInDamage:20,flipDuration:0.5,allInDuration:8,wagerFraction:0.20,allInSpeedMultiplier:1.3};
 
-const CHAIN = { max: 200, outSpd: 700, pullSelfSpd: 550, pullEnemySpd: 400, retractTime: 1.05 };
+const CHAIN = { max: 200, outSpd: 700, pullSelfSpd: 550, pullEnemySpd: 400, retractTime: 0.95 };
 
 const CHAMPION_RADII=[19,17,14.5,15,13,15.5,16.5,16,16,15.5,14.5];
 
@@ -4167,6 +4167,7 @@ function endChain(e) {
 function disposeEntityExtras(e) {
  if(e.upEvents){for(const q of e.upEvents)disposeHierarchy(q.mesh);e.upEvents=[];}if(e.upDecoy){disposeHierarchy(e.upDecoy.mesh);e.upDecoy=null;}
   endChain(e);
+  if(e.qbFx){disposeHierarchy(e.qbFx);e.qbFx=null;}
   if(e.jackpotAllInMesh) { disposeHierarchy(e.jackpotAllInMesh); e.jackpotAllInMesh = null; }
   if(e.jackpotDiceMesh) { disposeHierarchy(e.jackpotDiceMesh); e.jackpotDiceMesh = null; }
   if(e.jackpotDiceLabel) { disposeHierarchy(e.jackpotDiceLabel); e.jackpotDiceLabel = null; }
@@ -4933,7 +4934,7 @@ function dentleyGuardActive(e) {
 function executeAttack(e){e.executingBasicAttack=true;try{return executeBasicAttack(e);}finally{e.executingBasicAttack=false;}}
 function executeBasicAttack(e) {
  if(e.tetherSpring)return;
- if(e.ci===10){e.c1=HEROES[10].cd;shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:6,kb:0,life:.36,falloff:true});Snd.play('shoot');return;}
+ if(e.ci===10){e.c1=HEROES[10].cd/(matchTime<(e.phxHasteUntil||0)?1.2:1);shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:6,kb:0,life:.36,falloff:true});Snd.play('shoot');return;}
  if(e.ci===9){if(P.some(p=>p.t==='yoyo'&&p.o===e))return;e.c1=hasUp(e,9,4)?.9:HEROES[9].cd;shot(e,e.a,{t:'yoyo',s:235,d:5,kb:0,life:4,unreflectable:true});Snd.play('bounce');return;}
  if(e.ci===8){if(e.liveGrenade)return;e.c1=.6;shot(e,e.a,{t:"s",s:550,d:12,kb:35,life:1});Snd.play("shoot");return;}
 
@@ -4948,7 +4949,7 @@ function executeBasicAttack(e) {
     e.jackpotLoaded=null;
     e.jackpotCoinT=0;
     if(hasAutoHead)e.jackpotAutoHeads--;
-    const wt=[[10,22],[15,20],[20,18],[5,17.5],[25,14],[30,12]].filter(w=>!(hasUp(e,7,2)&&w[0]===5));
+    const wt=[[10,22],[15,20],[20,18],[5,17.5],[25,14],[30,11.5]].filter(w=>!(hasUp(e,7,2)&&w[0]===5));
     let damage;if(e.jackpotAllInT>0)damage=[15,20,25,30][Math.floor(Math.random()*4)];else{let tot=0;for(const w of wt)tot+=w[1];let r=Math.random()*tot;damage=wt[wt.length-1][0];for(const w of wt){r-=w[1];if(r<=0){damage=w[0];break;}}}
     if(hasAutoHead)damage=Math.max(damage,30);
     if(hasUp(e,7,0)&&e.jackpotAllInT<=0)e.c1=.6;
@@ -4981,6 +4982,7 @@ function attack(e) {
   if(jackpotCoinBlocksAttack(e)) return;
   if(hostVisibilityPaused && isMultiplayer) return;
   if(dentleyGuardActive(e) && (e.bashT||0) > 0) return;
+  if(e.ci === 4 && (e.qbWindT||0) > 0) return;
   // Send the intent BEFORE executing locally so movement abilities (Blink, Backdraft)
   // aren't applied twice on remote machines from the post-move position.
   if(isMultiplayer) sendActionIntent("ATTACK", e.a, e.x, e.z);
@@ -5119,6 +5121,7 @@ function ability1(e) {
   if(startupAbilityCooldownRemaining()>0)return;
   if(hostVisibilityPaused && isMultiplayer) return;
   if(dentleyGuardActive(e) && !canReleaseDentleyGuard(e)) return;
+  if(e.ci === 4) { if((e.qbWindT||0) > 0 || e.c2 > 0) return; startQuackbotWind(e, 1, "AB1"); return; }
   if(isMultiplayer) sendActionIntent("AB1", e.a, e.x, e.z);
   executeAbility1(e);
 }
@@ -5262,6 +5265,7 @@ function ability2(e) {
   if(hostVisibilityPaused && isMultiplayer) return;
   if(dentleyGuardActive(e)) return;
   if(e.ci === 6 && e.form === 1 && !canRecallDentleyHusk(e)) return;
+  if(e.ci === 4) { if((e.qbWindT||0) > 0 || e.c3 > 0) return; startQuackbotWind(e, 2, "AB2"); return; }
   if(isMultiplayer) sendActionIntent("AB2", e.a, e.x, e.z);
   executeAbility2(e);
 }
@@ -6519,6 +6523,8 @@ function handleIncomingData(conn, data) {
       if((ent.stun>0||ent.tetherSpring)&&data.act!=="EMOTE")return;
       if(data.act === "EMOTE") {
         accepted = executeEmote(ent, Math.round(data.a));
+      } else if(data.act === "QBW1" || data.act === "QBW2") {
+        if(ent.ci === 4) { ent.qbKind = data.act === "QBW1" ? 1 : 2; ent.qbVisT = ent.qbKind === 1 ? 0.3 : 0.4; accepted = true; }
       } else {
         const pose = actionPose(ent, data, true);
         if(!pose) return;
@@ -6535,7 +6541,9 @@ function handleIncomingData(conn, data) {
       }
     } else if(ent && !ent.dead) {
       if(data.act === "EMOTE") accepted = executeEmote(ent, Math.round(data.a));
-      else {
+      else if(data.act === "QBW1" || data.act === "QBW2") {
+        if(ent.ci === 4) { ent.qbKind = data.act === "QBW1" ? 1 : 2; ent.qbVisT = ent.qbKind === 1 ? 0.3 : 0.4; }
+      } else {
         const pose = actionPose(ent, data);
         if(pose && ["ATTACK", "AB1", "AB2", "AB3"].includes(data.act)) executeIntentAtPose(ent, data, pose);
       }
@@ -6885,6 +6893,14 @@ function handleQuickMatchPeerError(err) {
   // advances the search: the error can't be reliably tied to the current connection,
   // so the join attempt's own 5s admission timeout decides when to move on.
   if(err && err.type === "peer-unavailable") {
+    // The lobby we are trying to join no longer exists: move on right away instead of waiting
+    const ac = qmActiveConn;
+    if(quickMatchRooms && ac && !ac.open && String(err.message || "").includes(ac.peer)) {
+      try { if(window.bbSb) window.bbSb.rpc("qm_leave", { p_peer: ac.peer }).then(() => {}, () => {}); } catch(e) {}
+      qmActiveConn = null; qmSeq++;
+      try { ac.close(); } catch(e) {}
+      tryNextQuickMatchRoom();
+    }
     return;
   }
   // The public broker rejects peer listing with a server-error \u2014 fall back to rendezvous
@@ -7129,7 +7145,7 @@ function joinQuickRoom(roomId, remainingCodes) {
       qmSeq++;
       try { conn.close(); } catch(e) {}
       tryNextQuickMatchRoom();
-    }, 5000);
+    }, 4500);
     conn.on("open", () => {
       if(gen !== qmGen || attempt !== qmSeq) return;
       // Connected \u2014 now we wait for admission (ROSTER_SYNC / SPECTATE_MODE)
@@ -7139,7 +7155,7 @@ function joinQuickRoom(roomId, remainingCodes) {
         qmSeq++;
         try { conn.close(); } catch(e) {}
         tryNextQuickMatchRoom();
-      }, 5000);
+      }, 4500);
     });
     // Joined! ROSTER_SYNC will clear quickMatchRooms and show the lobby
   });
@@ -7174,7 +7190,7 @@ function tryNextQuickMatchRoom() {
       qmSeq++; // invalidate this attempt
       try { conn.close(); } catch(e) {}
       tryNextQuickMatchRoom();
-    }, 5000);
+    }, 4500);
     conn.on("open", () => {
       if(gen !== qmGen || attempt !== qmSeq) return;
       clearTimeout(roomTimeout);
@@ -7183,7 +7199,7 @@ function tryNextQuickMatchRoom() {
         qmSeq++;
         try { conn.close(); } catch(e) {}
         tryNextQuickMatchRoom();
-      }, 5000);
+      }, 4500);
     });
   });
 }
@@ -7472,7 +7488,7 @@ function champDetailHTML(ci) {
       <div class="statbar"><span>HP</span><div class="sb-track"><div class="sb-fill" style="width:${hpPct}%"></div></div><b>${c.hp}</b></div>
       <div class="statbar"><span>SPD</span><div class="sb-track"><div class="sb-fill spd" style="width:${spPct}%"></div></div><b>${c.sp}</b></div>
     </div>
-    <div class="cd-summary">Body size: ${["Largest","Large","Small","Medium","Smallest","Medium","Medium-large","Small","Medium","Medium"][ci]} \u00b7 ${ci===0?"Too large for the narrow shortcuts.":ci===1?"Fits Kitchen service passages, but not BBQ squeeze gaps.":"Fits BBQ squeeze gaps and Kitchen service passages."}</div>
+    <div class="cd-summary">Body size: ${["Largest","Large","Small","Medium","Smallest","Medium","Medium-large","Small","Medium","Medium","Small"][ci]}</div>
     <div class="cd-weapon">${c.w} <b>${c.wn}</b> \u2014 ${c.ad}</div>
     <div class="cd-summary">${c.d}</div>
     ${c.passive ? `<div class="cd-ability"><span class="cd-passive-label">P</span><div class="cd-ab-body"><b>Passive \u00b7 ${c.passiveName || "Passive"}</b><br>${c.passive}</div></div>` : ""}
@@ -8094,7 +8110,7 @@ function releasePatchGrenade(e,drop=false){const g=e.liveGrenade;if(!g)return;st
 function requestGrenadeRelease(drop=false){if(!pl?.liveGrenade)return;sendPatchInput(true,drop);releasePatchGrenade(pl,drop);drawGrenadePreview(null);syncPatchCookingView();}
 function advanceGrenade(g,dt){g.physicsRemainder=(g.physicsRemainder||0)+Math.max(0,dt);let collided=false;while(g.physicsRemainder>=.008-1e-10){grenadeStep(g,.008);collided=collided||g.collided;g.physicsRemainder=Math.max(0,g.physicsRemainder-.008);}g.collided=collided;}
 function grenadeStep(g,dt){g.collided=false;g.vy-=190*dt;for(const [axis,v] of [['x','vx'],['y','vy'],['z','vz']]){const old=g[axis];g[axis]+=g[v]*dt;if(terrainAt(g.x,g.y,g.z,4)){g.collided=true;g[axis]=old;g[v]*=-.48;if(axis==='y'){g.vx*=.78;g.vz*=.78;if(Math.abs(g.vy)<8)g.vy=0;}}}}
-function explodePatch(g){if(g.exploded)return;g.exploded=true;stopGrenadeFuseSound(g);if(g.o.liveGrenade===g)g.o.liveGrenade=null;const radius=85*(hasUp(g.o,8,2)?1.2:1),damage=30;spawn3DRing(g.x,g.z,radius,0xffb568);spawnSparks(g.x,g.z,0xffbb66,18);Snd.play('explosion');if(!isMultiplayer||isLobbyLeader)for(const e of E){if(e.dead||(e!==g.o&&!areEnemies(g.o,e)))continue;const d=Math.hypot(e.x-g.x,e.z-g.z,(e.y||0)+16-g.y);if(d<radius&&blastLOS(g,e))hurt(e,damage*(1-0.6*d/radius)*(e===g.o?0.5:1),Math.atan2(e.z-g.z,e.x-g.x),100*(1-d/radius),g.o,'explosion');}disposeHierarchy(g.mesh);}
+function explodePatch(g){if(g.exploded)return;g.exploded=true;stopGrenadeFuseSound(g);if(g.o.liveGrenade===g)g.o.liveGrenade=null;const radius=85*(hasUp(g.o,8,2)?1.2:1),damage=30;spawn3DRing(g.x,g.z,radius,0xffb568);spawnSparks(g.x,g.z,0xffbb66,18);Snd.play('explosion');if(!isMultiplayer||isLobbyLeader)for(const e of E){if(e.dead||(e!==g.o&&!areEnemies(g.o,e)))continue;const d=Math.hypot(e.x-g.x,e.z-g.z,(e.y||0)+16-g.y);if(d<radius&&blastLOS(g,e))hurt(e,(damage-10*Math.min(1,d/radius))*(e===g.o?0.5:1),Math.atan2(e.z-g.z,e.x-g.x),100*(1-d/radius),g.o,'explosion');}disposeHierarchy(g.mesh);}
 
 function clearPatchGrenades(){patchGrenadeKeyHeld=false;for(const e of E){if(e.upEvents){for(const q of e.upEvents)disposeHierarchy(q.mesh);e.upEvents=[];}if(e.upDecoy){disposeHierarchy(e.upDecoy.mesh);e.upDecoy=null;}}for(const g of liveGrenades){stopGrenadeFuseSound(g);g.o.liveGrenade=null;disposeHierarchy(g.mesh);}liveGrenades.length=0;for(const obj of [previewLine,previewMarker,previewEndMarker,patchHandGrenade])if(obj)disposeHierarchy(obj);previewLine=previewMarker=previewEndMarker=patchHandGrenade=null;document.getElementById('grenade-cook-status')?.remove();cacheTerrain();}
 function drawGrenadePreview(e){
@@ -8135,7 +8151,7 @@ const UPGRADE_DESCRIPTIONS=[["A missed swing sends a 10-damage wave 40 units bey
 UPGRADE_NAMES.push(['Long String','Reinforced Anchor','Spring Shoes','Soft Landing','Quick Spool']);
 UPGRADE_NAMES.push(['Hot Rounds','Wide Embers','Quick Flare','Second Spark','Cinder Armor']);
 UPGRADE_DESCRIPTIONS.push(['Yo-yo range: 250 instead of 225. Damage and stun unchanged.','Anchors have 65 HP instead of 50. No extra yanks or duration.','Wall-bounce speed bonus lasts 3s instead of 2s.','Recoil Spring grants a 14 HP shield for 1.5s. No invulnerability.','Yo-yo attack interval is 0.9s instead of 1.15s. Damage and stun unchanged.']);
-UPGRADE_DESCRIPTIONS.push(['Ember SMG damage drop-off starts 30% farther away. Damage per bullet unchanged.','Flare Dash trail is 33 units wide instead of 25. Damage unchanged.','Flare Dash cooldown: 6.5s instead of 8s.','Every Rebirth activation window is 1 second longer.','Rebirth revives you with 15% more max HP than normal.']);
+UPGRADE_DESCRIPTIONS.push(['Ember SMG damage drop-off starts 30% farther away. Damage per bullet unchanged.','Flare Dash trail is 33 units wide instead of 25. Damage unchanged.','Flare Dash cooldown: 5.5s instead of 7s.','Every Rebirth activation window is 1 second longer.','Rebirth revives you with 15% more max HP than normal.']);
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
  let seed=(Number(arenaLayoutSeed)>>>0)^0x9e3779b9;
@@ -8406,12 +8422,13 @@ function upd(dt) {
     if(e.dead) {
       if(e.mesh) e.mesh.visible = false;
       if(e.chain) endChain(e);
+      if(e.qbFx){disposeHierarchy(e.qbFx);e.qbFx=null;}e.qbWindT=0;e.qbVisT=0;e.qbQueued=null;e.qbRootT=0;
       e.pending = [];
       continue;
     }
 
     const prevX = e.x, prevZ = e.z;
-    const springCommitted=!!e.tetherSpring;tickTetherSpring(e,dt);tickTetherPull(e,dt);tickPhoenixUnit(e,dt);
+    const springCommitted=!!e.tetherSpring;tickTetherSpring(e,dt);tickTetherPull(e,dt);tickPhoenixUnit(e,dt);tickQuackbotUnit(e,dt);
 
     // Simulated delayed shots (Quackbot Barrage) \u2014 lives inside the loop,
     // so it can never fire after the match is over or the entity is gone.
@@ -8537,7 +8554,7 @@ function upd(dt) {
       ab1 = P1_ab1;
       ab2 = P1_ab2;
 
-      const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : HEROES[e.ci].sp) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1);
+      const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : HEROES[e.ci].sp) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * ((e.qbRootT||0)>0 ? 0 : 1);
       const slowMod = ((e.sporeSlowT > 0) ? (1 - BALANCE_PATCH.mycelis.podSlow) : ((e.upWeakSlowUntil||0)>matchTime?.7:(e.slow > 0 ? 0.6 : 1.0))) * (e.jackpotSlowT>0?0.6:1);
       const s = baseSpd * slowMod * (e.fire > 0 ? 0.8 : 1.0) * (e.guard > 0 ? (hasUp(e,6,0)?.85:BALANCE_PATCH.dentley.guardMove) : 1.0) * (e.guardBoost > 0 ? BALANCE_PATCH.dentley.releaseBoost : 1.0);
       const l = Math.hypot(mx, mz) || 1;
@@ -8549,7 +8566,7 @@ function upd(dt) {
       if(P1_ab3 && e.stun<=0 && e.c4<=0)ability3(e);
     } else if(e.ai) {
       [mx, mz, at, ab1, ab2] = updateAI(e, dt);
-      const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : HEROES[e.ci].sp) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1);
+      const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : HEROES[e.ci].sp) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * ((e.qbRootT||0)>0 ? 0 : 1);
       const slowMod = ((e.sporeSlowT > 0) ? (1 - BALANCE_PATCH.mycelis.podSlow) : ((e.upWeakSlowUntil||0)>matchTime?.7:(e.slow > 0 ? 0.6 : 1.0))) * (e.jackpotSlowT>0?0.6:1);
       const s = baseSpd * slowMod * (e.fire > 0 ? 0.8 : 1.0) * (e.guard > 0 ? (hasUp(e,6,0)?.85:BALANCE_PATCH.dentley.guardMove) : 1.0) * (e.guardBoost > 0 ? BALANCE_PATCH.dentley.releaseBoost : 1.0);
       const l = Math.hypot(mx, mz) || 1;
@@ -8848,13 +8865,59 @@ let phxTrails=[],phxTrailSerial=0,phxFx=[];
 function phoenixWindow(e){return PHX.windows[Math.min(e.rbCount||0,PHX.windows.length-1)]+(hasUp(e,10,3)?1:0);}
 function phoenixDash(e){
  if(e.ci!==10||e.dead||e.stun>0||e.phxDashT>0||e.c2>0||startupAbilityCooldownRemaining()>0)return;
- e.c2=hasUp(e,10,2)?6.5:HEROES[10].a1cd;
+ e.c2=hasUp(e,10,2)?5.5:HEROES[10].a1cd;e.phxHasteUntil=matchTime+1.5;
  let dx=Math.cos(e.a),dz=Math.sin(e.a);const sp=Math.hypot(e.pvx||0,e.pvz||0);
  if(sp>25){dx=e.pvx/sp;dz=e.pvz/sp;}
  e.phxDashT=PHX.dashTime;e.phxDashDX=dx;e.phxDashDZ=dz;
  const tr={id:++phxTrailSerial,owner:e,pts:[{x:e.x,z:e.z,t:matchTime}],state:new Map(),group:new THREE.Group(),segs:[],active:true,width:hasUp(e,10,1)?33:PHX.trailW};
  scene.add(tr.group);phxTrails.push(tr);e.phxTrail=tr;
  Snd.play('ability');spawn3DRing(e.x,e.z,26,0xff8a2a);spawnSparks(e.x,e.z,0xffa040,8);
+}
+function startQuackbotWind(e, kind, queued) {
+  e.qbKind = kind; e.qbQueued = queued;
+  e.qbWindT = kind === 1 ? 0.3 : 0.4; e.qbVisT = e.qbWindT;
+  Snd.play("ability");
+  if(!isMultiplayer) return;
+  if(e === pl) sendActionIntent("QBW" + kind, e.a, e.x, e.z);
+  else if(isLobbyLeader && e.ai) { outgoingSeq++; broadcastToPeers({ type: "ACTION_INTENT", id: e.netId, act: "QBW" + kind, a: e.a, x: e.x, z: e.z, seq: outgoingSeq }); }
+}
+function tickQuackbotUnit(e, dt) {
+  if(e.ci !== 4) return;
+  if(e.qbRootT > 0) e.qbRootT = Math.max(0, e.qbRootT - dt);
+  if(e.qbVisT > 0) e.qbVisT = Math.max(0, e.qbVisT - dt);
+  if(e.stun > 0 || e.tpull || e.tetherSpring) { e.qbWindT = 0; e.qbQueued = null; e.qbVisT = 0; }
+  if(e.qbWindT > 0) {
+    e.qbWindT -= dt;
+    if(e.qbWindT <= 0) {
+      e.qbWindT = 0;
+      const q = e.qbQueued; e.qbQueued = null;
+      if(q === "AB1") {
+        if(isMultiplayer && e === pl) sendActionIntent("AB1", e.a, e.x, e.z);
+        executeAbility1(e);
+        e.qbRootT = 0.3;
+      } else if(q === "AB2") {
+        if(isMultiplayer && e === pl) sendActionIntent("AB2", e.a, e.x, e.z);
+        executeAbility2(e);
+      }
+    }
+  }
+  const total = e.qbKind === 2 ? 0.4 : 0.3, left = Math.max(e.qbWindT || 0, e.qbVisT || 0);
+  if(left > 0) {
+    if(!e.qbFx) {
+      const g = new THREE.Group(), col = e.qbKind === 2 ? 0xffb347 : 0x36c0eb;
+      const ring = new THREE.Mesh(new THREE.RingGeometry(10, 13, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
+      ring.position.y = 2; g.add(ring); g.userData.ring = ring;
+      const len = e.qbKind === 2 ? 216 : 165;
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(len, 0.4, 3.5), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.35, depthWrite: false }));
+      beam.position.set(len / 2 + e.r, 2.5, 0); const bg = new THREE.Group(); bg.add(beam); g.add(bg); g.userData.bg = bg;
+      scene.add(g); e.qbFx = g;
+    }
+    const g = e.qbFx, u = 1 - left / total;
+    g.position.set(e.x, 0, e.z);
+    g.userData.bg.rotation.y = -e.a;
+    const s = 2.4 - 1.4 * u; g.userData.ring.scale.set(s, 1, s);
+    g.userData.ring.material.opacity = 0.35 + 0.6 * u;
+  } else if(e.qbFx) { disposeHierarchy(e.qbFx); e.qbFx = null; }
 }
 function phoenixRebirthActivate(e){
  if(e.ci!==10||e.dead||e.rbUsed||e.rbT>0||startupAbilityCooldownRemaining()>0||matchTime<(e.rbLockUntil||0))return;
@@ -8883,7 +8946,7 @@ function phoenixExplosion(x,z,e){
 }
 function phoenixRevive(t,a){
  t.rbCount=(t.rbCount||0)+1;t.rbT=0;t.rbUsed=false;
- {const pct=Math.min(1,Math.max(.35,.75-.10*(t.rbCount-1))+(hasUp(t,10,4)?.15:0));t.hp=Math.max(1,Math.round(t.mhp*pct));}
+ {const pct=Math.min(1,Math.max(.35,.65-.10*(t.rbCount-1))+(hasUp(t,10,4)?.15:0));t.hp=Math.max(1,Math.round(t.mhp*pct));}
  t.rbDRT=PHX.drTime;t.rbLockUntil=matchTime+PHX.lockAfterRevive;t.rbSeq=(t.rbSeq||0)+1;t.stun=PHX.freeze;t.kx=0;t.kz=0;t.phxDashT=0;
  if(t.phxTrail){t.phxTrail.active=false;t.phxTrail=null;}
  phoenixExplosion(t.x,t.z,t);
@@ -9049,7 +9112,7 @@ function buildPhoenixSMG(isViewmodel){
  return g;
 }
 function phxFalloff(p){
- const d=p.age*(p.s||600),near=90*(p.o&&hasUp(p.o,10,0)?1.3:1),far=215*(p.o&&hasUp(p.o,10,0)?1.3:1);
+ const d=p.age*(p.s||600),near=110*(p.o&&hasUp(p.o,10,0)?1.3:1),far=235*(p.o&&hasUp(p.o,10,0)?1.3:1);
  return d<=near?1:Math.max(.5,1-(d-near)/(far-near)*.5);
 }
 function recoilTether(e){
@@ -9463,6 +9526,9 @@ const VERSION_UPDATES = {
   "MENUS: The arena vote, round upgrade picker and this Updates panel now match the rest of the game. The menu background lost its purple tint.",
   "PERFORMANCE: Smoother gameplay with fewer outlines and shadows on tiny parts, a single draw call for the map lights and lighter dust.",
   "ARENAS: Colors toned down so the maps are easier on the eyes.",
+  "QUICK MATCH: Joining a lobby is more reliable. Dead lobbies are skipped right away instead of making you wait.",
+  "LEADERBOARD: The champion boards have a Next Champion button to flip through every champion.",
+  "CHAMPIONS: Phoenix now shows his body size (Small), and the champion screen only shows body size.",
   "MENU: The champion showcase behind the menu now clears the walls around the stage and uses a higher camera, so you can always see the champion.",
   "BOTS: Beating bots now earns a few Shinies: +2 per elimination and +10 per win, up to 100 a day. Bots also fight smarter: they stick with a fight, sidestep shots, lead their aim and weave toward ranged players.",
   "ONLINE: A live counter shows how many players are on the site, and Quick Match offers bot play while you wait for an opponent.",
@@ -9493,10 +9559,22 @@ const VERSION_UPDATES = {
     "text": "Bruno: Charge now travels 138 units (was about 147)."
   },
 {
+    "type": "buff",
+    "text": "Captain Oink: A missed Chain Hook returns faster (0.95s, was 1.05s)."
+  },
+{
     "type": "nerf",
     "text": "Mango: Cluster Bomb cooldown 9.5 to 10s."
   },
 {
+    "type": "buff",
+    "text": "Chef Sizzle: Culinary Sniper Rifle fires slightly faster (1.15s between shots, was 1.2s)."
+  },
+{
+    "type": "nerf",
+    "text": "Quackbot: Barrage now has a visible 0.4s wind-up before the first dart. Blink now has a visible 0.3s wind-up before you teleport and leaves you standing still for 0.3s afterwards. Getting stunned during a wind-up cancels it."
+  },
+  {
     "type": "buff",
     "text": "Quackbot: Blink now frees you from Tether's Bungee Snare (and briefly protects you from being snared again)."
   },
@@ -9517,8 +9595,8 @@ const VERSION_UPDATES = {
     "text": "Jackpot: All In grants 30% movement speed (was 25%) and lasts 8s (was 7s)."
   },
 {
-    "type": "nerf",
-    "text": "Jackpot: 5-damage bullets are slightly more likely. Roll odds are now 10 (most common), 15, 20, 5, 25, then 30."
+    "type": "buff",
+    "text": "Jackpot: 5-damage bullets are slightly more likely and 30-damage bullets slightly less likely. Roll odds are now 10 (most common), 15, 20, 5, 25, then 30. Health is back to 155 (was 160)."
   },
 {
     "type": "rework",
@@ -9526,7 +9604,7 @@ const VERSION_UPDATES = {
   },
 {
     "type": "buff",
-    "text": "Patch: Grenade deals up to 30 damage (was 25) with less distance falloff, and Patch takes half damage from his own grenade."
+    "text": "Patch: Grenade deals 30 damage at the center, falling to 20 at the very edge of the blast (was 25 falling to 0). Patch takes half damage from his own grenade."
   },
 {
     "type": "nerf",
@@ -9542,15 +9620,15 @@ const VERSION_UPDATES = {
   },
 {
     "type": "rework",
-    "text": "Phoenix: Ember SMG deals 6 damage every 0.2s (was 5), falling to a minimum of 3 at long range, and bullets travel a little shorter."
-  },
-{
-    "type": "buff",
-    "text": "Phoenix: Flare Dash travels 120 units (was 110). The trail is 25 units wide (was 20) and deals 2 damage every 0.1s (was 5 every 0.5s)."
+    "text": "Phoenix: Ember SMG deals 6 damage every 0.2s (was 5). Damage starts to fall off at 110 units and reaches its minimum of 3 at 235 units. Bullet range is slightly reduced."
   },
 {
     "type": "rework",
-    "text": "Phoenix: Rebirth now revives you with 75% max HP, then 10% less each time (minimum 35%). Windows go 6, 5, 4, 3, then 2s. Rebirth cannot be reused for 3s after a revival. Reviving creates a fire explosion that deals 15 damage, freezes you for 0.25s, then gives 75% damage reduction for 1s."
+    "text": "Phoenix: Flare Dash cooldown 8 to 7s and it travels 120 units (was 110). The trail is 25 units wide (was 20) and deals 2 damage every 0.1s (was 5 every 0.5s). For 1.5s after dashing, the Ember SMG fires 20% faster."
+  },
+{
+    "type": "rework",
+    "text": "Phoenix: Rebirth now revives you with 65% max HP, then 10% less each time (minimum 35%). Windows go 6, 5, 4, 3, then 2s. Rebirth cannot be reused for 3s after a revival. Reviving creates a fire explosion that deals 15 damage, freezes you for 0.25s, then gives 75% damage reduction for 1s."
   },
 {
     "type": "rework",
@@ -10440,8 +10518,9 @@ async function showLeaderboard(tab,hero){
  const rows=lbRowsHTML(data);
  panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">'+title+'</div>'+lbPrizeHTML(tab)+
  (rows?'<div class="lb-list">'+rows+'</div>':'<div class="sub" style="margin:18px 0">'+(isHero?'No one is ranked on this champion yet. Play 5 Quick Matches with it to appear here!':'No one is ranked yet. Finish a Quick Match to take the crown!')+'</div>')+
- (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins. Needs 5 Quick Matches with this champion.':'K/D is kills per death, rounded to 2 decimals. Climb to #1 and wear the crown!')+'</div>',true);card.classList.add('wide');bind();
+ (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button><button class="big" id="lb-next">NEXT CHAMPION \u2192</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins. Needs 5 Quick Matches with this champion.':'K/D is kills per death, rounded to 2 decimals. Climb to #1 and wear the crown!')+'</div>',true);card.classList.add('wide');bind();
  if($('lb-back'))$('lb-back').onclick=()=>showLeaderboard('ch');
+ if($('lb-next'))$('lb-next').onclick=()=>showLeaderboard('ch',(hero+1)%HEROES.length);
 }
 
 /* ---------- Quick Match result tracking ---------- */
