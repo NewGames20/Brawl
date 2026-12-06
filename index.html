@@ -758,7 +758,6 @@ html, body {
 #menu-updates-panel .change-rework .change-label {color:#ffe071;background:#443b16;border-color:#ffe071;}
 </style>
 <style id="bb-winter-css">
-.lobby-btn.bb-future{margin-left:18px!important;width:calc(100% - 18px)!important;box-sizing:border-box}
 .lb-lock{font-size:10px;color:#ff9b9b;margin-left:6px;white-space:nowrap}.lb-prizetag{font-size:10px;color:#ffe27a;margin-left:6px;white-space:nowrap}
 .lb-note{font-size:11px;color:#cdb6ff;padding:6px 8px;border:1px dashed #6a4fb3;border-radius:8px;margin-top:6px;text-align:left}
 .bb-event-box{border:3px solid #140a24;border-radius:16px;background:linear-gradient(135deg,#0f2a4a,#1d4f7a);padding:12px;margin:10px 0;box-shadow:0 0 22px #7fd4ff44}
@@ -810,6 +809,30 @@ html, body {
 #bb-crate-page .bcp-rv-note{font:800 14px 'Outfit',sans-serif;color:#cdb6ff;margin:8px 0 14px}
 #bb-crate-page .bcp-rv-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #bb-blind{position:fixed;inset:0;z-index:99970;background:radial-gradient(circle,#ffffff 0,#fffbe8 60%,#fff 100%);pointer-events:none;display:none}
+#bb-qm-page{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#4a2380 0,#1d1140 45%,#0a0716 100%);font-family:'Outfit',system-ui,sans-serif;color:#fff;overflow-y:auto}
+#bb-qm-page .qm-card{width:min(640px,100%);text-align:center;padding:22px 24px;border:4px solid #140a24;border-radius:22px;background:linear-gradient(#2b2352,#1a1338);box-shadow:0 8px 0 #0b0716,0 0 50px #7b4dff44}
+#bb-qm-page .qm-title{font:400 34px 'Lilita One',sans-serif;color:#ffe27a;letter-spacing:3px;text-shadow:0 3px 0 #140a24}
+#bb-qm-page .qm-status{margin:10px 0 6px;font:800 18px 'Outfit',sans-serif;color:#d9ceff;min-height:26px}
+#bb-qm-page .qm-timer{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 10px}
+#bb-qm-page .qm-timer span{font:800 12px 'Outfit',sans-serif;letter-spacing:2px;color:#9a8fd0}
+#bb-qm-page .qm-timer b{font:400 40px 'Lilita One',sans-serif;color:#7af0a8;font-variant-numeric:tabular-nums}
+#bb-qm-page .qm-timer small{font:700 12px 'Outfit',sans-serif;color:#9fd8ff}
+#bb-qm-page .qm-count{font:800 12px 'Outfit',sans-serif;color:#9a8fd0;letter-spacing:1px;margin-bottom:6px}
+#bb-qm-page .qm-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#bb-qm-page .qm-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+#bb-qm-page .qm-btn{font:400 17px 'Lilita One',sans-serif;color:#fff;background:#3a3466;border:3px solid #0b0816;border-bottom-width:5px;border-radius:14px;padding:10px 18px;cursor:pointer}
+#bb-qm-page .qm-btn.primary{background:linear-gradient(#ffe27a,#ffb42a);color:#3a1c00}
+#bb-qm-page .qm-pick-label{font:800 11px 'Outfit',sans-serif;letter-spacing:2px;color:#9a8fd0;margin-top:6px}
+#bb-qm-page .qm-hero{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 14px}
+#bb-qm-page .qm-h{position:relative;width:44px;height:44px;border-radius:12px;border:3px solid #0b0816;background:#2b2352;font-size:22px;cursor:pointer}
+#bb-qm-page .qm-h.on{background:#ffd54a;border-color:#fff3b0}
+#bb-qm-page .qm-h i{position:absolute;right:-4px;bottom:-4px;font-size:12px;font-style:normal}
+#bb-qm-page .qm-quit{font:400 16px 'Lilita One',sans-serif;color:#ffb0b0;background:transparent;border:3px solid #6a2a3a;border-radius:12px;padding:8px 18px;cursor:pointer}
+#bb-qm-bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:90;display:none;align-items:center;gap:12px;padding:8px 16px;border:3px solid #140a24;border-radius:999px;background:linear-gradient(#2b2352,#1a1338);box-shadow:0 3px 0 #140a24;color:#fff;font:800 14px 'Outfit',sans-serif}
+#bb-qm-bar b{font:400 20px 'Lilita One',sans-serif;color:#7af0a8;font-variant-numeric:tabular-nums}
+#bb-qm-bar button{font:400 14px 'Lilita One',sans-serif;color:#ffb0b0;background:transparent;border:2px solid #6a2a3a;border-radius:10px;padding:4px 12px;cursor:pointer}
+#bb-qm-bar small{font-size:11px;color:#9a8fd0}
+.hero-card[data-i="11"][data-new="true"],.hero-card[data-i="12"][data-new="true"]{border-color:#ffd75c88}
 </style>
 </head>
 <body>
@@ -1039,7 +1062,7 @@ HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role
  ad:"Throw one yo-yo up to 225 units. While outbound, touching its head OR attached string deals 5 damage every 0.3s, sharing one timer per enemy. It snaps back at 1600 speed (outbound: 235), dealing 15 damage and a 0.7s stun once per enemy touched by the returning head. The returning string deals no damage. Cover blocks both directions and clips the damaging string.",
  a1n:"Bungee Snare",a1cd:14,a1d:"Plant a visible, 50 HP anchor up to 150 units ahead. It takes 0.4s to finish placing, and during that time it cannot snare anyone (the circle visibly grows so players can react). Waits 6s. Any enemy stepping into its visible 70-unit circle takes 10 damage and is tethered for 4s. Each enemy has their own tether timer. They can move within 70 units; crossing that boundary yanks them toward the center for 10 damage and a 0.8s stun. No yank-count limit; yanks on the same enemy are at least 1.3s apart. Enemies can destroy the anchor; its owner cannot damage it. One anchor per Tether. Solid cover blocks placement and pulls.",
  a2n:"Recoil Spring",a2cd:10,a2d:"Compress visibly for 0.3s, then release into a 140-unit spring launch over 0.4s. A wall collision creates an 80-unit rebound over 0.35s and grants +30% speed for 2s. Remain damageable throughout; stuns interrupt the wind-up or launch. Movement, attacks and other abilities are committed until release finishes. Walls stop unsafe travel.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and wall-bounce escape. Free for every player."});
-HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:180,col:0xe8552a,cd:.2,melee:false,atkRange:230,ab1Range:200,ab2Range:300,isNew:true,
+HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:180,col:0xe8552a,cd:.2,melee:false,atkRange:230,ab1Range:200,ab2Range:300,isNew:false,
  ad:"Fires fast, short-range bullets for 6 damage every 0.2 seconds. Damage drops off at longer distances, down to a minimum of 3.",
  a1n:"Flare Dash",a1cd:7,a1d:"Dash 120 units in your direction of movement over 0.25 seconds, leaving an ember trail for 3 seconds. Trail is 30 units wide. Enemies touching it take 2 damage every 0.1s. You are immune to your own embers. Damage stops once an enemy leaves the trail. For 1.5 seconds after dashing, your Ember SMG fires 25% faster.",
  a2n:"Rebirth",a2cd:3,a2d:"Prepare a second life. If you are eliminated inside the activation window, you revive where you fell and release a fiery explosion that deals 15 damage and knocks back anyone touching it. You are frozen for 0.4s, then take 75% less damage for 1s. Your first revival restores 65% max HP, and each later revival restores 10% less (minimum 35%). If you activate Rebirth and do not die before the window ends, it is spent and cannot be used again. Dying to the storm cannot be revived. A fire ring shows everyone when it is active. Windows shrink with each revival: 5s, 4s, 3s, 2s, then 1.5s. Resets every round.",
@@ -1294,7 +1317,7 @@ const ACCOUNT_STORAGE_KEY = "bb_account_single_v2";
 
 const COSMETIC_HERO_COUNT = HEROES.length;
 
-const MENU_ANNOUNCEMENT = "NEW CHAMPIONS MICA & TINKER · WINTER GIFT RUSH";
+const MENU_ANNOUNCEMENT = "WINTER GIFT RUSH · COLLECT GIFTS · LIMITED CHRISTMAS DEALS";
 const NAMEPLATE_CATEGORIES = [
   { key: "nameColors", label: "Nametag Colors", cratePrice: 250, crateName: "Prismatic Color Crate", crateIcon: "\ud83c\udf08", items: [
     { id: "ember-soul", name: "Ember Soul", rarity: "Common", color: { from: "#fff0a6", to: "#ff552e" } },
@@ -1371,6 +1394,16 @@ SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push({id:'patch-nightwatc
 SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').items.push({id:'phoenix-solar',hero:10,name:'Solar Flare SMG',rarity:'Rare',directPrice:400,base:'#3a2a1a',accent:'#ffd25a',glow:'#ff7a1a'});
 SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push({id:'phoenix-ashen',hero:10,name:'Ashen Phoenix',rarity:'Rare',directPrice:600,base:'#2a2a38',accent:'#9fe8ff',glow:'#4aa8ff'});
 
+SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').items.push(
+ {id:'mica-aurora',hero:11,name:'Aurora Prism',rarity:'Rare',base:'#1f2a4a',accent:'#7ff6c8',glow:'#44f0b0'},
+ {id:'mica-nova',hero:11,name:'Supernova Lens',rarity:'Epic',base:'#3a1448',accent:'#ffd36a',glow:'#ff7ad9'},
+ {id:'tinker-chrome',hero:12,name:'Chrome Spanner',rarity:'Rare',base:'#8a96a8',accent:'#e8f0ff',glow:'#9fd0ff'},
+ {id:'tinker-forge',hero:12,name:'Forgemaster Wrench',rarity:'Epic',base:'#3a1a10',accent:'#ffb347',glow:'#ff6a1a'});
+SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push(
+ {id:'mica-amethyst',hero:11,name:'Amethyst Mica',rarity:'Uncommon',base:'#5a3a9a',accent:'#e0c8ff',glow:'#b48cff'},
+ {id:'mica-solar',hero:11,name:'Solar Prism Mica',rarity:'Epic',base:'#d68a20',accent:'#fff0a0',glow:'#ffb02e'},
+ {id:'tinker-rust',hero:12,name:'Rustbucket Tinker',rarity:'Uncommon',base:'#7a4a2a',accent:'#d8a070',glow:'#c0702a'},
+ {id:'tinker-neon',hero:12,name:'Neon Workshop Tinker',rarity:'Epic',base:'#1a2a4a',accent:'#7ff6ff',glow:'#20d8ff'});
 const MASTERY_NAMES=[['Titanfall','Arena Colossus'],['Royal Broadside','Dread Admiral'],['Solar Crescent','Sun Temple Mango'],['Starlight Supper','Celestial Chef'],['Ion Needle','Quantum Quackbot'],['Eclipse Scepter','Eclipse Mycelis'],['Kingsguard Edge','Sovereign Dentley'],['Royal Flush','Casino Sovereign'],['Trailblazer','Field Commander'],['Golden Spool','Master of Strings'],['Cinder Barrel','Ashen Sovereign'],['Prism Lance','Spectral Mica'],['Master Spanner','Grand Engineer Tinker']];
 for(let hero=0;hero<HEROES.length;hero++){
  const colors=[['#30221a','#ffe08a','#ff9d38'],['#122c48','#99edff','#46bfff'],['#3d2037','#ffdc7a','#ff963a'],['#291838','#e8baff','#bd78ff'],['#122c36','#8effdf','#30eacd'],['#291b40','#e9aaff','#b47aff'],['#273248','#fff0ba','#ffd16b'],['#35172e','#ffe09b','#ff68b5'],['#183d30','#b8ffcf','#51e7b2'],['#413049','#ffd19a','#f5a35b'],['#4a1a0c','#ffd27a','#ff6a1f'],['#10343c','#b8fff6','#44f0e0'],['#3a2410','#ffd9a0','#ffa63a']][hero];
@@ -2196,10 +2229,10 @@ function bbEventMatchEnd(won) {
   saveAccountBook();
 }
 const BB_EVENT_CHALLENGES = [
-  { id: "gifts10", key: "gifts", target: 10, reward: 12, text: "Collect 10 gifts" },
-  { id: "kills15", key: "kills", target: 15, reward: 10, text: "Eliminate 15 opponents in any match" },
-  { id: "matches5", key: "matches", target: 5, reward: 8, text: "Finish 5 matches" },
-  { id: "champs3", key: "champs", target: 3, reward: 15, text: "Win a match with 3 different champions" }
+  { id: "gifts10", key: "gifts", target: 10, reward: 16, text: "Collect 10 gifts" },
+  { id: "kills15", key: "kills", target: 15, reward: 14, text: "Eliminate 15 opponents in any match" },
+  { id: "matches5", key: "matches", target: 5, reward: 11, text: "Finish 5 matches" },
+  { id: "champs3", key: "champs", target: 3, reward: 20, text: "Win a match with 3 different champions" }
 ];
 function bbEventValue(st, c) { return c.key === "champs" ? st.champs.length : (st[c.key] || 0); }
 function bbClaimEventChallenge(id) {
@@ -2218,10 +2251,10 @@ function bbEventChallengesHTML() {
 }
 // ----- Event shop + Christmas deals -----
 const BB_EVENT_BUY = [
-  { cat: "borderColors", id: "border-frostweave", price: 60, label: "NAMETAG BORDER" },
-  { cat: "nameFonts", id: "font-winter-script", price: 75, label: "NAMETAG FONT" }
+  { cat: "borderColors", id: "border-frostweave", price: 45, label: "NAMETAG BORDER" },
+  { cat: "nameFonts", id: "font-winter-script", price: 55, label: "NAMETAG FONT" }
 ];
-const BB_AURA_PRICE = 100;
+const BB_AURA_PRICE = 75;
 let bbEventAuraHero = -1;
 function bbEventAuraHeroPick() { return bbEventAuraHero >= 0 && HEROES[bbEventAuraHero] ? bbEventAuraHero : Math.max(0, Math.min(HEROES.length - 1, p1HeroChoice >= 0 ? p1HeroChoice : 0)); }
 // Champion prices for bundles. When the two new champions are added, put their ids in BB_DEALS "new".champs,
@@ -2417,7 +2450,6 @@ function bbCratePageOpen(spin) {
 // ===================== NEW CHAMPIONS: MICA & TINKER =====================
 const _bbSyncHUDOrig = syncHUD;
 syncHUD = function() { _bbSyncHUDOrig.apply(this, arguments); try { bbNewHud(); } catch(err) {} };
-// ---------- models ----------
 function bbMicaDetails(grp, headGrp) {
   const M = (c, e) => new THREE.MeshStandardMaterial({ color: c, emissive: e, emissiveIntensity: 0.7, roughness: 0.3, metalness: 0.3 });
   const cy = M(0x44d1e0, 0x0a8aa0), pk = M(0xff7ad9, 0x8a1f70), vi = M(0x8a5cff, 0x3a1a9a);
@@ -2493,7 +2525,6 @@ function bbVisMesh(kind) {
   }
   return null;
 }
-// ---------- movement / state helpers ----------
 function bbBaseSp(e) { return e.ci === 11 ? (e.form === 1 ? 125 : 180) : HEROES[e.ci].sp; }
 function bbMoveMul(e) {
   let m = 1;
@@ -2509,7 +2540,6 @@ function bbMoveMul(e) {
 }
 function bbMicaBusy(e) { return (e.micaT || 0) > 0 || (e.prismT || 0) > 0; }
 function bbMicaMax(e, form) { return form === 1 ? (hasUp(e, 11, 4) ? 255 : 235) : 125; }
-// ---------- Mica ----------
 function bbMicaMeta(e) {
   if(e.dead || e.stun > 0) return;
   if(e.micaT > 0) { e.micaT = 0; e.micaSlowT = 1; e.c2 = 1.5; spawn3DRing(e.x, e.z, 22, 0xff8a8a); Snd.play("bounce"); return; }
@@ -2559,7 +2589,6 @@ function bbPrismFire(e) {
     return false;
   });
 }
-// ---------- visual fx ----------
 const bbFxList = [];
 function bbFlashFx(x, z, R) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false }));
@@ -2577,7 +2606,7 @@ function bbNewGlobalTick(dt) {
   if(bbBlindT > 0) bbBlindT = Math.max(0, bbBlindT - dt);
   let ov = document.getElementById("bb-blind");
   if(bbBlindT > 0 && !ov) { ov = document.createElement("div"); ov.id = "bb-blind"; document.body.appendChild(ov); }
-  if(ov) { ov.style.opacity = bbBlindT > 0 ? String(Math.min(0.97, bbBlindT / 0.5) * 0.97) : "0"; if(bbBlindT <= 0) ov.style.display = "none"; else ov.style.display = "block"; }
+  if(ov) { ov.style.opacity = bbBlindT > 0 ? String(Math.min(0.97, bbBlindT / 0.5) * 0.97) : "0"; ov.style.display = bbBlindT > 0 ? "block" : "none"; }
   for(let i = bbFxList.length - 1; i >= 0; i--) {
     const f = bbFxList[i]; f.life -= dt; const u = 1 - Math.max(0, f.life) / f.max;
     if(f.kind === "flash") { f.mesh.scale.setScalar(4 + (f.R - 4) * u); f.mesh.material.opacity = 0.8 * (1 - u); }
@@ -2615,7 +2644,6 @@ function bbMicaFx(e, dt) {
     g.userData.ring.scale.setScalar(s); g.userData.ring.position.set(Math.cos(e.a) * 18, 14, Math.sin(e.a) * 18);
   }
 }
-// ---------- per-entity tick (called for every entity every frame) ----------
 function bbNewChampTick(e, dt) {
   if(e.tinkSlowT > 0) e.tinkSlowT = Math.max(0, e.tinkSlowT - dt);
   if(e.blindT > 0) e.blindT = Math.max(0, e.blindT - dt);
@@ -2642,7 +2670,6 @@ function bbNewChampTick(e, dt) {
   }
   bbMicaFx(e, dt);
 }
-// ---------- Tinker buildings ----------
 let Structs = [], structSerial = 0;
 function bbStructMesh(q) {
   const g = new THREE.Group();
@@ -2651,7 +2678,7 @@ function bbStructMesh(q) {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(15, 17, 8, 18), M(0xe8eef2)); base.position.y = 4; g.add(base);
     const body = new THREE.Mesh(new THREE.BoxGeometry(18, 16, 18), M(0xf5f7fa)); body.position.y = 16; g.add(body);
     const red = M(0xe23b4a, { emissive: 0x7a1018, emissiveIntensity: 0.5 });
-    for(const [z, ry] of [[9.6, 0], [-9.6, 0]]) { const a = new THREE.Mesh(new THREE.BoxGeometry(12, 3.6, 1), red); a.position.set(0, 17, z); g.add(a); const b = new THREE.Mesh(new THREE.BoxGeometry(3.6, 12, 1), red); b.position.set(0, 17, z); g.add(b); }
+    for(const z of [9.6, -9.6]) { const a = new THREE.Mesh(new THREE.BoxGeometry(12, 3.6, 1), red); a.position.set(0, 17, z); g.add(a); const b = new THREE.Mesh(new THREE.BoxGeometry(3.6, 12, 1), red); b.position.set(0, 17, z); g.add(b); }
     const ring = new THREE.Mesh(new THREE.RingGeometry(86, 90, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x55ffa0, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false })); ring.position.y = 1.2; ring.userData.bbNoOutline = true; g.add(ring); g.userData.ring = ring;
     const disc = new THREE.Mesh(new THREE.CircleGeometry(86, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x55ffa0, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false })); disc.position.y = 0.9; disc.userData.bbNoOutline = true; g.add(disc);
   } else {
@@ -2754,7 +2781,6 @@ function bbSyncStructs(list) {
   for(let i = Structs.length - 1; i >= 0; i--) if(!seen.has(Structs[i].id)) { disposeHierarchy(Structs[i].mesh); Structs.splice(i, 1); }
 }
 function bbClearStructs() { for(const q of Structs) disposeHierarchy(q.mesh); Structs = []; for(const f of bbFxList) disposeHierarchy(f.mesh); bbFxList.length = 0; bbBlindT = 0; }
-// ---------- HUD ----------
 function bbNewHud() {
   const t = isSpectating ? spectateTarget : pl; if(!t || t.ci !== 11 || startupAbilityCooldownRemaining() > 0) return;
   const k1 = controlScheme === "wasd" ? "[E]" : "[R-SHIFT]", k2 = controlScheme === "wasd" ? "[Q]" : "[/]";
@@ -2767,6 +2793,101 @@ function bbNewHud() {
   f2.style.width = ((t.c3 <= 0 ? 1 : Math.max(0, Math.min(1, 1 - t.c3 / (bast ? 11 : 9)))) * 100) + "%";
   l2.innerText = `${k2} ${bast ? (t.prismT > 0 ? "Charging..." : "Focused Prism") : "Prismatic Glare"}`;
 }
+
+
+// ===== TEMPORARY TEST GIFT: each account that loads this version once gets 10,000 Shinies. Set BB_TEST_GIFT to false to remove. =====
+const BB_TEST_GIFT = true;
+function bbTestGiftTick() {
+  if(!BB_TEST_GIFT || state !== "menu") return;
+  let p = null; try { p = activeProfile(); } catch(e) {} if(!p) return;
+  const key = "bb_test10k_v1_" + p.id;
+  if(Store.get(key, "") === "done") return;
+  Store.set(key, "done"); p.shinies += 10000; saveAccountBook(); updateEconomyDisplays();
+  showEconomyToast("Test gift: +10,000 Shinies!");
+}
+setInterval(bbTestGiftTick, 1500);
+// ===================== QUICK MATCH PAGE =====================
+let bbQmBots = false, bbQmStart = 0, bbQmActive = false, bbQmResultT = 0, bbQmKey = "";
+function bbQmFmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function bbQmLaunchBots() {
+  isMultiplayer = false; isLobbyLeader = false; matchIsQuickMatch = false;
+  document.getElementById("room-badge").innerText = "ARENA ZONE";
+  clearSceneEntities(); teamMode = false;
+  setArenaLayout(Math.floor(Math.random() * 4294967295));
+  const chosenMap = MAPS[selectedMapIndex]; currentRects = chosenMap.rects; build3DMap(chosenMap);
+  const spawns = shuffle(arenaSpawnPoints());
+  const myHero = resolveHero(p1HeroChoice);
+  E = [mk(myHero, spawns[0][0], spawns[0][1], 1, myNetId)]; pl = E[0]; setupViewmodel(myHero);
+  const botCount = Math.floor(Math.random() * 3) + 2;
+  for(let i = 1; i <= botCount; i++) { const sp = spawns[i % spawns.length]; E.push(mk(Math.floor(Math.random() * HEROES.length), sp[0], sp[1], null, "bot_" + i)); }
+  initMatchView();
+}
+function bbQmStartBots() {
+  if(!(isMultiplayer && isLobbyLeader && lobbyIsQuickMatch && roster.length < 2 && state === "menu")) return;
+  if(!requireLocalAccount()) return;
+  bbQmBots = true; bbQmLaunchBots(); bbQmBeat();
+}
+function bbQmEndBots(announce) {
+  if(!bbQmBots) return;
+  bbQmBots = false; bbQmResultT = 0;
+  try { if(document.pointerLockElement) document.exitPointerLock(); } catch(e) {}
+  try { Snd.musicStop(); } catch(e) {}
+  isMultiplayer = true; isLobbyLeader = true; matchIsQuickMatch = false;
+  matchOver = true; isSpectating = false; spectateTarget = null; clearHeldInputs();
+  clearSceneEntities(); pl = null; setupViewmodel(null);
+  resultModal.style.display = "none"; state = "menu";
+  roster = [{ id: myNetId, hero: p1HeroChoice, username: activeUsername(), tagCosmetics: getNameplateCosmeticIds(), skins: getSkinSelection() }];
+  refreshLobbyMenu(); bbQmBeat();
+  if(announce) { try { showEconomyToast("Opponent found! Leaving the bot match."); } catch(e) {} }
+}
+function bbQmQuit() { bbQmEndBots(); bbQmActive = false; leaveLobby("Select a champion to battle in the arena!"); }
+function bbQmPick(i) { const card = document.querySelector('#ov .hero-card[data-i="' + i + '"]'); if(card) card.click(); }
+function bbQmEnsurePage() {
+  let pg = document.getElementById("bb-qm-page"); if(pg) return pg;
+  pg = document.createElement("div"); pg.id = "bb-qm-page";
+  pg.innerHTML = `<div class="qm-card"><div class="qm-title">\u26a1 QUICK MATCH</div><div class="qm-status" id="qm-status"></div><div class="qm-timer"><span>WAITING</span><b id="qm-timer">0:00</b><small id="qm-online"></small></div><div class="qm-players" id="qm-players"></div><div class="qm-actions" id="qm-actions"></div><div class="qm-pick-label">YOUR CHAMPION</div><div class="qm-hero" id="qm-hero"></div><button type="button" class="qm-quit" id="qm-quit">\u2716 Quit matchmaking</button></div>`;
+  document.body.appendChild(pg); pg.querySelector("#qm-quit").onclick = bbQmQuit; return pg;
+}
+function bbQmEnsureBar() {
+  let bar = document.getElementById("bb-qm-bar"); if(bar) return bar;
+  bar = document.createElement("div"); bar.id = "bb-qm-bar";
+  bar.innerHTML = `<span>\u26a1 Waiting for opponents</span><b id="qm-bar-timer">0:00</b><button type="button" id="qm-bar-quit">Quit matchmaking</button><small>Press Esc, then click</small>`;
+  document.body.appendChild(bar); bar.querySelector("#qm-bar-quit").onclick = bbQmQuit; return bar;
+}
+function bbQmTick() {
+  if(!window.__bbRtmWrapped && typeof window.returnToMenu === "function") {
+    window.__bbRtmWrapped = true; const orig = window.returnToMenu;
+    window.returnToMenu = function() { if(bbQmBots) { bbQmEndBots(); return; } return orig.apply(this, arguments); };
+  }
+  if(!isMultiplayer && !bbQmBots) bbQmActive = false;
+  const elapsed = bbQmFmt(Date.now() - bbQmStart);
+  const bar = document.getElementById("bb-qm-bar");
+  if(bbQmBots && state !== "menu") { const b = bbQmEnsureBar(); b.style.display = "flex"; b.querySelector("#qm-bar-timer").textContent = elapsed; }
+  else if(bar) bar.style.display = "none";
+  if(bbQmBots && state === "result") { bbQmResultT += 0.25; if(bbQmResultT >= 5) { bbQmResultT = 0; bbQmLaunchBots(); } } else bbQmResultT = 0;
+  const show = bbQmActive && isMultiplayer && state === "menu" && !roundVote;
+  const pg = document.getElementById("bb-qm-page");
+  if(!show) { if(pg) pg.style.display = "none"; return; }
+  const p = bbQmEnsurePage(); p.style.display = "flex";
+  const searching = !isLobbyLeader && !(roster && roster.length), alone = isLobbyLeader && roster.length < 2;
+  let status;
+  if(searching) status = "Searching for the fullest open lobby\u2026";
+  else if(roster.length < 2) status = "You are the only one here. Waiting for opponents\u2026";
+  else if(qmClientCountdown !== null && qmClientCountdown > 0) status = "Opponent found! Match starts in " + qmClientCountdown + "s";
+  else status = "Opponent found! Getting ready\u2026";
+  p.querySelector("#qm-status").textContent = status;
+  p.querySelector("#qm-timer").textContent = elapsed;
+  const n = window.bbOnlineCount || 0;
+  p.querySelector("#qm-online").textContent = n > 1 ? n + " players online" : (n === 1 ? "you are the only one online right now" : "");
+  const key = JSON.stringify([searching, alone, (roster || []).map(r => [r.id, r.hero, r.username]), p1HeroChoice, HEROES.map((_, i) => ownsChampion(i))]);
+  if(key !== bbQmKey) {
+    bbQmKey = key;
+    p.querySelector("#qm-players").innerHTML = searching ? "" : `<div class="qm-count">${roster.length} / 6 in lobby</div><div class="qm-tags">${roster.map(r => entityUsernameTag(r)).join("")}</div>`;
+    p.querySelector("#qm-actions").innerHTML = (alone && !searching ? `<button type="button" class="qm-btn primary" onclick="bbQmStartBots()">\u2694\ufe0f Play vs bots while you wait</button>` : "") + `<button type="button" class="qm-btn" onclick="openShop()">\ud83d\udecd Shinies Shop</button><button type="button" class="qm-btn" onclick="document.getElementById('bb-lb-btn')&&document.getElementById('bb-lb-btn').click()">\ud83c\udfc6 Leaderboard</button>`;
+    p.querySelector("#qm-hero").innerHTML = HEROES.map((c, i) => `<button type="button" class="qm-h ${i === p1HeroChoice ? "on" : ""}" onclick="bbQmPick(${i})" title="${escapeHtml(c.n)}">${c.e}${ownsChampion(i) ? "" : "<i>\ud83d\udd12</i>"}</button>`).join("");
+  }
+}
+setInterval(bbQmTick, 250);
 
 // --- GRAPHICS PRESETS ---
 // scale = render resolution (1 = full). Lower presets also drop shadows, extra light, dust, sparks, glows and flame particles.
@@ -7428,6 +7549,7 @@ function wireHostPeer() {
       setTimeout(() => { try { conn.close(); } catch(e) {} }, 5000);
       return;
     }
+    if(bbQmBots) bbQmEndBots(true);
     if(roster.length >= 6) {
       // Wait for the connection to open before sending the rejection
       conn.on("open", () => {
@@ -7720,6 +7842,7 @@ function bbQmOpenHost(roomId,gen){
  });
 }
 function bbQmBeat(){
+ if(bbQmBots&&window.bbSb&&myNetId){window.bbSb.rpc('qm_heartbeat',{p_peer:myNetId,p_players:1,p_phase:'waiting'}).then(()=>{},()=>{});return;}
  if(!window.bbSb||!isMultiplayer||!isLobbyLeader||!lobbyIsQuickMatch||!myNetId)return;
  const phase=(state==='menu'&&!roundVote)?'waiting':'playing';
  window.bbSb.rpc('qm_heartbeat',{p_peer:myNetId,p_players:roster.length,p_phase:phase}).then(()=>{},()=>{});
@@ -7730,7 +7853,7 @@ function bbQmLeave(){
 setInterval(bbQmBeat,4000);
 window.quickMatch = function() {
   if(!requireLocalAccount()) return;
-  bbQmTries=0;
+  bbQmTries=0;bbQmActive=true;bbQmBots=false;bbQmStart=Date.now();
   stopDemo();
   matchIsQuickMatch = false;
   if(peer) peer.destroy();
@@ -7957,7 +8080,7 @@ function refreshLobbyMenu() {
     : "";
   menu(`Lobby [ <span style="color:#ff5533; font-weight:900;">${currentLobbyCode || "..."}</span> ] - (${roster.length}/6 Players) ${isLobbyLeader&&!lobbyIsQuickMatch ? '\ud83d\udc51 (Host)' : ''}${qmLine}${(lobbyIsQuickMatch&&roster.length<2)?' <span style="color:#ffd93a">Waiting for opponents... <span id="qm-online-line"></span></span> <button class="lobby-btn" style="display:inline-flex;padding:4px 12px;min-height:0;margin-left:6px" onclick="bbPlayBotsNow()">\u2694\ufe0f Play vs bots while you wait</button>':''}`);
 }
-window.bbPlayBotsNow=function(){try{leaveLobby("");}catch(e){} setTimeout(()=>{try{launchSoloMatch();}catch(e){}},250);};
+window.bbPlayBotsNow=function(){bbQmStartBots();};
 
 window.selectMap=function(idx){
  if(roundVote)sendRoundChoice("vote",idx);
@@ -8180,7 +8303,7 @@ function controlsHTML() {
 
 function championBadgeHTML(champion,detail=false){
  const base=detail?"cd-rarity":"hc-rarity";
- if(champion.isNew)return `<span class="${base} ${detail?"cd-new":"hc-new"}${champion===HEROES[8]?" patch-new":""}">NEW!</span>`;
+ if(champion.isNew)return `<span class="${base} ${detail?"cd-new":"hc-new"}${(champion===HEROES[8]||champion===HEROES[11]||champion===HEROES[12])?" patch-new":""}">NEW!</span>`;
  return champion.rarity?`<span class="${base}">${escapeHtml(champion.rarity)}${detail?" CHAMPION":""}</span>`:"";
 }
 
@@ -8519,6 +8642,7 @@ function rebuildShowcase() {
 }
 
 function launchSoloChosen() {
+  if(bbQmBots) { bbQmLaunchBots(); return; }
   if(!requireLocalAccount()) return;
   stopDemo();
   if(peer) {
@@ -10261,208 +10385,137 @@ requestAnimationFrame(loop);
 // Buff = improvement (green), Nerf = reduction (red), Rework = roughly balanced gains/losses (yellow).
 // Put description-only corrections and other non-balance changes in game, not champions.
 const VERSION_UPDATES = {
-  "version": "BRAWLBOUND · PHOENIX UPDATE",
+  "version": "BRAWLBOUND · WINTER UPDATE",
   "game": [
-  "NEW CHAMPIONS: Mica, a shapeshifter with a fast Skitter form and a heavy Bastion form, and Tinker, a builder with a Med Station, a Turret and a wrench that repairs his buildings. Each costs 1,000 Shinies, and the New Champions Deal gives 10% off both during the event.",
-  "PHOENIX: Rebirth now shows a 3s cooldown, and its description says clearly that if you activate it and do not die before the window ends, it is spent. The REBIRTH ACTIVE text above Phoenix is gone; the fire ring and flames remain.",
-  "WINTER GIFT RUSH: A limited-time event through December 17. Presents appear on the map during matches and give Snowflakes, and a rare golden gift is worth 3. Spend them on a limited nametag border, font and champion aura, and finish event challenges for more.",
-  "CHRISTMAS DEAL: Unlock every paid champion you do not own yet in one bundle for 25% off. The price drops as you unlock champions on your own.",
-  "BLIZZARD: The storm is icy blue and snow falls across the arena during the event, with a quiet wind sound. No gameplay change.",
-  "CRATES: Crate opening now has its own full-screen page with a big reel, a dramatic finish and a reveal screen. Crates are now listed from cheapest to most expensive.",
-  "NAMETAGS: One more color, border, design and font. Dragon Regalia now has its own dragon-horn look so it no longer matches Crown of Stars.",
-  "LEADERBOARD: You now need at least 10 total wins to win a leaderboard prize. Locked rows are marked on the board.",
-  "MENU: The Coming Soon bar moved over a little and now hints at what is next.",
-  "FIX: The champion you pick in the menu or in the map vote is now always the one you play.",
-  "PHOENIX: New Striker champion, unlocked for 1,000 Shinies. Ember SMG, Flare Dash with a burning ember trail, and Rebirth, a second life that gets shorter every time you use it. Everyone is told when Phoenix is reborn.",
-  "NEW LOOK: Cartoon outlines, chunkier champions with real faces and hands, new arena colors, and a redesigned menu, HUD and results screen.",
-  "TETHER: Now free for everyone. Pulls are a real yank across the floor with a screen effect, and the anchor circle is much easier to see.",
-  "ACCOUNTS: Sign in to save everything to the cloud: Shinies, cosmetics, settings and stats follow you to any device. New accounts pick a username and get a quick tutorial.",
-  "DAILY REWARD: A big reward screen greets you every day with a streak that builds to a mega reward on day 7.",
-  "LEADERBOARD: Quick Match K/D ranking, with wins as the tiebreaker. We also save how often you play each champion and your K/D with them.",
-  "QUICK MATCH: You are placed in the fullest open lobby first and the match starts by itself once 2 or more players are in. If the host leaves or switches tabs, another player takes over the lobby.",
-  "NAMETAGS: Every nametag cosmetic redesigned in the cartoon style, with glossy pills, bold outlines and new border icons.",
-  "CRATES: Caches are now Crates. Opening one plays a real crate animation, then a slower, punchier spin with a rarity celebration.",
-  "MENUS: The arena vote, round upgrade picker and this Updates panel now match the rest of the game. The menu background lost its purple tint.",
-  "PERFORMANCE: Smoother gameplay with fewer outlines and shadows on tiny parts, a single draw call for the map lights and lighter dust.",
-  "ARENAS: Colors toned down so the maps are easier on the eyes.",
-  "MENU: The champion showcase behind the menu now clears the walls around the stage and uses a higher camera, so you can always see the champion.",
-  "BOTS: Beating bots now earns a few Shinies: +2 per elimination and +10 per win, up to 100 a day. Bots also fight smarter: they stick with a fight, sidestep shots, lead their aim and weave toward ranged players.",
-  "ONLINE: A live counter shows how many players are on the site, and Quick Match offers bot play while you wait for an opponent.",
-  "PATCH: Grenade hits now show how much damage you dealt.",
-  "JACKPOT: Rolling a 6 on the dice now clearly says your next 3 shots deal 30 damage, with matching labels on the HUD.",
-  "QUICK MATCH: Players can join a lobby that is already mid-match and watch until the next round.",
-  "SKINS: Weapon and champion skins in the shop and in champion challenges now each have their own color scheme.",
-  "LEADERBOARD: Season prizes are shown. The Quick Match board resets on December 17, 2026, and the #1 player on each champion earns a limited skin.",
-  "SHOP: Guaranteed Patch purchases removed. Patch skins now come from crates only.",
-  "WHAT'S NEW: A short popup now greets you after every update.",
-  "COMING SOON: A new tab after Quick Match hints at a new game mode on the way.",
-  "DAILY REWARD: Rewards now cap at Day 7 (500 Shinies). Finish a cycle and you restart on Day 3 as a Returning Champion. Every 2nd completed cycle gives a free random crate. Miss a single day and a grace day saves your streak once per cycle.",
-  "LEADERBOARD: New Champions tab with a separate ranking for every champion (K/D, then wins; 5 Quick Matches needed).",
-  "USERNAMES: Names are now filtered and every name is unique, including look-alike spellings.",
-  "MENU: Brighter Shinies counter, animated BRAWLBOUND title and a new Tether icon.",
-  "GRAPHICS: One simplified quality level for everyone, with slightly lighter particles, shadows and detail.",
-  "TUTORIAL: Finish it once on any account to earn 500 Shinies. Existing players can do it from Account.",
-  "THANK YOU GIFT: Everyone gets a one-time celebration screen and a free 1,000 Shinies for being part of the Brawlbound journey.",
-  "CHALLENGES: Daily Challenges are now just Challenges. The three daily challenges pay different amounts based on how long they take, and a new hard Weekly Challenge pays thousands of Shinies and changes every week.",
-  "LEADERBOARD: Glowing animated gold for 1st place, silver for 2nd and bronze for 3rd, plus a much bigger Leaderboard button.",
-  "TOYBOX TROUBLE: The jack-in-the-box pads are gone. Every 14 seconds three giant toy blocks drop on marked zones with a loud warning, a countdown and a big crash.",
-  "UPGRADES: Round upgrades rebalanced so weaker picks are worth taking and the odd ones make sense.",
-  "SHOP: Jackpot now costs 750 Shinies and Phoenix costs 1,000. Nametag Fonts crates now cost 150 Shinies (was 120) and Champion Auras crates cost 350 (was 400). Patch no longer shows a Rare tag."
-],
+    "NEW CHAMPIONS: Mica, a shapeshifter with a fast Skitter form and a heavy Bastion form, and Tinker, a builder with a Med Station, a Turret and a wrench that repairs his buildings. Each costs 1,000 Shinies and has its own skins.",
+    "WINTER GIFT RUSH: A limited-time event through December 17. Presents appear on the map during matches and give Snowflakes, and a rare golden gift is worth 3. Spend Snowflakes on a limited nametag border, font and champion aura, and finish event challenges for more.",
+    "CHRISTMAS DEALS: Unlock every paid champion you do not own yet for 25% off, or get both new champions for 10% off.",
+    "BLIZZARD: The storm is icy blue and snow falls across the arena during the event, with a quiet wind sound. No gameplay change.",
+    "CRATES: Crate opening now has its own full-screen page with a big reel, a dramatic finish and a reveal screen. Crates are listed from cheapest to most expensive, and each crate lists its rewards from Common to Legendary.",
+    "NAMETAGS: One more color, border, design and font. Dragon Regalia now has its own dragon-horn look so it no longer matches Crown of Stars.",
+    "LEADERBOARD: You need at least 10 total wins to win a Quick Match leaderboard prize. Champion leaderboards have no win requirement.",
+    "MENU: The Coming Soon button now hints at what is next.",
+    "FIX: The champion you pick in the menu or in the map vote is now always the one you play.",
+    "PHOENIX: Rebirth shows a 3s cooldown, and its description now says that if you activate it and do not die before the window ends, it is spent. The fire ring and flames show everyone when it is active."
+  ],
   "champions": [
-  {
-    "type": "rework",
-    "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.5s). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.25s). Metamorphosis (5s) changes form over 2s while you move at 75% less speed. Skitter's Prismatic Glare (9s) blinds enemies facing her for 1.5s and gives +25% speed for 2s. Bastion's Focused Prism (11s) is a 1s wind-up beam for 50 damage."
-  },
-  {
-    "type": "rework",
-    "text": "Tinker (new): A builder with 195 HP and speed 145. Spanner Toss deals 20 damage every 1s and repairs his own buildings for 50% of its damage. Med Station (13s) heals everyone nearby for 9s (enemies at half). Tinker's Turret (16s) has 55 HP, lasts 8s, and fires 2-damage shots every 0.2s that slow by 20%."
-  },
-  {
-    "type": "nerf",
-    "text": "Bruno: Charge now travels 138 units (was about 147)."
-  },
-{
-    "type": "buff",
-    "text": "Captain Oink: A missed Chain Hook returns faster (0.95s, was 1.05s)."
-  },
-{
-    "type": "nerf",
-    "text": "Mango: Cluster Bomb cooldown 9.5 to 10s."
-  },
-{
-    "type": "buff",
-    "text": "Chef Sizzle: Culinary Sniper Rifle fires slightly faster (1.15s between shots, was 1.2s)."
-  },
-{
-    "type": "nerf",
-    "text": "Quackbot: Barrage now has a visible 0.4s wind-up before the first dart. An amber ring tightens around Quackbot and a line shows the firing lane. You can still move during the wind-up, but cannot attack or use other abilities."
-  },
-  {
-    "type": "nerf",
-    "text": "Quackbot: Blink now has a visible 0.3s wind-up before you teleport. A blue ring tightens around Quackbot and a line shows the Blink distance. You can still move during the wind-up, but cannot attack or use other abilities. The direction is where you are aiming when the teleport happens."
-  },
-  {
-    "type": "nerf",
-    "text": "Quackbot: After teleporting with Blink you must stand still for 0.3s. You can still turn, attack and use abilities during this time."
-  },
-  {
-    "type": "buff",
-    "text": "Quackbot: Getting stunned or pulled during a Blink or Barrage wind-up cancels it, and the ability's cooldown is not spent. Other players and bots can see the wind-up."
-  },
-  {
-    "type": "buff",
-    "text": "Quackbot: Blink now frees you from Tether's Bungee Snare (and briefly protects you from being snared again)."
-  },
-{
-    "type": "buff",
-    "text": "Mycelis: Spore Pod is planted 50 units ahead (was 40). Root Entangle roots for 1.8s (was 1.7s)."
-  },
-{
-    "type": "buff",
-    "text": "Sir Dentley: New Shield Bash. Press attack while guarding to hit enemies in front of you for 10 damage, a 0.5s stun and knockback (1.1s cooldown). Counter Charge now also builds from unguarded damage at half speed."
-  },
-{
-    "type": "nerf",
-    "text": "Jackpot: Lucky Revolver fires every 0.7s (was 0.6s)."
-  },
-{
-    "type": "buff",
-    "text": "Jackpot: All In grants 30% movement speed (was 25%) and lasts 8s (was 7s)."
-  },
-{
-    "type": "buff",
-    "text": "Jackpot: 5-damage bullets are slightly more likely and 30-damage bullets slightly less likely. Roll odds are now 10 (most common), 15, 20, 5, 25, then 30. Health is back to 155 (was 160)."
-  },
-{
-    "type": "rework",
-    "text": "Patch: Medkit now restores 30 HP over 4s (was 35 over 3s) and its cooldown is 13s (was 14s)."
-  },
-{
-    "type": "buff",
-    "text": "Patch: Grenade deals 30 damage at the center, falling to 20 at the very edge of the blast (was 25 falling to 0). Patch takes half damage from his own grenade."
-  },
-{
-    "type": "nerf",
-    "text": "Tether: The yo-yo snap-back stun is 0.7s (was 0.8s)."
-  },
-{
-    "type": "rework",
-    "text": "Tether: Bungee Snare cooldown 13 to 14s. The anchor takes 0.4s to finish placing and cannot snare anyone during that time. The circle is 70 units wide (was 60). Crossing the edge stuns for 0.8s (was 0.9s). Yanks on the same enemy are at least 1.3s apart (was 1.2s)."
-  },
-{
-    "type": "rework",
-    "text": "Tether: Recoil Spring compresses for 0.3s (was 0.25s), launches 140 units over 0.4s (was 130 over 0.35s), and a wall rebound is 80 units over 0.35s (was 70 over 0.25s). The speed bonus is +30% for 2s (was 1.5s)."
-  },
-{
-    "type": "rework",
-    "text": "Phoenix: Ember SMG deals 6 damage every 0.2s (was 5). Damage starts to fall off at 110 units and reaches its minimum of 3 at 235 units. Bullet range is slightly reduced."
-  },
-{
-    "type": "rework",
-    "text": "Phoenix: Flare Dash cooldown 8 to 7s and it travels 120 units (was 110). The trail is 30 units wide (was 20) and deals 2 damage every 0.1s (was 5 every 0.5s). For 1.5s after dashing, the Ember SMG fires 25% faster."
-  },
-{
-    "type": "rework",
-    "text": "Phoenix: Rebirth now revives you with 65% max HP, then 10% less each time (minimum 35%). Windows go 5, 4, 3, 2, then 1.5s (was 6 down to 1s). Rebirth now has a 3s cooldown after a revival. If you activate it and do not die before the window ends, it is spent and cannot be used again. It can no longer revive you from dying to the storm, and a fire ring now shows everyone when it is active. Reviving creates a fire explosion that deals 15 damage, freezes you for 0.4s, then gives 75% damage reduction for 1s."
-  },
-{
-    "type": "rework",
-    "text": "Champion Leaderboard: Added a Next Champion button between All Champions and Close, so you can flip through every champion's leaderboard."
-  },
-  {
-    "type": "rework",
-    "text": "Champion cards: Phoenix now shows his body size (Small). Every champion's card now shows only the body size, with the BBQ and Kitchen passage text removed."
-  },
-  {
-    "type": "rework",
-    "text": "Quick Match: Joining a lobby is more reliable. A lobby that no longer exists is skipped right away and cleared from the list, and each join attempt now times out after 4.5s (was 5s)."
-  },
-  {
-    "type": "rework",
-    "text": "PREVIOUS UPDATE: Phoenix added: 110 HP, speed 180, with Ember SMG, Flare Dash and Rebirth."
-  },
-{
-    "type": "nerf",
-    "text": "PREVIOUS UPDATE: Tether: Bungee Snare cooldown 12 to 13s. Anchor HP 60 to 50, and the anchor is easier to hit with shots and melee."
-  },
-{
-    "type": "rework",
-    "text": "PREVIOUS UPDATE: Tether: Recoil Spring launch 0.32 to 0.35s. Wall rebound 0.24 to 0.25s. Wall-bounce speed bonus 25% for 2s to 30% for 1.5s."
-  },
-{
-    "type": "nerf",
-    "text": "PREVIOUS UPDATE: Patch: Field Blaster damage 13 to 12 per bullet."
-  },
-{
-    "type": "buff",
-    "text": "PREVIOUS UPDATE: Bruno: Sledgehammer can now reflect Phoenix's Ember SMG bullets."
-  },
-{
-    "type": "buff",
-    "text": "PREVIOUS UPDATE: Sir Dentley: Shield Guard lasts 2.3s instead of 2.2s and blocks 80% of projectile damage (was 75%) and 65% of melee and zone damage (was 60%)."
-  },
-{
-    "type": "buff",
-    "text": "PREVIOUS UPDATE: Sir Dentley: Releasing Shield Guard between 0.5s and 1.9s now grants 30% movement speed for 0.9s (was 25% for 0.8s, up to 1.8s)."
-  },
-{
-    "type": "buff",
-    "text": "PREVIOUS UPDATE: Sir Dentley: Dagger Feint now travels 80 units (was 70), grants 0.4s invulnerability (was 0.2s) and stuns crossed enemies for 0.8s (was 0.6s)."
-  },
-{
-    "type": "rework",
-    "text": "PREVIOUS UPDATE: Jackpot: Coin Toss removed. Every bullet now rolls 5, 10, 15, 20, 25 or 30 damage. All In bullets roll 15, 20, 25 or 30."
-  },
-{
-    "type": "buff",
-    "text": "PREVIOUS UPDATE: Jackpot: Roll the Dice is slightly more likely to land a 6. Health 155 to 160."
-  },
-{
-    "type": "rework",
-    "text": "PREVIOUS UPDATE: Jackpot upgrades: Fast Flip, Lucky Escape and Cushion the Fall replaced by Quick Draw, Lucky Streak and Pocket Aces."
-  }
-]
+    {
+      "type": "rework",
+      "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.5s). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.25s). Metamorphosis (5s) changes form over 2s while you move at 75% less speed. Skitter's Prismatic Glare (9s) blinds enemies facing her for 1.5s and gives +25% speed for 2s. Bastion's Focused Prism (11s) is a 1s wind-up beam for 50 damage."
+    },
+    {
+      "type": "rework",
+      "text": "Tinker (new): A builder with 195 HP and speed 145. Spanner Toss deals 20 damage every 1s and repairs his own buildings for 50% of its damage. Med Station (13s) heals everyone nearby for 9s (enemies at half). Tinker's Turret (16s) has 55 HP, lasts 8s, and fires 2-damage shots every 0.2s that slow by 20%."
+    },
+    {
+      "type": "rework",
+      "text": "Phoenix: Ember SMG deals 6 damage every 0.2s (was 5). Damage starts to fall off at 110 units and reaches its minimum of 3 at 235 units. Bullet range is slightly reduced."
+    },
+    {
+      "type": "rework",
+      "text": "Phoenix: Flare Dash cooldown 8 to 7s and it travels 120 units (was 110). The trail is 30 units wide (was 20) and deals 2 damage every 0.1s (was 5 every 0.5s). For 1.5s after dashing, the Ember SMG fires 25% faster."
+    },
+    {
+      "type": "rework",
+      "text": "Phoenix: Rebirth now revives you with 65% max HP, then 10% less each time (minimum 35%). Windows go 5, 4, 3, 2, then 1.5s (was 6 down to 1s). Rebirth now has a 3s cooldown after a revival. If you activate it and do not die before the window ends, it is spent and cannot be used again. It can no longer revive you from dying to the storm, and a fire ring now shows everyone when it is active. Reviving creates a fire explosion that deals 15 damage, freezes you for 0.4s, then gives 75% damage reduction for 1s."
+    },
+    {
+      "type": "nerf",
+      "text": "Bruno: Charge now travels 138 units (was about 147)."
+    },
+    {
+      "type": "buff",
+      "text": "Captain Oink: A missed Chain Hook returns faster (0.95s, was 1.05s)."
+    },
+    {
+      "type": "nerf",
+      "text": "Mango: Cluster Bomb cooldown 9.5 to 10s."
+    },
+    {
+      "type": "buff",
+      "text": "Chef Sizzle: Culinary Sniper Rifle fires slightly faster (1.15s between shots, was 1.2s)."
+    },
+    {
+      "type": "nerf",
+      "text": "Quackbot: Barrage now has a visible 0.4s wind-up before the first dart. An amber ring tightens around Quackbot and a line shows the firing lane. You can still move during the wind-up, but cannot attack or use other abilities."
+    },
+    {
+      "type": "nerf",
+      "text": "Quackbot: Blink now has a visible 0.3s wind-up before you teleport. A blue ring tightens around Quackbot and a line shows the Blink distance. You can still move during the wind-up, but cannot attack or use other abilities. The direction is where you are aiming when the teleport happens."
+    },
+    {
+      "type": "nerf",
+      "text": "Quackbot: After teleporting with Blink you must stand still for 0.3s. You can still turn, attack and use abilities during this time."
+    },
+    {
+      "type": "buff",
+      "text": "Quackbot: Getting stunned or pulled during a Blink or Barrage wind-up cancels it, and the ability's cooldown is not spent. Other players and bots can see the wind-up."
+    },
+    {
+      "type": "buff",
+      "text": "Quackbot: Blink now frees you from Tether's Bungee Snare (and briefly protects you from being snared again)."
+    },
+    {
+      "type": "buff",
+      "text": "Mycelis: Spore Pod is planted 50 units ahead (was 40). Root Entangle roots for 1.8s (was 1.7s)."
+    },
+    {
+      "type": "buff",
+      "text": "Sir Dentley: New Shield Bash. Press attack while guarding to hit enemies in front of you for 10 damage, a 0.5s stun and knockback (1.1s cooldown). Counter Charge now also builds from unguarded damage at half speed."
+    },
+    {
+      "type": "nerf",
+      "text": "Jackpot: Lucky Revolver fires every 0.7s (was 0.6s)."
+    },
+    {
+      "type": "buff",
+      "text": "Jackpot: All In grants 30% movement speed (was 25%) and lasts 8s (was 7s)."
+    },
+    {
+      "type": "buff",
+      "text": "Jackpot: 5-damage bullets are slightly more likely and 30-damage bullets slightly less likely. Roll odds are now 10 (most common), 15, 20, 5, 25, then 30. Health is back to 155 (was 160)."
+    },
+    {
+      "type": "rework",
+      "text": "Patch: Medkit now restores 30 HP over 4s (was 35 over 3s) and its cooldown is 13s (was 14s)."
+    },
+    {
+      "type": "buff",
+      "text": "Patch: Grenade deals 30 damage at the center, falling to 20 at the very edge of the blast (was 25 falling to 0). Patch takes half damage from his own grenade."
+    },
+    {
+      "type": "nerf",
+      "text": "Tether: The yo-yo snap-back stun is 0.7s (was 0.8s)."
+    },
+    {
+      "type": "rework",
+      "text": "Tether: Bungee Snare cooldown 13 to 14s. The anchor takes 0.4s to finish placing and cannot snare anyone during that time. The circle is 70 units wide (was 60). Crossing the edge stuns for 0.8s (was 0.9s). Yanks on the same enemy are at least 1.3s apart (was 1.2s)."
+    },
+    {
+      "type": "rework",
+      "text": "Tether: Recoil Spring compresses for 0.3s (was 0.25s), launches 140 units over 0.4s (was 130 over 0.35s), and a wall rebound is 80 units over 0.35s (was 70 over 0.25s). The speed bonus is +30% for 2s (was 1.5s)."
+    },
+    {
+      "type": "rework",
+      "text": "Quick Match: Clicking Quick Match now opens its own page. You join the fullest lobby that is not full. If you are alone, you can play against bots while you wait, open the Shinies Shop or check the Leaderboard, and the page shows a wait timer and a Quit matchmaking button. While you play bots, a timer and Quit button stay at the top of the screen. As soon as someone joins your lobby you are pulled out of the bot match and the match countdown starts. The wait timer no longer freezes."
+    },
+    {
+      "type": "rework",
+      "text": "Champion Leaderboard: Added a Next Champion button between All Champions and Close, so you can flip through every champion's leaderboard."
+    },
+    {
+      "type": "rework",
+      "text": "Quick Match: Joining a lobby is more reliable. A lobby that no longer exists is skipped right away and cleared from the list, and each join attempt now times out after 4.5s (was 5s)."
+    },
+    {
+      "type": "rework",
+      "text": "Champion cards: Phoenix no longer has the NEW! tag. Mica and Tinker have a yellow NEW! tag."
+    },
+    {
+      "type": "rework",
+      "text": "Skins: Mica and Tinker each have 2 weapon skins and 2 champion skins."
+    }
+  ]
 };
 
 // =================== END EDIT SECTION ===================
@@ -11186,16 +11239,13 @@ function showDailyReward(plan){
  };
 }
 /* ---------- what's new + coming soon ---------- */
-const BB_VERSION='2026.12-mica-tinker';
+const BB_VERSION='2026.12-mica-tinker-2';
 const BB_NEWS=[
  ['\ud83d\udc8e','Meet Mica','A shapeshifter: fast Skitter or heavy Bastion. 1,000 Shinies.'],
  ['\ud83d\udee0\ufe0f','Meet Tinker','A builder with a Med Station, a Turret and a wrench that repairs. 1,000 Shinies.'],
  ['\u2744','Winter Gift Rush','Collect gifts, earn Snowflakes and shop limited cosmetics until Dec 17.'],
- ['\ud83c\udf84','Christmas Deal','Save 25% on every paid champion you do not own yet.'],
- ['\ud83c\udf81','New crate opening','Crates now open on their own full-screen page.'],
- ['\ud83c\udfc6','Leaderboard prizes','You need 10 total wins to win a leaderboard prize.'],
- ['\u2728','New cosmetics','One more nametag color, border, design and font.'],
- ['\ud83d\udd2e','Coming soon','Something new is brewing. Good things come in twos...']];
+ ['\u26a1','New Quick Match page','Wait with bots, a timer and a quit button.'],
+ ['\ud83c\udf81','New crate opening','Crates now open on their own full-screen page.']];
 function maybeWhatsNew(){
  let p=null;try{p=activeProfile();}catch(e){}
  if(!p||!user||gate.classList.contains('show')||LS.get('bb_seen_version')===BB_VERSION)return false;
@@ -11276,7 +11326,7 @@ function bbEligNote(){
  let w=0;try{w=(readQM().w)|0;}catch(e){}
  return '<div class="lb-prizes"><div class="lb-note">\ud83d\udd12 To win a prize you need at least <b>10 total wins</b>. You can still climb the board before then.'+(w<10?' <b>You have '+w+' / 10.</b>':'')+'</div></div>';
 }
-function lbPrizeHTML(tab){return lbPrizeHTML0(tab)+bbEligNote();}
+function lbPrizeHTML(tab){return lbPrizeHTML0(tab)+(tab==='ch'?'':bbEligNote());}
 function lbPrizeHTML0(tab){
  const end=new Date(2026,11,17,23,59,59),left=Math.ceil((end-Date.now())/86400000);
  const when=left>0?'Resets <b>December 17, 2026</b> \u00b7 '+left+' day'+(left===1?'':'s')+' left':'This season has ended. Rewards are on the way!';
@@ -11289,7 +11339,7 @@ function lbPrizeHTML0(tab){
 function lbRowsHTML(data,tab){
  const medals={1:'\ud83d\udc51',2:'\ud83e\udd48',3:'\ud83e\udd49'};let prizeLeft=tab==='ch'?1:3;
  return (data||[]).map(r=>{
-  const overall=r.total_wins!=null?Number(r.total_wins):(tab==='ch'?null:Number(r.wins));
+  const overall=tab==='ch'?null:Number(r.wins);
   const eligible=overall==null||overall>=10;
   let tag='';
   if(!eligible)tag=' <span class="lb-lock">\ud83d\udd12 needs 10 wins</span>';
@@ -11315,8 +11365,7 @@ async function showLeaderboard(tab,hero){
  panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">'+title+'</div><div class="msg" id="bb-msg">Loading...</div>',true);card.classList.add('wide');bind();
  const {data,error}=isHero?await sbc.rpc('get_hero_leaderboard',{p_hero:hero,p_limit:50}):await sbc.rpc('get_leaderboard',{p_limit:50});
  if(error){setMsg(isHero?'Champion rankings are not available yet.':'Could not load: '+error.message);card.insertAdjacentHTML('beforeend','<button class="big dark" id="lb-x">CLOSE</button>');bind();return;}
- if(isHero&&Array.isArray(data)){try{const all=await sbc.rpc('get_leaderboard',{p_limit:500});if(!all.error&&Array.isArray(all.data)){const m=new Map(all.data.map(r=>[String(r.username).toLowerCase(),Number(r.wins)||0]));for(const r of data)r.total_wins=m.get(String(r.username).toLowerCase())||0;}}catch(e){}}
- const rows=lbRowsHTML(data,tab);
+  const rows=lbRowsHTML(data,tab);
  panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">'+title+'</div>'+lbPrizeHTML(tab)+
  (rows?'<div class="lb-list">'+rows+'</div>':'<div class="sub" style="margin:18px 0">'+(isHero?'No one is ranked on this champion yet. Play 5 Quick Matches with it to appear here!':'No one is ranked yet. Finish a Quick Match to take the crown!')+'</div>')+
  (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button><button class="big" id="lb-next">NEXT CHAMPION \u2192</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins. Needs 5 Quick Matches with this champion.':'K/D is kills per death, rounded to 2 decimals. Climb to #1 and wear the crown!')+'</div>',true);card.classList.add('wide');bind();
