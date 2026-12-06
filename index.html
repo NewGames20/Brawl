@@ -757,6 +757,60 @@ html, body {
 #menu-updates-panel .change-nerf .change-label {color:#ff858d;background:#481d25;border-color:#ff858d;}
 #menu-updates-panel .change-rework .change-label {color:#ffe071;background:#443b16;border-color:#ffe071;}
 </style>
+<style id="bb-winter-css">
+.lobby-btn.bb-future{margin-left:18px!important;width:calc(100% - 18px)!important;box-sizing:border-box}
+.lb-lock{font-size:10px;color:#ff9b9b;margin-left:6px;white-space:nowrap}.lb-prizetag{font-size:10px;color:#ffe27a;margin-left:6px;white-space:nowrap}
+.lb-note{font-size:11px;color:#cdb6ff;padding:6px 8px;border:1px dashed #6a4fb3;border-radius:8px;margin-top:6px;text-align:left}
+.bb-event-box{border:3px solid #140a24;border-radius:16px;background:linear-gradient(135deg,#0f2a4a,#1d4f7a);padding:12px;margin:10px 0;box-shadow:0 0 22px #7fd4ff44}
+.bb-event-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:400 20px 'Lilita One',sans-serif;color:#d8f3ff;margin-bottom:6px}
+.bb-event-head i{font:700 12px 'Outfit',sans-serif;color:#9fd8ff;font-style:normal}
+.bb-ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:8px}
+.bb-event-row{display:grid;grid-template-columns:1.6fr 1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #ffffff22}
+.bb-event-row small{display:block;color:#9fd8ff}
+#bb-crate-page{position:fixed;inset:0;z-index:99979;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:'Lilita One','Outfit',sans-serif;color:#fff;animation:bcpIn .35s ease-out}
+@keyframes bcpIn{from{opacity:0}to{opacity:1}}
+#bb-crate-page .bcp-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#3a2170 0,#1a0f38 45%,#07040f 100%)}
+#bb-crate-page .bcp-rays{position:absolute;left:50%;top:48%;width:2000px;height:2000px;margin:-1000px;background:repeating-conic-gradient(rgba(255,226,122,0) 0 9deg,rgba(255,226,122,.10) 9deg 18deg);animation:bcpSpin 28s linear infinite}
+@keyframes bcpSpin{to{transform:rotate(360deg)}}
+#bb-crate-page .bcp-top{position:relative;text-align:center;margin-bottom:30px;transition:opacity .4s}
+#bb-crate-page .bcp-title{font-size:clamp(26px,4.4vw,52px);letter-spacing:3px;color:#ffe27a;text-shadow:0 4px 0 #140a24,0 0 30px #ffd54a99}
+#bb-crate-page .bcp-sub{font:800 16px 'Outfit',sans-serif;color:#cdb6ff;margin-top:6px}
+#bb-crate-page .bcp-reel{position:relative;width:100vw;height:250px;overflow:hidden;border-top:5px solid #140a24;border-bottom:5px solid #140a24;background:linear-gradient(#150c2b,#0b0616);box-shadow:0 0 60px #7b4dff55,inset 0 0 40px #000;transition:opacity .4s}
+#bb-crate-page .bcp-track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:14px;padding:0 20px;will-change:transform}
+#bb-crate-page .bcp-card{flex:0 0 170px;height:206px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px;box-sizing:border-box;border:4px solid var(--rc,#fff);border-radius:16px;background:linear-gradient(160deg,#241a44,#120a24);box-shadow:inset 0 0 22px color-mix(in srgb,var(--rc) 30%,transparent),0 0 14px color-mix(in srgb,var(--rc) 35%,transparent)}
+#bb-crate-page .bcp-gem{font-size:48px;filter:drop-shadow(0 0 10px var(--rc))}
+#bb-crate-page .bcp-card b{font:400 16px 'Lilita One',sans-serif;line-height:1.1}
+#bb-crate-page .bcp-card small{font:800 11px 'Outfit',sans-serif;letter-spacing:1px;color:var(--rc);text-transform:uppercase}
+#bb-crate-page .bcp-edge{position:absolute;top:0;bottom:0;width:18%;pointer-events:none}
+#bb-crate-page .bcp-edge.l{left:0;background:linear-gradient(90deg,#07040f,transparent)}
+#bb-crate-page .bcp-edge.r{right:0;background:linear-gradient(270deg,#07040f,transparent)}
+#bb-crate-page .bcp-marker{position:absolute;left:50%;top:-6px;bottom:-6px;width:6px;margin-left:-3px;background:#ffd54a;box-shadow:0 0 18px #ffd54a,0 0 40px #ff9a1f;z-index:3}
+#bb-crate-page .bcp-marker::before,#bb-crate-page .bcp-marker::after{content:'';position:absolute;left:50%;margin-left:-14px;border:14px solid transparent}
+#bb-crate-page .bcp-marker::before{top:0;border-top-color:#ffd54a}#bb-crate-page .bcp-marker::after{bottom:0;border-bottom-color:#ffd54a}
+#bb-crate-page .bcp-marker.tick{animation:bcpTick .13s ease-out}
+@keyframes bcpTick{0%{transform:scaleX(2.6)}100%{transform:scaleX(1)}}
+#bb-crate-page .bcp-bottom{position:relative;margin-top:26px;transition:opacity .4s}
+.bcp-btn{font:400 18px 'Lilita One',sans-serif;color:#fff;background:#2b2150;border:3px solid #140a24;border-radius:999px;padding:10px 24px;cursor:pointer;box-shadow:0 4px 0 #140a24}
+.bcp-btn.primary{background:linear-gradient(#ffe27a,#ffb42a);color:#3a1c00}.bcp-btn:disabled{opacity:.5;cursor:not-allowed}
+#bb-crate-page.bcp-hype .bcp-bg{animation:bcpHype .45s infinite alternate}
+@keyframes bcpHype{from{filter:brightness(1)}to{filter:brightness(1.7) hue-rotate(25deg)}}
+#bb-crate-page.bcp-hype .bcp-reel{animation:bcpShake .1s infinite}
+@keyframes bcpShake{0%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}100%{transform:translate(0,0)}}
+#bb-crate-page .bcp-reveal{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(0,0,0,.84))}
+#bb-crate-page.revealed .bcp-reveal{display:flex}
+#bb-crate-page.revealed .bcp-reel,#bb-crate-page.revealed .bcp-top,#bb-crate-page.revealed .bcp-bottom{opacity:0}
+#bb-crate-page.bcp-r-legendary .bcp-rays{background:repeating-conic-gradient(rgba(255,213,74,0) 0 8deg,rgba(255,213,74,.22) 8deg 16deg);animation-duration:9s}
+#bb-crate-page.bcp-r-epic .bcp-rays{background:repeating-conic-gradient(rgba(192,107,255,0) 0 8deg,rgba(192,107,255,.2) 8deg 16deg);animation-duration:12s}
+#bb-crate-page .bcp-rv-card{position:relative;min-width:min(440px,92vw);text-align:center;padding:24px 28px;border:6px solid var(--rc,#fff);border-radius:26px;background:linear-gradient(160deg,#2a1d52,#120a24);box-shadow:0 0 70px var(--rc),inset 0 0 40px color-mix(in srgb,var(--rc) 25%,transparent);animation:bcpPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bcpPop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#bb-crate-page .bcp-rv-tag{font-size:20px;letter-spacing:3px;color:#ffe27a}
+#bb-crate-page .bcp-rv-rar{font-size:clamp(34px,6vw,64px);letter-spacing:4px;text-shadow:0 4px 0 #140a24,0 0 30px var(--rc)}
+#bb-crate-page .bcp-rv-name{font-size:28px;margin:4px 0 10px}
+#bb-crate-page .bcp-rv-prev{margin:10px auto;display:flex;justify-content:center}
+#bb-crate-page .bcp-rv-note{font:800 14px 'Outfit',sans-serif;color:#cdb6ff;margin:8px 0 14px}
+#bb-crate-page .bcp-rv-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#bb-blind{position:fixed;inset:0;z-index:99970;background:radial-gradient(circle,#ffffff 0,#fffbe8 60%,#fff 100%);pointer-events:none;display:none}
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -987,9 +1041,20 @@ HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role
  a2n:"Recoil Spring",a2cd:10,a2d:"Compress visibly for 0.3s, then release into a 140-unit spring launch over 0.4s. A wall collision creates an 80-unit rebound over 0.35s and grants +30% speed for 2s. Remain damageable throughout; stuns interrupt the wind-up or launch. Movement, attacks and other abilities are committed until release finishes. Walls stop unsafe travel.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and wall-bounce escape. Free for every player."});
 HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:180,col:0xe8552a,cd:.2,melee:false,atkRange:230,ab1Range:200,ab2Range:300,isNew:true,
  ad:"Fires fast, short-range bullets for 6 damage every 0.2 seconds. Damage drops off at longer distances, down to a minimum of 3.",
- a1n:"Flare Dash",a1cd:7,a1d:"Dash 120 units in your direction of movement over 0.25 seconds, leaving an ember trail for 3 seconds. Trail is 25 units wide. Enemies touching it take 2 damage every 0.1s. You are immune to your own embers. Damage stops once an enemy leaves the trail. For 1.5 seconds after dashing, your Ember SMG fires 20% faster.",
- a2n:"Rebirth",a2cd:1,a2d:"Prepare a second life. If you are eliminated inside the activation window, you revive where you fell and release a fiery explosion that deals 15 damage and knocks back anyone touching it. You are frozen for 0.25s, then take 75% less damage for 1s. Your first revival restores 65% max HP, and each later revival restores 10% less (minimum 35%). After a revival, Rebirth cannot be used again for 3s. Windows shrink with each revival: 6s, 5s, 4s, 3s, then 2s. Resets every round.",
+ a1n:"Flare Dash",a1cd:7,a1d:"Dash 120 units in your direction of movement over 0.25 seconds, leaving an ember trail for 3 seconds. Trail is 30 units wide. Enemies touching it take 2 damage every 0.1s. You are immune to your own embers. Damage stops once an enemy leaves the trail. For 1.5 seconds after dashing, your Ember SMG fires 25% faster.",
+ a2n:"Rebirth",a2cd:3,a2d:"Prepare a second life. If you are eliminated inside the activation window, you revive where you fell and release a fiery explosion that deals 15 damage and knocks back anyone touching it. You are frozen for 0.4s, then take 75% less damage for 1s. Your first revival restores 65% max HP, and each later revival restores 10% less (minimum 35%). If you activate Rebirth and do not die before the window ends, it is spent and cannot be used again. Dying to the storm cannot be revived. A fire ring shows everyone when it is active. Windows shrink with each revival: 5s, 4s, 3s, 2s, then 1.5s. Resets every round.",
  d:"A fast-burning survivalist. Rain embers at close range, dash to lay down a burning trail, and bet on Rebirth to cheat elimination."});
+
+HEROES.push({n:"Mica",e:"\ud83d\udc8e",w:"\ud83d\udd2e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:125,sp:180,col:0x44d1e0,cd:.5,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:true,
+ ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.5 seconds. Bastion fires a Prism Cannon for 30 damage every 1.25 seconds.",
+ a1n:"Metamorphosis",a1cd:5,a1d:"Change form over 2 seconds: Skitter has 125 HP and speed 180, Bastion has 235 HP and speed 125. You can still move at 75% less speed, but cannot attack or use Ability 2. You are fully vulnerable and damage does not interrupt it. Press again to cancel (you are slowed 50% for 1 second). Your health percentage carries over to the new form, so changing form never restores health. The 5-second cooldown starts when the change finishes.",
+ a2n:"Prismatic Glare / Focused Prism",a2cd:9,a2d:"Skitter, Prismatic Glare (9s): a 360-degree flash in a 90-unit radius that blinds enemies facing Mica for 1.5 seconds and gives Mica +25% movement speed for 2 seconds. Bastion, Focused Prism (11s): after a clear 1-second wind-up with an aim line (you move 25% slower), fire a long, narrow beam for 50 damage. Bastion takes 25% less damage while charging.",
+ d:"A crystal shapeshifter: a fast skirmisher one moment, a slow heavy cannon the next. Pick your form before the fight, because changing in the middle of one leaves you slow and exposed."});
+HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:195,sp:145,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:true,
+ ad:"Hurl a heavy wrench for 20 damage every 1 second. Your wrench can hit your own buildings: it does no damage to them and repairs them for 50% of its damage (10 HP).",
+ a1n:"Med Station",a1cd:13,a1d:"Place a 60 HP healing station about 50 units ahead. It lasts 9 seconds and heals everyone within 90 units: Tinker and allies 5 HP per second, enemies half as much. Enemies can destroy it. One at a time.",
+ a2n:"Tinker's Turret",a2cd:16,a2d:"Place a 55 HP turret that lasts 8 seconds, after a 0.5-second set-up. It targets the closest enemy within 260 units in line of sight and fires every 0.2 seconds for 2 damage; each hit slows the target by 20% for 0.6 seconds (does not stack). It turns at about 180 degrees per second, so fast movement beats it. One at a time. The cooldown starts when it is placed.",
+ d:"A sturdy builder who holds ground with a healing station and a stubborn little turret. Keep your buildings alive with your own wrench and fight around them."});
 // Champion text is generated from the same settings as the real hitboxes.
 HEROES[0].ad=HEROES[0].ad.replace(/A \d+-degree(?: forward)?,/,`A ${COMBAT_SETTINGS.brunoAttackDegrees}-degree forward,`);
 HEROES[6].a1d=HEROES[6].a1d.replace(/\d+\u00b0 front arc/,`${COMBAT_SETTINGS.dentleyShieldDegrees}\u00b0 front arc`);
@@ -999,7 +1064,7 @@ const JACKPOT={hero:7,baseDamage:7,headsDamage:20,allInDamage:20,flipDuration:0.
 
 const CHAIN = { max: 200, outSpd: 700, pullSelfSpd: 550, pullEnemySpd: 400, retractTime: 0.95 };
 
-const CHAMPION_RADII=[19,17,14.5,15,13,15.5,16.5,16,16,15.5,14.5];
+const CHAMPION_RADII=[19,17,14.5,15,13,15.5,16.5,16,16,15.5,14.5,13.5,16];
 
 const SHINY_REWARDS = { daily: 100, kill: 15, win: 75 };
 
@@ -1036,8 +1101,8 @@ function openMastery(hero){if(state!=='menu'||activeCrateSpin)return;if(!activeP
 function inventoryPreview(category,item,p){if(NAMEPLATE_CATEGORIES.includes(category)){const ids={...getNameplateCosmeticIds(p),[category.key]:item.id};return `<div class="cosmetic-preview">${usernameTagHTML(p.username,ids)}</div>`;}if(category.key==='auras')return auraPreviewHTML(item);return `<div class="cosmetic-preview" style="${cosmeticPreviewCss(category.key,item)}">${escapeHtml(item.hero!=null?HEROES[item.hero].n:p.username)}</div>`;}
 function renderInventory(){
  const p=activeProfile(),body=document.getElementById('economy-body');document.getElementById('economy-title').textContent='Inventory';if(!p)return;
- const category=shopCategory(inventoryCategory),items=category.items.filter(i=>p.owned[category.key]?.includes(i.id)&&(inventoryHero==='all'||i.hero==null||i.hero===Number(inventoryHero)));
- body.innerHTML=`<p class="economy-note">Inspect and equip your collection here. Challenge-exclusive skins cannot drop from crates. New drops do not replace your equipped items.</p><div class="economy-tabs">${SHOP_CATEGORIES.map(c=>`<button class="economy-tab ${c.key===category.key?'selected':''}" data-inv-category="${c.key}">${c.label}</button>`).join('')}</div><label>Champion <select id="bb-inv-hero" class="economy-action"><option value="all">All champions</option>${HEROES.map((h,i)=>`<option value="${i}" ${String(i)===inventoryHero?'selected':''}>${escapeHtml(h.n)}</option>`).join('')}</select></label><button class="economy-action" id="bb-inv-reset">Reset all equips in category</button><div class="loot-grid" style="margin-top:14px">${items.map(item=>{const eq=cosmeticIsEquipped(p,category,item);return `<article class="loot-card unlocked ${eq?'equipped':''}"><div class="loot-card-top"><b>${escapeHtml(item.name)}</b><span class="rarity-${item.rarity.toLowerCase()}">${item.rarity}</span></div><small>${item.masteryOnly?'CHAMPION MASTERY EXCLUSIVE':escapeHtml(cratePreviewText(category,item))}</small>${inventoryPreview(category,item,p)}<button class="economy-action ${eq?'':'primary'}" data-equip-category="${category.key}" data-equip-item="${item.id}" ${eq?'disabled':''}>${eq?'EQUIPPED':'EQUIP'}</button></article>`;}).join('')||'<p class="economy-note">No items here yet. Complete champion challenges or open a crate.</p>'}</div>`;
+ const category=shopCategory(inventoryCategory),items=category.items.filter(i=>p.owned[category.key]?.includes(i.id)&&(inventoryHero==='all'||i.hero==null||i.hero===Number(inventoryHero))).sort(bbByRarity);
+ body.innerHTML=`<p class="economy-note">Inspect and equip your collection here. Challenge-exclusive skins cannot drop from crates. New drops do not replace your equipped items.</p><div class="economy-tabs">${SHOP_CATEGORIES.map(c=>`<button class="economy-tab ${c.key===category.key?'selected':''}" data-inv-category="${c.key}">${c.label}</button>`).join('')}</div><label>Champion <select id="bb-inv-hero" class="economy-action"><option value="all">All champions</option>${HEROES.map((h,i)=>`<option value="${i}" ${String(i)===inventoryHero?'selected':''}>${escapeHtml(h.n)}</option>`).join('')}</select></label><button class="economy-action" id="bb-inv-reset">Reset all equips in category</button><div class="loot-grid" style="margin-top:14px">${items.map(item=>{const eq=cosmeticIsEquipped(p,category,item);return `<article class="loot-card unlocked ${eq?'equipped':''}"><div class="loot-card-top"><b>${escapeHtml(item.name)}</b><span class="rarity-${item.rarity.toLowerCase()}">${item.rarity}</span></div><small>${item.eventOnly?'WINTER EVENT EXCLUSIVE':item.masteryOnly?'CHAMPION MASTERY EXCLUSIVE':escapeHtml(cratePreviewText(category,item))}</small>${inventoryPreview(category,item,p)}<button class="economy-action ${eq?'':'primary'}" data-equip-category="${category.key}" data-equip-item="${item.id}" ${eq?'disabled':''}>${eq?'EQUIPPED':'EQUIP'}</button></article>`;}).join('')||'<p class="economy-note">No items here yet. Complete champion challenges or open a crate.</p>'}</div>`;
  body.querySelectorAll('[data-inv-category]').forEach(b=>b.onclick=()=>{inventoryCategory=b.dataset.invCategory;renderInventory();});body.querySelectorAll('[data-equip-category]').forEach(b=>b.onclick=()=>equipCosmetic(b.dataset.equipCategory,b.dataset.equipItem));document.getElementById('bb-inv-hero').onchange=e=>{inventoryHero=e.target.value;renderInventory();};document.getElementById('bb-inv-reset').onclick=()=>resetCosmeticCategory(category.key);
 }
 function masteryTasks(hero){return [
@@ -1229,7 +1294,7 @@ const ACCOUNT_STORAGE_KEY = "bb_account_single_v2";
 
 const COSMETIC_HERO_COUNT = HEROES.length;
 
-const MENU_ANNOUNCEMENT = "PHOENIX IS HERE · NEW LOOK · LEADERBOARDS";
+const MENU_ANNOUNCEMENT = "NEW CHAMPIONS MICA & TINKER · WINTER GIFT RUSH";
 const NAMEPLATE_CATEGORIES = [
   { key: "nameColors", label: "Nametag Colors", cratePrice: 250, crateName: "Prismatic Color Crate", crateIcon: "\ud83c\udf08", items: [
     { id: "ember-soul", name: "Ember Soul", rarity: "Common", color: { from: "#fff0a6", to: "#ff552e" } },
@@ -1249,7 +1314,7 @@ const NAMEPLATE_CATEGORIES = [
     { id: "phoenix-wire", name: "Phoenix Wire", rarity: "Rare", color: "#ff6749", style: "corners" },
     { id: "deep-space", name: "Deep Space", rarity: "Rare", color: "#b27aff", style: "rune" },
     { id: "crown-of-stars", name: "Crown of Stars", rarity: "Epic", color: "#ffe68b", style: "stars" },
-    { id: "dragon-regalia", name: "Dragon Regalia", rarity: "Legendary", color: "#ffcf73", style: "ornate" }
+    { id: "dragon-regalia", name: "Dragon Regalia", rarity: "Legendary", color: "#ff8a3c", style: "dragon" }
   ]},
   { key: "backgrounds", label: "Nametag Designs", cratePrice: 300, crateName: "Mythic Pattern Crate", crateIcon: "\ud83c\udf0c", items: [
     { id: "emberforge", name: "Emberforge", rarity: "Common", from: "rgba(64,18,18,0.94)", to: "rgba(255,107,36,0.7)", pattern: "grid" },
@@ -1306,9 +1371,9 @@ SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push({id:'patch-nightwatc
 SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').items.push({id:'phoenix-solar',hero:10,name:'Solar Flare SMG',rarity:'Rare',directPrice:400,base:'#3a2a1a',accent:'#ffd25a',glow:'#ff7a1a'});
 SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push({id:'phoenix-ashen',hero:10,name:'Ashen Phoenix',rarity:'Rare',directPrice:600,base:'#2a2a38',accent:'#9fe8ff',glow:'#4aa8ff'});
 
-const MASTERY_NAMES=[['Titanfall','Arena Colossus'],['Royal Broadside','Dread Admiral'],['Solar Crescent','Sun Temple Mango'],['Starlight Supper','Celestial Chef'],['Ion Needle','Quantum Quackbot'],['Eclipse Scepter','Eclipse Mycelis'],['Kingsguard Edge','Sovereign Dentley'],['Royal Flush','Casino Sovereign'],['Trailblazer','Field Commander'],['Golden Spool','Master of Strings'],['Cinder Barrel','Ashen Sovereign']];
+const MASTERY_NAMES=[['Titanfall','Arena Colossus'],['Royal Broadside','Dread Admiral'],['Solar Crescent','Sun Temple Mango'],['Starlight Supper','Celestial Chef'],['Ion Needle','Quantum Quackbot'],['Eclipse Scepter','Eclipse Mycelis'],['Kingsguard Edge','Sovereign Dentley'],['Royal Flush','Casino Sovereign'],['Trailblazer','Field Commander'],['Golden Spool','Master of Strings'],['Cinder Barrel','Ashen Sovereign'],['Prism Lance','Spectral Mica'],['Master Spanner','Grand Engineer Tinker']];
 for(let hero=0;hero<HEROES.length;hero++){
- const colors=[['#30221a','#ffe08a','#ff9d38'],['#122c48','#99edff','#46bfff'],['#3d2037','#ffdc7a','#ff963a'],['#291838','#e8baff','#bd78ff'],['#122c36','#8effdf','#30eacd'],['#291b40','#e9aaff','#b47aff'],['#273248','#fff0ba','#ffd16b'],['#35172e','#ffe09b','#ff68b5'],['#183d30','#b8ffcf','#51e7b2'],['#413049','#ffd19a','#f5a35b'],['#4a1a0c','#ffd27a','#ff6a1f']][hero];
+ const colors=[['#30221a','#ffe08a','#ff9d38'],['#122c48','#99edff','#46bfff'],['#3d2037','#ffdc7a','#ff963a'],['#291838','#e8baff','#bd78ff'],['#122c36','#8effdf','#30eacd'],['#291b40','#e9aaff','#b47aff'],['#273248','#fff0ba','#ffd16b'],['#35172e','#ffe09b','#ff68b5'],['#183d30','#b8ffcf','#51e7b2'],['#413049','#ffd19a','#f5a35b'],['#4a1a0c','#ffd27a','#ff6a1f'],['#10343c','#b8fff6','#44f0e0'],['#3a2410','#ffd9a0','#ffa63a']][hero];
  for(const [key,index] of [['weaponSkins',0],['championSkins',1]])SKIN_CATEGORIES.find(c=>c.key===key).items.push({id:`mastery-${key}-${hero}`,hero,name:MASTERY_NAMES[hero][index],rarity:'Legendary',base:colors[0],accent:colors[1],glow:colors[2],masteryOnly:true});
 }
 SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').cratePrice=500;
@@ -1316,6 +1381,7 @@ SKIN_CATEGORIES.find(c=>c.key==='championSkins').cratePrice=600;
 SKIN_CATEGORIES.push({key:'auras',label:'Champion Auras',cratePrice:350,crateName:'Aura Crate',crateIcon:'✧',items:HEROES.flatMap((h,hero)=>[
  ['ember','Ember Halo','Common','#ff834f'],['frost','Frost Orbit','Uncommon','#77dfff'],['jade','Jade Circuit','Rare','#5effb6'],['void','Void Crown','Epic','#c78aff'],['solar','Solar Sovereign','Legendary','#ffe489']
 ].map(([id,name,rarity,color])=>({id:`aura-${id}-${hero}`,hero,name:`${name} — ${h.n}`,rarity,base:'#111522',accent:color,glow:color}))) });
+SKIN_CATEGORIES.find(c=>c.key==='auras').items.push(...HEROES.map((hh,hero)=>({id:`aura-winter-${hero}`,hero,name:`Winter Halo \u2014 ${hh.n}`,rarity:'Legendary',base:'#0c1830',accent:'#bfefff',glow:'#7fd4ff',masteryOnly:true,eventOnly:true})));
 PATCH_UPDATES.version='BRAWLBOUND v1.3.3 · AURA & BALANCE UPDATE';
 PATCH_UPDATES.announcement='Champion balance tuning, direct Patch skin purchases, and upgraded aura effects';
 
@@ -1346,10 +1412,17 @@ const NAMEPLATE_EXTRA_ROW={
  ]
 };
 for(const [key,items] of Object.entries(NAMEPLATE_EXTRA_ROW))NAMEPLATE_CATEGORIES.find(c=>c.key===key).items.push(...items);
+NAMEPLATE_CATEGORIES.find(c=>c.key==='nameColors').items.push({id:'color-coral-reef',name:'Coral Reef',rarity:'Rare',color:{from:'#ffe4c8',to:'#ff5d73'}});
+NAMEPLATE_CATEGORIES.find(c=>c.key==='borderColors').items.push({id:'border-thornwood',name:'Thornwood',rarity:'Rare',color:'#7be08a',style:'leaf'});
+NAMEPLATE_CATEGORIES.find(c=>c.key==='backgrounds').items.push({id:'design-sunset-boulevard',name:'Sunset Boulevard',rarity:'Rare',from:'rgba(58,16,44,.96)',to:'rgba(255,128,64,.82)',pattern:'waves'});
+NAMEPLATE_CATEGORIES.find(c=>c.key==='nameFonts').items.push({id:'font-storybook',name:'Storybook',rarity:'Rare',family:"'Palatino Linotype','Book Antiqua',Palatino,serif",weight:800,italic:true});
+NAMEPLATE_CATEGORIES.find(c=>c.key==='borderColors').items.push({id:'border-frostweave',name:'Frostweave',rarity:'Legendary',color:'#bfefff',style:'snow',masteryOnly:true,eventOnly:true});
+NAMEPLATE_CATEGORIES.find(c=>c.key==='nameFonts').items.push({id:'font-winter-script',name:'Winter Script',rarity:'Legendary',family:"'Segoe Print','Bradley Hand','Brush Script MT',cursive",weight:800,italic:true,masteryOnly:true,eventOnly:true});
 
 const BB_SKIN_PAL={"bruno-sunforged": ["#c2561a", "#ffd24a", "#ff6a1a"], "bruno-starwarden": ["#2f6fd0", "#9ff0ff", "#3aa0ff"], "oink-abyssal": ["#0f8aa0", "#bff7ff", "#18d6ee"], "oink-admiral": ["#1b3f8f", "#ffd36a", "#4f86ff"], "mango-prism": ["#7a35c9", "#ffd44d", "#c15bff"], "mango-temple": ["#2f9a3a", "#ffe98a", "#7aff5a"], "sizzle-dragonfire": ["#c4231d", "#ffe06b", "#ff3d1e"], "sizzle-dragonchef": ["#188a86", "#ffe6a0", "#2fe0d0"], "quackbot-neon": ["#0aa5c0", "#c8fffb", "#00e5ff"], "quackbot-overdrive": ["#d02a7a", "#ffe0f0", "#ff4fa0"], "mycelis-mooncap": ["#6a2fa8", "#ff9bf4", "#b94dff"], "mycelis-oracle": ["#b52d2d", "#fff0e0", "#ff6a5a"], "dentley-sunblade": ["#c99a1c", "#fff0b0", "#ffc83a"], "dentley-dawnknight": ["#8a96aa", "#ffffff", "#b8d0ff"], "jackpot-house-edge": ["#12804a", "#ffd166", "#3dff9a"], "jackpot-high-roller": ["#b01c36", "#ffe09b", "#ff3a5a"], "patch-beacon": ["#e2dbc1", "#2fd4a4", "#18a07a"], "patch-nightwatch": ["#1f3550", "#ffb84a", "#ff8a1a"], "phoenix-solar": ["#e08a14", "#fff0a0", "#ff9a1a"], "phoenix-ashen": ["#4a5a78", "#9fe8ff", "#4aa8ff"], "mastery-weaponSkins-0": ["#e9e1c6", "#d9a21b", "#ffe27a"], "mastery-championSkins-0": ["#a3202f", "#ffcf5a", "#ff4a5a"], "mastery-weaponSkins-1": ["#12864f", "#d6ffe6", "#3dffa0"], "mastery-championSkins-1": ["#a02a86", "#ffd0f4", "#ff4fd2"], "mastery-weaponSkins-2": ["#f2d6e6", "#e0508f", "#ff7ab8"], "mastery-championSkins-2": ["#c47a14", "#fff0a0", "#ffb21e"], "mastery-weaponSkins-3": ["#2a2430", "#ffcf40", "#ffb000"], "mastery-championSkins-3": ["#5a2aa8", "#ffd9ff", "#b57aff"], "mastery-weaponSkins-4": ["#6fb81a", "#f4ffb0", "#b6ff2e"], "mastery-championSkins-4": ["#4b5868", "#e6f2ff", "#7fb8ff"], "mastery-weaponSkins-5": ["#3f8a3a", "#d8ffb0", "#8aff5a"], "mastery-championSkins-5": ["#1f3a8a", "#bfe0ff", "#5a9aff"], "mastery-weaponSkins-6": ["#1f4fb0", "#ffe27a", "#4f86ff"], "mastery-championSkins-6": ["#9c2a45", "#ffd0dc", "#ff5a85"], "mastery-weaponSkins-7": ["#2a1646", "#ffdc83", "#a855f7"], "mastery-championSkins-7": ["#e8c85a", "#fff6d0", "#ffe27a"], "mastery-weaponSkins-8": ["#e0701a", "#fff0c0", "#ffb040"], "mastery-championSkins-8": ["#cfe6f5", "#2a7fd0", "#5ab4ff"], "mastery-weaponSkins-9": ["#58b8f0", "#fff2c0", "#7ad4ff"], "mastery-championSkins-9": ["#d6382c", "#ffd93a", "#ff7a1a"], "mastery-weaponSkins-10": ["#18a070", "#c8ffe8", "#3dffb0"], "mastery-championSkins-10": ["#7a2fc0", "#ffd0ff", "#ff5af0"]};
 for(const cat of SKIN_CATEGORIES){if(cat.key!=='weaponSkins'&&cat.key!=='championSkins')continue;for(const it of cat.items){const p=BB_SKIN_PAL[it.id];if(p){it.base=p[0];it.accent=p[1];it.glow=p[2];}}}
 const SHOP_CATEGORIES = [...NAMEPLATE_CATEGORIES, ...SKIN_CATEGORIES];
+SHOP_CATEGORIES.sort((a,b)=>a.cratePrice-b.cratePrice);
 const USERNAME_FILTER_TERMS = ["fuck","shit","bitch","bastard","asshole","cunt","whore","slut","faggot","nigger","nigga","nazi","retard","kike","chink","tranny","pussy","penis","vagina","hitler","cocksucker","motherfucker","bullshit","porn","pedo","molest","dickhead","wanker","jerkoff","blowjob","handjob","cumshot","dildo","rapist","nigg","fagg","fuk","shiit"];
 const USERNAME_WHOLE_TERMS = ["ass","sex","fag","rape","kkk","cum","tit","tits","dick","dik","cock","fck","spic","hoe","anus","isis"];
 const DEFAULT_COSMETIC_SELECTION = { nameColors: "default", borderColors: "default", backgrounds: "default", nameFonts: "default" };
@@ -1432,10 +1505,12 @@ function normalizeStoredProfile(profile) {
   for(const category of NAMEPLATE_CATEGORIES) if(!owned[category.key].includes(equipped[category.key])) equipped[category.key] = "default";
   const balance = Math.max(0, Math.floor(Number(profile && profile.shinies) || 0));
   return {
-    id, username, shinies: balance, owned, equipped, unlockedChampions: Array.isArray(profile?.unlockedChampions)?profile.unlockedChampions.filter(ci=>[7,8,10].includes(ci)):[],
+    id, username, shinies: balance, owned, equipped, unlockedChampions: Array.isArray(profile?.unlockedChampions)?profile.unlockedChampions.filter(ci=>[7,8,10,11,12].includes(ci)):[],
     pendingCrate: normalizePendingCrate(profile&&profile.pendingCrate),
     dailyChallenges: normalizeDailyChallenges(profile&&profile.dailyChallenges),
     mastery: normalizeMastery(profile&&profile.mastery),
+    snowflakes: Math.max(0,Math.floor(Number(profile&&profile.snowflakes)||0)),
+    eventProgress: profile&&profile.eventProgress&&typeof profile.eventProgress==='object'?profile.eventProgress:null,
     lastDailyDate: /^\d{4}-\d{2}-\d{2}$/.test(profile && profile.lastDailyDate || "") ? profile.lastDailyDate : ""
   };
 }
@@ -1815,8 +1890,8 @@ function renderShopModal() {
   const oddsHtml = odds.map(tier => `<span class="crate-odds rarity-${tier.key.toLowerCase()}">${tier.key} ${tier.chance.toFixed(tier.chance % 1 ? 1 : 0)}%</span>`).join("");
   const reveal = lastCrateReveal && lastCrateReveal.categoryKey === category.key
     ? `<div class="crate-reveal bb-reveal-${lastCrateReveal.item.rarity.toLowerCase()}"><div class="reveal-spark">\u2726</div><div><b>${lastCrateReveal.duplicate?"DUPLICATE":"NEW UNLOCK"} · ${escapeHtml(lastCrateReveal.item.name)}</b><span class="rarity-${lastCrateReveal.item.rarity.toLowerCase()}">${lastCrateReveal.item.rarity}</span><small>${escapeHtml(cratePreviewText(category, lastCrateReveal.item))}</small></div><div class="cosmetic-preview" style="${cosmeticPreviewCss(category.key, lastCrateReveal.item)}">${escapeHtml(crateRewardPreview(category, profile, lastCrateReveal.item))}</div></div>` : "";
-  const reel = crateSpinHTML(category, spin);
-  const loot = category.items.filter(item=>!item.masteryOnly).map(item => {
+  const reel = "";
+  const loot = category.items.filter(item=>!item.masteryOnly).sort(bbByRarity).map(item => {
     const owned = profile.owned[category.key].includes(item.id);
     const equipped = owned && cosmeticIsEquipped(profile, category, item);
     const tierOdds = odds.find(tier => tier.key === item.rarity);
@@ -1836,7 +1911,7 @@ function renderShopModal() {
     </div>`;
   }).join("");
   body.innerHTML = `
-    ${patchDirectShopHTML(profile,spinning)}
+    ${patchDirectShopHTML(profile,spinning)}${bbEventShopHTML(profile,spinning)}
     <div class="economy-tabs">${tabs}</div>
     <section class="crate-panel">
       <div class="crate-art">${bbCrateHTML(category.crateIcon)}<i>\u2726</i><b>\u2727</b></div>
@@ -1861,7 +1936,7 @@ function renderShopModal() {
   body.querySelectorAll("[data-reset-category]").forEach(button => button.onclick = () => resetCosmeticCategory(button.dataset.resetCategory));
   if(spin && !spin.started) {
     spin.started = true;
-    bbCrateIntro(spin).then(() => { if(activeCrateSpin === spin) requestAnimationFrame(() => startCosmeticCrateSpin(spin)); });
+    bbCratePageOpen(spin);
   }
 }
 
@@ -1886,7 +1961,7 @@ function openShop() {
   renderEconomyModal();
 }
 
-function ownsChampion(ci,profile=activeProfile()){return ![7,8,10].includes(ci)||!!profile?.unlockedChampions?.includes(ci);}
+function ownsChampion(ci,profile=activeProfile()){return ![7,8,10,11,12].includes(ci)||!!profile?.unlockedChampions?.includes(ci);}
 function unlockJackpot(){
  const profile=activeProfile();if(!profile){openAccountModal(true);return false;}if(ownsChampion(7,profile))return true;
  if(profile.shinies<750){showEconomyToast(`Jackpot costs 750 Shinies. You need ${750-profile.shinies} more.`);return false;}
@@ -1902,6 +1977,7 @@ function unlockPatch(){const p=activeProfile();if(!p){openAccountModal(true);ret
 function refreshPatchUnlockLabel(){document.querySelectorAll('.patch-unlock-price').forEach(el=>{el.hidden=ownsChampion(8);el.style.color=(activeProfile()?.shinies||0)>=500?'#a8e3ae':'#edb38b';});}
 
 function requireLocalAccount() {
+  if(p1HeroChoice>=11&&!ownsChampion(p1HeroChoice)){if(!activeProfile())openAccountModal(true);else showEconomyToast('Unlock '+HEROES[p1HeroChoice].n+' for 1000 Shinies first.');return false;}
   if(p1HeroChoice===10&&!ownsChampion(10)){if(!activeProfile())openAccountModal(true);else showEconomyToast('Unlock Phoenix for 1000 Shinies first.');return false;}
   if(p1HeroChoice===8&&!ownsChampion(8)){if(!activeProfile())openAccountModal(true);else showEconomyToast("Unlock Patch for 500 Shinies first.");return false;}
   if(activeProfile()) {if(p1HeroChoice===7&&!ownsChampion(7)){showEconomyToast("Unlock Jackpot for 750 Shinies first.");return false;}return true;}
@@ -2082,10 +2158,615 @@ function renderDailyChallenges(){
  document.getElementById("economy-body").innerHTML=`${profile?usernameTagHTML(profile.username,getNameplateCosmeticIds(profile)):""}<p class="economy-note">Quick Matches only. Daily challenges reset at local midnight, in ${Math.floor(minutes/60)}h ${minutes%60}m. Claim rewards before the reset.</p><div class="shop-grid">${daily?dailySelection().map(c=>{
  const p=Math.min(c.target,daily.progress[c.event]||0),claimed=daily.claimed.includes(c.id);
  return `<div class="shop-item"><div class="shop-item-name">${c.text}</div><div class="shop-item-price">\u2728 ${c.reward} Shinies</div><progress max="${c.target}" value="${p}" aria-label="${c.text}"></progress><span>${p} / ${c.target}</span><button class="economy-action primary" onclick="claimDailyChallenge('${c.id}')" ${claimed||p<c.target?"disabled":""}>${claimed?"CLAIMED":"CLAIM REWARD"}</button></div>`;
- }).join(""):"Create an account first."}</div>${profile?bbWeeklyHTML():""}`;
+ }).join(""):"Create an account first."}</div>${profile?bbEventChallengesHTML()+bbWeeklyHTML():""}`;
 }
 function openDailyChallenges(){if(!requireLocalAccount())return;economyModalView="daily";renderEconomyModal();}
 setInterval(()=>{if(document.getElementById("economy-modal").classList.contains("show")&&economyModalView==="daily")renderDailyChallenges();},10000);
+
+
+// ===================== WINTER GIFT RUSH (limited-time event, ends December 17) =====================
+const BB_RARITY_RANK = { Common: 0, Uncommon: 1, Rare: 2, Epic: 3, Legendary: 4 };
+const bbByRarity = (a, b) => (BB_RARITY_RANK[a.rarity] ?? 9) - (BB_RARITY_RANK[b.rarity] ?? 9);
+const BB_EVENT = { id: "winter26", start: new Date(2026, 11, 5, 0, 0, 0).getTime(), end: new Date(2026, 11, 17, 23, 59, 59).getTime() };
+function bbEventActive() { const n = Date.now(); return n >= BB_EVENT.start && n <= BB_EVENT.end; }
+function bbEventDaysLeft() { return Math.max(1, Math.ceil((BB_EVENT.end - Date.now()) / 86400000)); }
+let giftTimer = 0, giftsSpawned = 0;
+function bbEvState(p) {
+  p = p || activeProfile(); if(!p) return null;
+  if(!Number.isFinite(p.snowflakes)) p.snowflakes = 0;
+  const e = p.eventProgress;
+  if(!e || e.id !== BB_EVENT.id) p.eventProgress = { id: BB_EVENT.id, gifts: 0, kills: 0, matches: 0, champs: [], claimed: [] };
+  return p.eventProgress;
+}
+function bbAwardSnowflakes(n) {
+  const p = activeProfile(); if(!p || !bbEventActive()) return;
+  bbEvState(p); p.snowflakes += n; saveAccountBook();
+  try { showEconomyToast("+" + n + " \u2744 Snowflake" + (n > 1 ? "s" : "")); } catch(e) {}
+  const m = document.getElementById("economy-modal");
+  if(m && m.classList.contains("show") && (economyModalView === "shop" || economyModalView === "daily") && !activeCrateSpin) renderEconomyModal();
+}
+function bbEventProgress(key, n) {
+  if(!bbEventActive() || demoActive) return; const p = activeProfile(); if(!p) return;
+  const st = bbEvState(p); st[key] = (st[key] || 0) + (n || 1); saveAccountBook();
+}
+function bbEventMatchEnd(won) {
+  if(!bbEventActive() || demoActive || !pl) return; const p = activeProfile(); if(!p) return;
+  const st = bbEvState(p); st.matches = (st.matches || 0) + 1;
+  if(won && !st.champs.includes(pl.ci)) st.champs.push(pl.ci);
+  saveAccountBook();
+}
+const BB_EVENT_CHALLENGES = [
+  { id: "gifts10", key: "gifts", target: 10, reward: 12, text: "Collect 10 gifts" },
+  { id: "kills15", key: "kills", target: 15, reward: 10, text: "Eliminate 15 opponents in any match" },
+  { id: "matches5", key: "matches", target: 5, reward: 8, text: "Finish 5 matches" },
+  { id: "champs3", key: "champs", target: 3, reward: 15, text: "Win a match with 3 different champions" }
+];
+function bbEventValue(st, c) { return c.key === "champs" ? st.champs.length : (st[c.key] || 0); }
+function bbClaimEventChallenge(id) {
+  const p = activeProfile(), c = BB_EVENT_CHALLENGES.find(x => x.id === id); if(!p || !c || !bbEventActive()) return;
+  const st = bbEvState(p); if(st.claimed.includes(id) || bbEventValue(st, c) < c.target) return;
+  st.claimed.push(id); p.snowflakes += c.reward; saveAccountBook();
+  showEconomyToast("Event challenge: +" + c.reward + " \u2744 Snowflakes"); renderDailyChallenges();
+}
+function bbEventChallengesHTML() {
+  const p = activeProfile(); if(!p || !bbEventActive()) return "";
+  const st = bbEvState(p);
+  return `<div class="bb-event-box"><div class="bb-event-head"><span>\u2744 WINTER GIFT RUSH CHALLENGES</span><i>${bbEventDaysLeft()} day${bbEventDaysLeft() === 1 ? "" : "s"} left \u00b7 you have \u2744 ${p.snowflakes}</i></div><div class="economy-note">Any match counts, including solo. Gifts appear on the map during matches.</div>${BB_EVENT_CHALLENGES.map(c => {
+    const v = Math.min(c.target, bbEventValue(st, c)), done = st.claimed.includes(c.id);
+    return `<div class="bb-event-row"><div><b>${c.text}</b><small>\u2744 ${c.reward} Snowflakes</small></div><progress max="${c.target}" value="${v}"></progress><span>${v} / ${c.target}</span><button class="economy-action primary" onclick="bbClaimEventChallenge('${c.id}')" ${done || v < c.target ? "disabled" : ""}>${done ? "CLAIMED" : "CLAIM"}</button></div>`;
+  }).join("")}</div>`;
+}
+// ----- Event shop + Christmas deals -----
+const BB_EVENT_BUY = [
+  { cat: "borderColors", id: "border-frostweave", price: 60, label: "NAMETAG BORDER" },
+  { cat: "nameFonts", id: "font-winter-script", price: 75, label: "NAMETAG FONT" }
+];
+const BB_AURA_PRICE = 100;
+let bbEventAuraHero = -1;
+function bbEventAuraHeroPick() { return bbEventAuraHero >= 0 && HEROES[bbEventAuraHero] ? bbEventAuraHero : Math.max(0, Math.min(HEROES.length - 1, p1HeroChoice >= 0 ? p1HeroChoice : 0)); }
+// Champion prices for bundles. When the two new champions are added, put their ids in BB_DEALS "new".champs,
+// add their prices here, and add them to ownsChampion() / the unlockedChampions filter.
+const BB_CHAMP_PRICES = { 7: 750, 8: 500, 10: 1000, 11: 1000, 12: 1000 };
+const BB_DEALS = [
+  { id: "classic", title: "\ud83c\udf84 Christmas Deal", blurb: "Every paid champion you do not own yet", champs: [7, 8, 10], off: 0.25 },
+  { id: "new", title: "\ud83c\udf81 New Champions Deal", blurb: "Both new champions", champs: [11, 12], off: 0.10 }
+];
+function bbDealInfo(d, p) {
+  const left = d.champs.filter(ci => !ownsChampion(ci, p));
+  const sum = left.reduce((s, ci) => s + (BB_CHAMP_PRICES[ci] || 0), 0);
+  return { left, sum, price: Math.ceil(sum * (1 - d.off)) };
+}
+function bbDealBuy(id) {
+  const p = activeProfile(), d = BB_DEALS.find(x => x.id === id); if(!p || !d || !bbEventActive() || activeCrateSpin) return;
+  const info = bbDealInfo(d, p); if(!info.left.length) return;
+  if(p.shinies < info.price) { showEconomyToast("Not enough Shinies. You need " + (info.price - p.shinies) + " more."); return; }
+  bbConfirm("Buy the bundle for " + info.price + " Shinies? This unlocks " + info.left.map(ci => HEROES[ci].n).join(", ") + ".").then(ok => {
+    if(!ok || activeProfile() !== p) return;
+    const again = bbDealInfo(d, p); if(!again.left.length || p.shinies < again.price) return;
+    p.shinies -= again.price;
+    p.unlockedChampions = [...new Set([...(p.unlockedChampions || []), ...again.left])];
+    saveAccountBook(); updateEconomyDisplays();
+    showEconomyToast("Unlocked " + again.left.map(ci => HEROES[ci].n).join(", ") + "!"); renderEconomyModal();
+  });
+}
+function bbEventBuy(catKey, itemId, price) {
+  const p = activeProfile(); if(!p || !bbEventActive() || activeCrateSpin) return;
+  const cat = shopCategory(catKey), item = cat.items.find(i => i.id === itemId); if(!item || !item.eventOnly) return;
+  if(p.owned[catKey].includes(itemId)) { showEconomyToast("Already owned. Equip it in Inventory."); return; }
+  bbEvState(p); if(p.snowflakes < price) { showEconomyToast("You need " + (price - p.snowflakes) + " more Snowflakes."); return; }
+  bbConfirm("Buy " + item.name + " for " + price + " Snowflakes? It is only sold until December 17.").then(ok => {
+    if(!ok || activeProfile() !== p || p.owned[catKey].includes(itemId) || p.snowflakes < price) return;
+    p.snowflakes -= price; p.owned[catKey].push(itemId); saveAccountBook(); syncProfileIdentity();
+    showEconomyToast(item.name + " unlocked! Equip it in Inventory."); renderEconomyModal();
+  });
+}
+function bbEventShopHTML(profile, disabled) {
+  if(!profile || !bbEventActive()) return "";
+  bbEvState(profile); const dis = disabled ? "disabled" : "";
+  const itemCard = (catKey, item, price, label, extra) => {
+    const cat = shopCategory(catKey), owned = profile.owned[catKey].includes(item.id), afford = profile.snowflakes >= price;
+    return `<article class="shop-item bb-ev-item"><div class="loot-card-top"><b>${escapeHtml(item.name)}</b><span class="rarity-legendary">LIMITED</span></div><small>${label}</small>${extra || ""}${inventoryPreview(cat, item, profile)}<div class="shop-item-price">${owned ? "OWNED" : "\u2744 " + price + " Snowflakes"}</div>${owned ? `<button class="economy-action" onclick="openInventory()" ${dis}>VIEW IN INVENTORY</button>` : `<button class="economy-action primary" onclick="bbEventBuy('${catKey}','${item.id}',${price})" ${dis || !afford ? "disabled" : ""}>${afford ? "BUY \u00b7 \u2744 " + price : "NEED " + (price - profile.snowflakes) + " MORE \u2744"}</button>`}</article>`;
+  };
+  const items = BB_EVENT_BUY.map(b => itemCard(b.cat, shopItem(b.cat, b.id), b.price, b.label)).join("");
+  const hero = bbEventAuraHeroPick(), aura = shopCategory("auras").items.find(i => i.id === "aura-winter-" + hero);
+  const select = `<select class="economy-action" onchange="bbEventAuraHero=+this.value;renderEconomyModal()" ${dis}>${HEROES.map((hh, i) => `<option value="${i}" ${i === hero ? "selected" : ""}>${escapeHtml(hh.n)}</option>`).join("")}</select>`;
+  const auraCard = aura ? itemCard("auras", aura, BB_AURA_PRICE, "CHAMPION AURA \u00b7 pick a champion", select) : "";
+  const deals = BB_DEALS.map(d => {
+    if(!d.champs.length) return "";
+    const info = bbDealInfo(d, profile);
+    if(!info.left.length) return `<article class="shop-item bb-deal"><b>${d.title}</b><div class="shop-item-price">You already own everything in this deal.</div></article>`;
+    const afford = profile.shinies >= info.price;
+    return `<article class="shop-item bb-deal"><div class="loot-card-top"><b>${d.title}</b><span class="rarity-epic">${Math.round(d.off * 100)}% OFF</span></div><small>${d.blurb}: ${info.left.map(ci => escapeHtml(HEROES[ci].n)).join(", ")}</small><div class="shop-item-price"><s style="opacity:.6">${info.sum}</s> \u2192 ${info.price} Shinies</div><button class="economy-action primary" onclick="bbDealBuy('${d.id}')" ${dis || !afford ? "disabled" : ""}>${afford ? "BUY BUNDLE \u00b7 " + info.price + " SHINIES" : "NEED " + (info.price - profile.shinies) + " MORE SHINIES"}</button></article>`;
+  }).join("");
+  return `<section class="bb-event-box"><div class="bb-event-head"><span>\u2744 WINTER GIFT RUSH</span><i>${bbEventDaysLeft()} day${bbEventDaysLeft() === 1 ? "" : "s"} left \u00b7 you have \u2744 ${profile.snowflakes} Snowflakes</i></div><div class="economy-note">Collect gifts in matches to earn Snowflakes. Limited items leave the shop on December 17; anything you buy is yours forever. Christmas deals unlock champions for Shinies.</div><div class="bb-ev-grid">${items}${auraCard}${deals}</div></section>`;
+}
+// ----- Gift pickups -----
+function makeGiftMesh(big) {
+  const g = new THREE.Group();
+  const boxM = new THREE.MeshStandardMaterial(big ? { color: 0x6a2fd0, emissive: 0x3a0f8a, emissiveIntensity: 0.7, roughness: 0.3, metalness: 0.3 } : { color: 0xd8343b, emissive: 0x5a0a10, emissiveIntensity: 0.45, roughness: 0.5 });
+  const ribM = new THREE.MeshStandardMaterial(big ? { color: 0xfff0a0, emissive: 0xffc83a, emissiveIntensity: 0.9, roughness: 0.2, metalness: 0.6 } : { color: 0xffd54a, emissive: 0x8a6a10, emissiveIntensity: 0.55, roughness: 0.4 });
+  const s = big ? 1.4 : 1;
+  const box = new THREE.Mesh(new THREE.BoxGeometry(14 * s, 12 * s, 14 * s), boxM); box.position.y = 6 * s; g.add(box);
+  const r1 = new THREE.Mesh(new THREE.BoxGeometry(14.8 * s, 12.8 * s, 3 * s), ribM); r1.position.y = 6 * s; g.add(r1);
+  const r2 = new THREE.Mesh(new THREE.BoxGeometry(3 * s, 12.8 * s, 14.8 * s), ribM); r2.position.y = 6 * s; g.add(r2);
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(3.4 * s, 1.1 * s, 6, 14), ribM); bow.position.y = 14 * s; bow.rotation.x = Math.PI / 2; g.add(bow);
+  const glow = new THREE.Mesh(new THREE.RingGeometry((big ? 15 : 11), (big ? 20 : 14), 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: big ? 0xffd54a : 0xbfefff, transparent: true, opacity: big ? 0.8 : 0.55, depthWrite: false, side: THREE.DoubleSide }));
+  glow.position.y = 0.6; g.add(glow);
+  if(big) {
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(4.2, 0), new THREE.MeshBasicMaterial({ color: 0xfff0a0 })); star.position.y = 24; star.scale.set(1, 1.6, 1); g.add(star);
+    const spark = new THREE.Group();
+    for(let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, m = new THREE.Mesh(new THREE.OctahedronGeometry(1.5, 0), new THREE.MeshBasicMaterial({ color: i % 2 ? 0xfff0a0 : 0xb48cff })); m.position.set(Math.cos(a) * 17, 8 + (i % 3) * 5, Math.sin(a) * 17); spark.add(m); }
+    g.add(spark); g.userData.spark = spark;
+    const halo = new THREE.Mesh(new THREE.CylinderGeometry(9, 14, 34, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd54a, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); halo.position.y = 17; g.add(halo);
+  }
+  return g;
+}
+function spawnGift() {
+  let rx = W / 2, rz = H / 2, ok = false;
+  for(let a = 0; a < 20; a++) {
+    const tx = 70 + Math.random() * (W - 140), tz = 70 + Math.random() * (H - 140);
+    if(!blocked(tx, tz, 18) && Math.hypot(tx - W / 2, tz - H / 2) < stormRadius - 30) { rx = tx; rz = tz; ok = true; break; }
+  }
+  if(!ok) return false;
+  const big = Math.random() < 0.12;
+  const mesh = makeGiftMesh(big); mesh.position.set(rx, 4, rz); scene.add(mesh);
+  Pickups.push({ uid: "pk_" + Math.random().toString(36).slice(2, 8), kind: big ? "gift3" : "gift", x: rx, z: rz, r: big ? 20 : 17, mesh, apply: ent => bbGiftPicked(ent, big ? 3 : 1), life: 26 });
+  giftsSpawned++; return true;
+}
+function bbGiftPicked(ent, n) {
+  n = n === 3 ? 3 : 1;
+  try { spawn3DRing(ent.x, ent.z, n === 3 ? 40 : 26, n === 3 ? 0xffd54a : 0xbfefff); spawnDamageNumber(ent.x, ent.z, "+" + n + " \u2744", n === 3 ? "#ffe27a" : "#bfefff"); } catch(e) {}
+  if(!ent) return;
+  if(ent === pl || ent.netId === myNetId) { bbAwardSnowflakes(n); bbEventProgress("gifts", 1); }
+  else if(isMultiplayer && isLobbyLeader && !ent.ai) {
+    const c = peerConnections.get(ent.netId);
+    if(c && c.open) { try { c.send({ type: "GIFT_GET", n }); } catch(e) {} }
+  }
+}
+// ----- Blizzard storm (snowy tint, falling snow, wind sound) -----
+const bbSnow = { src: null, gain: null, filter: null };
+function bbBlizzardAudio(on) {
+  const ctx = Snd.ctx; if(!ctx || !Snd.ambienceGain) return;
+  if(on && !bbSnow.src) {
+    const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0); let last = 0;
+    for(let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 700; f.Q.value = 0.6;
+    const g = ctx.createGain(); g.gain.value = 0;
+    src.connect(f); f.connect(g); g.connect(Snd.ambienceGain); src.start();
+    bbSnow.src = src; bbSnow.gain = g; bbSnow.filter = f;
+  }
+  if(bbSnow.gain) { bbSnow.gain.gain.setTargetAtTime(on ? 0.16 : 0, ctx.currentTime, 0.4); bbSnow.filter.frequency.value = 600 + Math.sin(performance.now() / 2500) * 220; }
+}
+function bbBlizzardTick(dt, now) {
+  const on = bbEventActive();
+  if(on) {
+    stormMat.color.setHex(0xcfeaff);
+    dustMat.size = 2.6; dustMat.opacity = 0.7;
+    const pos = dustGeo.attributes.position;
+    for(let i = 0; i < pos.count; i++) {
+      let y = pos.getY(i) - dt * (9 + (i % 5) * 2); if(y < 2) y = 58;
+      pos.setY(i, y); pos.setX(i, pos.getX(i) + Math.sin(now / 900 + i) * dt * 3);
+    }
+    pos.needsUpdate = true;
+    for(const pk of Pickups) if((pk.kind === "gift" || pk.kind === "gift3") && pk.mesh) { pk.mesh.rotation.y += dt * 1.4; pk.mesh.position.y = 4 + Math.sin(now / 400 + pk.x) * 1.6; if(pk.mesh.userData.spark) pk.mesh.userData.spark.rotation.y += dt * 3; }
+    for(const [, m] of remotePickupMeshes) if(m.userData.k === "gift" || m.userData.k === "gift3") { m.rotation.y += dt * 1.4; m.position.y = 4 + Math.sin(now / 400 + m.position.x) * 1.6; if(m.userData.spark) m.userData.spark.rotation.y += dt * 3; }
+  }
+  try { bbBlizzardAudio(on && state === "play" && !demoActive); } catch(e) {}
+}
+// ----- Champion pick safety: the menu / vote choice always wins -----
+let bbHeroSyncAt = 0, bbHeroSyncN = 0, bbHeroSyncRound = "";
+function bbHeroReconcile(phase) {
+  try {
+    if(phase !== "vote" || isLobbyLeader || !roundVote) return;
+    if(bbHeroSyncRound !== roundVote.id) { bbHeroSyncRound = roundVote.id; bbHeroSyncN = 0; }
+    if(!Number.isInteger(p1HeroChoice) || roundVote.heroes[myNetId] === p1HeroChoice || bbHeroSyncN >= 8 || Date.now() - bbHeroSyncAt < 350) return;
+    bbHeroSyncAt = Date.now(); bbHeroSyncN++; sendRoundChoice("hero", p1HeroChoice);
+  } catch(e) { console.warn(e); }
+}
+// ----- Full-screen crate opening page -----
+function bbCratePageOpen(spin) {
+  bbCrateIntro(spin).then(() => {
+    if(activeCrateSpin !== spin) return;
+    const category = shopCategory(spin.categoryKey), profile = activeProfile();
+    const page = document.createElement("div"); page.id = "bb-crate-page";
+    const cards = spin.reel.map(it => `<div class="bcp-card rarity-${it.rarity.toLowerCase()}" style="--rc:${BB_RARITY_COL[it.rarity] || "#fff"}"><span class="bcp-gem">${bbGem(it.rarity)}</span><b>${escapeHtml(it.name)}</b><small>${it.rarity}</small></div>`).join("");
+    page.innerHTML = `<div class="bcp-bg"></div><div class="bcp-rays"></div><div class="bcp-top"><div class="bcp-title">\u2728 ${escapeHtml(category.crateName.toUpperCase())} \u2728</div><div class="bcp-sub">Good luck, ${escapeHtml(profile ? profile.username : "Player")}!</div></div><div class="bcp-reel"><div class="bcp-track">${cards}</div><div class="bcp-edge l"></div><div class="bcp-edge r"></div><div class="bcp-marker"></div></div><div class="bcp-bottom"><button type="button" class="bcp-btn" id="bcp-skip">SKIP</button></div><div class="bcp-reveal" id="bcp-reveal"></div>`;
+    document.body.appendChild(page);
+    const reel = page.querySelector(".bcp-reel"), track = page.querySelector(".bcp-track"), cardEls = [...track.children], winner = cardEls[spin.stopIndex];
+    let done = false, raf = 0, timer = 0;
+    const close = () => { cancelAnimationFrame(raf); clearTimeout(timer); page.remove(); };
+    const reveal = () => {
+      if(done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer);
+      finishCosmeticCrateSpin(spin.id);
+      const rv = lastCrateReveal, prof = activeProfile();
+      if(!rv || !prof) { close(); return; }
+      const cat = shopCategory(rv.categoryKey), it = rv.item, price = cat.cratePrice, afford = prof.shinies >= price;
+      page.classList.add("revealed", "bcp-r-" + it.rarity.toLowerCase());
+      const box = page.querySelector("#bcp-reveal");
+      box.innerHTML = `<div class="bcp-rv-card" style="--rc:${BB_RARITY_COL[it.rarity] || "#fff"}"><div class="bcp-rv-tag">${rv.duplicate ? "DUPLICATE" : "NEW UNLOCK!"}</div><div class="bcp-rv-rar rarity-${it.rarity.toLowerCase()}">${it.rarity.toUpperCase()}</div><div class="bcp-rv-name">${escapeHtml(it.name)}</div><div class="bcp-rv-prev">${inventoryPreview(cat, it, prof)}</div><div class="bcp-rv-note">${rv.duplicate ? "+" + rv.refund + " Shinies refunded (50%)" : "Added to your Inventory"}</div><div class="bcp-rv-btns"><button type="button" class="bcp-btn primary" id="bcp-again" ${afford ? "" : "disabled"}>${afford ? "OPEN ANOTHER \u00b7 " + price + " \u2728" : "NEED " + (price - prof.shinies) + " MORE \u2728"}</button><button type="button" class="bcp-btn" id="bcp-inv">INVENTORY</button><button type="button" class="bcp-btn" id="bcp-back">BACK TO SHOP</button></div></div>`;
+      box.querySelector("#bcp-again").onclick = () => { close(); setTimeout(() => openCosmeticCrate(cat.key), 60); };
+      box.querySelector("#bcp-inv").onclick = () => { close(); openInventory(); };
+      box.querySelector("#bcp-back").onclick = close;
+    };
+    page.querySelector("#bcp-skip").onclick = reveal;
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { reveal(); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if(done) return;
+      const pitch = cardEls.length > 1 ? cardEls[1].offsetLeft - cardEls[0].offsetLeft : 184;
+      const jitter = (Math.random() - 0.5) * winner.offsetWidth * 0.62;
+      const shift = winner.offsetLeft + winner.offsetWidth / 2 - reel.clientWidth / 2 + jitter;
+      track.style.transition = "transform 7.8s cubic-bezier(.06,.62,.08,1)";
+      track.style.transform = "translateX(-" + Math.max(0, shift) + "px)";
+      track.addEventListener("transitionend", e => { if(e.propertyName === "transform") timer = setTimeout(reveal, 650); }, { once: true });
+      timer = setTimeout(reveal, 9500);
+      let last = -1;
+      const tick = () => {
+        if(done) return;
+        const x = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41, idx = Math.floor((reel.clientWidth / 2 - x - cardEls[0].offsetLeft) / pitch);
+        if(idx !== last) { last = idx; try { crateTone(430 + (idx % 12) * 14, 0.05); } catch(e) {} const m = page.querySelector(".bcp-marker"); m.classList.remove("tick"); void m.offsetWidth; m.classList.add("tick"); }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      if(spin.item.rarity === "Epic" || spin.item.rarity === "Legendary") setTimeout(() => { if(!done) page.classList.add("bcp-hype"); }, 4800);
+    }));
+  });
+}
+
+
+// ===================== NEW CHAMPIONS: MICA & TINKER =====================
+const _bbSyncHUDOrig = syncHUD;
+syncHUD = function() { _bbSyncHUDOrig.apply(this, arguments); try { bbNewHud(); } catch(err) {} };
+// ---------- models ----------
+function bbMicaDetails(grp, headGrp) {
+  const M = (c, e) => new THREE.MeshStandardMaterial({ color: c, emissive: e, emissiveIntensity: 0.7, roughness: 0.3, metalness: 0.3 });
+  const cy = M(0x44d1e0, 0x0a8aa0), pk = M(0xff7ad9, 0x8a1f70), vi = M(0x8a5cff, 0x3a1a9a);
+  const skH = new THREE.Group(), bsH = new THREE.Group(), skB = new THREE.Group(), bsB = new THREE.Group();
+  for(const [x, z, s, m] of [[0, -1, 1, cy], [-3.5, -1.5, .75, pk], [3.5, -1.5, .75, pk]]) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(2.6 * s, 0), m); c.scale.y = 2.4; c.position.set(x, 10.5, z); skH.add(c); }
+  for(const [x, z, s, m] of [[0, -1, 1.7, vi], [-4.5, -1, 1.2, cy], [4.5, -1, 1.2, cy], [-7.5, -2, .9, pk], [7.5, -2, .9, pk]]) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(2.6 * s, 0), m); c.scale.y = 2.3; c.position.set(x, 10.5, z); c.rotation.z = x * 0.04; bsH.add(c); }
+  for(const [x, y, s] of [[-5, 22, 1], [0, 25, 1.3], [5, 22, 1]]) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(2.4 * s, 0), cy); c.scale.y = 2.2; c.position.set(x, y, -12); skB.add(c); }
+  for(const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.OctahedronGeometry(7, 0), vi); p.scale.set(1.1, .8, 1.3); p.position.set(sx * 15, 24, 0); bsB.add(p); const sp = new THREE.Mesh(new THREE.OctahedronGeometry(3, 0), cy); sp.scale.y = 3; sp.position.set(sx * 15, 31, 0); bsB.add(sp); }
+  for(const [x, y] of [[-6, 22], [0, 27], [6, 22]]) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(4, 0), pk); c.scale.y = 2.6; c.position.set(x, y, -13); bsB.add(c); }
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(3, 16, 8), cy); tail.position.set(0, 9, -15); tail.rotation.x = -1.15; grp.add(tail);
+  headGrp.add(skH, bsH); grp.add(skB, bsB);
+  bsH.visible = false; bsB.visible = false;
+  grp.userData.micaSk = [skH, skB]; grp.userData.micaBs = [bsH, bsB];
+}
+function bbTinkerDetails(grp, headGrp) {
+  const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.5, metalness: 0.25 }, o || {}));
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(9.2, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), M(0xf2c14e)); cap.position.y = 3.2; cap.rotation.x = -0.12; headGrp.add(cap);
+  const brim = new THREE.Mesh(new THREE.BoxGeometry(12.5, 1.2, 7), M(0xf2c14e)); brim.position.set(0, 3.6, 6.3); headGrp.add(brim);
+  for(const sx of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(2.8, 10, 8), M(0xd69a3c)); ear.position.set(sx * 8.3, 6, -0.5); headGrp.add(ear);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.8, 8, 18), M(0xb8c4d0, { metalness: 0.8 })); rim.position.set(sx * 3.9, 6.6, 7.4); headGrp.add(rim);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(2.4, 14), new THREE.MeshBasicMaterial({ color: 0x9ff3ff })); lens.position.set(sx * 3.9, 6.6, 7.6); lens.userData.bbNoOutline = true; headGrp.add(lens);
+  }
+  const pack = new THREE.Mesh(new THREE.BoxGeometry(14, 15, 7), M(0x4a3a30)); pack.position.set(0, 17, -13); grp.add(pack);
+  const gear = new THREE.Mesh(new THREE.TorusGeometry(4.6, 1.5, 8, 14), M(0xb8c4d0, { metalness: 0.8 })); gear.position.set(0, 18, -17.2); grp.add(gear);
+  for(let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, t = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.2, 1.8), M(0xb8c4d0, { metalness: 0.8 })); t.position.set(Math.cos(a) * 6.4, 18 + Math.sin(a) * 6.4, -17.2); grp.add(t); }
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.9, 8, 8), M(0x6a6a74)); pipe.position.set(5, 27, -13); grp.add(pipe);
+}
+function buildMicaWeapon(isViewmodel) {
+  const g = new THREE.Group(); g.name = "Mica Prism";
+  const cyan = new THREE.MeshStandardMaterial({ color: 0x44d1e0, emissive: 0x0a8aa0, emissiveIntensity: 0.8, roughness: 0.25, metalness: 0.4 });
+  const violet = new THREE.MeshStandardMaterial({ color: 0x8a5cff, emissive: 0x4a22b8, emissiveIntensity: 0.8, roughness: 0.25, metalness: 0.4 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0x3a3f52, roughness: 0.45, metalness: 0.6 });
+  const add = (grp, geo, x, y, z, mat, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; grp.add(m); return m; };
+  const sk = new THREE.Group(), bs = new THREE.Group();
+  add(sk, new THREE.BoxGeometry(4.6, 4.6, 14), 0, 0, -1, steel);
+  add(sk, new THREE.CylinderGeometry(1.5, 1.9, 12, 10), 0, 0.4, -12, steel, Math.PI / 2);
+  add(sk, new THREE.OctahedronGeometry(3.6, 0), 0, 0.4, -19.5, cyan).scale.set(1, 1, 1.7);
+  add(sk, new THREE.BoxGeometry(3.6, 7, 3.8), 0, -5, 5, steel, 0.25);
+  add(bs, new THREE.BoxGeometry(8.4, 8.4, 18), 0, 0, -1, steel);
+  add(bs, new THREE.CylinderGeometry(3.6, 4.2, 16, 12), 0, 0.6, -15, steel, Math.PI / 2);
+  add(bs, new THREE.TorusGeometry(4.6, 1.1, 8, 16), 0, 0.6, -22, violet);
+  add(bs, new THREE.OctahedronGeometry(5.2, 0), 0, 0.6, -27, violet).scale.set(1, 1, 1.6);
+  add(bs, new THREE.BoxGeometry(5, 10, 5), 0, -7.5, 5, steel, 0.25);
+  g.add(sk, bs); bs.visible = false; g.userData.forms = [sk, bs];
+  if(isViewmodel) { const arm = add(g, new THREE.CylinderGeometry(1.5, 2, 11, 10), 1, -8, 9, new THREE.MeshStandardMaterial({ color: 0xd99b77, roughness: 0.8 }), -0.8); arm.userData.bbArm = true; }
+  return g;
+}
+function buildTinkerWeapon(isViewmodel) {
+  const g = new THREE.Group(); g.name = "Spanner";
+  const steel = new THREE.MeshStandardMaterial({ color: 0xb8c4d0, roughness: 0.3, metalness: 0.85 });
+  const orange = new THREE.MeshStandardMaterial({ color: 0xe0802a, roughness: 0.45, metalness: 0.35 });
+  const add = (geo, x, y, z, mat, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; g.add(m); return m; };
+  add(new THREE.CylinderGeometry(2.1, 2.5, 26, 10), 0, 0, -6, steel, Math.PI / 2);
+  add(new THREE.CylinderGeometry(2.8, 2.8, 8, 10), 0, 0, 2, orange, Math.PI / 2);
+  add(new THREE.CylinderGeometry(5.4, 5.4, 4, 12), 0, 0, -19.5, steel, Math.PI / 2);
+  add(new THREE.BoxGeometry(3.2, 3.4, 9), -4.4, 0, -25, steel);
+  add(new THREE.BoxGeometry(3.2, 3.4, 9), 4.4, 0, -25, steel);
+  add(new THREE.BoxGeometry(11, 3.4, 2.6), 0, 0, -21, steel);
+  add(new THREE.BoxGeometry(4, 8, 4.4), 0, -6, 6, orange, 0.25);
+  if(isViewmodel) { const arm = add(new THREE.CylinderGeometry(1.5, 2, 11, 10), 1, -8, 9, new THREE.MeshStandardMaterial({ color: 0xd99b77, roughness: 0.8 }), -0.8); arm.userData.bbArm = true; }
+  return g;
+}
+function bbVisMesh(kind) {
+  if(kind === "prism_s") { const m = new THREE.Mesh(new THREE.OctahedronGeometry(2.6, 0), new THREE.MeshStandardMaterial({ color: 0x7ff6ff, emissive: 0x20c8e0, emissiveIntensity: 1.2, roughness: 0.2 })); m.scale.set(1, 2.4, 1); return m; }
+  if(kind === "prism_b") { const m = new THREE.Mesh(new THREE.OctahedronGeometry(6.5, 0), new THREE.MeshStandardMaterial({ color: 0xc4a8ff, emissive: 0x7a4aff, emissiveIntensity: 1.2, roughness: 0.2 })); m.scale.set(1, 1.5, 1); return m; }
+  if(kind === "bolt") { return new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 6, 6), new THREE.MeshStandardMaterial({ color: 0xffd070, emissive: 0xff8a20, emissiveIntensity: 1.3, roughness: 0.3 })); }
+  if(kind === "spanner") {
+    const g = new THREE.Group(), st = new THREE.MeshStandardMaterial({ color: 0xcfd8e2, metalness: 0.85, roughness: 0.3 }), or = new THREE.MeshStandardMaterial({ color: 0xe0802a, roughness: 0.5 });
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.6, 12, 8), or); g.add(handle);
+    const head = new THREE.Mesh(new THREE.TorusGeometry(3.2, 1.3, 6, 10, Math.PI * 1.6), st); head.position.y = 7.5; head.rotation.z = Math.PI * 0.2; g.add(head);
+    return g;
+  }
+  return null;
+}
+// ---------- movement / state helpers ----------
+function bbBaseSp(e) { return e.ci === 11 ? (e.form === 1 ? 125 : 180) : HEROES[e.ci].sp; }
+function bbMoveMul(e) {
+  let m = 1;
+  if((e.qbRootT || 0) > 0) return 0;
+  if(e.ci === 11) {
+    if(e.micaT > 0) m *= 0.25;
+    if(e.prismT > 0) m *= 0.75;
+    if(e.micaSlowT > 0) m *= 0.5;
+    if(e.micaHasteT > 0) m *= 1.25;
+  }
+  if(e.tinkSlowT > 0) m *= 0.8;
+  return m;
+}
+function bbMicaBusy(e) { return (e.micaT || 0) > 0 || (e.prismT || 0) > 0; }
+function bbMicaMax(e, form) { return form === 1 ? (hasUp(e, 11, 4) ? 255 : 235) : 125; }
+// ---------- Mica ----------
+function bbMicaMeta(e) {
+  if(e.dead || e.stun > 0) return;
+  if(e.micaT > 0) { e.micaT = 0; e.micaSlowT = 1; e.c2 = 1.5; spawn3DRing(e.x, e.z, 22, 0xff8a8a); Snd.play("bounce"); return; }
+  if(e.c2 > 0 || bbMicaBusy(e) || startupAbilityCooldownRemaining() > 0) return;
+  e.micaT = hasUp(e, 11, 1) ? 1.6 : 2.0; Snd.play("ability");
+  spawn3DRing(e.x, e.z, 30, e.form === 1 ? 0x44d1e0 : 0xb06bff);
+}
+function bbMicaFlip(e) {
+  const ratio = e.mhp > 0 ? Math.max(0.01, e.hp / e.mhp) : 1;
+  e.form = e.form === 1 ? 0 : 1; e.mhp = bbMicaMax(e, e.form); e.hp = Math.max(1, Math.round(e.mhp * ratio));
+  applyChampionBodySize(e); spawn3DRing(e.x, e.z, 44, e.form === 1 ? 0xb06bff : 0x44d1e0); spawnSparks(e.x, e.z, e.form === 1 ? 0xb06bff : 0x44d1e0, 14);
+}
+function bbMicaA2(e) {
+  if(e.dead || e.stun > 0 || e.c3 > 0 || bbMicaBusy(e) || startupAbilityCooldownRemaining() > 0) return;
+  if(e.form === 1) { e.c3 = 11; e.prismT = hasUp(e, 11, 3) ? 0.8 : 1.0; Snd.play("ability"); return; }
+  e.c3 = 9; e.micaHasteT = 2; Snd.play("ability");
+  const R = hasUp(e, 11, 2) ? 115 : 90;
+  bbFlashFx(e.x, e.z, R);
+  if(isMultiplayer && !isLobbyLeader) return;
+  for(const t of E) {
+    if(t === e || t.dead || !areEnemies(e, t)) continue;
+    if(Math.hypot(t.x - e.x, t.z - e.z) > R + t.r || !hasLOS(e.x, e.z, t.x, t.z)) continue;
+    const toMica = Math.atan2(e.z - t.z, e.x - t.x), diff = Math.abs(Math.atan2(Math.sin(toMica - t.a), Math.cos(toMica - t.a)));
+    if(diff < 1.45) bbBlind(t, 1.5);
+  }
+}
+let bbBlindT = 0;
+function bbBlind(t, dur) {
+  if(t === pl) { bbBlindT = Math.max(bbBlindT, dur); return; }
+  if(t.ai) { t.blindT = Math.max(t.blindT || 0, dur); return; }
+  if(isMultiplayer && isLobbyLeader) { const c = peerConnections.get(t.netId); if(c && c.open) { try { c.send({ type: "BLIND", t: dur }); } catch(e) {} } }
+}
+function bbPrismRay(e, hitFn) {
+  const ca = Math.cos(e.a), sa = Math.sin(e.a); let d = 14;
+  for(; d <= 480; d += 4) { const x = e.x + ca * d, z = e.z + sa * d; if(blocked(x, z, 1)) break; if(hitFn && hitFn(x, z, d)) return d; }
+  return d;
+}
+function bbPrismFire(e) {
+  const ang = e.a;
+  bbPrismRay(e, (x, z) => {
+    for(const q of Structs) { if(q.hp > 0 && q.owner !== e && areEnemies(e, q.owner) && Math.hypot(q.x - x, q.z - z) < q.r + 3) { bbDamageStruct(q, 50, e); return true; } }
+    for(const t of E) {
+      if(t === e || t.dead || !areEnemies(e, t)) continue;
+      const tp = getCombatPosition(t, e);
+      if(Math.hypot(tp.x - x, tp.z - z) < t.r + 5) { hurt(t, 50, ang, 140, e, "projectile"); return true; }
+    }
+    return false;
+  });
+}
+// ---------- visual fx ----------
+const bbFxList = [];
+function bbFlashFx(x, z, R) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false }));
+  m.position.set(x, 14, z); scene.add(m); bbFxList.push({ mesh: m, life: 0.35, max: 0.35, kind: "flash", R });
+  spawn3DRing(x, z, R, 0xffffff);
+}
+function bbBeamFx(e) {
+  const len = bbPrismRay(e, null);
+  const g = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(len, 3, 7), new THREE.MeshBasicMaterial({ color: 0xe8d8ff, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
+  m.position.set(len / 2, 0, 0); g.add(m); g.position.set(e.x, 14, e.z); g.rotation.y = -e.a; scene.add(g);
+  bbFxList.push({ mesh: g, life: 0.3, max: 0.3, kind: "beam", mat: m.material });
+  spawnSparks(e.x + Math.cos(e.a) * len, e.z + Math.sin(e.a) * len, 0xc4a8ff, 8);
+}
+function bbNewGlobalTick(dt) {
+  if(bbBlindT > 0) bbBlindT = Math.max(0, bbBlindT - dt);
+  let ov = document.getElementById("bb-blind");
+  if(bbBlindT > 0 && !ov) { ov = document.createElement("div"); ov.id = "bb-blind"; document.body.appendChild(ov); }
+  if(ov) { ov.style.opacity = bbBlindT > 0 ? String(Math.min(0.97, bbBlindT / 0.5) * 0.97) : "0"; if(bbBlindT <= 0) ov.style.display = "none"; else ov.style.display = "block"; }
+  for(let i = bbFxList.length - 1; i >= 0; i--) {
+    const f = bbFxList[i]; f.life -= dt; const u = 1 - Math.max(0, f.life) / f.max;
+    if(f.kind === "flash") { f.mesh.scale.setScalar(4 + (f.R - 4) * u); f.mesh.material.opacity = 0.8 * (1 - u); }
+    else if(f.kind === "beam") { f.mat.opacity = 0.95 * (1 - u); f.mesh.scale.z = 1 - u * 0.7; }
+    if(f.life <= 0) { disposeHierarchy(f.mesh); bbFxList.splice(i, 1); }
+  }
+}
+function bbMicaFx(e, dt) {
+  const transforming = e.micaT > 0, aiming = e.prismT > 0;
+  if(!transforming && !aiming) { if(e.mcFx) { disposeHierarchy(e.mcFx); e.mcFx = null; e.mcFxKind = 0; } return; }
+  const kind = aiming ? 2 : 1;
+  if(e.mcFx && e.mcFxKind !== kind) { disposeHierarchy(e.mcFx); e.mcFx = null; }
+  if(!e.mcFx) {
+    const g = new THREE.Group(); e.mcFxKind = kind;
+    if(kind === 1) {
+      const col = e.form === 1 ? 0x44d1e0 : 0xb06bff;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(24, 1.5, 6, 40).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending })); ring.position.y = 3; g.add(ring); g.userData.ring = ring;
+      const sh = [];
+      for(let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(2.4, 0), new THREE.MeshBasicMaterial({ color: col })); c.scale.y = 2.2; g.add(c); sh.push(c); }
+      g.userData.sh = sh;
+    } else {
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(480, 0.6, 3), new THREE.MeshBasicMaterial({ color: 0xff5a7a, transparent: true, opacity: 0.55, depthWrite: false })); beam.position.set(240 + e.r, 3, 0);
+      const bg = new THREE.Group(); bg.add(beam); g.add(bg); g.userData.bg = bg;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(10, 1.2, 6, 28).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xc4a8ff, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })); ring.position.y = 14; g.add(ring); g.userData.ring = ring;
+    }
+    scene.add(g); e.mcFx = g;
+  }
+  const g = e.mcFx, t = performance.now() / 1000; g.position.set(e.x, 0, e.z);
+  if(kind === 1) {
+    g.userData.ring.rotation.y += dt * 3; g.userData.ring.scale.setScalar(0.9 + 0.15 * Math.sin(t * 9));
+    g.userData.sh.forEach((c, i) => { const a = t * 3 + i / 6 * Math.PI * 2; c.position.set(Math.cos(a) * 20, 6 + ((t * 14 + i * 7) % 26), Math.sin(a) * 20); c.rotation.y = a; });
+  } else {
+    g.userData.bg.rotation.y = -e.a;
+    const total = hasUp(e, 11, 3) ? 0.8 : 1.0, u = 1 - e.prismT / total, s = 2.4 - 1.5 * u;
+    g.userData.ring.scale.setScalar(s); g.userData.ring.position.set(Math.cos(e.a) * 18, 14, Math.sin(e.a) * 18);
+  }
+}
+// ---------- per-entity tick (called for every entity every frame) ----------
+function bbNewChampTick(e, dt) {
+  if(e.tinkSlowT > 0) e.tinkSlowT = Math.max(0, e.tinkSlowT - dt);
+  if(e.blindT > 0) e.blindT = Math.max(0, e.blindT - dt);
+  if(e.ci !== 11) return;
+  const auth = !isMultiplayer || isLobbyLeader;
+  if(e.micaHasteT > 0) e.micaHasteT -= dt;
+  if(e.micaSlowT > 0) e.micaSlowT -= dt;
+  const f = e.form === 1 ? 1 : 0;
+  if(e.mesh && e.mesh.userData.micaForm !== f) {
+    e.mesh.userData.micaForm = f;
+    if(e.mesh.bodyMat) e.mesh.bodyMat.color.setHex(f ? 0x7a5fe0 : 0x44d1e0);
+    for(const gp of (e.mesh.userData.micaSk || [])) gp.visible = !f;
+    for(const gp of (e.mesh.userData.micaBs || [])) gp.visible = !!f;
+    const fw = e.mesh.weapon && e.mesh.weapon.userData.forms; if(fw) { fw[0].visible = !f; fw[1].visible = !!f; }
+  }
+  if(e === pl && viewmodelHolder.wep && viewmodelHolder.wep.userData.forms) { const fw = viewmodelHolder.wep.userData.forms; fw[0].visible = !f; fw[1].visible = !!f; }
+  if(e.micaT > 0) {
+    e.micaT -= dt;
+    if(e.micaT <= 0) { e.micaT = 0; e.c2 = 5; if(auth) bbMicaFlip(e); else { spawn3DRing(e.x, e.z, 44, 0xb06bff); } }
+  }
+  if(e.prismT > 0) {
+    if(e.stun > 0 || e.tpull || e.tetherSpring) e.prismT = 0;
+    else { e.prismT -= dt; if(e.prismT <= 0) { e.prismT = 0; bbBeamFx(e); Snd.play("shoot"); if(auth) bbPrismFire(e); } }
+  }
+  bbMicaFx(e, dt);
+}
+// ---------- Tinker buildings ----------
+let Structs = [], structSerial = 0;
+function bbStructMesh(q) {
+  const g = new THREE.Group();
+  const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.5, metalness: 0.3 }, o || {}));
+  if(q.kind === "station") {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(15, 17, 8, 18), M(0xe8eef2)); base.position.y = 4; g.add(base);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(18, 16, 18), M(0xf5f7fa)); body.position.y = 16; g.add(body);
+    const red = M(0xe23b4a, { emissive: 0x7a1018, emissiveIntensity: 0.5 });
+    for(const [z, ry] of [[9.6, 0], [-9.6, 0]]) { const a = new THREE.Mesh(new THREE.BoxGeometry(12, 3.6, 1), red); a.position.set(0, 17, z); g.add(a); const b = new THREE.Mesh(new THREE.BoxGeometry(3.6, 12, 1), red); b.position.set(0, 17, z); g.add(b); }
+    const ring = new THREE.Mesh(new THREE.RingGeometry(86, 90, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x55ffa0, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false })); ring.position.y = 1.2; ring.userData.bbNoOutline = true; g.add(ring); g.userData.ring = ring;
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(86, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x55ffa0, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false })); disc.position.y = 0.9; disc.userData.bbNoOutline = true; g.add(disc);
+  } else {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(12, 15, 8, 16), M(0x4a4f5e)); base.position.y = 4; g.add(base);
+    const head = new THREE.Group(); head.position.y = 15;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(15, 10, 13), M(0xe0802a)); head.add(box);
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.6, 16, 10), M(0x2a2e3a)); barrel.rotation.z = Math.PI / 2; barrel.position.x = 13; head.add(barrel);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(2.2, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff5a30 })); eye.position.set(6, 3, 0); eye.userData.bbNoOutline = true; head.add(eye);
+    g.add(head); g.userData.head = head;
+  }
+  const bar = new THREE.Group(), bg = new THREE.Mesh(new THREE.PlaneGeometry(24, 3.6), new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.DoubleSide })), fill = new THREE.Mesh(new THREE.PlaneGeometry(22, 2.4), new THREE.MeshBasicMaterial({ color: q.kind === "station" ? 0x55ffa0 : 0xffb347, side: THREE.DoubleSide }));
+  fill.position.z = 0.1; bg.userData.bbNoOutline = true; fill.userData.bbNoOutline = true; bar.add(bg, fill); bar.position.y = 36; g.add(bar); g.userData.bar = bar; g.userData.fill = fill;
+  try { bbOutline(g, 0.8); } catch(e) {}
+  g.position.set(q.x, 0, q.z); scene.add(g); return g;
+}
+function bbTinkerPlace(e, kind) {
+  let x = e.x, z = e.z, found = false;
+  for(let d = 50; d >= 20; d -= 5) { const nx = e.x + Math.cos(e.a) * d, nz = e.z + Math.sin(e.a) * d; if(!blocked(nx, nz, 16) && hasLOS(e.x, e.z, nx, nz)) { x = nx; z = nz; found = true; break; } }
+  if(!found) { if(e === pl) spawnDamageNumber(e.x, e.z, "BLOCKED", "#ffb090"); return false; }
+  Snd.play("ability");
+  if(isMultiplayer && !isLobbyLeader) return true;
+  for(const q of Structs) if(q.owner === e && q.kind === kind) q.hp = 0;
+  const st = kind === "station";
+  const hp = st ? (hasUp(e, 12, 1) ? 80 : 60) : 55;
+  const q = { id: "st_" + (++structSerial), kind, x, z, r: st ? 17 : 13, owner: e, hp, max: hp, life: st ? 9 : (hasUp(e, 12, 4) ? 10 : 8), ang: e.a, age: 0, fireT: 0.5 };
+  q.mesh = bbStructMesh(q); Structs.push(q); spawn3DRing(x, z, st ? 30 : 24, st ? 0x55ffa0 : 0xffb347); return true;
+}
+function bbTinkerStation(e) {
+  if(e.dead || e.stun > 0 || e.c2 > 0 || startupAbilityCooldownRemaining() > 0) return;
+  if(bbTinkerPlace(e, "station")) e.c2 = hasUp(e, 12, 3) ? 11 : 13;
+}
+function bbTinkerTurret(e) {
+  if(e.dead || e.stun > 0 || e.c3 > 0 || startupAbilityCooldownRemaining() > 0) return;
+  if(bbTinkerPlace(e, "turret")) e.c3 = 16;
+}
+function bbDamageStruct(q, amount, attacker) {
+  if(isMultiplayer && !isLobbyLeader) return;
+  if(!(amount > 0)) return;
+  q.hp = Math.max(0, q.hp - amount); spawnSparks(q.x, q.z, 0xffce83, 3);
+}
+function bbStructHit(p) {
+  for(const q of Structs) {
+    if(q.hp <= 0 || Math.hypot(q.x - p.x, q.z - p.z) >= q.r + 4 || p.y < -4 || p.y > 50) continue;
+    if(p.fromStruct && p.o === q.owner) continue;
+    if(p.o === q.owner) {
+      if(p.normal && p.o.ci === 12 && q.hp < q.max) { const heal = Math.round((p.d || 0) * 0.5); q.hp = Math.min(q.max, q.hp + heal); spawnSparks(q.x, q.z, 0x65ff88, 4); spawnDamageNumber(q.x, q.z, "+" + heal, "#45d988"); return true; }
+      continue;
+    }
+    if(areEnemies(p.o, q.owner)) { bbDamageStruct(q, p.d || 5, p.o); return true; }
+  }
+  return false;
+}
+function bbTurretShot(q) {
+  const o = q.owner, f = o.fire;
+  shot(o, q.ang, { t: "s", vis: "bolt", glow: 0xffb347, s: 520, d: 2, kb: 0, life: 0.55, x: q.x + Math.cos(q.ang) * 16, z: q.z + Math.sin(q.ang) * 16, fromStruct: true, slowT: 0.6 });
+  o.fire = f;
+}
+function bbTickStructs(dt) {
+  const auth = !isMultiplayer || isLobbyLeader, now = performance.now() / 1000;
+  for(let i = Structs.length - 1; i >= 0; i--) {
+    const q = Structs[i];
+    if(auth) {
+      q.age += dt; q.life -= dt; if(q.owner.dead) q.hp = 0;
+      if(q.hp > 0 && q.life > 0) {
+        if(q.kind === "station") {
+          for(const t of E) {
+            if(t.dead || Math.hypot(t.x - q.x, t.z - q.z) > 90 + t.r) continue;
+            const full = t === q.owner || !areEnemies(q.owner, t);
+            if(t.hp < t.mhp) t.hp = Math.min(t.mhp, t.hp + (full ? 5 : 2.5) * dt);
+          }
+        } else {
+          let best = null, bd = 260;
+          for(const t of E) { if(t.dead || t === q.owner || !areEnemies(q.owner, t)) continue; const d = Math.hypot(t.x - q.x, t.z - q.z); if(d < bd && hasLOS(q.x, q.z, t.x, t.z)) { bd = d; best = t; } }
+          if(best) {
+            const want = Math.atan2(best.z - q.z, best.x - q.x), diff = Math.atan2(Math.sin(want - q.ang), Math.cos(want - q.ang)), maxTurn = Math.PI * dt;
+            q.ang += Math.max(-maxTurn, Math.min(maxTurn, diff));
+            q.fireT -= dt;
+            if(q.age > 0.5 && q.fireT <= 0 && Math.abs(diff) < 0.12) { q.fireT = hasUp(q.owner, 12, 2) ? 0.16 : 0.2; bbTurretShot(q); }
+          } else q.fireT = Math.max(q.fireT, 0);
+        }
+      }
+      if(q.hp <= 0 || q.life <= 0) { if(q.hp <= 0) { spawnSparks(q.x, q.z, 0xffa040, 10); spawn3DRing(q.x, q.z, 26, 0xffa040); } disposeHierarchy(q.mesh); Structs.splice(i, 1); continue; }
+    }
+    const ud = q.mesh.userData, r = Math.max(0.001, q.hp / q.max);
+    ud.fill.scale.x = r; ud.fill.position.x = -11 * (1 - r);
+    ud.bar.lookAt(cameraHolder.position);
+    if(ud.ring) ud.ring.material.opacity = 0.3 + 0.25 * Math.sin(now * 3);
+    if(ud.head) ud.head.rotation.y = -q.ang;
+  }
+}
+function bbStructSnapshot() { return Structs.filter(q => q.hp > 0 && q.life > 0).map(q => ({ id: q.id, k: q.kind, x: q.x, z: q.z, hp: q.hp, m: q.max, l: q.life, o: q.owner.netId, a: q.ang || 0 })); }
+function bbSyncStructs(list) {
+  if(!isMultiplayer || isLobbyLeader) return; const seen = new Set();
+  for(const a of list) {
+    const owner = E.find(e => e.netId === a.o); if(!owner) continue; seen.add(a.id);
+    let q = Structs.find(s => s.id === a.id);
+    if(!q) { q = { id: a.id, kind: a.k, x: a.x, z: a.z, r: a.k === "station" ? 17 : 13, owner, hp: a.hp, max: a.m, life: a.l, ang: a.a, age: 0, fireT: 0 }; q.mesh = bbStructMesh(q); Structs.push(q); }
+    q.hp = a.hp; q.max = a.m; q.life = a.l; q.ang = a.a;
+  }
+  for(let i = Structs.length - 1; i >= 0; i--) if(!seen.has(Structs[i].id)) { disposeHierarchy(Structs[i].mesh); Structs.splice(i, 1); }
+}
+function bbClearStructs() { for(const q of Structs) disposeHierarchy(q.mesh); Structs = []; for(const f of bbFxList) disposeHierarchy(f.mesh); bbFxList.length = 0; bbBlindT = 0; }
+// ---------- HUD ----------
+function bbNewHud() {
+  const t = isSpectating ? spectateTarget : pl; if(!t || t.ci !== 11 || startupAbilityCooldownRemaining() > 0) return;
+  const k1 = controlScheme === "wasd" ? "[E]" : "[R-SHIFT]", k2 = controlScheme === "wasd" ? "[Q]" : "[/]";
+  const f1 = document.getElementById("cd1-fill"), l1 = document.getElementById("cd1-label"), f2 = document.getElementById("cd2-fill"), l2 = document.getElementById("cd2-label");
+  if(!f1 || !l1 || !f2 || !l2) return;
+  const total = hasUp(t, 11, 1) ? 1.6 : 2;
+  if(t.micaT > 0) { f1.style.width = (100 - t.micaT / total * 100) + "%"; l1.innerText = `${k1} Changing form ${t.micaT.toFixed(1)}s (press to cancel)`; }
+  else { f1.style.width = ((t.c2 <= 0 ? 1 : Math.max(0, 1 - t.c2 / 5)) * 100) + "%"; l1.innerText = `${k1} Metamorphosis \u2192 ${t.form === 1 ? "Skitter" : "Bastion"}`; }
+  const bast = t.form === 1;
+  f2.style.width = ((t.c3 <= 0 ? 1 : Math.max(0, Math.min(1, 1 - t.c3 / (bast ? 11 : 9)))) * 100) + "%";
+  l2.innerText = `${k2} ${bast ? (t.prismT > 0 ? "Charging..." : "Focused Prism") : "Prismatic Glare"}`;
+}
 
 // --- GRAPHICS PRESETS ---
 // scale = render resolution (1 = full). Lower presets also drop shadows, extra light, dust, sparks, glows and flame particles.
@@ -2370,7 +3051,7 @@ function disposeHierarchy(node) {
 
 // Champion body sizes: shared by movement, projectile/melee collision, and visible models.
 
-function championRadius(ci,form=0){return (CHAMPION_RADII[ci]||16)*(ci===6&&form===1?.82:1);}
+function championRadius(ci,form=0){return (CHAMPION_RADII[ci]||16)*(ci===6&&form===1?.82:(ci===11&&form===1?1.42:1));}
 function applyChampionModelSize(model,ci,form=0){if(model)model.scale.setScalar(championRadius(ci,form)/16*(model.userData.bbPresentationScale||1));}
 function applyChampionBodySize(e){e.r=championRadius(e.ci,e.form||0);applyChampionModelSize(e.mesh,e.ci,e.form||0);}
 
@@ -2807,6 +3488,9 @@ function drawNameplateCanvas(message, style = {}) {
   else if(bs==="lightning"){ for(const s of [-1,1]){ctx.save();ctx.translate(s<0?30:330,33);ctx.scale(s,1);ctx.beginPath();ctx.moveTo(6,-17);ctx.lineTo(-8,3);ctx.lineTo(0,3);ctx.lineTo(-6,17);ctx.lineTo(10,-4);ctx.lineTo(2,-4);ctx.closePath();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();ctx.fillStyle=rim;ctx.fill();ctx.restore();} }
   else if(bs==="wings"){ for(const s of [-1,1]){ctx.save();ctx.translate(s<0?26:334,33);ctx.scale(s,1);for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(8+j*4,-8+j*9,13,5,-.5+j*.5,0,Math.PI*2);ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();ctx.fillStyle=rim;ctx.fill();}ctx.restore();} }
   else if(bs==="circuit"){ for(const x of [30,330]){ctx.beginPath();ctx.arc(x,33,10,0,Math.PI*2);ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();ctx.fillStyle=rim;ctx.fill();ctx.beginPath();ctx.arc(x,33,4,0,Math.PI*2);ctx.fillStyle=INK;ctx.fill();} }
+  if(bs==="dragon"){ for(const s of [-1,1]){ctx.save();ctx.translate(s<0?30:330,33);ctx.scale(s,1);ctx.beginPath();ctx.moveTo(-8,14);ctx.quadraticCurveTo(-12,-2,2,-18);ctx.quadraticCurveTo(0,-4,8,2);ctx.quadraticCurveTo(14,8,6,14);ctx.closePath();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();ctx.fillStyle=rim;ctx.fill();ctx.beginPath();ctx.arc(0,6,3.2,0,Math.PI*2);ctx.fillStyle=INK;ctx.fill();ctx.restore();} for(let x=110;x<=250;x+=28){ctx.beginPath();ctx.moveTo(x-8,10);ctx.lineTo(x,0);ctx.lineTo(x+8,10);ctx.closePath();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();ctx.fillStyle=rim;ctx.fill();} }
+  if(bs==="snow"){ for(const x of [30,330]){ctx.save();ctx.translate(x,33);ctx.lineCap="round";ctx.strokeStyle=INK;ctx.lineWidth=7;for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,13);ctx.stroke();}ctx.strokeStyle=rim;ctx.lineWidth=3.2;for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,13);ctx.moveTo(0,8);ctx.lineTo(-4,11);ctx.moveTo(0,8);ctx.lineTo(4,11);ctx.stroke();}ctx.restore();} }
+  if(bs==="leaf"){ for(const s of [-1,1]){ctx.save();ctx.translate(s<0?30:330,33);ctx.scale(s,1);for(const r of [-.5,.6]){ctx.save();ctx.rotate(r);ctx.beginPath();ctx.ellipse(0,-9,6,13,0,0,Math.PI*2);ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();ctx.fillStyle=rim;ctx.fill();ctx.restore();}ctx.restore();} }
   if(bs==="sovereign"){ ctx.beginPath(); ctx.moveTo(150,6); ctx.lineTo(160,-4); ctx.lineTo(170,5); ctx.lineTo(180,-6); ctx.lineTo(190,5); ctx.lineTo(200,-4); ctx.lineTo(210,6); ctx.closePath(); ctx.lineWidth=3; ctx.strokeStyle=INK; ctx.stroke(); ctx.fillStyle="#ffd54a"; ctx.fill(); }
   const font = tagStyle.font || {};
   let fam = font.family || "";
@@ -2928,12 +3612,12 @@ function syncRemotePickups(list) {
     seen.add(pk.id);
     if(!remotePickupMeshes.has(pk.id)) {
       const color = pk.k === "hp" ? 0x45d988 : 0xffd000;
-      const mesh = new THREE.Mesh(
+      const mesh = (pk.k === "gift" || pk.k === "gift3") ? makeGiftMesh(pk.k === "gift3") : new THREE.Mesh(
         new THREE.OctahedronGeometry(8.5),
         new THREE.MeshStandardMaterial({ color, metalness: 0.35, roughness: 0.2 })
       );
       mesh.userData.k = pk.k;
-      mesh.position.set(pk.x, 14, pk.z);
+      mesh.position.set(pk.x, (pk.k === "gift" || pk.k === "gift3") ? 4 : 14, pk.z);
       scene.add(mesh);
       remotePickupMeshes.set(pk.id, mesh);
     }
@@ -3198,6 +3882,8 @@ function build3DMap(def){
 
 // --- HERO & WEAPON BUILDER ---
 function createHighQualityWeapon(heroIndex, isViewmodel = false) {
+ if(heroIndex===11)return buildMicaWeapon(isViewmodel);
+ if(heroIndex===12)return buildTinkerWeapon(isViewmodel);
  if(heroIndex===10)return buildPhoenixSMG(isViewmodel);
  if(heroIndex===9)return buildTetherWeapon(isViewmodel);
  if(heroIndex===8)return buildPatchBlaster(isViewmodel);
@@ -3733,6 +4419,8 @@ function createDetailedHeroModel(heroIndex, isPlayer, isShowcase = false, player
 
   addHeroDetails(grp, headGrp, heroIndex);
   if(heroIndex===10)bbPhoenixDetails(grp,headGrp);
+  if(heroIndex===11)bbMicaDetails(grp,headGrp);
+  if(heroIndex===12)bbTinkerDetails(grp,headGrp);
   if(heroIndex===8)decoratePatchChampion(grp,headGrp,body,head);
 
   // Eyes (Quackbot gets a visor instead)
@@ -3785,7 +4473,7 @@ function createDetailedHeroModel(heroIndex, isPlayer, isShowcase = false, player
   wep.position.set(12, 16, 8);
 
   // All ranged weapon muzzles point -Z locally; champion models face +Z.
-  if([1,3,4,7,8,10].includes(heroIndex))wep.rotation.y=Math.PI;
+  if([1,3,4,7,8,10,11,12].includes(heroIndex))wep.rotation.y=Math.PI;
 
   grp.add(wep);
   grp.weapon = wep;
@@ -3899,6 +4587,7 @@ function syncDentleyViewmodel(entity) {
 
 function spawnProjectileMesh(type, opts = {}) {
   let mesh;
+  if(opts && opts.vis) { const vm = bbVisMesh(opts.vis); if(vm) { scene.add(vm); return vm; } }
   if(type==='yoyo'){mesh=buildTetherWeapon(false);scene.add(mesh);return mesh;}
   if(type === "jackpot_bullet") {
     mesh=new THREE.Group();
@@ -4167,6 +4856,8 @@ function endChain(e) {
 function disposeEntityExtras(e) {
  if(e.upEvents){for(const q of e.upEvents)disposeHierarchy(q.mesh);e.upEvents=[];}if(e.upDecoy){disposeHierarchy(e.upDecoy.mesh);e.upDecoy=null;}
   endChain(e);
+  if(e.rbFx){disposeHierarchy(e.rbFx);e.rbFx=null;}
+  if(e.mcFx){disposeHierarchy(e.mcFx);e.mcFx=null;}
   if(e.qbFx){disposeHierarchy(e.qbFx);e.qbFx=null;}
   if(e.jackpotAllInMesh) { disposeHierarchy(e.jackpotAllInMesh); e.jackpotAllInMesh = null; }
   if(e.jackpotDiceMesh) { disposeHierarchy(e.jackpotDiceMesh); e.jackpotDiceMesh = null; }
@@ -4189,7 +4880,7 @@ function removePeerEntity(peerId) {
 function applyAbilitySnapshotState(entity, item) {
  applyTetherSpringSnapshot(entity,item);
  entity.springUntil=matchTime+(Number(item.ts)||0);
- applyTetherPullSnapshot(entity,item);applyPhoenixSnapshot(entity,item);
+ applyTetherPullSnapshot(entity,item);applyPhoenixSnapshot(entity,item);entity.tinkSlowT=Math.max(0,Number(item.tsl)||0);
  if(Number.isInteger(item.ru))entity.roundUpgrade=item.ru;
  entity.upBoostAmount=Number(item.ub)||0;entity.upBoostUntil=matchTime+(Number(item.ut)||0);entity.upSpeed=item.ut>0?1+entity.upBoostAmount:1;
  if(Array.isArray(item.us))entity.upShields=item.us.map(q=>({amount:q.amount,until:matchTime+q.remaining}));
@@ -4605,6 +5296,7 @@ function hurt(t, rawDmg, a, kb, attacker = null, damageType = "impact") {
   if(t.dead || t.feintInvuln > 0) return;
   if(isMultiplayer && !isLobbyLeader) return;
   if(t.rbDRT>0&&rawDmg>0)rawDmg*=.25;
+  if(t.ci===11&&t.prismT>0&&rawDmg>0)rawDmg*=.75;
   if(t.chain && t.chain.inv) return; // Captain Oink is invulnerable while his chain is out / hooking
   if(teamMode && attacker && attacker !== t && attacker.team === t.team) return;
   if(attacker?.executingBasicAttack&&attacker!==t&&damageType!=="projectile")rawDmg*=attacker.upWeaponDamage||1;
@@ -4672,7 +5364,7 @@ function hurt(t, rawDmg, a, kb, attacker = null, damageType = "impact") {
     playHitConfirm();
   }
 
-  if(t.hp<=0&&t.ci===10&&t.rbT>0){phoenixRevive(t,a);return;}
+  if(t.hp<=0&&t.ci===10&&t.rbT>0&&damageType!=="storm"){phoenixRevive(t,a);return;}
   if(t.hp <= 0 && t.ci === 6 && t.form === 0 && !t.armorBreakUsed) { breakArmor(t, a); return; } // armor can break only once
   if(t.hp <= 0) {
     t.hp = 0;
@@ -4695,7 +5387,8 @@ function hurt(t, rawDmg, a, kb, attacker = null, damageType = "impact") {
         spawnDamageNumber(attacker.x,attacker.z,"+"+Math.round(payout)+" ALL IN","#f2c14e");
         spawn3DRing(attacker.x,attacker.z,32,0xf2c14e);
       }
-      if(matchIsQuickMatch && attacker.netId === myNetId) {awardShinies(SHINY_REWARDS.kill,"Elimination");progressDaily("kills");}
+      try{if(attacker.netId === myNetId)bbEventProgress("kills",1);}catch(e){}
+       if(matchIsQuickMatch && attacker.netId === myNetId) {awardShinies(SHINY_REWARDS.kill,"Elimination");progressDaily("kills");}
       else if(!isMultiplayer && !matchIsQuickMatch && t.ai && attacker !== t && attacker.netId === myNetId) bbBotShinies("kill");
     }
     Snd.play("death");
@@ -4756,6 +5449,7 @@ function spawnMeleeSector(e,radius,halfArc,color){
 function melee(e, rng, d, kb, noReflect) {
   let hammerHit=false;const halfArc=meleeHalfArc(e);
   if(!isMultiplayer||isLobbyLeader)for(const q of tetherAnchors){const dx=q.x-e.x,dz=q.z-e.z,a=Math.atan2(Math.sin(Math.atan2(dz,dx)-e.a),Math.cos(Math.atan2(dz,dx)-e.a));if(canDamageTetherAnchor(e,q)&&Math.hypot(dx,dz)<rng+24&&Math.abs(a)<=halfArc&&hasLOS(e.x,e.z,q.x,q.z))damageTetherAnchor(q,d,e);}
+  if(!isMultiplayer||isLobbyLeader)for(const q of Structs){const dx=q.x-e.x,dz=q.z-e.z,a=Math.atan2(Math.sin(Math.atan2(dz,dx)-e.a),Math.cos(Math.atan2(dz,dx)-e.a));if(q.owner!==e&&areEnemies(e,q.owner)&&Math.hypot(dx,dz)<rng+q.r&&Math.abs(a)<=halfArc&&hasLOS(e.x,e.z,q.x,q.z))bbDamageStruct(q,d,e);}
   e.swing = 0.25;
   spawnMeleeSector(e,rng,halfArc,0xffb042);
   if(isMultiplayer && !isLobbyLeader) return;
@@ -4825,7 +5519,7 @@ function shot(e, a, o) {
 
   const mesh = spawnProjectileMesh(o.t,o);
   mesh.position.set(startX, 14, startZ);
-  const glowColor=GLOW_COLORS[o.t];
+  const glowColor=o.glow!==undefined?o.glow:GLOW_COLORS[o.t];
   if(GFX[gfxLevel].glow && glowColor) {
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({
       map: glowTexture(), color: glowColor, transparent: true, opacity: 0.85,
@@ -4934,7 +5628,9 @@ function dentleyGuardActive(e) {
 function executeAttack(e){e.executingBasicAttack=true;try{return executeBasicAttack(e);}finally{e.executingBasicAttack=false;}}
 function executeBasicAttack(e) {
  if(e.tetherSpring)return;
- if(e.ci===10){e.c1=HEROES[10].cd/(matchTime<(e.phxHasteUntil||0)?1.2:1);shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:6,kb:0,life:.36,falloff:true});Snd.play('shoot');return;}
+ if(e.ci===11){if(bbMicaBusy(e))return;if(e.form===1){e.c1=1.25;shot(e,e.a,{t:'s',vis:'prism_b',glow:0xb48cff,s:520,d:30,kb:70,life:.62});}else{e.c1=.5;shot(e,e.a+(Math.random()-.5)*.06,{t:'s',vis:'prism_s',glow:0x44d1e0,s:560,d:hasUp(e,11,0)?9:8,kb:0,life:.5});}Snd.play('shoot');return;}
+ if(e.ci===12){e.c1=1;shot(e,e.a,{t:'s',vis:'spanner',glow:0xffb347,s:460,d:hasUp(e,12,0)?23:20,kb:30,life:.65});Snd.play('shoot');return;}
+ if(e.ci===10){e.c1=HEROES[10].cd/(matchTime<(e.phxHasteUntil||0)?1.25:1);shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:6,kb:0,life:.36,falloff:true});Snd.play('shoot');return;}
  if(e.ci===9){if(P.some(p=>p.t==='yoyo'&&p.o===e))return;e.c1=hasUp(e,9,4)?.9:HEROES[9].cd;shot(e,e.a,{t:'yoyo',s:235,d:5,kb:0,life:4,unreflectable:true});Snd.play('bounce');return;}
  if(e.ci===8){if(e.liveGrenade)return;e.c1=.6;shot(e,e.a,{t:"s",s:550,d:12,kb:35,life:1});Snd.play("shoot");return;}
 
@@ -4983,6 +5679,7 @@ function attack(e) {
   if(hostVisibilityPaused && isMultiplayer) return;
   if(dentleyGuardActive(e) && (e.bashT||0) > 0) return;
   if(e.ci === 4 && (e.qbWindT||0) > 0) return;
+  if(e.ci === 11 && bbMicaBusy(e)) return;
   // Send the intent BEFORE executing locally so movement abilities (Blink, Backdraft)
   // aren't applied twice on remote machines from the post-move position.
   if(isMultiplayer) sendActionIntent("ATTACK", e.a, e.x, e.z);
@@ -4991,6 +5688,8 @@ function attack(e) {
 
 function executeAbility1(e) {
  if(e.tetherSpring)return;
+ if(e.ci===11){bbMicaMeta(e);return;}
+ if(e.ci===12){bbTinkerStation(e);return;}
  if(e.ci===10){phoenixDash(e);return;}
  if(e.ci===9){if(e.c2>0||startupAbilityCooldownRemaining()>0)return;placeTetherAnchor(e);return;}
  if(e.liveGrenade)return;
@@ -5162,6 +5861,8 @@ function tickMycelisEffects(e, dt) {
 
 function executeAbility2(e) {
  if(e.tetherSpring)return;
+ if(e.ci===11){bbMicaA2(e);return;}
+ if(e.ci===12){bbTinkerTurret(e);return;}
  if(e.ci===10){phoenixRebirthActivate(e);return;}
  if(e.ci===9){if(e.c3>0||startupAbilityCooldownRemaining()>0)return;e.c3=HEROES[9].a2cd;recoilTether(e);return;}
  if(e.ci===8){if(e.c3>0||startupAbilityCooldownRemaining()>0)return;e.c3=hasUp(e,8,1)?12:11;e.stimT=hasUp(e,8,1)?3.5:3;return;}
@@ -5609,6 +6310,16 @@ function updateAI(e, dt) {
   e.ai.ab1 = (abilityDistance && Math.random() < 0.22 * e.ai.abilityBias) ? 1 : 0;
   e.ai.ab2 = (ultimateDistance && Math.random() < 0.18 * e.ai.abilityBias) ? 1 : 0;
 
+  if(e.ci===11){
+    const busy=e.micaT>0||e.prismT>0;
+    e.ai.ab1=(!busy&&canSeeTarget&&e.c2<=0&&((e.form===0&&targetDist>250&&Math.random()<.03)||(e.form===1&&targetDist<110&&Math.random()<.05)))?1:0;
+    e.ai.ab2=(!busy&&canSeeTarget&&e.c3<=0&&((e.form===0&&targetDist<85&&Math.random()<.25)||(e.form===1&&targetDist<400&&Math.random()<.12)))?1:0;
+    if(busy)e.ai.at=0;
+  }
+  if(e.ci===12){
+    e.ai.ab1=(e.c2<=0&&e.hp<e.mhp*.8&&!Structs.some(q=>q.owner===e&&q.kind==='station')&&Math.random()<.06)?1:0;
+    e.ai.ab2=(e.c3<=0&&canSeeTarget&&targetDist<240&&!Structs.some(q=>q.owner===e&&q.kind==='turret'))?1:0;
+  }
   if(e.ci===9){e.ai.ab2=canSeeTarget&&targetDist<130&&e.c3<=0?1:0;e.ai.ab1=canSeeTarget&&targetDist<175&&e.c2<=0?1:0;}
   if(e.ci===10){e.ai.ab1=(canSeeTarget&&targetDist>70&&targetDist<260&&e.c2<=0&&Math.random()<.4)?1:0;e.ai.ab2=(!e.rbUsed&&e.rbT<=0&&canSeeTarget&&targetDist<320&&e.hp<e.mhp*.75)?1:0;}
   return [e.ai.mx, e.ai.mz, e.ai.at, e.ai.ab1, e.ai.ab2];
@@ -5727,7 +6438,7 @@ function syncHUD() {
 function showResultScreen(isVictory, winnerId = null, stats = []) {
  clearProjectileHitNotices();
  if(state==="result")return;
- progressDaily("matches");if(isVictory)progressDaily("wins");
+ progressDaily("matches");if(isVictory)progressDaily("wins");try{bbEventMatchEnd(isVictory);}catch(e){}
  const masterySummary=completeMasteryMatch(stats,isVictory);
   const winShinies = isVictory && pl && matchIsQuickMatch ? awardShinies(SHINY_REWARDS.win, "Quick Match victory", false) : 0;
   if(isVictory && pl && !matchIsQuickMatch && !isMultiplayer) bbBotShinies("win");
@@ -6261,6 +6972,14 @@ function handleIncomingData(conn, data) {
     leaveLobby(data.reason || "Lobby full.");
     return;
   }
+  if(data.type === "BLIND") {
+    if(!isLobbyLeader && conn.peer === leaderId) bbBlind(pl, Math.min(2, Number(data.t) || 1.5));
+    return;
+  }
+  if(data.type === "GIFT_GET") {
+    if(!isLobbyLeader && conn.peer === leaderId && bbEventActive()) { bbAwardSnowflakes(data.n === 3 ? 3 : 1); bbEventProgress("gifts", 1); }
+    return;
+  }
 
   if(data.seq !== undefined && data.id && !isNewPacket(data.id, data.type, data.seq)) {
     return;
@@ -6271,7 +6990,7 @@ function handleIncomingData(conn, data) {
   if(data.type==="ROUND_STATE"){
   if(isLobbyLeader||conn.peer!==leaderId||data.id!==leaderId||typeof data.roundId!=="string")return;const syncingRound=pendingStartGamePacket&&pendingStartGamePacket.roundId===data.roundId;if(state!=="menu"&&state!=="result"&&!matchOver&&!syncingRound)return;
    const phase=data.phase==="vote"?"vote":"rematch",maxRemaining=phase==="vote"?MAP_VOTE_DURATION_MS:REMATCH_COUNTDOWN_MS;
-   roundVote={id:data.roundId,phase,endsAt:Date.now()+Math.max(0,Math.min(maxRemaining,Number(data.remaining)||0)),votes:data.votes&&typeof data.votes==="object"?data.votes:{},ready:data.ready&&typeof data.ready==="object"?data.ready:{},heroes:data.heroes&&typeof data.heroes==="object"?data.heroes:{},chosen:Number.isInteger(data.chosen)&&MAPS[data.chosen]?data.chosen:null};renderRoundVote();if(pendingRoundReady){pendingRoundReady=false;if(phase==="rematch")sendRoundChoice("rematch",true);}if(pendingStartGamePacket&&pendingStartGamePacket.roundId===roundVote.id)startReceivedRound(pendingStartGamePacket);return;
+   roundVote={id:data.roundId,phase,endsAt:Date.now()+Math.max(0,Math.min(maxRemaining,Number(data.remaining)||0)),votes:data.votes&&typeof data.votes==="object"?data.votes:{},ready:data.ready&&typeof data.ready==="object"?data.ready:{},heroes:data.heroes&&typeof data.heroes==="object"?data.heroes:{},chosen:Number.isInteger(data.chosen)&&MAPS[data.chosen]?data.chosen:null};renderRoundVote();bbHeroReconcile(phase);if(pendingRoundReady){pendingRoundReady=false;if(phase==="rematch")sendRoundChoice("rematch",true);}if(pendingStartGamePacket&&pendingStartGamePacket.roundId===roundVote.id)startReceivedRound(pendingStartGamePacket);return;
  }
  if(data.type==="HOST_HANDOVER") {
     if(isLobbyLeader||conn.peer!==leaderId||data.id!==leaderId||typeof data.successor!=="string")return;
@@ -6479,7 +7198,7 @@ function handleIncomingData(conn, data) {
     }
     syncRemotePickups(data.pickups || []);
     syncRemoteCrate(data.crate || null);
-    syncRemoteHusks(data.husks || []);syncTetherAnchors(data.tether||[]);
+    syncRemoteHusks(data.husks || []);syncTetherAnchors(data.tether||[]);bbSyncStructs(data.structs||[]);
     // Authoritative storm state (keeps mid-round spectators in sync with the host)
     if(data.storm !== undefined) stormRadius = data.storm;
   }
@@ -6501,7 +7220,8 @@ function handleIncomingData(conn, data) {
         ? (getRemoteActorByNetId(data.attackerId) || { ci: data.attackerCi, username: data.attackerName })
         : null;
       if(killer && !killer.username) killer.username = data.attackerName || null;
-      if(matchIsQuickMatch && data.attackerId === myNetId) {awardShinies(SHINY_REWARDS.kill,"Elimination");progressDaily("kills");}
+      try{if(data.attackerId === myNetId)bbEventProgress("kills",1);}catch(e){}
+       if(matchIsQuickMatch && data.attackerId === myNetId) {awardShinies(SHINY_REWARDS.kill,"Elimination");progressDaily("kills");}
       addKillFeed(killer, victim, { streak: data.streak || 0, multi: data.multi || 0 });
     }
   }
@@ -6585,7 +7305,7 @@ setInterval(() => {
       kx: Math.round(e.kx),
       kz: Math.round(e.kz),
       kl: e.killedBy,
-      fm: e.form, mh: e.mhp, gd: e.guard > 0 ? e.guard : 0, rp: e.riposte, gb:e.guardBoost||0, dc3:e.c3, hr:!!e.huskRecallUsed,
+      fm: e.form, mh: e.mhp, tsl: e.tinkSlowT>0?e.tinkSlowT:0, gd: e.guard > 0 ? e.guard : 0, rp: e.riposte, gb:e.guardBoost||0, dc3:e.c3, hr:!!e.huskRecallUsed,
       c2: e.c2, c3: e.c3, c4:e.c4, ru:e.roundUpgrade, ub:e.upBoostAmount||0, ut:Math.max(0,(e.upBoostUntil||0)-matchTime), us:(e.upShields||[]).filter(q=>q.until>matchTime).map(q=>({amount:q.amount,remaining:q.until-matchTime})),
       jft:e.jackpotFlipT||0,jrt:e.jackpotCoinRevealT||0,jfp:!!e.jackpotFlipPending,jhl:e.jackpotLoaded||null,jhb:!!e.jackpotPendingHeads,
       jph:!!e.jackpotPityHead,jct:e.jackpotCoinT||0,jah:e.jackpotAutoHeads||0,
@@ -6602,6 +7322,7 @@ setInterval(() => {
       entities: snapEntities,
       pickups: Pickups.map(pk => ({ id: pk.uid, k: pk.kind, x: pk.x, z: pk.z })),
       tether:tetherAnchorSnapshot(),
+      structs:bbStructSnapshot(),
       husks: Husks.map(h => ({ id: h.id, x: h.x, z: h.z, hp: h.hp, l: h.life, ownerId:h.owner?h.owner.netId:null })),
       crate: worldCrate ? { id:worldCrate.id, x:worldCrate.x, z:worldCrate.z, y:worldCrate.y||0, hp:worldCrate.hp, bombT:worldCrate.bombT, exploded:!!worldCrate.exploded } : null,
       arenaTime:matchTime,
@@ -7488,7 +8209,7 @@ function champDetailHTML(ci) {
       <div class="statbar"><span>HP</span><div class="sb-track"><div class="sb-fill" style="width:${hpPct}%"></div></div><b>${c.hp}</b></div>
       <div class="statbar"><span>SPD</span><div class="sb-track"><div class="sb-fill spd" style="width:${spPct}%"></div></div><b>${c.sp}</b></div>
     </div>
-    <div class="cd-summary">Body size: ${["Largest","Large","Small","Medium","Smallest","Medium","Medium-large","Small","Medium","Medium","Small"][ci]}</div>
+    <div class="cd-summary">Body size: ${["Largest","Large","Small","Medium","Smallest","Medium","Medium-large","Small","Medium","Medium","Small","Small","Medium"][ci]}</div>
     <div class="cd-weapon">${c.w} <b>${c.wn}</b> \u2014 ${c.ad}</div>
     <div class="cd-summary">${c.d}</div>
     ${c.passive ? `<div class="cd-ability"><span class="cd-passive-label">P</span><div class="cd-ab-body"><b>Passive \u00b7 ${c.passiveName || "Passive"}</b><br>${c.passive}</div></div>` : ""}
@@ -7533,7 +8254,7 @@ function menu(msg) {
       ${!isMultiplayer ? `
         <button class="lobby-btn action-primary" onclick="launchSoloMatch()">\u2694\ufe0f Play Solo <small>vs AI bots \u2014 instant brawl</small></button>
         <button class="lobby-btn action-accent" onclick="quickMatch()">\u26a1 Quick Match <small>join a live lobby (up to 6)</small></button>
-         <button class="lobby-btn bb-future" onclick="bbFutureHint()">\ud83d\udd2e Coming Soon <small>something new is brewing\u2026</small></button>
+         <button class="lobby-btn bb-future" onclick="bbFutureHint()">\ud83d\udd2e Coming Soon <small>good things come in twos\u2026</small></button>
         <button class="lobby-btn" onclick="hostMultiplayerLobby()">\ud83d\udc51 Host Lobby <small>share your room code</small></button>
         <div style="display:flex; gap:6px; align-items:center;">
           <input type="text" id="lobby-code-in" class="lobby-input" placeholder="CODE" maxlength="4">
@@ -7568,6 +8289,7 @@ function menu(msg) {
               ${i===7&&!ownsChampion(7)?`<div class="jackpot-unlock-price" style="color:${(activeProfile()?.shinies||0)>=750?'#45d988':'#ff6262'}">LOCKED - 750 Shinies</div>`:""}
               ${i===10&&!ownsChampion(10)?`<div class="patch-unlock-price">LOCKED · 1000 SHINIES</div>`:""}
               ${i===8&&!ownsChampion(8)?`<div class="patch-unlock-price">LOCKED · 500 SHINIES</div>`:""}
+              ${i>=11&&!ownsChampion(i)?`<div class="patch-unlock-price">LOCKED · 1000 SHINIES</div>`:""}
               <div class="hc-role" style="color:${c.roleCol};">${c.role}</div>
               <div class="hc-stats"><span>\u2764 ${c.hp}</span><span>\u26a1 ${c.sp}</span></div>
             </div>
@@ -7617,6 +8339,7 @@ function menu(msg) {
       if(+b.dataset.i===7&&!ownsChampion(7)&&!unlockJackpot())return;
     if(+b.dataset.i===8&&!ownsChampion(8)&&!unlockPatch())return;
      if(+b.dataset.i===10&&!ownsChampion(10)&&!bbUnlockChamp(10))return;
+      if(+b.dataset.i>=11&&!ownsChampion(+b.dataset.i)&&!bbUnlockChamp(+b.dataset.i))return;
       p1HeroChoice=+b.dataset.i;
       if(roundVote)sendRoundChoice("hero",p1HeroChoice);
       ov.querySelectorAll(".hero-card").forEach(card => {
@@ -7682,7 +8405,7 @@ window.cancelLobby = function() {
 };
 
 function clearSceneEntities() {
- clearTetherAnchors();
+ clearTetherAnchors();bbClearStructs();
  if(typeof liveGrenades!=="undefined"){clearPatchGrenades();draftActive=false;const d=document.getElementById("upgrade-draft");if(d)d.style.display="none";}
  clearProjectileHitNotices();
   for(const e of E) { disposeEntityExtras(e); disposeHierarchy(e.mesh); }
@@ -8151,7 +8874,11 @@ const UPGRADE_DESCRIPTIONS=[["A missed swing sends a 10-damage wave 40 units bey
 UPGRADE_NAMES.push(['Long String','Reinforced Anchor','Spring Shoes','Soft Landing','Quick Spool']);
 UPGRADE_NAMES.push(['Hot Rounds','Wide Embers','Quick Flare','Second Spark','Cinder Armor']);
 UPGRADE_DESCRIPTIONS.push(['Yo-yo range: 250 instead of 225. Damage and stun unchanged.','Anchors have 65 HP instead of 50. No extra yanks or duration.','Wall-bounce speed bonus lasts 3s instead of 2s.','Recoil Spring grants a 14 HP shield for 1.5s. No invulnerability.','Yo-yo attack interval is 0.9s instead of 1.15s. Damage and stun unchanged.']);
-UPGRADE_DESCRIPTIONS.push(['Ember SMG damage drop-off starts 30% farther away. Damage per bullet unchanged.','Flare Dash trail is 33 units wide instead of 25. Damage unchanged.','Flare Dash cooldown: 5.5s instead of 7s.','Every Rebirth activation window is 1 second longer.','Rebirth revives you with 15% more max HP than normal.']);
+UPGRADE_DESCRIPTIONS.push(['Ember SMG damage drop-off starts 30% farther away. Damage per bullet unchanged.','Flare Dash trail is 38 units wide instead of 30. Damage unchanged.','Flare Dash cooldown: 5.5s instead of 7s.','Every Rebirth activation window is 1 second longer.','Rebirth revives you with 15% more max HP than normal.']);
+UPGRADE_NAMES.push(['Sharp Prisms','Quick Shift','Wide Flash','Focused Lens','Hard Shell']);
+UPGRADE_DESCRIPTIONS.push(['Skitter Chromadarts deal 9 damage instead of 8. Bastion damage unchanged.','Metamorphosis takes 1.6 seconds instead of 2.','Prismatic Glare radius is 115 units instead of 90.','Focused Prism wind-up is 0.8 seconds instead of 1.','Bastion has 255 max HP instead of 235.']);
+UPGRADE_NAMES.push(['Heavy Spanner','Reinforced Station','Overclock','Quick Build','Spare Parts']);
+UPGRADE_DESCRIPTIONS.push(['Spanner Toss deals 23 damage instead of 20, and repairs 50% of that.','Med Station has 80 HP instead of 60.','Turret fires every 0.16 seconds instead of 0.2.','Med Station cooldown is 11 seconds instead of 13.','Turret lasts 10 seconds instead of 8.']);
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
  let seed=(Number(arenaLayoutSeed)>>>0)^0x9e3779b9;
@@ -8309,7 +9036,7 @@ function upd(dt) {
   }
 
   matchTime += dt;
-  updateArenaMechanics(dt);tickTetherAnchors(dt);
+  updateArenaMechanics(dt);tickTetherAnchors(dt);bbTickStructs(dt);
   updateStormAudio();
   if(!demoActive && matchTime > 4.0 && stormRadius > minStormRadius) {
     stormRadius=Math.max(minStormRadius,stormRadius-dt*4.5);
@@ -8320,9 +9047,14 @@ function upd(dt) {
   if(!isMultiplayer || isLobbyLeader) {
     if(state === "play" && !demoActive) updateWorldCrate(dt);
     itemSpawnTimer += dt;
-    if(itemSpawnTimer > 12.0 && Pickups.length < 3) {
+    if(itemSpawnTimer > 12.0 && Pickups.filter(p => p.kind !== "gift" && p.kind !== "gift3").length < 3) {
       itemSpawnTimer = 0;
       spawnPickup();
+    }
+    if(matchTime < 0.5) { giftTimer = 0; giftsSpawned = 0; }
+    if(state === "play" && !demoActive && bbEventActive()) {
+      giftTimer += dt;
+      if(giftTimer > 8 && giftsSpawned < 6 && Pickups.filter(p => p.kind === "gift" || p.kind === "gift3").length < 2) { giftTimer = 0; spawnGift(); }
     }
     // Pickups expire after 20s so the arena doesn't clog up
     for(let i = Pickups.length - 1; i >= 0; i--) {
@@ -8422,13 +9154,13 @@ function upd(dt) {
     if(e.dead) {
       if(e.mesh) e.mesh.visible = false;
       if(e.chain) endChain(e);
-      if(e.qbFx){disposeHierarchy(e.qbFx);e.qbFx=null;}e.qbWindT=0;e.qbVisT=0;e.qbQueued=null;e.qbRootT=0;
+      if(e.qbFx){disposeHierarchy(e.qbFx);e.qbFx=null;}if(e.rbFx){disposeHierarchy(e.rbFx);e.rbFx=null;}if(e.mcFx){disposeHierarchy(e.mcFx);e.mcFx=null;}e.micaT=0;e.prismT=0;e.qbWindT=0;e.qbVisT=0;e.qbQueued=null;e.qbRootT=0;
       e.pending = [];
       continue;
     }
 
     const prevX = e.x, prevZ = e.z;
-    const springCommitted=!!e.tetherSpring;tickTetherSpring(e,dt);tickTetherPull(e,dt);tickPhoenixUnit(e,dt);tickQuackbotUnit(e,dt);
+    const springCommitted=!!e.tetherSpring;tickTetherSpring(e,dt);tickTetherPull(e,dt);tickPhoenixUnit(e,dt);tickQuackbotUnit(e,dt);bbNewChampTick(e,dt);
 
     // Simulated delayed shots (Quackbot Barrage) \u2014 lives inside the loop,
     // so it can never fire after the match is over or the entity is gone.
@@ -8480,7 +9212,7 @@ function upd(dt) {
 
     const distFromCenter = Math.hypot(e.x - W/2, e.z - H/2);
     if(distFromCenter > stormRadius) {
-      hurt(e, 10 * dt, Math.atan2(H/2 - e.z, W/2 - e.x), 0, null);
+      hurt(e, 10 * dt, Math.atan2(H/2 - e.z, W/2 - e.x), 0, null, "storm");
     }
 
     let mx = 0, mz = 0, at = 0, ab1 = 0, ab2 = 0;
@@ -8554,7 +9286,7 @@ function upd(dt) {
       ab1 = P1_ab1;
       ab2 = P1_ab2;
 
-      const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : HEROES[e.ci].sp) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * ((e.qbRootT||0)>0 ? 0 : 1);
+      const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : bbBaseSp(e)) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * bbMoveMul(e);
       const slowMod = ((e.sporeSlowT > 0) ? (1 - BALANCE_PATCH.mycelis.podSlow) : ((e.upWeakSlowUntil||0)>matchTime?.7:(e.slow > 0 ? 0.6 : 1.0))) * (e.jackpotSlowT>0?0.6:1);
       const s = baseSpd * slowMod * (e.fire > 0 ? 0.8 : 1.0) * (e.guard > 0 ? (hasUp(e,6,0)?.85:BALANCE_PATCH.dentley.guardMove) : 1.0) * (e.guardBoost > 0 ? BALANCE_PATCH.dentley.releaseBoost : 1.0);
       const l = Math.hypot(mx, mz) || 1;
@@ -8566,7 +9298,8 @@ function upd(dt) {
       if(P1_ab3 && e.stun<=0 && e.c4<=0)ability3(e);
     } else if(e.ai) {
       [mx, mz, at, ab1, ab2] = updateAI(e, dt);
-      const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : HEROES[e.ci].sp) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * ((e.qbRootT||0)>0 ? 0 : 1);
+      if(e.blindT > 0) { at = 0; ab1 = 0; ab2 = 0; }
+      const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : bbBaseSp(e)) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * bbMoveMul(e);
       const slowMod = ((e.sporeSlowT > 0) ? (1 - BALANCE_PATCH.mycelis.podSlow) : ((e.upWeakSlowUntil||0)>matchTime?.7:(e.slow > 0 ? 0.6 : 1.0))) * (e.jackpotSlowT>0?0.6:1);
       const s = baseSpd * slowMod * (e.fire > 0 ? 0.8 : 1.0) * (e.guard > 0 ? (hasUp(e,6,0)?.85:BALANCE_PATCH.dentley.guardMove) : 1.0) * (e.guardBoost > 0 ? BALANCE_PATCH.dentley.releaseBoost : 1.0);
       const l = Math.hypot(mx, mz) || 1;
@@ -8707,6 +9440,7 @@ function upd(dt) {
     }
 
     if(!finalize&&(!isMultiplayer||isLobbyLeader)){for(const q of tetherAnchors)if(canDamageTetherAnchor(p.o,q)&&Math.hypot(q.x-p.x,q.z-p.z)<27&&p.y>-4&&p.y<50){damageTetherAnchor(q,p.d||5,p.o);spawnSparks(q.x,q.z,0xffce83,3);finalize=true;break;}}
+    if(!finalize&&(!isMultiplayer||isLobbyLeader)&&Structs.length&&bbStructHit(p))finalize=true;
     if(!finalize) {
       for(const t of E) {
         const targetPos = getCombatPosition(t, p.o, p.age * 1000);
@@ -8715,7 +9449,7 @@ function upd(dt) {
            && p.y>=(t.y||0)-5 && p.y<=(t.y||0)+38
            && Math.hypot(targetPos.x - p.x, targetPos.z - p.z) < t.r + 9) {
           p.hit.add(t);
-          hurt(t, p.falloff?p.d*phxFalloff(p):p.d, Math.atan2(p.vz, p.vx), p.kb, p.o, "projectile");
+          hurt(t, p.falloff?p.d*phxFalloff(p):p.d, Math.atan2(p.vz, p.vx), p.kb, p.o, "projectile");if(p.slowT&&!t.dead)t.tinkSlowT=Math.max(t.tinkSlowT||0,p.slowT);
           if(p.normal&&hasUp(p.o,2,3)&&!p.out&&upProc(p.o,'fruitShield',6))upShield(p.o,8,2);
           if(p.normal&&hasUp(p.o,3,3)&&upProc(p.o,'takeout',3))upBoost(p.o,.15,1.5);
           if(p.t==='vine'&&hasUp(p.o,5,4))upBoost(p.o,.15,1.5);
@@ -8802,6 +9536,8 @@ function loop(now) {
   // Ambient life: dust drift, storm pulse + slow spin
   dust.rotation.y += dt * 0.02;
   stormMat.opacity = 0.3 + Math.sin(now / 450) * 0.07;
+  bbBlizzardTick(dt, now);
+  bbNewGlobalTick(dt);
   stormMesh.rotation.y += dt * 0.03;
   updateSparks(dt);
   updateArenaVisuals();
@@ -8860,7 +9596,7 @@ function placeTetherAnchor(e){
 }
 
 // ================= PHOENIX + TETHER PULL (v1.4) =================
-const PHX={dashDist:120,dashTime:.25,trailLife:3,trailW:25,tickEvery:.1,tickDmg:2,maxTicks:1e9,windows:[6,5,4,3,2],drTime:1,lockAfterRevive:3,freeze:.25};
+const PHX={dashDist:120,dashTime:.25,trailLife:3,trailW:30,tickEvery:.1,tickDmg:2,maxTicks:1e9,windows:[5,4,3,2,1.5],drTime:1,lockAfterRevive:3,freeze:.4};
 let phxTrails=[],phxTrailSerial=0,phxFx=[];
 function phoenixWindow(e){return PHX.windows[Math.min(e.rbCount||0,PHX.windows.length-1)]+(hasUp(e,10,3)?1:0);}
 function phoenixDash(e){
@@ -8869,7 +9605,7 @@ function phoenixDash(e){
  let dx=Math.cos(e.a),dz=Math.sin(e.a);const sp=Math.hypot(e.pvx||0,e.pvz||0);
  if(sp>25){dx=e.pvx/sp;dz=e.pvz/sp;}
  e.phxDashT=PHX.dashTime;e.phxDashDX=dx;e.phxDashDZ=dz;
- const tr={id:++phxTrailSerial,owner:e,pts:[{x:e.x,z:e.z,t:matchTime}],state:new Map(),group:new THREE.Group(),segs:[],active:true,width:hasUp(e,10,1)?33:PHX.trailW};
+ const tr={id:++phxTrailSerial,owner:e,pts:[{x:e.x,z:e.z,t:matchTime}],state:new Map(),group:new THREE.Group(),segs:[],active:true,width:hasUp(e,10,1)?38:PHX.trailW};
  scene.add(tr.group);phxTrails.push(tr);e.phxTrail=tr;
  Snd.play('ability');spawn3DRing(e.x,e.z,26,0xff8a2a);spawnSparks(e.x,e.z,0xffa040,8);
 }
@@ -8974,6 +9710,19 @@ function tickPhoenixUnit(e,dt){
  if(e.ci!==10)return;
  e.rbDRT=Math.max(0,(e.rbDRT||0)-dt);
  if(e.rbT>0)e.rbT=Math.max(0,e.rbT-dt);
+ if(e.rbT>0&&!e.dead){
+  if(!e.rbFx){
+   const g=new THREE.Group(),add=(m)=>{g.add(m);return m;};
+   const ring=add(new THREE.Mesh(new THREE.TorusGeometry(23,1.4,6,40).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:0xff8a1a,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending})));ring.position.y=2;
+   const shell=add(new THREE.Mesh(new THREE.CylinderGeometry(17,22,46,20,1,true),new THREE.MeshBasicMaterial({color:0xff6a1a,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending})));shell.position.y=23;
+   const flames=[];for(let i=0;i<8;i++){const a=i/8*Math.PI*2,f=add(new THREE.Mesh(new THREE.ConeGeometry(3.4,13,6),new THREE.MeshBasicMaterial({color:i%2?0xffd25a:0xff7a22,transparent:true,opacity:.9,depthWrite:false})));f.position.set(Math.cos(a)*22,7,Math.sin(a)*22);f.userData.ph=i;flames.push(f);}
+   g.userData={ring,flames,shell};scene.add(g);e.rbFx=g;
+  }
+  const g=e.rbFx,t=performance.now()/1000,fast=e.rbT<1.5?14:6;
+  g.position.set(e.x,0,e.z);g.userData.ring.rotation.y+=dt*2;
+  const pulse=.75+.25*Math.sin(t*fast);g.userData.shell.material.opacity=.1+.12*pulse;g.userData.ring.material.opacity=.55+.4*pulse;
+  for(const f of g.userData.flames){f.position.y=7+Math.sin(t*8+f.userData.ph)*2.4;f.scale.y=.8+.5*Math.abs(Math.sin(t*7+f.userData.ph));}
+ }else if(e.rbFx){disposeHierarchy(e.rbFx);e.rbFx=null;}
  if(e.pvx===undefined){e.pvx=0;e.pvz=0;e.ppx=e.x;e.ppz=e.z;}
  if(!(e.phxDashT>0)){
   const k=Math.min(1,dt*10),ivx=(e.x-e.ppx)/Math.max(dt,.001),ivz=(e.z-e.ppz)/Math.max(dt,.001);
@@ -9514,6 +10263,16 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "BRAWLBOUND · PHOENIX UPDATE",
   "game": [
+  "NEW CHAMPIONS: Mica, a shapeshifter with a fast Skitter form and a heavy Bastion form, and Tinker, a builder with a Med Station, a Turret and a wrench that repairs his buildings. Each costs 1,000 Shinies, and the New Champions Deal gives 10% off both during the event.",
+  "PHOENIX: Rebirth now shows a 3s cooldown, and its description says clearly that if you activate it and do not die before the window ends, it is spent. The REBIRTH ACTIVE text above Phoenix is gone; the fire ring and flames remain.",
+  "WINTER GIFT RUSH: A limited-time event through December 17. Presents appear on the map during matches and give Snowflakes, and a rare golden gift is worth 3. Spend them on a limited nametag border, font and champion aura, and finish event challenges for more.",
+  "CHRISTMAS DEAL: Unlock every paid champion you do not own yet in one bundle for 25% off. The price drops as you unlock champions on your own.",
+  "BLIZZARD: The storm is icy blue and snow falls across the arena during the event, with a quiet wind sound. No gameplay change.",
+  "CRATES: Crate opening now has its own full-screen page with a big reel, a dramatic finish and a reveal screen. Crates are now listed from cheapest to most expensive.",
+  "NAMETAGS: One more color, border, design and font. Dragon Regalia now has its own dragon-horn look so it no longer matches Crown of Stars.",
+  "LEADERBOARD: You now need at least 10 total wins to win a leaderboard prize. Locked rows are marked on the board.",
+  "MENU: The Coming Soon bar moved over a little and now hints at what is next.",
+  "FIX: The champion you pick in the menu or in the map vote is now always the one you play.",
   "PHOENIX: New Striker champion, unlocked for 1,000 Shinies. Ember SMG, Flare Dash with a burning ember trail, and Rebirth, a second life that gets shorter every time you use it. Everyone is told when Phoenix is reborn.",
   "NEW LOOK: Cartoon outlines, chunkier champions with real faces and hands, new arena colors, and a redesigned menu, HUD and results screen.",
   "TETHER: Now free for everyone. Pulls are a real yank across the floor with a screen effect, and the anchor circle is much easier to see.",
@@ -9551,6 +10310,14 @@ const VERSION_UPDATES = {
   "SHOP: Jackpot now costs 750 Shinies and Phoenix costs 1,000. Nametag Fonts crates now cost 150 Shinies (was 120) and Champion Auras crates cost 350 (was 400). Patch no longer shows a Rare tag."
 ],
   "champions": [
+  {
+    "type": "rework",
+    "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.5s). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.25s). Metamorphosis (5s) changes form over 2s while you move at 75% less speed. Skitter's Prismatic Glare (9s) blinds enemies facing her for 1.5s and gives +25% speed for 2s. Bastion's Focused Prism (11s) is a 1s wind-up beam for 50 damage."
+  },
+  {
+    "type": "rework",
+    "text": "Tinker (new): A builder with 195 HP and speed 145. Spanner Toss deals 20 damage every 1s and repairs his own buildings for 50% of its damage. Med Station (13s) heals everyone nearby for 9s (enemies at half). Tinker's Turret (16s) has 55 HP, lasts 8s, and fires 2-damage shots every 0.2s that slow by 20%."
+  },
   {
     "type": "nerf",
     "text": "Bruno: Charge now travels 138 units (was about 147)."
@@ -9633,11 +10400,11 @@ const VERSION_UPDATES = {
   },
 {
     "type": "rework",
-    "text": "Phoenix: Flare Dash cooldown 8 to 7s and it travels 120 units (was 110). The trail is 25 units wide (was 20) and deals 2 damage every 0.1s (was 5 every 0.5s). For 1.5s after dashing, the Ember SMG fires 20% faster."
+    "text": "Phoenix: Flare Dash cooldown 8 to 7s and it travels 120 units (was 110). The trail is 30 units wide (was 20) and deals 2 damage every 0.1s (was 5 every 0.5s). For 1.5s after dashing, the Ember SMG fires 25% faster."
   },
 {
     "type": "rework",
-    "text": "Phoenix: Rebirth now revives you with 65% max HP, then 10% less each time (minimum 35%). Windows go 6, 5, 4, 3, then 2s. Rebirth cannot be reused for 3s after a revival. Reviving creates a fire explosion that deals 15 damage, freezes you for 0.25s, then gives 75% damage reduction for 1s."
+    "text": "Phoenix: Rebirth now revives you with 65% max HP, then 10% less each time (minimum 35%). Windows go 5, 4, 3, 2, then 1.5s (was 6 down to 1s). Rebirth now has a 3s cooldown after a revival. If you activate it and do not die before the window ends, it is spent and cannot be used again. It can no longer revive you from dying to the storm, and a fire ring now shows everyone when it is active. Reviving creates a fire explosion that deals 15 damage, freezes you for 0.4s, then gives 75% damage reduction for 1s."
   },
 {
     "type": "rework",
@@ -10419,14 +11186,16 @@ function showDailyReward(plan){
  };
 }
 /* ---------- what's new + coming soon ---------- */
-const BB_VERSION='2026.11.29-c';
+const BB_VERSION='2026.12-mica-tinker';
 const BB_NEWS=[
- ['\ud83d\udd25','Phoenix is here','A fiery new Striker with Flare Dash and Rebirth.'],
- ['\ud83c\udfc6','Leaderboards','Quick Match rankings plus a board for every champion.'],
- ['\ud83c\udf81','Daily rewards','A 7-day streak with a grace day and free crates.'],
- ['\u2b50','Challenges','Three daily challenges and a big weekly one.'],
- ['\ud83e\ude80','New Tether icon','Plus a cleaner look for the whole menu.'],
- ['\ud83d\udee1','Safer names','Names are filtered and every name is unique.']];
+ ['\ud83d\udc8e','Meet Mica','A shapeshifter: fast Skitter or heavy Bastion. 1,000 Shinies.'],
+ ['\ud83d\udee0\ufe0f','Meet Tinker','A builder with a Med Station, a Turret and a wrench that repairs. 1,000 Shinies.'],
+ ['\u2744','Winter Gift Rush','Collect gifts, earn Snowflakes and shop limited cosmetics until Dec 17.'],
+ ['\ud83c\udf84','Christmas Deal','Save 25% on every paid champion you do not own yet.'],
+ ['\ud83c\udf81','New crate opening','Crates now open on their own full-screen page.'],
+ ['\ud83c\udfc6','Leaderboard prizes','You need 10 total wins to win a leaderboard prize.'],
+ ['\u2728','New cosmetics','One more nametag color, border, design and font.'],
+ ['\ud83d\udd2e','Coming soon','Something new is brewing. Good things come in twos...']];
 function maybeWhatsNew(){
  let p=null;try{p=activeProfile();}catch(e){}
  if(!p||!user||gate.classList.contains('show')||LS.get('bb_seen_version')===BB_VERSION)return false;
@@ -10439,7 +11208,7 @@ function showWhatsNew(){
 }
 window.bbFutureHint=function(){
  if(document.pointerLockElement)document.exitPointerLock();
- panel('<div class="tut-ico" style="font-size:72px">\ud83d\udd2e</div><h3 class="jr-title">COMING SOON</h3><div class="sub tut-txt" style="min-height:0">A brand-new way to brawl is on the way. Keep climbing the Leaderboard and save up your Shinies. Something big is brewing...</div><div class="bb-teaser"><i></i></div><button class="big" id="fu-x">CAN\'T WAIT!</button>',true);
+ panel('<div class="tut-ico" style="font-size:72px">\ud83d\udd2e</div><h3 class="jr-title">COMING SOON</h3><div class="sub tut-txt" style="min-height:0">A brand-new way to brawl is on the way. Good things come in twos. Keep climbing the Leaderboard and save up your Shinies. Something big is brewing...</div><div class="bb-teaser"><i></i></div><button class="big" id="fu-x">CAN\'T WAIT!</button>',true);
  $('fu-x').onclick=hide;
 };
 
@@ -10503,7 +11272,12 @@ async function signOut(){
 }
 
 /* ---------- leaderboard ---------- */
-function lbPrizeHTML(tab){
+function bbEligNote(){
+ let w=0;try{w=(readQM().w)|0;}catch(e){}
+ return '<div class="lb-prizes"><div class="lb-note">\ud83d\udd12 To win a prize you need at least <b>10 total wins</b>. You can still climb the board before then.'+(w<10?' <b>You have '+w+' / 10.</b>':'')+'</div></div>';
+}
+function lbPrizeHTML(tab){return lbPrizeHTML0(tab)+bbEligNote();}
+function lbPrizeHTML0(tab){
  const end=new Date(2026,11,17,23,59,59),left=Math.ceil((end-Date.now())/86400000);
  const when=left>0?'Resets <b>December 17, 2026</b> \u00b7 '+left+' day'+(left===1?'':'s')+' left':'This season has ended. Rewards are on the way!';
  if(tab==='ch')return '<div class="lb-prizes"><div class="lb-reset">\u23f3 '+when+'</div><div class="lb-prize p1">\ud83c\udfc5 <b>#1 on each champion</b> wins a <b>limited skin</b> for that champion!</div></div>';
@@ -10512,12 +11286,17 @@ function lbPrizeHTML(tab){
  '<div class="lb-prize p2">\ud83e\udd48 <b>2nd:</b> 1 free random crate \u00b7 500 \u2728 \u00b7 Silver nametag</div>'+
  '<div class="lb-prize p3">\ud83e\udd49 <b>3rd:</b> 1 free random crate \u00b7 Bronze nametag</div></div>';
 }
-function lbRowsHTML(data){
- const medals={1:'\ud83d\udc51',2:'\ud83e\udd48',3:'\ud83e\udd49'};
+function lbRowsHTML(data,tab){
+ const medals={1:'\ud83d\udc51',2:'\ud83e\udd48',3:'\ud83e\udd49'};let prizeLeft=tab==='ch'?1:3;
  return (data||[]).map(r=>{
+  const overall=r.total_wins!=null?Number(r.total_wins):(tab==='ch'?null:Number(r.wins));
+  const eligible=overall==null||overall>=10;
+  let tag='';
+  if(!eligible)tag=' <span class="lb-lock">\ud83d\udd12 needs 10 wins</span>';
+  else if(prizeLeft>0){prizeLeft--;tag=' <span class="lb-prizetag">\ud83c\udf81 prize</span>';}
   const cls='lb-row'+(r.pos<=3?' r'+r.pos:'')+(r.is_me?' me':'');
   const rank=medals[r.pos]||('#'+r.pos);
-  return '<div class="'+cls+'"><span class="lb-rank">'+rank+'</span><span class="lb-name">'+esc(r.username)+(r.is_me?' <small>(you)</small>':'')+'</span><span class="lb-kd">'+Number(r.kd).toFixed(2)+'<em>K/D</em></span><span class="lb-w">'+r.wins+'<em>wins</em></span></div>';
+  return '<div class="'+cls+'"><span class="lb-rank">'+rank+'</span><span class="lb-name">'+esc(r.username)+(r.is_me?' <small>(you)</small>':'')+tag+'</span><span class="lb-kd">'+Number(r.kd).toFixed(2)+'<em>K/D</em></span><span class="lb-w">'+r.wins+'<em>wins</em></span></div>';
  }).join('');
 }
 async function showLeaderboard(tab,hero){
@@ -10536,7 +11315,8 @@ async function showLeaderboard(tab,hero){
  panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">'+title+'</div><div class="msg" id="bb-msg">Loading...</div>',true);card.classList.add('wide');bind();
  const {data,error}=isHero?await sbc.rpc('get_hero_leaderboard',{p_hero:hero,p_limit:50}):await sbc.rpc('get_leaderboard',{p_limit:50});
  if(error){setMsg(isHero?'Champion rankings are not available yet.':'Could not load: '+error.message);card.insertAdjacentHTML('beforeend','<button class="big dark" id="lb-x">CLOSE</button>');bind();return;}
- const rows=lbRowsHTML(data);
+ if(isHero&&Array.isArray(data)){try{const all=await sbc.rpc('get_leaderboard',{p_limit:500});if(!all.error&&Array.isArray(all.data)){const m=new Map(all.data.map(r=>[String(r.username).toLowerCase(),Number(r.wins)||0]));for(const r of data)r.total_wins=m.get(String(r.username).toLowerCase())||0;}}catch(e){}}
+ const rows=lbRowsHTML(data,tab);
  panel('<h3>&#127942; LEADERBOARD</h3>'+tabs()+'<div class="sub">'+title+'</div>'+lbPrizeHTML(tab)+
  (rows?'<div class="lb-list">'+rows+'</div>':'<div class="sub" style="margin:18px 0">'+(isHero?'No one is ranked on this champion yet. Play 5 Quick Matches with it to appear here!':'No one is ranked yet. Finish a Quick Match to take the crown!')+'</div>')+
  (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button><button class="big" id="lb-next">NEXT CHAMPION \u2192</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins. Needs 5 Quick Matches with this champion.':'K/D is kills per death, rounded to 2 decimals. Climb to #1 and wear the crown!')+'</div>',true);card.classList.add('wide');bind();
