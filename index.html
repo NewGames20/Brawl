@@ -840,6 +840,25 @@ html, body {
 #bb-crate-page .bcp-bp-hero{position:relative;font:400 15px 'Lilita One',sans-serif;letter-spacing:2px;color:var(--a);text-shadow:0 2px 0 #000}
 #bb-crate-page .bcp-zoomprev{zoom:1.9;display:flex;justify-content:center;margin:34px 0}
 @keyframes bcpSpin{to{transform:rotate(360deg)}}@keyframes bcpFloat{to{transform:translateY(-8px) scale(1.05)}}
+#hud-cooldowns .cd-bar:nth-child(1){order:2!important}#hud-cooldowns .cd-bar:nth-child(2){order:1!important}#hud-cooldowns #cd3-bar{order:3!important}
+#round-panel{background:radial-gradient(ellipse at 50% -10%,#5b2a86 0,#2b1850 40%,#0d0a1c 85%)!important;justify-content:flex-start!important;padding:clamp(18px,4vh,44px) clamp(14px,4vw,60px)!important;gap:clamp(12px,2.4vh,22px)!important;z-index:95!important}
+#round-panel:before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px);pointer-events:none}
+#round-panel>*{position:relative}
+#round-panel .round-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(12px,2vw,26px)!important;width:min(1180px,100%)!important}
+#round-panel .round-map-card{min-height:clamp(250px,36vh,370px)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;padding:14px!important;text-align:center}
+#round-panel .vote-arena-art,#round-panel .vote-random-art{height:clamp(120px,20vh,200px)!important;border-radius:14px!important}
+#round-panel .round-map-card strong{font:400 clamp(22px,2.6vw,32px) 'Lilita One',sans-serif!important;color:inherit}
+#round-panel .round-map-card small{font:700 13px 'Outfit',sans-serif!important;opacity:.9}
+#round-panel .round-champion{background:#140a24cc!important;border:3px solid #1a1420!important;border-radius:18px!important;padding:12px 16px!important;width:min(1180px,100%)!important;max-width:1180px!important}
+#round-panel .round-champion-options{max-height:none!important;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))!important}
+#round-panel .round-status{width:min(1180px,100%);padding:8px 14px;background:#0008;border-radius:12px}
+@media(max-width:760px){#round-panel .round-options{grid-template-columns:1fr!important}}
+#bb-coll-btn{margin:0 0 12px}
+
+.bb-flair-prev{position:relative;height:96px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#3a2a6a,#0b0818);border:2px solid #ffffff22}
+.bb-flair-prev i{position:absolute;width:8px;height:8px;border-radius:50%}
+.bb-flair-prev.trail i{border-radius:3px;opacity:.9}
+.bb-flair-ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;z-index:1;filter:drop-shadow(0 3px 4px #000a)}
 </style>
 </head>
 <body>
@@ -1078,7 +1097,7 @@ HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"
 HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:125,sp:180,col:0x44d1e0,cd:.5,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:true,
  ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.5 seconds. Bastion fires a Prism Cannon for 30 damage every 1.25 seconds.",
  a1n:"Metamorphosis",a1cd:6,a1d:"Change form over 2.2 seconds: Skitter has 125 HP and speed 180, Bastion has 235 HP and speed 125. You can still move at 75% less speed, but cannot attack or use Ability 2. You are fully vulnerable and damage does not interrupt it. Press again to cancel (you are slowed 50% for 1 second). Your health percentage carries over to the new form, so changing form never restores health. The 6-second cooldown starts when the change finishes.",
- a2n:"Prismatic Glare / Focused Prism",a2cd:9,a2cdAlt:11,a2d:"Skitter, Prismatic Glare (9s): a 360-degree flash in a 120-unit radius that blinds enemies facing Mica for 1.5 seconds and gives Mica +25% movement speed for 2 seconds. Bastion, Focused Prism (11s): after a clear 1-second wind-up with an aim line (you move 25% slower), fire a long, narrow beam for 50 damage. Bastion takes 25% less damage while charging.",
+ a2n:"Prismatic Glare / Focused Prism",a2cd:9,a2cdAlt:11,a2d:"Skitter, Prismatic Glare (9s): a 360-degree flash in a 120-unit radius that blinds enemies facing Mica for 1.5 seconds and gives Mica +25% movement speed for 2 seconds. Bastion, Focused Prism (11s): after a clear 1.2-second wind-up with an aim line (you move and turn 50% slower), fire a long, narrow beam for 50 damage. Bastion takes 25% less damage while charging.",
  d:"A crystal shapeshifter: a fast skirmisher one moment, a slow heavy cannon the next. Pick your form before the fight, because changing in the middle of one leaves you slow and exposed."});
 HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:195,sp:145,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:true,
  ad:"Hurl a heavy wrench for 20 damage every 1 second. Your wrench can hit your own buildings: it does no damage to them and repairs them for 50% of its damage (10 HP).",
@@ -1128,7 +1147,7 @@ const ATTACK_TUNING = {
 let inventoryCategory='championSkins',inventoryHero='all',masteryHero=0;
 function openInventory(){if(activeCrateSpin)return;if(!activeProfile()){openAccountModal(true);return;}economyModalView='inventory';renderEconomyModal();}
 function openMastery(hero){if(state!=='menu'||activeCrateSpin)return;if(!activeProfile()){openAccountModal(true);return;}masteryHero=Number.isInteger(hero)&&HEROES[hero]?hero:Math.max(0,p1HeroChoice);economyModalView='mastery';renderEconomyModal();}
-function inventoryPreview(category,item,p){if(NAMEPLATE_CATEGORIES.includes(category)){const ids={...getNameplateCosmeticIds(p),[category.key]:item.id};return `<div class="cosmetic-preview">${usernameTagHTML(p.username,ids)}</div>`;}if(category.key==='auras')return auraPreviewHTML(item);return `<div class="cosmetic-preview" style="${cosmeticPreviewCss(category.key,item)}">${escapeHtml(item.hero!=null?HEROES[item.hero].n:p.username)}</div>`;}
+function inventoryPreview(category,item,p){if(category.flair)return bbFlairPreview(category,item);if(NAMEPLATE_CATEGORIES.includes(category)){const ids={...getNameplateCosmeticIds(p),[category.key]:item.id};return `<div class="cosmetic-preview">${usernameTagHTML(p.username,ids)}</div>`;}if(category.key==='auras')return auraPreviewHTML(item);return `<div class="cosmetic-preview" style="${cosmeticPreviewCss(category.key,item)}">${escapeHtml(item.hero!=null?HEROES[item.hero].n:p.username)}</div>`;}
 function renderInventory(){
  const p=activeProfile(),body=document.getElementById('economy-body');document.getElementById('economy-title').textContent='Inventory';if(!p)return;
  const category=shopCategory(inventoryCategory),items=category.items.filter(i=>p.owned[category.key]?.includes(i.id)&&(inventoryHero==='all'||i.hero==null||i.hero===Number(inventoryHero))).sort(bbByRarity);
@@ -1461,11 +1480,40 @@ NAMEPLATE_CATEGORIES.find(c=>c.key==='nameFonts').items.push({id:'font-winter-sc
 
 const BB_SKIN_PAL={"bruno-sunforged": ["#c2561a", "#ffd24a", "#ff6a1a"], "bruno-starwarden": ["#2f6fd0", "#9ff0ff", "#3aa0ff"], "oink-abyssal": ["#0f8aa0", "#bff7ff", "#18d6ee"], "oink-admiral": ["#1b3f8f", "#ffd36a", "#4f86ff"], "mango-prism": ["#7a35c9", "#ffd44d", "#c15bff"], "mango-temple": ["#2f9a3a", "#ffe98a", "#7aff5a"], "sizzle-dragonfire": ["#c4231d", "#ffe06b", "#ff3d1e"], "sizzle-dragonchef": ["#188a86", "#ffe6a0", "#2fe0d0"], "quackbot-neon": ["#0aa5c0", "#c8fffb", "#00e5ff"], "quackbot-overdrive": ["#d02a7a", "#ffe0f0", "#ff4fa0"], "mycelis-mooncap": ["#6a2fa8", "#ff9bf4", "#b94dff"], "mycelis-oracle": ["#b52d2d", "#fff0e0", "#ff6a5a"], "dentley-sunblade": ["#c99a1c", "#fff0b0", "#ffc83a"], "dentley-dawnknight": ["#8a96aa", "#ffffff", "#b8d0ff"], "jackpot-house-edge": ["#12804a", "#ffd166", "#3dff9a"], "jackpot-high-roller": ["#b01c36", "#ffe09b", "#ff3a5a"], "patch-beacon": ["#e2dbc1", "#2fd4a4", "#18a07a"], "patch-nightwatch": ["#1f3550", "#ffb84a", "#ff8a1a"], "phoenix-solar": ["#e08a14", "#fff0a0", "#ff9a1a"], "phoenix-ashen": ["#4a5a78", "#9fe8ff", "#4aa8ff"], "mastery-weaponSkins-0": ["#e9e1c6", "#d9a21b", "#ffe27a"], "mastery-championSkins-0": ["#a3202f", "#ffcf5a", "#ff4a5a"], "mastery-weaponSkins-1": ["#12864f", "#d6ffe6", "#3dffa0"], "mastery-championSkins-1": ["#a02a86", "#ffd0f4", "#ff4fd2"], "mastery-weaponSkins-2": ["#f2d6e6", "#e0508f", "#ff7ab8"], "mastery-championSkins-2": ["#c47a14", "#fff0a0", "#ffb21e"], "mastery-weaponSkins-3": ["#2a2430", "#ffcf40", "#ffb000"], "mastery-championSkins-3": ["#5a2aa8", "#ffd9ff", "#b57aff"], "mastery-weaponSkins-4": ["#6fb81a", "#f4ffb0", "#b6ff2e"], "mastery-championSkins-4": ["#4b5868", "#e6f2ff", "#7fb8ff"], "mastery-weaponSkins-5": ["#3f8a3a", "#d8ffb0", "#8aff5a"], "mastery-championSkins-5": ["#1f3a8a", "#bfe0ff", "#5a9aff"], "mastery-weaponSkins-6": ["#1f4fb0", "#ffe27a", "#4f86ff"], "mastery-championSkins-6": ["#9c2a45", "#ffd0dc", "#ff5a85"], "mastery-weaponSkins-7": ["#2a1646", "#ffdc83", "#a855f7"], "mastery-championSkins-7": ["#e8c85a", "#fff6d0", "#ffe27a"], "mastery-weaponSkins-8": ["#e0701a", "#fff0c0", "#ffb040"], "mastery-championSkins-8": ["#cfe6f5", "#2a7fd0", "#5ab4ff"], "mastery-weaponSkins-9": ["#58b8f0", "#fff2c0", "#7ad4ff"], "mastery-championSkins-9": ["#d6382c", "#ffd93a", "#ff7a1a"], "mastery-weaponSkins-10": ["#18a070", "#c8ffe8", "#3dffb0"], "mastery-championSkins-10": ["#7a2fc0", "#ffd0ff", "#ff5af0"]};
 for(const cat of SKIN_CATEGORIES){if(cat.key!=='weaponSkins'&&cat.key!=='championSkins')continue;for(const it of cat.items){const p=BB_SKIN_PAL[it.id];if(p){it.base=p[0];it.accent=p[1];it.glow=p[2];}}}
+// ===== FLAIR CRATES: Elimination Bursts (400) and Footstep Trails (300) =====
+NAMEPLATE_CATEGORIES.push({key:"eliminationBursts",label:"Elimination Bursts",flair:"burst",cratePrice:400,crateName:"Finishing Blow Crate",crateIcon:"\ud83d\udca5",items:[
+ {id:"burst-confetti",name:"Confetti Pop",rarity:"Common",cfg:{n:30,cols:[0xff5a7a,0xffd54a,0x5affb0,0x5ac8ff,0xc47aff],spd:[110,230],up:170,g:380,size:2.3,shape:"box",life:1.1,ring:0xffd54a}},
+ {id:"burst-smoke",name:"Smoke Puff",rarity:"Common",cfg:{n:14,cols:[0x9a9aa6,0xc4c4cc,0x6e6e7a],spd:[30,80],up:30,g:-25,size:6.5,shape:"sphere",life:1.1,ring:0x9a9aa6}},
+ {id:"burst-spark",name:"Spark Pop",rarity:"Common",cfg:{n:24,cols:[0xffe27a,0xffa030,0xffffff],spd:[170,280],up:90,g:320,size:1.7,shape:"box",life:.7,ring:0xffa030}},
+ {id:"burst-snow",name:"Snowburst",rarity:"Uncommon",cfg:{n:28,cols:[0xffffff,0xcfeeff,0x9fd8ff],spd:[90,180],up:130,g:190,size:2.5,shape:"sphere",life:1.3,ring:0xbfefff}},
+ {id:"burst-ember",name:"Ember Burst",rarity:"Uncommon",cfg:{n:28,cols:[0xff7a22,0xff4a10,0xffc060],spd:[80,170],up:60,g:-70,size:2.5,shape:"sphere",life:1.3,ring:0xff6a1a}},
+ {id:"burst-bubble",name:"Bubble Pop",rarity:"Uncommon",cfg:{n:16,cols:[0x9ff3ff,0xffffff,0x7ad0ff],spd:[40,100],up:60,g:-45,size:4.6,shape:"sphere",life:1.5,ring:0x7ad0ff}},
+ {id:"burst-stars",name:"Star Shower",rarity:"Rare",cfg:{n:26,cols:[0xffd54a,0xfff3a0,0xffffff],spd:[90,170],up:240,g:430,size:3.2,shape:"star",life:1.5,ring:0xffd54a,ringR:70}},
+ {id:"burst-lightning",name:"Lightning Crack",rarity:"Rare",cfg:{n:22,cols:[0xffffff,0x7ff6ff,0x9a8aff],spd:[300,430],up:10,g:0,size:1.5,shape:"bolt",life:.4,ring:0x7ff6ff,ringR:80,flash:true}},
+ {id:"burst-petals",name:"Petal Storm",rarity:"Rare",cfg:{n:32,cols:[0xff9ac8,0xffd0e4,0xffffff],spd:[60,140],up:90,g:50,size:3,shape:"petal",life:2,ring:0xff9ac8}},
+ {id:"burst-shadow",name:"Shadow Implosion",rarity:"Epic",cfg:{n:34,cols:[0x6a2aa0,0x2a1040,0xb06bff],spd:[0,0],size:3.4,shape:"sphere",life:1.1,implode:70,ring:0xb06bff,ringR:60}},
+ {id:"burst-gold",name:"Golden Rain",rarity:"Epic",cfg:{n:36,cols:[0xffd54a,0xffe99a,0xf0a020],spd:[0,0],size:3,shape:"coin",life:1.6,rain:true,rainR:60,fall:95,ring:0xffd54a,ringR:70}},
+ {id:"burst-supernova",name:"Supernova",rarity:"Legendary",cfg:{n:56,cols:"rainbow",spd:[200,390],up:40,g:0,size:3.2,shape:"star",life:1.5,ring:0xffffff,ringR:110,ring2:0xffd54a,flash:true}}
+]});
+NAMEPLATE_CATEGORIES.push({key:"footstepTrails",label:"Footstep Trails",flair:"trail",cratePrice:300,crateName:"Trailblazer Crate",crateIcon:"\ud83d\udc63",items:[
+ {id:"trail-dust",name:"Dust Puffs",rarity:"Common",cfg:{cols:[0xc8b48a,0xa89870],size:3.6,life:.8,shape:"sphere",rise:10,gap:12}},
+ {id:"trail-drops",name:"Water Drops",rarity:"Common",cfg:{cols:[0x5ac8ff,0x9ff3ff],size:2.3,life:.7,shape:"sphere",rise:22,gap:9,jit:5,per:2}},
+ {id:"trail-grass",name:"Grass Tufts",rarity:"Common",cfg:{cols:[0x5ad060,0x3aa04a,0x9aff7a],size:2.4,life:.9,shape:"box",rise:16,gap:10,jit:5,per:2}},
+ {id:"trail-neon",name:"Neon Dots",rarity:"Uncommon",cfg:{cols:[0xff4ad8,0x4affea,0xffe84a],size:2.6,life:1.1,shape:"sphere",rise:6,gap:9}},
+ {id:"trail-bubbles",name:"Bubble Trail",rarity:"Uncommon",cfg:{cols:[0x9ff3ff,0xffffff],size:4.4,life:1.5,shape:"sphere",rise:34,gap:13,jit:5}},
+ {id:"trail-sparkle",name:"Sparkle Steps",rarity:"Uncommon",cfg:{cols:[0xffffff,0xfff3a0,0xffd54a],size:2.5,life:1.1,shape:"star",rise:14,gap:9,jit:7,per:2}},
+ {id:"trail-ember",name:"Ember Steps",rarity:"Rare",cfg:{cols:[0xff7a22,0xff4a10,0xffc060],size:2.6,life:1.1,shape:"sphere",rise:42,gap:9,jit:5,per:2}},
+ {id:"trail-frost",name:"Frost Prints",rarity:"Rare",cfg:{cols:[0xbfefff,0xffffff],size:5,life:1.8,shape:"disc",rise:0,gap:15,feet:true}},
+ {id:"trail-petals",name:"Petal Path",rarity:"Rare",cfg:{cols:[0xff9ac8,0xffd0e4,0xffffff],size:3,life:1.7,shape:"petal",rise:22,gap:10,jit:8,per:2}},
+ {id:"trail-lightning",name:"Lightning Steps",rarity:"Epic",cfg:{cols:[0xffffff,0x7ff6ff,0x9a8aff],size:1.8,life:.4,shape:"bolt",rise:0,gap:11,jit:6,per:2}},
+ {id:"trail-stars",name:"Star Trail",rarity:"Epic",cfg:{cols:[0xffd54a,0xfff3a0,0xffffff],size:3.2,life:1.4,shape:"star",rise:18,gap:9,jit:10,per:2}},
+ {id:"trail-rainbow",name:"Rainbow Road",rarity:"Legendary",cfg:{cols:"rainbow",size:5.5,life:1.8,shape:"disc",rise:0,gap:7,jit:2,per:1,wide:true}}
+]});
 const SHOP_CATEGORIES = [...NAMEPLATE_CATEGORIES, ...SKIN_CATEGORIES];
 SHOP_CATEGORIES.sort((a,b)=>a.cratePrice-b.cratePrice);
 const USERNAME_FILTER_TERMS = ["fuck","shit","bitch","bastard","asshole","cunt","whore","slut","faggot","nigger","nigga","nazi","retard","kike","chink","tranny","pussy","penis","vagina","hitler","cocksucker","motherfucker","bullshit","porn","pedo","molest","dickhead","wanker","jerkoff","blowjob","handjob","cumshot","dildo","rapist","nigg","fagg","fuk","shiit"];
 const USERNAME_WHOLE_TERMS = ["ass","sex","fag","rape","kkk","cum","tit","tits","dick","dik","cock","fck","spic","hoe","anus","isis"];
-const DEFAULT_COSMETIC_SELECTION = { nameColors: "default", borderColors: "default", backgrounds: "default", nameFonts: "default" };
+const DEFAULT_COSMETIC_SELECTION = { nameColors: "default", borderColors: "default", backgrounds: "default", nameFonts: "default", eliminationBursts: "default", footstepTrails: "default" };
 
 function escapeHtml(value) {
   return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -1940,7 +1988,7 @@ function renderShopModal() {
       : category.items.filter(entry=>!entry.masteryOnly&&entry.rarity===item.rarity).length;
     const itemOdds = tierOdds && tierSize ? tierOdds.chance / tierSize : 0;
     const previewStyle = cosmeticPreviewCss(category.key, item);
-    const preview = category.key === "nameColors" || category.key === "borderColors" || category.key === "backgrounds" || category.key === "nameFonts"
+    const preview = category.key === "nameColors" || category.key === "borderColors" || category.key === "backgrounds" || category.key === "nameFonts" || item.hero == null
       ? profile.username : `${HEROES[item.hero].e} ${HEROES[item.hero].n}`;
     const action = equipped ? "EQUIPPED" : owned ? "EQUIP" : "LOCKED";
     return `<div class="loot-card ${owned ? "unlocked" : "locked"} ${equipped ? "equipped" : ""}">
@@ -1985,7 +2033,7 @@ function renderEconomyModal() {
   const title = document.getElementById("economy-title");
   title.textContent = economyModalView === "shop" ? "Shinies Shop" : (activeProfile() ? "Account" : "Create Your Account");
   updateEconomyDisplays();
-  if(economyModalView==="shop")renderShopModal();else if(economyModalView==="daily")renderDailyChallenges();else if(economyModalView==="inventory")renderInventory();else if(economyModalView==="mastery")renderMastery();else renderAccountModal();
+  if(economyModalView==="shop")renderShopModal();else if(economyModalView==="daily")renderDailyChallenges();else if(economyModalView==="inventory")renderInventory();else if(economyModalView==="mastery")renderMastery();else if(economyModalView==="market")renderMarket();else renderAccountModal();
   modal.classList.add("show");
 }
 
@@ -2547,7 +2595,8 @@ function bbMoveMul(e) {
   if((e.qbRootT || 0) > 0) return 0;
   if(e.ci === 11) {
     if(e.micaT > 0) m *= 0.25;
-    if(e.prismT > 0) m *= 0.75;
+    if(e.prismT > 0) m *= 0.5;
+    { const fl = bbFlashLevel(e); if(fl > 0) m *= 1 - 0.75 * fl; }
     if(e.micaSlowT > 0) m *= 0.5;
     if(e.micaHasteT > 0) m *= 1.25;
   }
@@ -2570,7 +2619,7 @@ function bbMicaFlip(e) {
 }
 function bbMicaA2(e) {
   if(e.dead || e.stun > 0 || e.c3 > 0 || bbMicaBusy(e) || startupAbilityCooldownRemaining() > 0) return;
-  if(e.form === 1) { e.c3 = 11; e.prismT = hasUp(e, 11, 3) ? 0.8 : 1.0; Snd.play("ability"); return; }
+  if(e.form === 1) { e.c3 = 11; e.prismT = hasUp(e, 11, 3) ? 1.0 : 1.2; Snd.play("ability"); return; }
   e.c3 = 9; e.micaHasteT = 2; Snd.play("ability");
   const R = hasUp(e, 11, 2) ? 145 : 120;
   bbFlashFx(e.x, e.z, R);
@@ -2579,14 +2628,21 @@ function bbMicaA2(e) {
     if(t === e || t.dead || !areEnemies(e, t)) continue;
     if(Math.hypot(t.x - e.x, t.z - e.z) > R + t.r || !hasLOS(e.x, e.z, t.x, t.z)) continue;
     const toMica = Math.atan2(e.z - t.z, e.x - t.x), diff = Math.abs(Math.atan2(Math.sin(toMica - t.a), Math.cos(toMica - t.a)));
-    if(diff < 1.45) bbBlind(t, 1.5);
+    let lvl = Math.max(0, 1 - diff / 2.0) * (1 - 0.3 * Math.min(1, Math.hypot(t.x - e.x, t.z - e.z) / R));
+    if(lvl >= 0.12) { bbBlind(t, 1.8, Math.min(1, lvl)); spawnDamageNumber(t.x, t.z, "FLASHED", "#ffffff"); }
   }
 }
-let bbBlindT = 0;
-function bbBlind(t, dur) {
-  if(t === pl) { bbBlindT = Math.max(bbBlindT, dur); return; }
-  if(t.ai) { t.blindT = Math.max(t.blindT || 0, dur); return; }
-  if(isMultiplayer && isLobbyLeader) { const c = peerConnections.get(t.netId); if(c && c.open) { try { c.send({ type: "BLIND", t: dur }); } catch(e) {} } }
+function bbFlashLevel(t) {
+  if(!(t.flashT > 0)) return 0;
+  const el = t.flashDur - t.flashT, hold = 0.5;
+  return el < hold ? t.flashL : t.flashL * Math.max(0, 1 - (el - hold) / Math.max(0.1, t.flashDur - hold));
+}
+function bbApplyFlash(t, dur, lvl) {
+  t.flashL = Math.max(lvl, bbFlashLevel(t)); t.flashDur = dur; t.flashT = dur;
+}
+function bbBlind(t, dur, lvl) {
+  if(t === pl || t.ai) { bbApplyFlash(t, dur, lvl); return; }
+  if(isMultiplayer && isLobbyLeader) { const c = peerConnections.get(t.netId); if(c && c.open) { try { c.send({ type: "BLIND", t: dur, l: lvl }); } catch(e) {} } }
 }
 function bbPrismRay(e, hitFn) {
   const ca = Math.cos(e.a), sa = Math.sin(e.a); let d = 14;
@@ -2619,10 +2675,11 @@ function bbBeamFx(e) {
   spawnSparks(e.x + Math.cos(e.a) * len, e.z + Math.sin(e.a) * len, 0xc4a8ff, 8);
 }
 function bbNewGlobalTick(dt) {
-  if(bbBlindT > 0) bbBlindT = Math.max(0, bbBlindT - dt);
+  const fl = pl ? bbFlashLevel(pl) : 0;
   let ov = document.getElementById("bb-blind");
-  if(bbBlindT > 0 && !ov) { ov = document.createElement("div"); ov.id = "bb-blind"; document.body.appendChild(ov); }
-  if(ov) { ov.style.opacity = bbBlindT > 0 ? String(Math.min(0.97, bbBlindT / 0.5) * 0.97) : "0"; ov.style.display = bbBlindT > 0 ? "block" : "none"; }
+  if(fl > 0 && !ov) { ov = document.createElement("div"); ov.id = "bb-blind"; document.body.appendChild(ov); }
+  if(ov) { ov.style.opacity = fl > 0 ? String(Math.min(0.97, fl * 1.05)) : "0"; ov.style.display = fl > 0 ? "block" : "none"; }
+  bbFlairTick(dt);
   for(let i = bbFxList.length - 1; i >= 0; i--) {
     const f = bbFxList[i]; f.life -= dt; const u = 1 - Math.max(0, f.life) / f.max;
     if(f.kind === "flash") { f.mesh.scale.setScalar(4 + (f.R - 4) * u); f.mesh.material.opacity = 0.8 * (1 - u); }
@@ -2656,13 +2713,14 @@ function bbMicaFx(e, dt) {
     g.userData.sh.forEach((c, i) => { const a = t * 3 + i / 6 * Math.PI * 2; c.position.set(Math.cos(a) * 20, 6 + ((t * 14 + i * 7) % 26), Math.sin(a) * 20); c.rotation.y = a; });
   } else {
     g.userData.bg.rotation.y = -e.a;
-    const total = hasUp(e, 11, 3) ? 0.8 : 1.0, u = 1 - e.prismT / total, s = 2.4 - 1.5 * u;
+    const total = hasUp(e, 11, 3) ? 1.0 : 1.2, u = 1 - e.prismT / total, s = 2.4 - 1.5 * u;
     g.userData.ring.scale.setScalar(s); g.userData.ring.position.set(Math.cos(e.a) * 18, 14, Math.sin(e.a) * 18);
   }
 }
 function bbNewChampTick(e, dt) {
+  bbTrailTick(e, dt);
   if(e.tinkSlowT > 0) e.tinkSlowT = Math.max(0, e.tinkSlowT - dt);
-  if(e.blindT > 0) e.blindT = Math.max(0, e.blindT - dt);
+  if(e.flashT > 0) e.flashT = Math.max(0, e.flashT - dt);
   if(e.ci !== 11) return;
   const auth = !isMultiplayer || isLobbyLeader;
   if(e.micaHasteT > 0) e.micaHasteT -= dt;
@@ -2804,12 +2862,14 @@ function bbSyncStructs(list) {
   }
   for(let i = Structs.length - 1; i >= 0; i--) if(!seen.has(Structs[i].id)) { disposeHierarchy(Structs[i].mesh); Structs.splice(i, 1); }
 }
-function bbClearStructs() { for(const q of Structs) disposeHierarchy(q.mesh); Structs = []; for(const f of bbFxList) disposeHierarchy(f.mesh); bbFxList.length = 0; bbBlindT = 0; }
+function bbClearStructs() { bbFlairClear(); for(const q of Structs) disposeHierarchy(q.mesh); Structs = []; for(const f of bbFxList) disposeHierarchy(f.mesh); bbFxList.length = 0; }
 function bbNewHud() {
-  const t = isSpectating ? spectateTarget : pl; if(!t || t.ci !== 11 || startupAbilityCooldownRemaining() > 0) return;
+  const t = isSpectating ? spectateTarget : pl; if(!t || t.ci !== 11) return;
   const k1 = controlScheme === "wasd" ? "[E]" : "[R-SHIFT]", k2 = controlScheme === "wasd" ? "[Q]" : "[/]";
   const f1 = document.getElementById("cd1-fill"), l1 = document.getElementById("cd1-label"), f2 = document.getElementById("cd2-fill"), l2 = document.getElementById("cd2-label");
   if(!f1 || !l1 || !f2 || !l2) return;
+  const su = startupAbilityCooldownRemaining();
+  if(su > 0) { const prog = Math.max(0, 1 - su / ROUND_START_ABILITY_COOLDOWN) * 100; f1.style.width = prog + "%"; f2.style.width = prog + "%"; l1.innerText = `${k1} Metamorphosis \u00b7 ${Math.ceil(su)}s`; l2.innerText = `${k2} ${t.form === 1 ? "Focused Prism" : "Prismatic Glare"} \u00b7 ${Math.ceil(su)}s`; return; }
   const total = hasUp(t, 11, 1) ? 1.8 : 2.2;
   if(t.micaT > 0) { f1.style.width = (100 - t.micaT / total * 100) + "%"; l1.innerText = `${k1} Changing form ${t.micaT.toFixed(1)}s (press to cancel)`; }
   else { f1.style.width = ((t.c2 <= 0 ? 1 : Math.max(0, 1 - t.c2 / 6)) * 100) + "%"; l1.innerText = `${k1} Metamorphosis \u2192 ${t.form === 1 ? "Skitter" : "Bastion"}`; }
@@ -2819,6 +2879,140 @@ function bbNewHud() {
 }
 
 
+
+
+// ===================== FLAIR ENGINE (elimination bursts + footstep trails) =====================
+const bbParts = [], bbGeoCache = {}, bbMatCache = {};
+function bbFlairItem(catKey, id) { if(!id || id === "default") return null; const c = NAMEPLATE_CATEGORIES.find(x => x.key === catKey); return c ? (c.items.find(i => i.id === id) || null) : null; }
+function bbPGeo(shape) {
+  if(bbGeoCache[shape]) return bbGeoCache[shape];
+  let g;
+  if(shape === "box") g = new THREE.BoxGeometry(1, 1, 1);
+  else if(shape === "star") g = new THREE.OctahedronGeometry(1, 0);
+  else if(shape === "petal") g = new THREE.BoxGeometry(1.6, 0.25, 1);
+  else if(shape === "coin") g = new THREE.CylinderGeometry(1, 1, 0.3, 8);
+  else if(shape === "bolt") g = new THREE.BoxGeometry(0.5, 0.5, 4);
+  else if(shape === "disc") { g = new THREE.CircleGeometry(1, 12); g.rotateX(-Math.PI / 2); }
+  else g = new THREE.SphereGeometry(1, 7, 5);
+  return (bbGeoCache[shape] = g);
+}
+function bbPMat(col) { const k = String(col); return bbMatCache[k] || (bbMatCache[k] = new THREE.MeshBasicMaterial({ color: col })); }
+function bbPickColor(c) {
+  if(c.cols === "rainbow") { const hue = Math.floor(Math.random() * 12) / 12; return new THREE.Color().setHSL(hue, 1, 0.6).getHex(); }
+  return c.cols[Math.floor(Math.random() * c.cols.length)];
+}
+function bbAddParticle(p) {
+  if(bbParts.length > 420) { const o = bbParts.shift(); scene.remove(o.m); }
+  const m = new THREE.Mesh(bbPGeo(p.shape), bbPMat(p.col));
+  m.position.set(p.x, p.y, p.z); m.scale.setScalar(p.size); m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+  if(p.shape === "disc") m.rotation.set(0, Math.random() * 6, 0);
+  scene.add(m); bbParts.push({ m, vx: p.vx, vy: p.vy, vz: p.vz, g: p.g, life: p.life, max: p.life, size: p.size, spin: p.spin || 0, flat: p.shape === "disc" });
+}
+function bbSpawnBurst(x, z, c) {
+  if(c.ring) spawn3DRing(x, z, c.ringR || 55, c.ring);
+  if(c.ring2) spawn3DRing(x, z, (c.ringR || 55) * 1.6, c.ring2);
+  if(c.flash) bbFlashFx(x, z, c.ringR || 60);
+  for(let i = 0; i < c.n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = c.spd[0] + Math.random() * (c.spd[1] - c.spd[0]);
+    let px = x, pz = z, py = 10, vx = Math.cos(a) * sp, vz = Math.sin(a) * sp, vy = (c.up || 0) * (0.5 + Math.random() * 0.7), g = c.g || 0;
+    if(c.rain) { const r = Math.random() * c.rainR; px = x + Math.cos(a) * r; pz = z + Math.sin(a) * r; py = 55 + Math.random() * 40; vx = 0; vz = 0; vy = -(c.fall || 90); g = 0; }
+    if(c.implode) { const r = c.implode * (0.6 + Math.random() * 0.5); px = x + Math.cos(a) * r; pz = z + Math.sin(a) * r; vx = -Math.cos(a) * r / (c.life * 0.7); vz = -Math.sin(a) * r / (c.life * 0.7); vy = 18; g = 0; }
+    const sh = c.shape === "bolt" ? "bolt" : c.shape;
+    bbAddParticle({ x: px, y: py, z: pz, vx, vy, vz, g, life: c.life * (0.8 + Math.random() * 0.4), size: c.size * (0.8 + Math.random() * 0.5), col: bbPickColor(c), shape: sh });
+  }
+}
+function bbBurstOnKill(victim, killer) {
+  try {
+    if(!victim || !killer || killer === victim || !Number.isFinite(victim.x)) return;
+    const id = killer.tagCosmetics && killer.tagCosmetics.eliminationBursts, it = bbFlairItem("eliminationBursts", id);
+    if(it) bbSpawnBurst(victim.x, victim.z, it.cfg);
+  } catch(err) {}
+}
+function bbTrailTick(e, dt) {
+  const id = e.tagCosmetics && e.tagCosmetics.footstepTrails;
+  if(!id || id === "default") return;
+  if(e.dead || !e.mesh || !e.mesh.visible) { e.trX = e.x; e.trZ = e.z; return; }
+  if(e.trX === undefined) { e.trX = e.x; e.trZ = e.z; e.trAcc = 0; e.trSide = 1; return; }
+  const dx = e.x - e.trX, dz = e.z - e.trZ, moved = Math.hypot(dx, dz); e.trX = e.x; e.trZ = e.z;
+  if(moved < 0.05 || moved > 70) return;
+  const it = bbFlairItem("footstepTrails", id); if(!it) return;
+  const c = it.cfg; e.trAcc = (e.trAcc || 0) + moved;
+  if(e.trAcc < (c.gap || 10)) return;
+  e.trAcc = 0; e.trSide = -(e.trSide || 1);
+  const nx = -dz / moved, nz = dx / moved, off = c.wide ? 0 : (c.feet ? 6 * e.trSide : 0);
+  for(let i = 0; i < (c.per || 1); i++) {
+    const j = c.jit || 0;
+    bbAddParticle({ x: e.x - dx / moved * 6 + nx * off + (Math.random() - 0.5) * j, y: c.shape === "disc" ? 0.6 : 2 + Math.random() * 3, z: e.z - dz / moved * 6 + nz * off + (Math.random() - 0.5) * j,
+      vx: (Math.random() - 0.5) * 6, vy: c.rise || 0, vz: (Math.random() - 0.5) * 6, g: 0, life: c.life * (0.85 + Math.random() * 0.3), size: c.size, col: bbPickColor(c), shape: c.shape });
+  }
+}
+function bbFlairTick(dt) {
+  for(let i = bbParts.length - 1; i >= 0; i--) {
+    const p = bbParts[i]; p.life -= dt;
+    if(p.life <= 0) { scene.remove(p.m); bbParts.splice(i, 1); continue; }
+    p.vy -= p.g * dt; const m = p.m;
+    m.position.x += p.vx * dt; m.position.y += p.vy * dt; m.position.z += p.vz * dt;
+    if(m.position.y < 1 && p.g > 0) { m.position.y = 1; p.vy = 0; p.vx *= 0.6; p.vz *= 0.6; }
+    if(!p.flat) { m.rotation.x += dt * 4; m.rotation.y += dt * 3; }
+    const u = 1 - p.life / p.max; m.scale.setScalar(Math.max(0.01, p.size * (1 - u * u)));
+  }
+}
+function bbFlairClear() { for(const p of bbParts) scene.remove(p.m); bbParts.length = 0; }
+function bbFlairPreview(cat, it) {
+  const c = it.cfg, cols = c.cols === "rainbow" ? [0xff4a4a, 0xffd54a, 0x5affb0, 0x5ac8ff, 0xc47aff] : c.cols, hex = n => "#" + n.toString(16).padStart(6, "0");
+  const dots = Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 6.283, r = cat.flair === "burst" ? 26 + (i % 3) * 8 : 6 + i * 3.4; return `<i style="left:${cat.flair === "burst" ? 50 + Math.cos(a) * r : 6 + i * 6.2}%;top:${cat.flair === "burst" ? 50 + Math.sin(a) * r * 0.9 : 62 + (i % 2 ? 8 : -8)}%;background:${hex(cols[i % cols.length])};box-shadow:0 0 8px ${hex(cols[i % cols.length])}"></i>`; }).join("");
+  return `<div class="bb-flair-prev ${cat.flair}"><div class="bb-flair-ico">${cat.flair === "burst" ? "\ud83d\udca5" : "\ud83d\udc63"}</div>${dots}</div>`;
+}
+
+// ===================== DAILY MARKET (3 rotating items, fixed price per rarity) =====================
+const BB_MARKET_PRICE = { Common: 200, Uncommon: 400, Rare: 800, Epic: 1800, Legendary: 4000 };
+const BB_MARKET_W = { Common: 30, Uncommon: 28, Rare: 22, Epic: 14, Legendary: 6 };
+function bbMarketDay() { return Math.floor(Date.now() / 86400000); }
+function bbMarketPicks() {
+  const day = bbMarketDay(); let s = (day * 2654435761 + 12345) >>> 0;
+  const rnd = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pool = [];
+  for(const cat of SHOP_CATEGORIES) for(const it of cat.items) if(!it.masteryOnly && !it.eventOnly && BB_MARKET_PRICE[it.rarity]) pool.push({ cat, it });
+  const pick = (list) => { const total = list.reduce((a, x) => a + BB_MARKET_W[x.it.rarity], 0); let r = rnd() * total; for(const x of list) { r -= BB_MARKET_W[x.it.rarity]; if(r <= 0) return x; } return list[list.length - 1]; };
+  const used = new Set(), out = [];
+  const take = (filter, label) => { const list = pool.filter(x => filter(x) && !used.has(x.cat.key)); const x = pick(list.length ? list : pool); used.add(x.cat.key); out.push({ ...x, label }); };
+  take(x => !!x.cat.flair, "FEATURED FLAIR");
+  take(x => !x.cat.flair && x.it.hero != null, "CHAMPION PICK");
+  take(x => !x.cat.flair && x.it.hero == null, "NAMETAG PICK");
+  return out;
+}
+let bbMarketTimer = 0;
+function bbMarketOpen() { if(!activeProfile()) { openAccountModal(true); return; } economyModalView = "market"; renderEconomyModal(); }
+function renderMarket() {
+  const p = activeProfile(), body = document.getElementById("economy-body"); document.getElementById("economy-title").textContent = "Daily Market"; if(!p) return;
+  const picks = bbMarketPicks();
+  body.innerHTML = `<p class="economy-note">Three cosmetics rotate every day, and everyone sees the same ones. Prices are fixed by rarity: Common 200, Uncommon 400, Rare 800, Epic 1,800, Legendary 4,000 Shinies. Refreshes in <b id="bb-mkt-clock"></b>.</p><button type="button" class="economy-action" id="bb-mkt-back">\u2190 Back to the crates</button><div class="loot-grid" style="margin-top:14px">${picks.map(({ cat, it, label }) => {
+    const owned = p.owned[cat.key].includes(it.id), price = BB_MARKET_PRICE[it.rarity], afford = p.shinies >= price;
+    return `<article class="loot-card ${owned ? "unlocked" : "locked"}"><div class="loot-card-top"><b>${escapeHtml(it.name)}</b><span class="rarity-${it.rarity.toLowerCase()}">${it.rarity}</span></div><small>${label} \u00b7 ${escapeHtml(cat.label)}${it.hero != null ? " \u00b7 " + escapeHtml(HEROES[it.hero].n) : ""}</small>${inventoryPreview(cat, it, p)}${owned ? `<span class="economy-note">OWNED \u00b7 equip it in your Inventory</span>` : `<button type="button" class="economy-action primary" data-mkt="${cat.key}|${it.id}" ${afford ? "" : "disabled"}>${afford ? "BUY \u00b7 " + price + " \u2728" : "NEED " + (price - p.shinies) + " MORE \u2728"}</button>`}</article>`;
+  }).join("")}</div>`;
+  body.querySelector("#bb-mkt-back").onclick = () => { economyModalView = "shop"; renderEconomyModal(); };
+  body.querySelectorAll("[data-mkt]").forEach(b => b.onclick = () => { const [ck, id] = b.dataset.mkt.split("|"); bbMarketBuy(ck, id); });
+  clearInterval(bbMarketTimer);
+  const upd = () => { const el = document.getElementById("bb-mkt-clock"); if(!el || economyModalView !== "market") { clearInterval(bbMarketTimer); return; } const left = Math.max(0, (bbMarketDay() + 1) * 86400000 - Date.now()), s = Math.floor(left / 1000); el.textContent = String(Math.floor(s / 3600)).padStart(2, "0") + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); if(left <= 0) renderMarket(); };
+  upd(); bbMarketTimer = setInterval(upd, 1000);
+}
+async function bbMarketBuy(catKey, id) {
+  const p = activeProfile(), pk = bbMarketPicks().find(x => x.cat.key === catKey && x.it.id === id);
+  if(!p || !pk || activeCrateSpin || p.pendingCrate) return;
+  if(p.owned[catKey].includes(id)) { showEconomyToast("Already owned."); return; }
+  const price = BB_MARKET_PRICE[pk.it.rarity];
+  if(p.shinies < price) { showEconomyToast("Not enough Shinies."); return; }
+  const ok = await bbConfirm(`Buy ${pk.it.name} for ${price} Shinies?`);
+  if(!ok || activeProfile() !== p || p.shinies < price || p.owned[catKey].includes(id)) return;
+  p.shinies -= price; p.owned[catKey].push(id); saveAccountBook(); updateEconomyDisplays(); showEconomyToast(pk.it.name + " unlocked!"); renderMarket();
+}
+const _bbShopOrig = renderShopModal;
+renderShopModal = function() {
+  _bbShopOrig.apply(this, arguments);
+  const body = document.getElementById("economy-body"); if(!body || body.querySelector("#bb-mkt-btn") || !activeProfile()) return;
+  const b = document.createElement("button"); b.type = "button"; b.id = "bb-mkt-btn"; b.className = "economy-action primary"; b.style.marginBottom = "12px"; b.textContent = "\ud83d\uded2 Daily Market \u00b7 3 new items every day";
+  b.onclick = bbMarketOpen; body.insertBefore(b, body.firstChild);
+};
 // ===================== QUICK MATCH PAGE =====================
 let bbQmBots = false, bbQmStart = 0, bbQmActive = false, bbQmResultT = 0, bbQmKey = "";
 function bbQmFmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
@@ -3499,7 +3693,7 @@ window.addEventListener("mousemove", e => {
     return;
   }
   const sens = mouseSens;
-  yaw -= e.movementX * sens;
+  yaw -= e.movementX * sens * ((pl && pl.prismT > 0) ? 0.5 : 1);
   pitch -= e.movementY * sens;
   pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
 
@@ -5527,6 +5721,7 @@ function hurt(t, rawDmg, a, kb, attacker = null, damageType = "impact") {
     }
     Snd.play("death");
     addKillFeed(attacker && attacker !== t ? attacker : null, t, killMeta);
+    bbBurstOnKill(t, attacker);
     if(isMultiplayer && isLobbyLeader) {
       outgoingSeq++;
       broadcastToPeers({
@@ -5765,13 +5960,13 @@ function executeBasicAttack(e) {
  if(e.ci===11){if(bbMicaBusy(e))return;if(e.form===1){e.c1=1.25;shot(e,e.a,{t:'s',vis:'prism_b',glow:0xb48cff,s:520,d:30,kb:70,life:.62});}else{e.c1=.5;shot(e,e.a+(Math.random()-.5)*.06,{t:'s',vis:'prism_s',glow:0x44d1e0,s:560,d:hasUp(e,11,0)?9:8,kb:0,life:.5});}Snd.play('shoot');return;}
  if(e.ci===12){e.c1=1;shot(e,e.a,{t:'s',vis:'spanner',glow:0xffb347,s:460,d:hasUp(e,12,0)?23:20,kb:30,life:.65});Snd.play('shoot');return;}
  if(e.ci===10){e.c1=HEROES[10].cd/(matchTime<(e.phxHasteUntil||0)?1.25:1);shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:6,kb:0,life:.36,falloff:true});Snd.play('shoot');return;}
- if(e.ci===9){if(P.some(p=>p.t==='yoyo'&&p.o===e))return;e.c1=hasUp(e,9,4)?.9:HEROES[9].cd;shot(e,e.a,{t:'yoyo',s:235,d:5,kb:0,life:4,unreflectable:true});Snd.play('bounce');return;}
+ if(e.ci===9){if(P.some(p=>p.t==='yoyo'&&p.o===e))return;e.c1=hasUp(e,9,4)?1.0:HEROES[9].cd;shot(e,e.a,{t:'yoyo',s:235,d:5,kb:0,life:4,unreflectable:true});Snd.play('bounce');return;}
  if(e.ci===8){if(e.liveGrenade)return;e.c1=.6;shot(e,e.a,{t:"s",s:550,d:12,kb:35,life:1});Snd.play("shoot");return;}
 
   if(jackpotCoinBlocksAttack(e)) return;
   if(dentleyGuardActive(e)) { dentleyShieldBash(e); return; }
   const c = HEROES[e.ci];
-  e.c1 = c.cd;if(hasUp(e,1,3)&&e.upReloadUntil>=matchTime){e.c1*=.8;e.upReloadUntil=-1;}if(hasUp(e,2,1))e.c1=.9;
+  e.c1 = c.cd;
   Snd.play(c.melee ? "melee" : "shoot");
   if(e.ci===JACKPOT.hero) {
     const loaded=e.jackpotLoaded,hasAutoHead=e.jackpotAutoHeads>0;
@@ -5792,8 +5987,11 @@ function executeBasicAttack(e) {
   } else if(c.melee) {
     melee(e, ATTACK_TUNING.bruno.range, ATTACK_TUNING.bruno.damage, ATTACK_TUNING.bruno.knockback);
   } else if(e.ci === 1) {
-    for(let i = -2; i <= 2; i++) {
-      shot(e, e.a + i*ATTACK_TUNING.oink.spread, {t:"s", s:ATTACK_TUNING.oink.speed, d:ATTACK_TUNING.oink.damage, kb:ATTACK_TUNING.oink.knockback, life:ATTACK_TUNING.oink.life});
+    const roast = matchTime < (e.oinkRoastUntil || 0); if(roast) e.oinkRoastUntil = -1;
+    const pellets = hasUp(e,1,3) ? 6 : 5;
+    for(let k = 0; k < pellets; k++) {
+      const i = k - (pellets - 1) / 2;
+      shot(e, e.a + i*ATTACK_TUNING.oink.spread, {t:"s", s:ATTACK_TUNING.oink.speed, d:ATTACK_TUNING.oink.damage*(roast?1.5:1), kb:ATTACK_TUNING.oink.knockback, life:ATTACK_TUNING.oink.life});
     }
   } else if(e.ci === 2) {
     shot(e, e.a, {t:"b", s:ATTACK_TUNING.mango.speed, d:ATTACK_TUNING.mango.damage, kb:ATTACK_TUNING.mango.knockback, life:ATTACK_TUNING.mango.life});
@@ -5895,7 +6093,7 @@ function executeAbility1(e) {
     if(hasUp(e,4,0))e.c2=5.5;
     if(hasUp(e,4,1)){if(e.upDecoy)disposeHierarchy(e.upDecoy.mesh);const mesh=createDetailedHeroModel(4,false,true);mesh.position.set(e.x,0,e.z);mesh.rotation.y=-e.a+Math.PI/2;mesh.traverse(n=>{if(n.isMesh){n.material=n.material.clone();n.material.transparent=true;n.material.opacity=.55;}});e.upDecoy={mesh,life:1.2};}
     for(let i = 0; i < 15; i++) {
-      const step=11*(hasUp(e,4,0)?.85:1);
+      const step=11;
       const nx = e.x + Math.cos(e.a)*step, nz = e.z + Math.sin(e.a)*step;
       if(blocked(nx, nz, e.r)) break;
       e.x = nx; e.z = nz;
@@ -6015,19 +6213,19 @@ function executeAbility2(e) {
     spawn3DRing(e.x,e.z,34,0xf2c14e);
     return;
   }
-  if(e.ci === 6) {if(hasUp(e,6,1))e.c3=9.5;dentleyLunge(e); return; }
+  if(e.ci === 6) {dentleyLunge(e); return; }
   if(e.ci === 0) {
     e.chargeT = hasUp(e,0,1)?.375:.30; 
     e.chargeVx = Math.cos(e.a) * 460;
     e.chargeVz = Math.sin(e.a) * 460;
     spawn3DRing(e.x, e.z, 32, 0x8c5835);
   } else if(e.ci === 1) {
-    if(hasUp(e,1,3))e.upReloadUntil=matchTime+3;if(hasUp(e,1,4))e.c3=11;
+    if(hasUp(e,1,4))e.c3=7;
     shot(e, e.a, {
-      t:"cannonball", s:420, d:25, kb:440, life:0.9,
+      t:"cannonball", s:420, d:hasUp(e,1,1)?40:25, kb:440, life:0.9,
       onDeath: (bx, bz) => {
         shakeIfNearby(bx, bz, 8, 220);
-        const radius=hasUp(e,1,1)?108:90;spawn3DRing(bx, bz, radius, 0xff9933);if(hasUp(e,1,4)&&Math.hypot(e.x-bx,e.z-bz)<radius&&!e.dead)upMove(e,Math.atan2(e.z-bz,e.x-bx),35*(1-Math.min(1,Math.hypot(e.x-bx,e.z-bz)/radius)));
+        const radius=90;spawn3DRing(bx, bz, radius, 0xff9933);
         if(!isMultiplayer || isLobbyLeader) {
           for(const t of E) {
             const targetPos = getCombatPosition(t, e);
@@ -6051,9 +6249,9 @@ function executeAbility2(e) {
 
     for(let j=Zones.length-1;j>=0;j--)if(Zones[j].kind==='peel'&&Zones[j].owner===e){disposeHierarchy(Zones[j].mesh);Zones.splice(j,1);}
     if(hasUp(e,2,0))e.c3=10;
-    Zones.push({ kind: "peel", x: peelX, z: peelZ, r: 24, life: hasUp(e,2,0)?4:5, owner: e, mesh });
+    Zones.push({ kind: "peel", x: peelX, z: peelZ, r: 24, life: 5, owner: e, mesh });
   } else if(e.ci === 3) {
-    const backAngle = e.a + Math.PI;if(hasUp(e,3,2))e.c3=9.5;
+    const backAngle = e.a + Math.PI;
     e.kx += Math.cos(backAngle) * 650*(hasUp(e,3,2)?1.15:1);
     e.kz += Math.sin(backAngle) * 650*(hasUp(e,3,2)?1.15:1);
     shakeIfNearby(e.x, e.z, 6, 180);
@@ -6188,7 +6386,7 @@ function updateChain(e, dt) {
           break;
         }
       }
-      if(c.phase === "out" && c.len >= CHAIN.max) { // hit nothing: reel it back, vulnerable
+      if(c.phase === "out" && c.len >= (hasUp(e,1,0)?CHAIN.max*1.3:CHAIN.max)) { // hit nothing: reel it back, vulnerable
         c.phase = "retract"; c.t = 0; c.inv = false;
       }
     }
@@ -6197,7 +6395,7 @@ function updateChain(e, dt) {
     if(e === pl || e.ai) {
       moveChampion(e,cs*CHAIN.pullSelfSpd*dt,sn*CHAIN.pullSelfSpd*dt);
     }
-    if(Math.hypot(c.tx-e.x,c.tz-e.z)<=e.r+6){if(hasUp(e,1,0))upBoost(e,.25,2);done=true;}else if(c.t>.7)done=true;
+    if(Math.hypot(c.tx-e.x,c.tz-e.z)<=e.r+6){done=true;}else if(c.t>.7)done=true;
   } else if(c.phase === "pullEnemy") {
     const t = c.target;
     if(!t || t.dead) {
@@ -6215,7 +6413,7 @@ function updateChain(e, dt) {
         }
       }
       if(arrived || c.t > 0.7) {
-        if(arrived&&auth&&hasUp(e,1,2))upShield(e,10,2);
+        if(arrived&&hasUp(e,1,2))e.oinkRoastUntil=matchTime+3;
         if(auth) t.stun = Math.max(t.stun, 0.8); // arrival of stun once they land
         done = true;
       }
@@ -7107,7 +7305,7 @@ function handleIncomingData(conn, data) {
     return;
   }
   if(data.type === "BLIND") {
-    if(!isLobbyLeader && conn.peer === leaderId) bbBlind(pl, Math.min(2, Number(data.t) || 1.5));
+    if(!isLobbyLeader && conn.peer === leaderId && pl) bbApplyFlash(pl, Math.min(2.5, Number(data.t) || 1.8), Math.min(1, Number(data.l) || 1));
     return;
   }
   if(data.type === "GIFT_GET") {
@@ -7356,7 +7554,7 @@ function handleIncomingData(conn, data) {
       if(killer && !killer.username) killer.username = data.attackerName || null;
       try{if(data.attackerId === myNetId)bbEventProgress("kills",1);}catch(e){}
        if(matchIsQuickMatch && data.attackerId === myNetId) {awardShinies(SHINY_REWARDS.kill,"Elimination");progressDaily("kills");}
-      addKillFeed(killer, victim, { streak: data.streak || 0, multi: data.multi || 0 });
+      addKillFeed(killer, victim, { streak: data.streak || 0, multi: data.multi || 0 });bbBurstOnKill(victim, killer);
     }
   }
   else if(data.type === "MATCH_END") {
@@ -8349,8 +8547,8 @@ function champDetailHTML(ci) {
     <div class="cd-weapon">${c.w} <b>${c.wn}</b> \u2014 ${c.ad}</div>
     <div class="cd-summary">${c.d}</div>
     ${c.passive ? `<div class="cd-ability"><span class="cd-passive-label">P</span><div class="cd-ab-body"><b>Passive \u00b7 ${c.passiveName || "Passive"}</b><br>${c.passive}</div></div>` : ""}
-    <div class="cd-ability"><span class="key-badge">E</span><div class="cd-ab-body"><b>${c.a1n}</b> <span class="cd-chip">${c.a1cdSquire ? `${c.a1cd}s / ${c.a1cdSquire}s Squire` : `${c.a1cd}s`}</span><br>${c.a1d}</div></div>
     <div class="cd-ability"><span class="key-badge">Q</span><div class="cd-ab-body"><b>${c.a2n}</b> <span class="cd-chip">${c.a2cdAlt?`${c.a2cd}s / ${c.a2cdAlt}s`:`${c.a2cd}s`}</span><br>${c.a2d}</div></div>
+    <div class="cd-ability"><span class="key-badge">E</span><div class="cd-ab-body"><b>${c.a1n}</b> <span class="cd-chip">${c.a1cdSquire ? `${c.a1cd}s / ${c.a1cdSquire}s Squire` : `${c.a1cd}s`}</span><br>${c.a1d}</div></div>
     ${c.a3n ? `<div class="cd-ability"><span class="key-badge">${controlScheme==="wasd"?"F":"."}</span><div class="cd-ab-body"><b>${c.a3n}</b> <span class="cd-chip">${c.a3cd}s</span><br>${c.a3d}</div></div>` : ""}
   `;
 }
@@ -8820,7 +9018,7 @@ function enterSpectateLobby(info) {
 function updateMatchIntro(dt) {
   introElapsed += dt;
   const fighters = E.filter(e => e && e.mesh);
-  const duration = 3.0;
+  const duration = 5.0;
   if(!fighters.length) {
     introElapsed = duration;
   } else {
@@ -9016,6 +9214,8 @@ UPGRADE_NAMES.push(['Sharp Prisms','Quick Shift','Wide Flash','Focused Lens','Ha
 UPGRADE_DESCRIPTIONS.push(['Skitter Chromadarts deal 9 damage instead of 8. Bastion damage unchanged.','Metamorphosis takes 1.8 seconds instead of 2.2.','Prismatic Glare radius is 145 units instead of 120.','Focused Prism wind-up is 0.8 seconds instead of 1.','Bastion has 255 max HP instead of 235.']);
 UPGRADE_NAMES.push(['Heavy Spanner','Reinforced Station','Overclock','Quick Build','Spare Parts']);
 UPGRADE_DESCRIPTIONS.push(['Spanner Toss deals 23 damage instead of 20, and repairs 50% of that.','Med Station has 80 HP instead of 60.','Turret fires every 0.16 seconds instead of 0.2.','Med Station cooldown is 11 seconds instead of 13.','Turret lasts 12 seconds instead of 10.']);
+UPGRADE_NAMES.splice(0,UPGRADE_NAMES.length,...JSON.parse('[["Shockwave Hammer", "Freight Train", "Double Slam", "Return to Sender", "Moving Mountain"], ["Long Chain", "Heavy Cannonball", "Reel and Roast", "Extra Shell", "Quick Cannon"], ["Fresh Peel", "Long Return", "Slipstream", "Fruit Shield", "Delayed Harvest"], ["Thick Sauce", "Meatball Skewer", "Backdraft Express", "Takeout Order", "Boiling Point"], ["Quick Blink", "Afterimage", "Extended Barrage", "Emergency Thrusters", "Target Lock"], ["Quick Cultivation", "Overgrowth", "Mushroom Shelter", "Spreading Spores", "Forest Footwork"], ["Walking Fortress", "Longer Lunge", "Second Wind", "Quick Repairs", "Royal Release"], ["Quick Draw", "Safe Bet", "Lucky Streak", "Extended Credit", "Pocket Aces"], ["Field Dressing", "Extended Stim", "Blast Radius", "Field Tuning", "Long Throw"], ["Long String", "Reinforced Anchor", "Spring Shoes", "Soft Landing", "Quick Spool"], ["Hot Rounds", "Wide Embers", "Quick Flare", "Second Spark", "Cinder Armor"], ["Sharp Prisms", "Quick Shift", "Wide Flash", "Focused Lens", "Hard Shell"], ["Heavy Spanner", "Reinforced Station", "Overclock", "Quick Build", "Spare Parts"]]'));
+UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 25% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 30% farther.", "Cannonball deals 40 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 7s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "A banana hitting on its way back gives you an 8-damage shield for 2s (once every 6s).", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "A pod catching an enemy gives you a 10-damage shield for 2s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Releasing Guard early gives you an 8-damage shield for 1.5s."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "The wall-bounce speed bonus lasts 3s instead of 2s.", "Recoil Spring gives you a 14 HP shield for 1.5s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Dash trail is 38 units wide instead of 30.", "Flare Dash cooldown is 5.5s instead of 7s.", "Every Rebirth window is 1 second longer.", "Rebirth revives you with 10% more max HP."], ["Chromadarts deal 9 damage instead of 8.", "Metamorphosis takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 145 units instead of 120.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 80 HP instead of 60.", "Turret fires every 0.16s instead of 0.2s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
  let seed=(Number(arenaLayoutSeed)>>>0)^0x9e3779b9;
@@ -9247,7 +9447,7 @@ function upd(dt) {
       if(!e.dead && e !== z.owner && !(teamMode && z.owner && e.team === z.owner.team) && Math.hypot(targetPos.x - z.x, targetPos.z - z.z) < z.r + e.r) {
         if(z.kind === "marinara") {
           e.slow = 0.5;
-          hurt(e, (hasUp(z.owner,3,0)?8:10) * dt, Math.atan2(targetPos.z - z.z, targetPos.x - z.x), 0, z.owner);
+          hurt(e, 10 * dt, Math.atan2(targetPos.z - z.z, targetPos.x - z.x), 0, z.owner);
         } else if(z.kind === "flame") {
           e.slow = 0.4;
           hurt(e, 19 * dt, Math.atan2(targetPos.z - z.z, targetPos.x - z.x), 25, z.owner);
@@ -9435,7 +9635,7 @@ function upd(dt) {
       if(P1_ab3 && e.stun<=0 && e.c4<=0)ability3(e);
     } else if(e.ai) {
       [mx, mz, at, ab1, ab2] = updateAI(e, dt);
-      if(e.blindT > 0) { at = 0; ab1 = 0; ab2 = 0; }
+      if(bbFlashLevel(e) > 0.5) { at = 0; ab1 = 0; ab2 = 0; }
       const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : bbBaseSp(e)) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * bbMoveMul(e);
       const slowMod = ((e.sporeSlowT > 0) ? (1 - BALANCE_PATCH.mycelis.podSlow) : ((e.upWeakSlowUntil||0)>matchTime?.7:(e.slow > 0 ? 0.6 : 1.0))) * (e.jackpotSlowT>0?0.6:1);
       const s = baseSpd * slowMod * (e.fire > 0 ? 0.8 : 1.0) * (e.guard > 0 ? (hasUp(e,6,0)?.85:BALANCE_PATCH.dentley.guardMove) : 1.0) * (e.guardBoost > 0 ? BALANCE_PATCH.dentley.releaseBoost : 1.0);
@@ -9819,7 +10019,7 @@ function phoenixExplosion(x,z,e){
 }
 function phoenixRevive(t,a){
  t.rbCount=(t.rbCount||0)+1;t.rbT=0;t.rbUsed=false;
- {const pct=Math.min(1,Math.max(.35,.65-.10*(t.rbCount-1))+(hasUp(t,10,4)?.15:0));t.hp=Math.max(1,Math.round(t.mhp*pct));}
+ {const pct=Math.min(1,Math.max(.35,.65-.10*(t.rbCount-1))+(hasUp(t,10,4)?.10:0));t.hp=Math.max(1,Math.round(t.mhp*pct));}
  t.rbDRT=PHX.drTime;t.rbLockUntil=matchTime+PHX.lockAfterRevive;t.rbSeq=(t.rbSeq||0)+1;t.stun=PHX.freeze;t.kx=0;t.kz=0;t.phxDashT=0;
  if(t.phxTrail){t.phxTrail.active=false;t.phxTrail=null;}
  phoenixExplosion(t.x,t.z,t);
@@ -10400,21 +10600,32 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "BRAWLBOUND · WINTER UPDATE",
   "game": [
-    "NEW CHAMPIONS: Mica, a shapeshifter with a fast Skitter form and a heavy Bastion form, and Tinker, a builder with a Med Station, a Turret and a wrench that repairs his buildings. Each costs 1,000 Shinies and has its own skins.",
+    "DAILY MARKET: Open it from the Shinies Shop. Three cosmetics rotate every day (one flair item, one champion skin or aura, one nametag item) and everyone sees the same three. Prices are fixed by rarity: Common 200, Uncommon 400, Rare 800, Epic 1,800 and Legendary 4,000 Shinies.",
+    "NEW CRATES: The Finishing Blow Crate (400 Shinies) has 12 Elimination Bursts that play where you eliminate someone, and the Trailblazer Crate (300 Shinies) has 12 Footstep Trails that follow you as you move. Everyone in the match can see them.",
+    "MATCH INTRO: The champion introduction at the start of a match now lasts 5 seconds instead of 3.",
+    "NEW CHAMPIONS: Mica, a shapeshifter with a fast Skitter form and a heavy Bastion form, and Tinker, a builder with a Med Station, a Turret and a wrench that repairs his buildings. Each costs 1,000 Shinies and has 2 weapon skins and 2 champion skins.",
     "WINTER GIFT RUSH: A limited-time event through December 17. Presents appear on the map during matches and give Snowflakes, and a rare golden gift is worth 3. Spend Snowflakes on a limited nametag border, font and champion aura, and finish event challenges for more.",
     "CHRISTMAS DEALS: Unlock every paid champion you do not own yet for 25% off, or get both new champions for 10% off.",
     "BLIZZARD: The storm is icy blue and snow falls across the arena during the event, with a quiet wind sound. No gameplay change.",
-    "CRATES: Crate opening now has its own full-screen page with a big reel, a dramatic finish and a reveal screen. Crates are listed from cheapest to most expensive, and each crate lists its rewards from Common to Legendary.",
-    "NAMETAGS: One more color, border, design and font. Dragon Regalia now has its own dragon-horn look so it no longer matches Crown of Stars.",
+    "QUICK MATCH PAGE: Quick Match now opens its own page. You join the fullest lobby that is not full. While you wait alone you can play bots, visit the Shinies Shop or check the Leaderboard, with a wait timer and a Quit button. When someone joins, you leave the bot match and the countdown starts.",
+    "MAP VOTE: The map vote is now its own full screen with big arena cards, a champion picker and a live vote list.",
+    "CHAMPION UPGRADES: Every champion's round upgrades were reworked with shorter wording. All of Captain Oink's upgrades are new, and several upgrades that came with a hidden downside are now simple buffs.",
+    "CRATES: Crate opening has its own full-screen page with a big reel and reveal. The skin you unlock is now shown large. Crates are listed from cheapest to most expensive, and rewards from Common to Legendary.",
+    "ABILITY LAYOUT: In a match the Q ability now sits first and E second, and the champion card lists Q first too.",
+    "NAMETAGS: One more color, border, design and font. Dragon Regalia now has its own dragon-horn look.",
     "LEADERBOARD: You need at least 10 total wins to win a Quick Match leaderboard prize. Champion leaderboards have no win requirement.",
     "MENU: The Coming Soon button hints that good things come with others.",
     "FIX: The champion you pick in the menu or in the map vote is now always the one you play.",
-    "PHOENIX: Rebirth shows a 3s cooldown, and its description now says that if you activate it and do not die before the window ends, it is spent. The fire ring and flames show everyone when it is active."
+    "PHOENIX: Rebirth shows a 3s cooldown, and if you activate it and do not die before the window ends, it is spent. The fire ring and flames show everyone when it is active."
   ],
   "champions": [
     {
       "type": "rework",
-      "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.5s). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.25s). Metamorphosis (6s) changes form over 2.2s while you move at 75% less speed. Skitter's Prismatic Glare (9s) blinds enemies facing her within 120 units for 1.5s and gives +25% speed for 2s. Bastion's Focused Prism (11s) is a 1s wind-up beam for 50 damage."
+      "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.5s). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.25s). Metamorphosis (6s) changes form over 2.2s while you move at 75% less speed."
+    },
+    {
+      "type": "rework",
+      "text": "Mica: Prismatic Glare (9s) flashes enemies within 120 units. The more they face her, the stronger the flash: a full flash slows them by 75% and blinds them, and both fade over about 1.8s. It also gives Mica +25% speed for 2s. Focused Prism (11s) has a 1.2s wind-up during which you move and turn 50% slower, then fires a beam for 50 damage."
     },
     {
       "type": "rework",
@@ -10422,115 +10633,27 @@ const VERSION_UPDATES = {
     },
     {
       "type": "rework",
-      "text": "Phoenix: Ember SMG deals 6 damage every 0.2s (was 5). Damage starts to fall off at 110 units and reaches its minimum of 3 at 235 units. Bullet range is slightly reduced."
+      "text": "Phoenix: Ember SMG deals 6 damage every 0.2s (was 5), falling off from 110 units. Flare Dash cooldown 8 to 7s and it travels 120 units (was 110). Rebirth revives you with 65% max HP, then 10% less each time (minimum 35%), with windows of 5, 4, 3, 2 then 1.5s. Rebirth has a 3s cooldown after a revival and cannot save you from the storm."
+    },
+    {
+      "type": "buff",
+      "text": "Captain Oink: Scrap Cannon pellets last 0.34s (was 0.32s), so the shotgun reaches about 140 units (was 131), with a tighter spread (0.17, was 0.18). Cannonball blast radius is 90 units (was 80)."
     },
     {
       "type": "rework",
-      "text": "Phoenix: Flare Dash cooldown 8 to 7s and it travels 120 units (was 110). The trail is 30 units wide (was 20) and deals 2 damage every 0.1s (was 5 every 0.5s). For 1.5s after dashing, the Ember SMG fires 25% faster."
+      "text": "Champion upgrades: Phoenix's Cinder Armor now gives 10% more HP on revive (was 15%). Tether's Quick Spool attacks every 1.0s (was 0.9s). Upgrades that quietly made something worse were fixed: Mango's Fresh Peel and Long Return, Sizzle's Thick Sauce and Backdraft Express, Quackbot's Quick Blink, and Dentley's Longer Lunge are now pure buffs."
     },
     {
       "type": "rework",
-      "text": "Phoenix: Rebirth now revives you with 65% max HP, then 10% less each time (minimum 35%). Windows go 5, 4, 3, 2, then 1.5s (was 6 down to 1s). Rebirth now has a 3s cooldown after a revival. If you activate it and do not die before the window ends, it is spent and cannot be used again. It can no longer revive you from dying to the storm, and a fire ring now shows everyone when it is active. Reviving creates a fire explosion that deals 15 damage, freezes you for 0.4s, then gives 75% damage reduction for 1s."
-    },
-    {
-      "type": "nerf",
-      "text": "Bruno: Charge now travels 138 units (was about 147)."
-    },
-    {
-      "type": "buff",
-      "text": "Captain Oink: Scrap Cannon pellets last 0.34s (was 0.32s), so the shotgun reaches about 140 units (was 131). The spread is tighter (0.17, was 0.18). Cannonball blast radius is 90 units (was 80)."
-    },
-    {
-      "type": "buff",
-      "text": "Captain Oink: A missed Chain Hook returns faster (0.95s, was 1.05s)."
-    },
-    {
-      "type": "nerf",
-      "text": "Mango: Cluster Bomb cooldown 9.5 to 10s."
-    },
-    {
-      "type": "buff",
-      "text": "Chef Sizzle: Culinary Sniper Rifle fires slightly faster (1.15s between shots, was 1.2s)."
-    },
-    {
-      "type": "nerf",
-      "text": "Quackbot: Barrage now has a visible 0.4s wind-up before the first dart. An amber ring tightens around Quackbot and a line shows the firing lane. You can still move during the wind-up, but cannot attack or use other abilities."
-    },
-    {
-      "type": "nerf",
-      "text": "Quackbot: Blink now has a visible 0.3s wind-up before you teleport. A blue ring tightens around Quackbot and a line shows the Blink distance. You can still move during the wind-up, but cannot attack or use other abilities. The direction is where you are aiming when the teleport happens."
-    },
-    {
-      "type": "nerf",
-      "text": "Quackbot: After teleporting with Blink you must stand still for 0.3s. You can still turn, attack and use abilities during this time."
-    },
-    {
-      "type": "buff",
-      "text": "Quackbot: Getting stunned or pulled during a Blink or Barrage wind-up cancels it, and the ability's cooldown is not spent. Other players and bots can see the wind-up."
-    },
-    {
-      "type": "buff",
-      "text": "Quackbot: Blink now frees you from Tether's Bungee Snare (and briefly protects you from being snared again)."
-    },
-    {
-      "type": "buff",
-      "text": "Mycelis: Spore Pod is planted 50 units ahead (was 40). Root Entangle roots for 1.8s (was 1.7s)."
-    },
-    {
-      "type": "buff",
-      "text": "Sir Dentley: New Shield Bash. Press attack while guarding to hit enemies in front of you for 10 damage, a 0.5s stun and knockback (1.1s cooldown). Counter Charge now also builds from unguarded damage at half speed."
-    },
-    {
-      "type": "nerf",
-      "text": "Jackpot: Lucky Revolver fires every 0.7s (was 0.6s)."
-    },
-    {
-      "type": "buff",
-      "text": "Jackpot: All In grants 30% movement speed (was 25%) and lasts 8s (was 7s)."
-    },
-    {
-      "type": "buff",
-      "text": "Jackpot: 5-damage bullets are slightly more likely and 30-damage bullets slightly less likely. Roll odds are now 10 (most common), 15, 20, 5, 25, then 30. Health is back to 155 (was 160)."
+      "text": "Captain Oink upgrades: Long Chain (Chain Hook reaches 30% farther), Heavy Cannonball (40 damage), Reel and Roast (+50% shotgun damage after a pull), Extra Shell (6 pellets) and Quick Cannon (7s cooldown). They replace the old set."
     },
     {
       "type": "rework",
-      "text": "Patch: Medkit now restores 30 HP over 4s (was 35 over 3s) and its cooldown is 13s (was 14s)."
-    },
-    {
-      "type": "buff",
-      "text": "Patch: Grenade deals 30 damage at the center, falling to 20 at the very edge of the blast (was 25 falling to 0). Patch takes half damage from his own grenade."
-    },
-    {
-      "type": "nerf",
-      "text": "Tether: The yo-yo snap-back stun is 0.7s (was 0.8s)."
-    },
-    {
-      "type": "rework",
-      "text": "Tether: Bungee Snare cooldown 13 to 14s. The anchor takes 0.4s to finish placing and cannot snare anyone during that time. The circle is 70 units wide (was 60). Crossing the edge stuns for 0.8s (was 0.9s). Yanks on the same enemy are at least 1.3s apart (was 1.2s)."
-    },
-    {
-      "type": "rework",
-      "text": "Tether: Recoil Spring compresses for 0.3s (was 0.25s), launches 140 units over 0.4s (was 130 over 0.35s), and a wall rebound is 80 units over 0.35s (was 70 over 0.25s). The speed bonus is +30% for 2s (was 1.5s)."
-    },
-    {
-      "type": "rework",
-      "text": "Quick Match: Clicking Quick Match now opens its own page. You join the fullest lobby that is not full. If you are alone, you can play against bots while you wait, open the Shinies Shop or check the Leaderboard, and the page shows a wait timer and a Quit matchmaking button. While you play bots, a timer and Quit button stay at the top of the screen. As soon as someone joins your lobby you are pulled out of the bot match and the match countdown starts. The wait timer no longer freezes."
-    },
-    {
-      "type": "rework",
-      "text": "Champion Leaderboard: Added a Next Champion button between All Champions and Close, so you can flip through every champion's leaderboard."
-    },
-    {
-      "type": "rework",
-      "text": "Quick Match: Joining a lobby is more reliable. A lobby that no longer exists is skipped right away and cleared from the list, and each join attempt now times out after 4.5s (was 5s)."
+      "text": "Quick Match: Clicking Quick Match opens its own page with a wait timer, bots while you wait, the Shop and the Leaderboard. The timer no longer freezes."
     },
     {
       "type": "rework",
       "text": "Champion cards: Phoenix no longer has the NEW! tag. Mica and Tinker have a yellow NEW! tag."
-    },
-    {
-      "type": "rework",
-      "text": "Skins: Mica and Tinker each have 2 weapon skins and 2 champion skins."
     }
   ]
 };
