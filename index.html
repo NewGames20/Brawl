@@ -1002,6 +1002,9 @@ body #round-panel{background:radial-gradient(ellipse at 50% -10%,#5b2a86 0,#2b18
 #bb-recap .wr-tag{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:99px;font:400 11px 'Lilita One',sans-serif;letter-spacing:1px;background:#ffd24a;color:#3a2700}
 #bb-recap .wr-buff .wr-tag{background:#5ae08a;color:#06301a}#bb-recap .wr-nerf .wr-tag{background:#ff5a5a;color:#3a0606}
 #bb-recap .wr-go{margin:12px 22px 18px;padding:14px;border:4px solid #140a24;border-bottom-width:8px;border-radius:18px;background:linear-gradient(#7af0a8,#2fc874);color:#06301a;font:400 24px 'Lilita One',sans-serif;letter-spacing:3px;cursor:pointer}
+
+#bbg .wn-list{max-height:52vh;overflow:auto;padding-right:4px}
+body.bb-econ-open #bb-btns{display:none!important}
 </style>
 </head>
 <body>
@@ -3351,15 +3354,10 @@ function bbRecapOpen(force) {
   document.body.appendChild(el);
   el.querySelector(".wr-go").onclick = () => { el.remove(); if(!force) { const p = activeProfile(); if(p) { p.updateSeen = BB_UPDATE_ID; saveAccountBook(); } } };
 }
-setInterval(() => {
-  try {
-    const p = activeProfile(); if(!p || state !== "menu" || p.updateSeen === BB_UPDATE_ID) return;
-    if(document.getElementById("bb-recap") || document.getElementById("bb-crate-page")) return;
-    const em = document.getElementById("economy-modal"); if(em && em.classList.contains("show")) return;
-    if(document.pointerLockElement) document.exitPointerLock();
-    bbRecapOpen(false);
-  } catch(e) {}
-}, 1500);
+// (the old recap popup was replaced by the What's New pages shown after login)
+
+
+setInterval(() => { const m = document.getElementById("economy-modal"); document.body.classList.toggle("bb-econ-open", !!m && m.classList.contains("show")); }, 250);
 // ===================== QUICK MATCH PAGE =====================
 let bbQmBots = false, bbQmStart = 0, bbQmActive = false, bbQmResultT = 0, bbQmKey = "";
 function bbQmFmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
@@ -11747,22 +11745,36 @@ function showDailyReward(plan){
  };
 }
 /* ---------- what's new + coming soon ---------- */
-const BB_VERSION='2026.12-mica-tinker-2';
+const BB_VERSION='2026.12-winter-final';
 const BB_NEWS=[
- ['\ud83d\udc8e','Meet Mica','A shapeshifter: fast Skitter or heavy Bastion. 1,000 Shinies.'],
+ ['\ud83d\udc8e','Meet Mica','A shapeshifter: fast Skitter or heavy Bastion with a blinding flash. 1,000 Shinies.'],
  ['\ud83d\udee0\ufe0f','Meet Tinker','A builder with a Med Station, a Turret and a wrench that repairs. 1,000 Shinies.'],
- ['\u2744','Winter Gift Rush','Collect gifts, earn Snowflakes and shop limited cosmetics until Dec 17.'],
- ['\u26a1','New Quick Match page','Wait with bots, a timer and a quit button.'],
- ['\ud83c\udf81','New crate opening','Crates now open on their own full-screen page.']];
+ ['\ud83d\uded2','Daily Market','Three cosmetics rotate every day at fixed prices. Find it in the Shinies Shop.'],
+ ['\ud83d\udca5','Two new crates','Elimination Bursts (400) and Footstep Trails (300), 12 of each, all with their own look.'],
+ ['\ud83c\udfc6','Shinies Leaderboard','Earn the most Shinies by Dec 17 to win a gold, silver or bronze nametag background.'],
+ ['\u26a1','New Quick Match page','Wait with bots, a timer and a quit button. Press Space while spectating to open the menu.'],
+ ['\ud83d\uddfa\ufe0f','Map vote and crates','The map vote and crate opening are now full-screen pages.'],
+ ['\ud83c\udf92','Bigger Inventory','A new layout with filters, previews you can inspect, and improved aura pictures.'],
+ ['\u2696\ufe0f','Balance changes','Phoenix, Captain Oink, Mica, Tinker and upgrades changed. Some abilities moved to Q. Full list in the Updates panel on the main menu.']];
+const BB_EVENT_HOW=[
+ ['\ud83c\udf81','1. Collect gifts','Presents pop up on the map during any match, solo bots included. Pick one up for a Snowflake. A rare golden gift is worth 3.'],
+ ['\u2744\ufe0f','2. Finish event challenges','Collect 10 gifts (16 Snowflakes), eliminate 15 opponents (14), finish 5 matches (11) or win with 3 different champions (20). Find them in Daily Challenges.'],
+ ['\ud83d\udecd\ufe0f','3. Spend Snowflakes in the Shop','Limited items: the Frostweave nametag border (45), the Winter Script nametag font (55) and a Winter aura for any champion (75).'],
+ ['\ud83c\udf84','4. Christmas Deals','Unlock every paid champion you do not own for 25% off, or both new champions for 10% off. These cost Shinies, not Snowflakes.'],
+ ['\u23f0','5. Ends December 17','Gifts stop and the shop closes when the event ends, so spend your Snowflakes in time.']];
 function maybeWhatsNew(){
  let p=null;try{p=activeProfile();}catch(e){}
  if(!p||!user||gate.classList.contains('show')||LS.get('bb_seen_version')===BB_VERSION)return false;
- showWhatsNew();return true;
+ showWhatsNew(0);return true;
 }
-function showWhatsNew(){
- panel('<div class="tut-ico" style="font-size:62px">\u2728</div><h3 class="jr-title">WHAT\'S NEW</h3><div class="wn-list">'+BB_NEWS.map(n=>'<div class="wn-item"><span>'+n[0]+'</span><div><b>'+n[1]+'</b><small>'+n[2]+'</small></div></div>').join('')+'</div><button class="big" id="wn-go">GOT IT!</button>');
- gate.classList.remove('soft');
- $('wn-go').onclick=()=>{LS.set('bb_seen_version',BB_VERSION);upload(true);hide();};
+function showWhatsNew(pg){
+ pg=pg|0;
+ const pages=[{t:'WINTER UPDATE',sub:'Here is what is new',items:BB_NEWS,ico:'\u2728'},{t:'WINTER GIFT RUSH',sub:'How the winter event works',items:BB_EVENT_HOW,ico:'\u2744\ufe0f'}];
+ const P=pages[pg],last=pg===pages.length-1;
+ panel('<div class="tut-ico" style="font-size:54px">'+P.ico+'</div><h3 class="jr-title">'+P.t+'</h3><div class="sub" style="min-height:0">'+P.sub+'</div><div class="wn-list">'+P.items.map(n=>'<div class="wn-item"><span>'+n[0]+'</span><div><b>'+n[1]+'</b><small>'+n[2]+'</small></div></div>').join('')+'</div><div class="row" style="justify-content:center">'+(pg>0?'<button class="big dark" id="wn-back">BACK</button>':'')+'<button class="big" id="wn-go">'+(last?'GOT IT!':'NEXT \u25b6')+'</button></div><div class="hint">Page '+(pg+1)+' of '+pages.length+(last?' \u00b7 You can read the full changes any time in the Updates panel.':'')+'</div>');
+ gate.classList.remove('soft');card.classList.add('wide');
+ if($('wn-back'))$('wn-back').onclick=()=>showWhatsNew(pg-1);
+ $('wn-go').onclick=()=>{if(!last){showWhatsNew(pg+1);return;}LS.set('bb_seen_version',BB_VERSION);upload(true);hide();};
 }
 window.bbFutureHint=function(){
  if(document.pointerLockElement)document.exitPointerLock();
