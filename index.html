@@ -840,7 +840,7 @@ html, body {
 #bb-crate-page .bcp-bp-hero{position:relative;font:400 15px 'Lilita One',sans-serif;letter-spacing:2px;color:var(--a);text-shadow:0 2px 0 #000}
 #bb-crate-page .bcp-zoomprev{zoom:1.9;display:flex;justify-content:center;margin:34px 0}
 @keyframes bcpSpin{to{transform:rotate(360deg)}}@keyframes bcpFloat{to{transform:translateY(-8px) scale(1.05)}}
-#hud-cooldowns .cd-bar:nth-child(1){order:2!important}#hud-cooldowns .cd-bar:nth-child(2){order:1!important}#hud-cooldowns #cd3-bar{order:3!important}
+#hud-cooldowns #cd3-bar{order:3!important}
 #round-panel{background:radial-gradient(ellipse at 50% -10%,#5b2a86 0,#2b1850 40%,#0d0a1c 85%)!important;justify-content:flex-start!important;padding:clamp(18px,4vh,44px) clamp(14px,4vw,60px)!important;gap:clamp(12px,2.4vh,22px)!important;z-index:95!important}
 #round-panel:before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px);pointer-events:none}
 #round-panel>*{position:relative}
@@ -919,6 +919,39 @@ body #round-panel{background:radial-gradient(ellipse at 50% -10%,#5b2a86 0,#2b18
 #bb-flair-insp .bfi-btns{margin-top:10px;display:flex;gap:8px}
 #bb-spec-bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:150;display:none;align-items:center;gap:12px;padding:8px 16px;border:3px solid #140a24;border-radius:999px;background:linear-gradient(#2b2352,#1a1338);color:#fff;font:800 14px 'Outfit',sans-serif;box-shadow:0 3px 0 #140a24}
 #bb-spec-bar button{font:400 14px 'Lilita One',sans-serif;color:#3a1c00;background:linear-gradient(#ffe27a,#ffb42a);border:2px solid #140a24;border-radius:10px;padding:4px 12px;cursor:pointer}
+
+.hero-card[data-i] .hc-rarity.hc-new.patch-new,.hc-rarity.hc-new.patch-new,.cd-rarity.cd-new.patch-new{color:#382700!important;background:#ffdb63!important;border-color:#ffeaa1!important;box-shadow:0 0 12px #ffd75c44!important}
+.hero-card[data-new="true"][data-i="11"],.hero-card[data-new="true"][data-i="12"]{border-color:#ffd75c99!important}
+/* inventory */
+#economy-modal.bb-inv-view .economy-card{width:min(1200px,97vw);max-height:93vh}
+.inv-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}
+.inv-side{position:sticky;top:0;display:flex;flex-direction:column;gap:6px;padding:12px;border:3px solid #140a24;border-radius:18px;background:linear-gradient(#251c4a,#170f33)}
+.inv-sum{padding:8px 4px 10px;font:800 11px 'Outfit',sans-serif;letter-spacing:2px;color:#9a8fd0}
+.inv-sum b{display:block;font:400 28px 'Lilita One',sans-serif;color:#ffe27a;letter-spacing:1px;margin:2px 0 6px}
+.inv-bar{height:10px;border-radius:99px;background:#0b0716;overflow:hidden;border:2px solid #140a24}.inv-bar i{display:block;height:100%;background:linear-gradient(90deg,#7af0a8,#ffe27a)}
+.inv-cat{display:flex;align-items:center;gap:10px;padding:9px 11px;border:3px solid transparent;border-radius:13px;background:#ffffff08;color:#d9ceff;font:800 14px 'Outfit',sans-serif;cursor:pointer;text-align:left}
+.inv-cat:hover{background:#ffffff14}
+.inv-cat.sel{background:linear-gradient(#ffe27a,#ffb42a);color:#3a1c00;border-color:#140a24}
+.inv-cat .ico{font-size:20px;width:26px;text-align:center}.inv-cat span:nth-child(2){flex:1}
+.inv-cat em{font:400 12px 'Lilita One',sans-serif;font-style:normal;opacity:.85}
+.inv-main{min-width:0}
+.inv-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:12px;padding:12px 14px;border:3px solid #140a24;border-radius:18px;background:linear-gradient(#251c4a,#170f33)}
+.inv-top h3{margin:0;font:400 26px 'Lilita One',sans-serif;color:#ffe27a;letter-spacing:2px;text-shadow:0 3px 0 #140a24;flex:1 1 220px}
+.inv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.inv-chip{padding:5px 11px;border-radius:99px;border:2px solid #140a24;background:#3a3466;color:#e6defa;font:800 12px 'Outfit',sans-serif;cursor:pointer}
+.inv-chip.sel{background:#ffe27a;color:#3a1c00}
+.inv-toggle{display:flex;align-items:center;gap:6px;font:800 12px 'Outfit',sans-serif;color:#d9ceff}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.inv-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:30px 12px 12px;border:3px solid var(--rc);border-radius:18px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--rc) 24%,#1c1438),#150c2c 75%);box-shadow:0 0 16px color-mix(in srgb,var(--rc) 28%,transparent);overflow:hidden}
+.inv-card.equipped{box-shadow:0 0 0 3px #7af0a8,0 0 22px #7af0a866}
+.inv-ribbon{position:absolute;top:0;left:0;right:0;padding:3px;background:var(--rc);color:#140a24;font:400 12px 'Lilita One',sans-serif;letter-spacing:2px}
+.inv-eq{position:absolute;top:26px;right:8px;z-index:2;padding:2px 8px;border-radius:99px;background:#7af0a8;color:#06301a;font:400 11px 'Lilita One',sans-serif;letter-spacing:1px}
+.inv-prev .bcp-bigprev{height:140px!important}.inv-prev .bcp-bp-emoji{font-size:62px!important}
+.inv-name{font:400 19px 'Lilita One',sans-serif;color:#fff;text-shadow:0 2px 0 #140a24;text-align:center}
+.inv-meta{font:700 11px 'Outfit',sans-serif;color:#b9aee8;text-align:center;min-height:14px}
+.inv-actions{display:flex;gap:6px;width:100%;flex-wrap:wrap}.inv-actions button{flex:1;min-width:90px}
+.inv-empty{grid-column:1/-1;padding:40px 10px;text-align:center;font:800 15px 'Outfit',sans-serif;color:#9a8fd0}
+@media(max-width:860px){.inv-wrap{grid-template-columns:1fr}.inv-side{position:static;flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -956,8 +989,8 @@ body #round-panel{background:radial-gradient(ellipse at 50% -10%,#5b2a86 0,#2b18
       <div id="emote-hint">MOVE MOUSE &#183; RELEASE T</div>
     </div>
     <div id="hud-cooldowns">
-      <div class="cd-bar"><div id="cd1-fill" class="cd-fill"></div><span id="cd1-label" class="cd-text">[E] A1</span></div>
-      <div class="cd-bar"><div id="cd2-fill" class="cd-fill"></div><span id="cd2-label" class="cd-text">[Q] A2</span></div>
+      <div class="cd-bar"><div id="cd1-fill" class="cd-fill"></div><span id="cd1-label" class="cd-text">[Q] A1</span></div>
+      <div class="cd-bar"><div id="cd2-fill" class="cd-fill"></div><span id="cd2-label" class="cd-text">[E] A2</span></div>
       <div class="cd-bar" id="cd3-bar"><div id="cd3-fill" class="cd-fill"></div><span id="cd3-label" class="cd-text">[F] A3</span></div>
     </div>
     <div id="riposte-meter" aria-live="polite">
@@ -1154,7 +1187,7 @@ HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"
  a2n:"Rebirth",a2cd:3,a2d:"Prepare a second life. If you are eliminated inside the activation window, you revive where you fell and release a fiery explosion that deals 15 damage and knocks back anyone touching it. You are frozen for 0.4s, then take 75% less damage for 1s. Your first revival restores 65% max HP, and each later revival restores 10% less (minimum 35%). If you activate Rebirth and do not die before the window ends, it is spent and cannot be used again. Dying to the storm cannot be revived. A fire ring shows everyone when it is active. Windows shrink with each revival: 5s, 4s, 3s, 2s, then 1.5s. Resets every round.",
  d:"A fast-burning survivalist. Rain embers at close range, dash to lay down a burning trail, and bet on Rebirth to cheat elimination."});
 
-HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",swapKeys:true,hp:125,sp:180,col:0x44d1e0,cd:.5,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:true,
+HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:125,sp:180,col:0x44d1e0,cd:.5,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:true,
  ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.5 seconds. Bastion fires a Prism Cannon for 30 damage every 1.3 seconds.",
  a1n:"Metamorphosis",a1cd:6,a1d:"Change form over 2.2 seconds: Skitter has 125 HP and speed 180, Bastion has 235 HP and speed 125. You can still move at 75% less speed, but cannot attack or use Ability 2. You are fully vulnerable and damage does not interrupt it. Press again to cancel (you are slowed 50% for 1 second). Your health percentage carries over to the new form, so changing form never restores health. The 6-second cooldown starts when the change finishes.",
  a2n:"Prismatic Glare / Focused Prism",a2cd:9,a2cdAlt:11,a2d:"Skitter, Prismatic Glare (9s): a 360-degree flash in a 140-unit radius. Enemies looking at Mica get a full white flash and are slowed a lot for the full duration. Enemies in range who look away are mostly blinded and slowed less. Enemies behind cover only get a little blinding and slowness. Mica also gains +25% movement speed for 2 seconds. Bastion, Focused Prism (11s): after a clear 1.2-second wind-up with an aim line (you move and turn 50% slower), fire a long, narrow beam for 50 damage. Bastion takes 25% less damage while charging.",
@@ -1208,11 +1241,28 @@ let inventoryCategory='championSkins',inventoryHero='all',masteryHero=0;
 function openInventory(){if(activeCrateSpin)return;if(!activeProfile()){openAccountModal(true);return;}economyModalView='inventory';renderEconomyModal();}
 function openMastery(hero){if(state!=='menu'||activeCrateSpin)return;if(!activeProfile()){openAccountModal(true);return;}masteryHero=Number.isInteger(hero)&&HEROES[hero]?hero:Math.max(0,p1HeroChoice);economyModalView='mastery';renderEconomyModal();}
 function inventoryPreview(category,item,p){if(category.flair)return bbFlairPreview(category,item);if(NAMEPLATE_CATEGORIES.includes(category)){const ids={...getNameplateCosmeticIds(p),[category.key]:item.id};return `<div class="cosmetic-preview">${usernameTagHTML(p.username,ids)}</div>`;}if(category.key==='auras')return auraPreviewHTML(item);return `<div class="cosmetic-preview" style="${cosmeticPreviewCss(category.key,item)}">${escapeHtml(item.hero!=null?HEROES[item.hero].n:p.username)}</div>`;}
+let inventoryRarity = "all", inventoryEqOnly = false;
 function renderInventory(){
- const p=activeProfile(),body=document.getElementById('economy-body');document.getElementById('economy-title').textContent='Inventory';if(!p)return;
- const category=shopCategory(inventoryCategory),items=category.items.filter(i=>p.owned[category.key]?.includes(i.id)&&(inventoryHero==='all'||i.hero==null||i.hero===Number(inventoryHero))).sort(bbByRarity);
- body.innerHTML=`<p class="economy-note">Inspect and equip your collection here. Challenge-exclusive skins cannot drop from crates. New drops do not replace your equipped items.</p><div class="economy-tabs">${SHOP_CATEGORIES.map(c=>`<button class="economy-tab ${c.key===category.key?'selected':''}" data-inv-category="${c.key}">${c.label}</button>`).join('')}</div><label>Champion <select id="bb-inv-hero" class="economy-action"><option value="all">All champions</option>${HEROES.map((h,i)=>`<option value="${i}" ${String(i)===inventoryHero?'selected':''}>${escapeHtml(h.n)}</option>`).join('')}</select></label><button class="economy-action" id="bb-inv-reset">Reset all equips in category</button><div class="loot-grid" style="margin-top:14px">${items.map(item=>{const eq=cosmeticIsEquipped(p,category,item);return `<article class="loot-card unlocked ${eq?'equipped':''}"><div class="loot-card-top"><b>${escapeHtml(item.name)}</b><span class="rarity-${item.rarity.toLowerCase()}">${item.rarity}</span></div><small>${item.eventOnly?'WINTER EVENT EXCLUSIVE':item.masteryOnly?'CHAMPION MASTERY EXCLUSIVE':escapeHtml(cratePreviewText(category,item))}</small>${inventoryPreview(category,item,p)}<button class="economy-action ${eq?'':'primary'}" data-equip-category="${category.key}" data-equip-item="${item.id}" ${eq?'disabled':''}>${eq?'EQUIPPED':'EQUIP'}</button></article>`;}).join('')||'<p class="economy-note">No items here yet. Complete champion challenges or open a crate.</p>'}</div>`;
- body.querySelectorAll('[data-inv-category]').forEach(b=>b.onclick=()=>{inventoryCategory=b.dataset.invCategory;renderInventory();});body.querySelectorAll('[data-equip-category]').forEach(b=>b.onclick=()=>equipCosmetic(b.dataset.equipCategory,b.dataset.equipItem));document.getElementById('bb-inv-hero').onchange=e=>{inventoryHero=e.target.value;renderInventory();};document.getElementById('bb-inv-reset').onclick=()=>resetCosmeticCategory(category.key);
+ const p = activeProfile(), body = document.getElementById("economy-body"); document.getElementById("economy-title").textContent = "Inventory"; if(!p) return;
+ const category = shopCategory(inventoryCategory), hasHero = category.items.some(i => i.hero != null);
+ const countOf = c => { const own = p.owned[c.key] || []; return [c.items.filter(i => own.includes(i.id)).length, c.items.length]; };
+ let got = 0, total = 0; for(const c of SHOP_CATEGORIES) { const [a, b] = countOf(c); got += a; total += b; }
+ const ownedItems = category.items.filter(i => (p.owned[category.key] || []).includes(i.id));
+ let items = ownedItems.filter(i => (inventoryHero === "all" || i.hero == null || i.hero === Number(inventoryHero)) && (inventoryRarity === "all" || i.rarity === inventoryRarity)).sort(bbByRarity);
+ if(inventoryEqOnly) items = items.filter(i => cosmeticIsEquipped(p, category, i));
+ const rars = ["Common", "Uncommon", "Rare", "Epic", "Legendary"];
+ const side = SHOP_CATEGORIES.map(c => { const [a, b] = countOf(c); return `<button type="button" class="inv-cat ${c.key === category.key ? "sel" : ""}" data-inv-category="${c.key}"><span class="ico">${c.crateIcon || "\u2726"}</span><span>${c.label}</span><em>${a}/${b}</em></button>`; }).join("");
+ const cards = items.map(item => {
+  const eq = cosmeticIsEquipped(p, category, item), col = (typeof BB_RARITY_COL !== "undefined" && BB_RARITY_COL[item.rarity]) || "#fff";
+  return `<article class="loot-card inv-card unlocked ${eq ? "equipped" : ""}" style="--rc:${col}"><div class="inv-ribbon">${item.rarity.toUpperCase()}</div>${eq ? '<div class="inv-eq">\u2714 EQUIPPED</div>' : ""}<div class="inv-prev mkt-prev">${bbRevealPreview(category, item, p)}</div><div class="inv-name">${escapeHtml(item.name)}</div><div class="inv-meta">${item.eventOnly ? "EXCLUSIVE REWARD" : item.masteryOnly ? "CHAMPION MASTERY REWARD" : escapeHtml(cratePreviewText(category, item))}</div><div class="inv-actions"><button class="economy-action ${eq ? "" : "primary"}" data-equip-category="${category.key}" data-equip-item="${item.id}" ${eq ? "disabled" : ""}>${eq ? "EQUIPPED" : "EQUIP"}</button></div></article>`;
+ }).join("") || `<div class="inv-empty">Nothing here yet. Open crates, check the Daily Market or finish champion challenges.</div>`;
+ body.innerHTML = `<div class="inv-wrap"><aside class="inv-side"><div class="inv-sum">COLLECTION<b>${got} / ${total}</b><div class="inv-bar"><i style="width:${total ? Math.round(got / total * 100) : 0}%"></i></div></div>${side}</aside><section class="inv-main"><div class="inv-top"><h3>${category.label}</h3>${hasHero ? `<label style="font:800 12px Outfit,sans-serif;color:#d9ceff">Champion <select id="bb-inv-hero" class="economy-action"><option value="all">All</option>${HEROES.map((c, i) => `<option value="${i}" ${String(i) === inventoryHero ? "selected" : ""}>${escapeHtml(c.n)}</option>`).join("")}</select></label>` : ""}<div class="inv-chips">${["all", ...rars].map(r => `<button type="button" class="inv-chip ${inventoryRarity === r ? "sel" : ""}" data-inv-rar="${r}">${r === "all" ? "All" : r}</button>`).join("")}</div><label class="inv-toggle"><input type="checkbox" id="bb-inv-eqonly" ${inventoryEqOnly ? "checked" : ""}> Equipped only</label><button class="economy-action" id="bb-inv-reset">Reset equips</button></div><div class="inv-grid">${cards}</div></section></div>`;
+ body.querySelectorAll("[data-inv-category]").forEach(b => b.onclick = () => { inventoryCategory = b.dataset.invCategory; renderInventory(); });
+ body.querySelectorAll("[data-inv-rar]").forEach(b => b.onclick = () => { inventoryRarity = b.dataset.invRar; renderInventory(); });
+ body.querySelectorAll("[data-equip-category]").forEach(b => b.onclick = () => equipCosmetic(b.dataset.equipCategory, b.dataset.equipItem));
+ const sel = body.querySelector("#bb-inv-hero"); if(sel) sel.onchange = e => { inventoryHero = e.target.value; renderInventory(); };
+ body.querySelector("#bb-inv-eqonly").onchange = e => { inventoryEqOnly = e.target.checked; renderInventory(); };
+ body.querySelector("#bb-inv-reset").onclick = () => resetCosmeticCategory(category.key);
 }
 function masteryTasks(hero){return [
  {key:'matches',target:2,title:'Enter the arena',text:'Finish 2 Quick Matches',shinies:50},
@@ -1534,6 +1584,7 @@ for(const [key,items] of Object.entries(NAMEPLATE_EXTRA_ROW))NAMEPLATE_CATEGORIE
 NAMEPLATE_CATEGORIES.find(c=>c.key==='nameColors').items.push({id:'color-coral-reef',name:'Coral Reef',rarity:'Rare',color:{from:'#ffe4c8',to:'#ff5d73'}});
 NAMEPLATE_CATEGORIES.find(c=>c.key==='borderColors').items.push({id:'border-thornwood',name:'Thornwood',rarity:'Rare',color:'#7be08a',style:'leaf'});
 NAMEPLATE_CATEGORIES.find(c=>c.key==='backgrounds').items.push({id:'design-sunset-boulevard',name:'Sunset Boulevard',rarity:'Rare',from:'rgba(58,16,44,.96)',to:'rgba(255,128,64,.82)',pattern:'waves'});
+NAMEPLATE_CATEGORIES.find(c=>c.key==='backgrounds').items.push({id:'design-silver',name:'Moonlit Silver',rarity:'Legendary',from:'rgba(40,46,60,.97)',to:'rgba(214,222,236,.92)',pattern:'waves',masteryOnly:true,eventOnly:true},{id:'design-bronze',name:'Bronze Dawn',rarity:'Legendary',from:'rgba(70,34,12,.97)',to:'rgba(214,138,70,.92)',pattern:'waves',masteryOnly:true,eventOnly:true});
 NAMEPLATE_CATEGORIES.find(c=>c.key==='backgrounds').items.push({id:'design-midas',name:'Midas Touch',rarity:'Legendary',from:'rgba(120,76,0,.97)',to:'rgba(255,216,70,.92)',pattern:'waves',masteryOnly:true,eventOnly:true});
 NAMEPLATE_CATEGORIES.find(c=>c.key==='nameFonts').items.push({id:'font-storybook',name:'Storybook',rarity:'Rare',family:"'Palatino Linotype','Book Antiqua',Palatino,serif",weight:800,italic:true});
 NAMEPLATE_CATEGORIES.find(c=>c.key==='borderColors').items.push({id:'border-frostweave',name:'Frostweave',rarity:'Legendary',color:'#bfefff',style:'snow',masteryOnly:true,eventOnly:true});
@@ -1543,32 +1594,32 @@ const BB_SKIN_PAL={"bruno-sunforged": ["#c2561a", "#ffd24a", "#ff6a1a"], "bruno-
 for(const cat of SKIN_CATEGORIES){if(cat.key!=='weaponSkins'&&cat.key!=='championSkins')continue;for(const it of cat.items){const p=BB_SKIN_PAL[it.id];if(p){it.base=p[0];it.accent=p[1];it.glow=p[2];}}}
 // ===== FLAIR CRATES: Elimination Bursts (400) and Footstep Trails (300) =====
 NAMEPLATE_CATEGORIES.push({key:"eliminationBursts",label:"Elimination Bursts",flair:"burst",cratePrice:400,crateName:"Finishing Blow Crate",crateIcon:"\ud83d\udca5",items:[
- {id:"burst-confetti",name:"Confetti Pop",rarity:"Common",cfg:{n:30,cols:[0xff5a7a,0xffd54a,0x5affb0,0x5ac8ff,0xc47aff],spd:[110,230],up:170,g:380,size:2.3,shape:"box",life:1.1,ring:0xffd54a}},
- {id:"burst-smoke",name:"Smoke Puff",rarity:"Common",cfg:{n:14,cols:[0x9a9aa6,0xc4c4cc,0x6e6e7a],spd:[30,80],up:30,g:-25,size:6.5,shape:"sphere",life:1.1,ring:0x9a9aa6}},
- {id:"burst-spark",name:"Spark Pop",rarity:"Common",cfg:{n:24,cols:[0xffe27a,0xffa030,0xffffff],spd:[170,280],up:90,g:320,size:1.7,shape:"box",life:.7,ring:0xffa030}},
- {id:"burst-snow",name:"Snowburst",rarity:"Uncommon",cfg:{n:28,cols:[0xffffff,0xcfeeff,0x9fd8ff],spd:[90,180],up:130,g:190,size:2.5,shape:"sphere",life:1.3,ring:0xbfefff}},
- {id:"burst-ember",name:"Ember Burst",rarity:"Uncommon",cfg:{n:28,cols:[0xff7a22,0xff4a10,0xffc060],spd:[80,170],up:60,g:-70,size:2.5,shape:"sphere",life:1.3,ring:0xff6a1a}},
- {id:"burst-bubble",name:"Bubble Pop",rarity:"Uncommon",cfg:{n:16,cols:[0x9ff3ff,0xffffff,0x7ad0ff],spd:[40,100],up:60,g:-45,size:4.6,shape:"sphere",life:1.5,ring:0x7ad0ff}},
- {id:"burst-stars",name:"Star Shower",rarity:"Rare",cfg:{n:26,cols:[0xffd54a,0xfff3a0,0xffffff],spd:[90,170],up:240,g:430,size:3.2,shape:"star",life:1.5,ring:0xffd54a,ringR:70}},
- {id:"burst-lightning",name:"Lightning Crack",rarity:"Rare",cfg:{n:22,cols:[0xffffff,0x7ff6ff,0x9a8aff],spd:[300,430],up:10,g:0,size:1.5,shape:"bolt",life:.4,ring:0x7ff6ff,ringR:80,flash:true}},
- {id:"burst-petals",name:"Petal Storm",rarity:"Rare",cfg:{n:32,cols:[0xff9ac8,0xffd0e4,0xffffff],spd:[60,140],up:90,g:50,size:3,shape:"petal",life:2,ring:0xff9ac8}},
- {id:"burst-shadow",name:"Shadow Implosion",rarity:"Epic",cfg:{n:34,cols:[0x6a2aa0,0x2a1040,0xb06bff],spd:[0,0],size:3.4,shape:"sphere",life:1.1,implode:70,ring:0xb06bff,ringR:60}},
- {id:"burst-gold",name:"Golden Rain",rarity:"Epic",cfg:{n:36,cols:[0xffd54a,0xffe99a,0xf0a020],spd:[0,0],size:3,shape:"coin",life:1.6,rain:true,rainR:60,fall:95,ring:0xffd54a,ringR:70}},
- {id:"burst-supernova",name:"Supernova",rarity:"Legendary",cfg:{n:56,cols:"rainbow",spd:[200,390],up:40,g:0,size:3.2,shape:"star",life:1.5,ring:0xffffff,ringR:110,ring2:0xffd54a,flash:true}}
+ {id:"burst-confetti",name:"Confetti Pop",rarity:"Common",cfg:{ring:0xffd54a,ringR:60,layers:[{n:48,cols:[0xff5a7a,0xffd54a,0x5affb0,0x5ac8ff,0xc47aff],shape:"box",spd:[60,200],up:330,g:300,size:2.6,life:1.7},{n:16,cols:[0xff5a7a,0xffd54a,0x5affb0,0x5ac8ff],shape:"sphere",spd:[100,160],up:120,g:200,size:1.8,life:1.2}]}},
+ {id:"burst-smoke",name:"Smoke Puff",rarity:"Common",cfg:{ring:0x888894,ringR:50,layers:[{n:12,cols:[0x55555f,0x77777f],shape:"sphere",spd:[20,70],up:25,g:-20,size:9,grow:1.2,life:1.8},{n:10,cols:[0xb0b0bb,0xd0d0da],shape:"sphere",spd:[10,40],up:55,g:-30,size:6,grow:1.6,life:2.0}]}},
+ {id:"burst-spark",name:"Spark Pop",rarity:"Common",cfg:{ring:0xffa030,ringR:55,flash:true,layers:[{n:42,cols:[0xffffff,0xffe27a,0xffa030],shape:"bolt",spd:[220,390],up:90,g:300,size:1.8,life:.75}]}},
+ {id:"burst-snow",name:"Snowburst",rarity:"Uncommon",cfg:{ring:0xbfefff,ring2:0xffffff,ringR:60,layers:[{n:38,cols:[0xffffff,0xdff4ff],shape:"sphere",spd:[40,120],up:160,g:70,size:2.8,life:2.4},{n:9,cols:[0xbfefff,0x8fd8ff],shape:"star",spd:[30,90],up:210,g:110,size:5.5,life:2.2}]}},
+ {id:"burst-ember",name:"Ember Burst",rarity:"Uncommon",cfg:{ring:0xff6a1a,ringR:60,flash:true,pillar:0xff6a1a,layers:[{n:36,cols:[0xff7a22,0xff4a10,0xffc060],shape:"sphere",spd:[40,150],up:40,g:-60,size:3,life:1.8},{n:10,cols:[0xff3a10,0xff7a22],shape:"sphere",spd:[10,50],up:30,g:-40,size:7,grow:.8,life:1.0}]}},
+ {id:"burst-bubble",name:"Bubble Pop",rarity:"Uncommon",cfg:{ring:0x7ad0ff,ringR:55,layers:[{n:18,cols:[0x9ff3ff,0xffffff,0x7ad0ff],shape:"sphere",spd:[20,70],up:60,g:-45,size:6.4,life:2.0},{n:26,cols:[0xffffff,0x9ff3ff],shape:"sphere",spd:[60,150],up:100,g:200,size:1.9,life:1.0}]}},
+ {id:"burst-stars",name:"Star Shower",rarity:"Rare",cfg:{ring:0xffd54a,ringR:70,pillar:0xffd54a,layers:[{mode:"rain",n:32,R:55,cols:[0xffd54a,0xfff3a0,0xffffff],shape:"star",size:4,life:1.7,fall:110},{n:22,cols:[0xffd54a,0xfff3a0,0xffffff],shape:"star",spd:[60,140],up:270,g:420,size:3.2,life:1.7}]}},
+ {id:"burst-lightning",name:"Lightning Crack",rarity:"Rare",cfg:{ring:0x7ff6ff,ring2:0xffffff,ringR:80,flash:true,pillar:0x9fe8ff,layers:[{n:28,cols:[0xffffff,0x7ff6ff,0x9a8aff],shape:"bolt",spd:[330,470],up:20,g:0,size:2.2,life:.5},{mode:"column",n:16,cols:[0xffffff,0x7ff6ff],shape:"box",up:420,size:2.2,life:.55}]}},
+ {id:"burst-petals",name:"Petal Storm",rarity:"Rare",cfg:{ring:0xff9ac8,ringR:60,layers:[{mode:"spiral",n:36,cols:[0xff9ac8,0xffd0e4,0xffffff],shape:"petal",up:75,r0:4,vr:30,w:4,size:3.6,life:2.4},{n:14,cols:[0xffffff,0xff9ac8],shape:"petal",spd:[40,100],up:110,g:40,size:3,life:2.2}]}},
+ {id:"burst-shadow",name:"Shadow Implosion",rarity:"Epic",cfg:{ring:0xb06bff,ringR:70,flash:true,layers:[{mode:"implode",n:38,R:85,cols:[0x6a2aa0,0x2a1040,0xb06bff],shape:"sphere",size:4.2,life:.65},{wait:.6,n:44,cols:[0x8a3ad0,0x1a0830,0xd0a0ff],shape:"sphere",spd:[120,310],up:40,g:0,size:4.2,life:1.1},{wait:.6,n:16,cols:[0x000000,0x2a1040],shape:"sphere",spd:[20,60],up:30,g:-20,size:10,grow:1,life:1.5}]}},
+ {id:"burst-gold",name:"Golden Rain",rarity:"Epic",cfg:{ring:0xffd54a,ring2:0xfff3a0,ringR:75,pillar:0xffd54a,layers:[{mode:"rain",n:46,R:70,cols:[0xffd54a,0xffe99a,0xf0a020],shape:"coin",size:3.8,life:1.9,fall:120},{n:32,cols:[0xffd54a,0xffffff],shape:"sphere",spd:[60,200],up:210,g:320,size:2.3,life:1.5}]}},
+ {id:"burst-supernova",name:"Supernova",rarity:"Legendary",cfg:{ring:0xffffff,ring2:0xffd54a,ringR:110,flash:true,pillar:0xffffff,layers:[{mode:"implode",n:32,R:65,cols:"rainbow",shape:"sphere",size:4,life:.55},{wait:.55,n:72,cols:"rainbow",shape:"star",spd:[200,430],up:60,g:0,size:4.2,life:1.6},{wait:.55,mode:"ring",n:40,cols:"rainbow",spd:[270,270],shape:"sphere",size:3.2,life:1.3}]}}
 ]});
 NAMEPLATE_CATEGORIES.push({key:"footstepTrails",label:"Footstep Trails",flair:"trail",cratePrice:300,crateName:"Trailblazer Crate",crateIcon:"\ud83d\udc63",items:[
- {id:"trail-dust",name:"Dust Puffs",rarity:"Common",cfg:{cols:[0xc8b48a,0xa89870],size:3.6,life:.8,shape:"sphere",rise:10,gap:12}},
- {id:"trail-drops",name:"Water Drops",rarity:"Common",cfg:{cols:[0x5ac8ff,0x9ff3ff],size:2.3,life:.7,shape:"sphere",rise:22,gap:9,jit:5,per:2}},
- {id:"trail-grass",name:"Grass Tufts",rarity:"Common",cfg:{cols:[0x5ad060,0x3aa04a,0x9aff7a],size:2.4,life:.9,shape:"box",rise:16,gap:10,jit:5,per:2}},
- {id:"trail-neon",name:"Neon Dots",rarity:"Uncommon",cfg:{cols:[0xff4ad8,0x4affea,0xffe84a],size:2.6,life:1.1,shape:"sphere",rise:6,gap:9}},
- {id:"trail-bubbles",name:"Bubble Trail",rarity:"Uncommon",cfg:{cols:[0x9ff3ff,0xffffff],size:4.4,life:1.5,shape:"sphere",rise:34,gap:13,jit:5}},
- {id:"trail-sparkle",name:"Sparkle Steps",rarity:"Uncommon",cfg:{cols:[0xffffff,0xfff3a0,0xffd54a],size:2.5,life:1.1,shape:"star",rise:14,gap:9,jit:7,per:2}},
- {id:"trail-ember",name:"Ember Steps",rarity:"Rare",cfg:{cols:[0xff7a22,0xff4a10,0xffc060],size:2.6,life:1.1,shape:"sphere",rise:42,gap:9,jit:5,per:2}},
- {id:"trail-frost",name:"Frost Prints",rarity:"Rare",cfg:{cols:[0xbfefff,0xffffff],size:5,life:1.8,shape:"disc",rise:0,gap:15,feet:true}},
- {id:"trail-petals",name:"Petal Path",rarity:"Rare",cfg:{cols:[0xff9ac8,0xffd0e4,0xffffff],size:3,life:1.7,shape:"petal",rise:22,gap:10,jit:8,per:2}},
- {id:"trail-lightning",name:"Lightning Steps",rarity:"Epic",cfg:{cols:[0xffffff,0x7ff6ff,0x9a8aff],size:1.8,life:.4,shape:"bolt",rise:0,gap:11,jit:6,per:2}},
- {id:"trail-stars",name:"Star Trail",rarity:"Epic",cfg:{cols:[0xffd54a,0xfff3a0,0xffffff],size:3.2,life:1.4,shape:"star",rise:18,gap:9,jit:10,per:2}},
- {id:"trail-rainbow",name:"Rainbow Road",rarity:"Legendary",cfg:{cols:"rainbow",size:5.5,life:1.8,shape:"disc",rise:0,gap:7,jit:2,per:1,wide:true}}
+ {id:"trail-dust",name:"Dust Puffs",rarity:"Common",cfg:{gap:11,layers:[{shape:"sphere",cols:[0xc8b48a,0xa89870,0xd8c8a0],size:4.4,grow:1.3,life:1.7,rise:8,jit:5,per:2}]}},
+ {id:"trail-drops",name:"Water Drops",rarity:"Common",cfg:{gap:12,layers:[{shape:"ring",cols:[0x7ad0ff,0xbff3ff],size:3,grow:2.8,life:1.6},{shape:"sphere",cols:[0x5ac8ff,0x9ff3ff],size:2.1,life:1.0,rise:60,g:260,jit:6,per:3}]}},
+ {id:"trail-grass",name:"Grass Tufts",rarity:"Common",cfg:{gap:9,layers:[{shape:"blade",cols:[0x5ad060,0x3aa04a,0x9aff7a],size:2.2,life:2.0,jit:9,per:3},{shape:"petal",cols:[0x9aff7a,0x5ad060],size:2,life:1.6,rise:25,g:-10,jit:8}]}},
+ {id:"trail-neon",name:"Neon Dots",rarity:"Uncommon",cfg:{gap:8,layers:[{shape:"sphere",cols:[0xff4ad8,0x4affea,0xffe84a],size:3.6,life:2.1,rise:4,jit:4,grow:.2},{shape:"disc",cols:[0xff4ad8,0x4affea],size:6,life:1.3,grow:.6}]}},
+ {id:"trail-bubbles",name:"Bubble Trail",rarity:"Uncommon",cfg:{gap:12,layers:[{shape:"sphere",cols:[0x9ff3ff,0xffffff,0x7ad0ff],size:6.2,life:2.4,rise:34,jit:9,per:2,grow:.1}]}},
+ {id:"trail-sparkle",name:"Sparkle Steps",rarity:"Uncommon",cfg:{gap:8,layers:[{shape:"star",cols:[0xffffff,0xfff3a0,0xffd54a],size:3.4,life:2.0,rise:14,jit:12,per:2},{shape:"star",cols:[0xffffff],size:6,life:1.3,rise:6,jit:4}]}},
+ {id:"trail-ember",name:"Ember Steps",rarity:"Rare",cfg:{gap:10,layers:[{shape:"disc",cols:[0xff5a14,0xffa030],size:6,life:2.1,feet:true,grow:-.3},{shape:"sphere",cols:[0xff7a22,0xffc060],size:2.7,life:1.6,rise:48,g:-20,jit:8,per:2}]}},
+ {id:"trail-frost",name:"Frost Prints",rarity:"Rare",cfg:{gap:14,layers:[{shape:"disc",cols:[0xbfefff,0xffffff],size:5.6,life:2.7,feet:true},{shape:"star",cols:[0xdff4ff,0x9fd8ff],size:3.3,life:2.1,rise:10,jit:9}]}},
+ {id:"trail-petals",name:"Petal Path",rarity:"Rare",cfg:{gap:9,layers:[{shape:"petal",cols:[0xff9ac8,0xffd0e4,0xffffff],size:3.8,life:2.5,rise:20,g:30,jit:12,per:3}]}},
+ {id:"trail-lightning",name:"Lightning Steps",rarity:"Epic",cfg:{gap:10,layers:[{shape:"bolt",cols:[0xffffff,0x7ff6ff,0x9a8aff],size:2.5,life:.8,rise:30,jit:12,per:3},{shape:"disc",cols:[0x7ff6ff,0x9a8aff],size:7,life:1.4,grow:.6}]}},
+ {id:"trail-stars",name:"Star Trail",rarity:"Epic",cfg:{gap:8,layers:[{shape:"star",cols:[0xffd54a,0xfff3a0,0xffffff],size:4.3,life:2.3,rise:22,jit:14,per:2},{shape:"sphere",cols:[0xffd54a],size:2,life:1.5,rise:6,jit:6,per:2}]}},
+ {id:"trail-rainbow",name:"Rainbow Road",rarity:"Legendary",cfg:{gap:6,layers:[{shape:"disc",cols:"rainbow",seq:true,size:7.5,life:2.9,wide:true},{shape:"star",cols:"rainbow",size:3.2,life:1.9,rise:20,jit:12}]}}
 ]});
 const SHOP_CATEGORIES = [...NAMEPLATE_CATEGORIES, ...SKIN_CATEGORIES];
 SHOP_CATEGORIES.sort((a,b)=>a.cratePrice-b.cratePrice);
@@ -2098,6 +2149,7 @@ function renderEconomyModal() {
   updateEconomyDisplays();
   if(economyModalView==="shop")renderShopModal();else if(economyModalView==="daily")renderDailyChallenges();else if(economyModalView==="inventory")renderInventory();else if(economyModalView==="mastery")renderMastery();else if(economyModalView==="market")renderMarket();else renderAccountModal();
   modal.classList.toggle("bb-mkt-view", economyModalView === "market");
+  modal.classList.toggle("bb-inv-view", economyModalView === "inventory");
   modal.classList.add("show");
 }
 
@@ -2660,11 +2712,11 @@ function bbMoveMul(e) {
   if(e.ci === 11) {
     if(e.micaT > 0) m *= 0.25;
     if(e.prismT > 0) m *= 0.5;
-    { const fl = bbFlashLevel(e); if(fl > 0) m *= 1 - 0.75 * fl; }
     if(e.micaSlowT > 0) m *= 0.5;
     if(e.micaHasteT > 0) m *= 1.25;
   }
   if(e.tinkSlowT > 0) m *= 0.5;
+  { const fl = bbFlashLevel(e); if(fl > 0) m *= 1 - 0.78 * fl; }
   return m;
 }
 function bbMicaBusy(e) { return (e.micaT || 0) > 0 || (e.prismT || 0) > 0; }
@@ -2686,19 +2738,19 @@ function bbMicaA2(e) {
   if(e.form === 1) { e.c3 = 11; e.prismT = hasUp(e, 11, 3) ? 1.0 : 1.2; Snd.play("ability"); return; }
   e.c3 = 9; e.micaHasteT = 2; Snd.play("ability");
   const R = hasUp(e, 11, 2) ? 170 : 140;
-  bbFlashFx(e.x, e.z, R);
+  bbFlashFx(e.x, e.z, R); bbPillarFx(e.x, e.z, 0xffffff);
   if(isMultiplayer && !isLobbyLeader) return;
   for(const t of E) {
     if(t === e || t.dead || !areEnemies(e, t)) continue;
     if(Math.hypot(t.x - e.x, t.z - e.z) > R + t.r) continue;
     const toMica = Math.atan2(e.z - t.z, e.x - t.x), diff = Math.abs(Math.atan2(Math.sin(toMica - t.a), Math.cos(toMica - t.a)));
     const lvl = !hasLOS(e.x, e.z, t.x, t.z) ? 0.25 : (diff < 0.7 ? 1 : 0.7);
-    bbBlind(t, 2.0, lvl); spawnDamageNumber(t.x, t.z, lvl >= 1 ? "BLINDED" : "FLASHED", "#ffffff");
+    bbBlind(t, 2.6, lvl); spawnDamageNumber(t.x, t.z, lvl >= 1 ? "BLINDED" : "FLASHED", "#ffffff");
   }
 }
 function bbFlashLevel(t) {
   if(!(t.flashT > 0)) return 0;
-  const el = t.flashDur - t.flashT, hold = 1.2;
+  const el = t.flashDur - t.flashT, hold = 1.7;
   return el < hold ? t.flashL : t.flashL * Math.max(0, 1 - (el - hold) / Math.max(0.1, t.flashDur - hold));
 }
 function bbApplyFlash(t, dur, lvl) {
@@ -2748,6 +2800,7 @@ function bbNewGlobalTick(dt) {
     const f = bbFxList[i]; f.life -= dt; const u = 1 - Math.max(0, f.life) / f.max;
     if(f.kind === "flash") { f.mesh.scale.setScalar(4 + (f.R - 4) * u); f.mesh.material.opacity = 0.8 * (1 - u); }
     else if(f.kind === "beam") { f.mat.opacity = 0.95 * (1 - u); f.mesh.scale.z = 1 - u * 0.7; }
+    else if(f.kind === "pillar") { f.mat.opacity = 0.7 * (1 - u); const s = 9 * (1 - u * 0.8); f.mesh.scale.set(s, 140, s); }
     if(f.life <= 0) { disposeHierarchy(f.mesh); bbFxList.splice(i, 1); }
   }
 }
@@ -2938,17 +2991,17 @@ function bbClearStructs() { bbFlairClear(); for(const q of Structs) disposeHiera
 
 function bbNewHud2() {
   const t = isSpectating ? spectateTarget : pl; if(!t || (t.ci !== 11 && t.ci !== 12)) return;
-  const k1 = controlScheme === "wasd" ? "[E]" : "[R-SHIFT]", k2 = controlScheme === "wasd" ? "[Q]" : "[/]";
+  const k1 = controlScheme === "wasd" ? "[Q]" : "[/]", k2 = controlScheme === "wasd" ? "[E]" : "[R-SHIFT]";
   const f1 = document.getElementById("cd1-fill"), l1 = document.getElementById("cd1-label"), f2 = document.getElementById("cd2-fill"), l2 = document.getElementById("cd2-label");
   if(!f1 || !l1 || !f2 || !l2) return;
   if(t.ci === 12) { if(bbHasStation(t)) l1.innerText = `${k1} Remove Med Station`; return; }
   const su = startupAbilityCooldownRemaining(), bast = t.form === 1, a2name = bast ? "Focused Prism" : "Prismatic Glare";
-  if(su > 0) { const prog = Math.max(0, 1 - su / ROUND_START_ABILITY_COOLDOWN) * 100; f1.style.width = prog + "%"; f2.style.width = prog + "%"; l2.innerText = `${k2} Metamorphosis \u00b7 ${Math.ceil(su)}s`; l1.innerText = `${k1} ${a2name} \u00b7 ${Math.ceil(su)}s`; return; }
+  if(su > 0) { const prog = Math.max(0, 1 - su / ROUND_START_ABILITY_COOLDOWN) * 100; f1.style.width = prog + "%"; f2.style.width = prog + "%"; l1.innerText = `${k1} Metamorphosis \u00b7 ${Math.ceil(su)}s`; l2.innerText = `${k2} ${a2name} \u00b7 ${Math.ceil(su)}s`; return; }
   const total = hasUp(t, 11, 1) ? 1.8 : 2.2;
-  if(t.micaT > 0) { f2.style.width = (100 - t.micaT / total * 100) + "%"; l2.innerText = `${k2} Changing form ${t.micaT.toFixed(1)}s (press to cancel)`; }
-  else { f2.style.width = ((t.c2 <= 0 ? 1 : Math.max(0, 1 - t.c2 / 6)) * 100) + "%"; l2.innerText = `${k2} Metamorphosis \u2192 ${bast ? "Skitter" : "Bastion"}`; }
-  f1.style.width = ((t.c3 <= 0 ? 1 : Math.max(0, Math.min(1, 1 - t.c3 / (bast ? 11 : 9)))) * 100) + "%";
-  l1.innerText = `${k1} ${bast && t.prismT > 0 ? "Charging..." : a2name}`;
+  if(t.micaT > 0) { f1.style.width = (100 - t.micaT / total * 100) + "%"; l1.innerText = `${k1} Changing form ${t.micaT.toFixed(1)}s (press to cancel)`; }
+  else { f1.style.width = ((t.c2 <= 0 ? 1 : Math.max(0, 1 - t.c2 / 6)) * 100) + "%"; l1.innerText = `${k1} Metamorphosis \u2192 ${bast ? "Skitter" : "Bastion"}`; }
+  f2.style.width = ((t.c3 <= 0 ? 1 : Math.max(0, Math.min(1, 1 - t.c3 / (bast ? 11 : 9)))) * 100) + "%";
+  l2.innerText = `${k2} ${bast && t.prismT > 0 ? "Charging..." : a2name}`;
 }
 function bbNewHud() {
   const t = isSpectating ? spectateTarget : pl; if(!t || t.ci !== 11) return;
@@ -2974,42 +3027,65 @@ function bbFlairItem(catKey, id) { if(!id || id === "default") return null; cons
 function bbPGeo(shape) {
   if(bbGeoCache[shape]) return bbGeoCache[shape];
   let g;
-  if(shape === "box") g = new THREE.BoxGeometry(1, 1, 1);
+  if(shape === "box") g = new THREE.BoxGeometry(1.6, 0.35, 1);
   else if(shape === "star") g = new THREE.OctahedronGeometry(1, 0);
   else if(shape === "petal") g = new THREE.BoxGeometry(1.6, 0.25, 1);
   else if(shape === "coin") g = new THREE.CylinderGeometry(1, 1, 0.3, 8);
-  else if(shape === "bolt") g = new THREE.BoxGeometry(0.5, 0.5, 4);
-  else if(shape === "disc") { g = new THREE.CircleGeometry(1, 12); g.rotateX(-Math.PI / 2); }
-  else g = new THREE.SphereGeometry(1, 7, 5);
+  else if(shape === "bolt") g = new THREE.BoxGeometry(0.5, 0.5, 5);
+  else if(shape === "blade") g = new THREE.BoxGeometry(0.6, 3.4, 0.6);
+  else if(shape === "disc") { g = new THREE.CircleGeometry(1, 14); g.rotateX(-Math.PI / 2); }
+  else if(shape === "ring") { g = new THREE.RingGeometry(0.6, 1, 18); g.rotateX(-Math.PI / 2); }
+  else g = new THREE.SphereGeometry(1, 8, 6);
   return (bbGeoCache[shape] = g);
 }
-function bbPMat(col) { const k = String(col); return bbMatCache[k] || (bbMatCache[k] = new THREE.MeshBasicMaterial({ color: col })); }
-function bbPickColor(c) {
-  if(c.cols === "rainbow") { const hue = Math.floor(Math.random() * 12) / 12; return new THREE.Color().setHSL(hue, 1, 0.6).getHex(); }
+function bbPMat(col) { const k = String(col); return bbMatCache[k] || (bbMatCache[k] = new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })); }
+function bbPickColor(c, hue) {
+  if(c.cols === "rainbow") { const hh = (c.seq && hue != null) ? hue : Math.floor(Math.random() * 12) / 12; return new THREE.Color().setHSL(((hh % 1) + 1) % 1, 1, 0.6).getHex(); }
   return c.cols[Math.floor(Math.random() * c.cols.length)];
 }
+function bbStepP(p, dt) {
+  if(p.wait > 0) { p.wait -= dt; return true; }
+  p.life -= dt; if(p.life <= 0) return false;
+  if(p.orbit) { const o = p.orbit; o.a += o.w * dt; o.r += o.vr * dt; p.x = o.cx + Math.cos(o.a) * o.r; p.z = o.cz + Math.sin(o.a) * o.r; p.y += p.vy * dt; return true; }
+  p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+  if(p.y < 1 && p.g > 0) { p.y = 1; p.vy = 0; p.vx *= 0.6; p.vz *= 0.6; }
+  return true;
+}
+function bbPScale(p) { const u = 1 - p.life / p.max, base = 1 + (p.grow || 0) * u, fade = u < 0.7 ? 1 : Math.max(0, 1 - Math.pow((u - 0.7) / 0.3, 2)); return p.size * Math.max(0.05, base) * fade; }
 function bbAddParticle(p) {
-  if(bbParts.length > 420) { const o = bbParts.shift(); scene.remove(o.m); }
+  if(bbParts.length > 700) { const o = bbParts.shift(); scene.remove(o.m); }
   const m = new THREE.Mesh(bbPGeo(p.shape), bbPMat(p.col));
-  m.position.set(p.x, p.y, p.z); m.scale.setScalar(p.size); m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
-  if(p.shape === "disc") m.rotation.set(0, Math.random() * 6, 0);
-  scene.add(m); bbParts.push({ m, vx: p.vx, vy: p.vy, vz: p.vz, g: p.g, life: p.life, max: p.life, size: p.size, spin: p.spin || 0, flat: p.shape === "disc" });
+  m.position.set(p.x, p.y, p.z); m.scale.setScalar(Math.max(0.01, p.size));
+  m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+  if(p.shape === "disc" || p.shape === "ring" || p.shape === "blade") m.rotation.set(0, Math.random() * 6, 0);
+  m.visible = !(p.wait > 0); scene.add(m); p.m = m; p.flat = p.shape === "disc" || p.shape === "ring" || p.shape === "blade"; bbParts.push(p);
 }
 function bbBurstParams(x, z, c) {
   const out = [];
-  for(let i = 0; i < c.n; i++) {
-    const a = Math.random() * Math.PI * 2, sp = c.spd[0] + Math.random() * (c.spd[1] - c.spd[0]);
-    let px = x, pz = z, py = 10, vx = Math.cos(a) * sp, vz = Math.sin(a) * sp, vy = (c.up || 0) * (0.5 + Math.random() * 0.7), g = c.g || 0;
-    if(c.rain) { const r = Math.random() * c.rainR; px = x + Math.cos(a) * r; pz = z + Math.sin(a) * r; py = 55 + Math.random() * 40; vx = 0; vz = 0; vy = -(c.fall || 90); g = 0; }
-    if(c.implode) { const r = c.implode * (0.6 + Math.random() * 0.5); px = x + Math.cos(a) * r; pz = z + Math.sin(a) * r; vx = -Math.cos(a) * r / (c.life * 0.7); vz = -Math.sin(a) * r / (c.life * 0.7); vy = 18; g = 0; }
-    out.push({ x: px, y: py, z: pz, vx, vy, vz, g, life: c.life * (0.8 + Math.random() * 0.4), size: c.size * (0.8 + Math.random() * 0.5), col: bbPickColor(c), shape: c.shape });
+  for(const L of (c.layers || [c])) {
+    for(let i = 0; i < L.n; i++) {
+      const a = L.mode === "ring" ? i / L.n * Math.PI * 2 : Math.random() * Math.PI * 2, sp = L.spd ? L.spd[0] + Math.random() * (L.spd[1] - L.spd[0]) : 0;
+      const life = L.life * (0.85 + Math.random() * 0.3);
+      const p = { x, y: 10, z, vx: Math.cos(a) * sp, vz: Math.sin(a) * sp, vy: (L.up || 0) * (0.5 + Math.random() * 0.7), g: L.g || 0, life, max: life, size: L.size * (0.8 + Math.random() * 0.5), col: bbPickColor(L), shape: L.shape || "sphere", wait: L.wait || 0, grow: L.grow || 0 };
+      if(L.mode === "rain") { const r = Math.random() * L.R; p.x = x + Math.cos(a) * r; p.z = z + Math.sin(a) * r; p.y = 55 + Math.random() * 45; p.vx = 0; p.vz = 0; p.vy = -(L.fall || 90); p.g = 0; }
+      else if(L.mode === "implode") { const r = L.R * (0.6 + Math.random() * 0.5); p.x = x + Math.cos(a) * r; p.z = z + Math.sin(a) * r; p.vx = -Math.cos(a) * r / (L.life * 0.75); p.vz = -Math.sin(a) * r / (L.life * 0.75); p.vy = 18; p.g = 0; }
+      else if(L.mode === "spiral") { p.orbit = { cx: x, cz: z, a, r: L.r0 || 6, vr: L.vr || 40, w: L.w || 5 }; p.vx = 0; p.vz = 0; p.vy = L.up || 60; p.g = 0; }
+      else if(L.mode === "ring") { p.y = 6; p.vy = 0; p.g = 0; }
+      else if(L.mode === "column") { p.x = x + (Math.random() - 0.5) * 10; p.z = z + (Math.random() - 0.5) * 10; p.vx = (Math.random() - 0.5) * 20; p.vz = (Math.random() - 0.5) * 20; p.vy = (L.up || 300) * (0.6 + Math.random() * 0.8); p.y = 4; p.g = 0; }
+      out.push(p);
+    }
   }
   return out;
+}
+function bbPillarFx(x, z, col) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 14, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  m.position.set(x, 70, z); m.scale.set(9, 140, 9); scene.add(m); bbFxList.push({ mesh: m, life: 0.7, max: 0.7, kind: "pillar", mat: m.material });
 }
 function bbSpawnBurst(x, z, c) {
   if(c.ring) spawn3DRing(x, z, c.ringR || 55, c.ring);
   if(c.ring2) spawn3DRing(x, z, (c.ringR || 55) * 1.6, c.ring2);
   if(c.flash) bbFlashFx(x, z, c.ringR || 60);
+  if(c.pillar) bbPillarFx(x, z, c.pillar);
   for(const p of bbBurstParams(x, z, c)) bbAddParticle(p);
 }
 function bbBurstOnKill(victim, killer) {
@@ -3019,48 +3095,50 @@ function bbBurstOnKill(victim, killer) {
     if(it) bbSpawnBurst(victim.x, victim.z, it.cfg);
   } catch(err) {}
 }
+function bbTrailParams(c, x, z, dx, dz, moved, side, hue) {
+  const out = [], nx = -dz / moved, nz = dx / moved;
+  for(const L of (c.layers || [c])) {
+    const off = L.wide ? 0 : (L.feet ? 6 * side : 0), j = L.jit || 0;
+    for(let i = 0; i < (L.per || 1); i++) {
+      const life = L.life * (0.9 + Math.random() * 0.25), flat = L.shape === "disc" || L.shape === "ring";
+      out.push({ x: x - dx / moved * 6 + nx * off + (Math.random() - 0.5) * j, y: flat ? 0.6 : (L.shape === "blade" ? 1.5 : 2 + Math.random() * 3), z: z - dz / moved * 6 + nz * off + (Math.random() - 0.5) * j,
+        vx: (Math.random() - 0.5) * 6, vy: L.rise || 0, vz: (Math.random() - 0.5) * 6, g: L.g || 0, life, max: life, size: L.size * (0.9 + Math.random() * 0.25), col: bbPickColor(L, hue), shape: L.shape, wait: 0, grow: L.grow || 0 });
+    }
+  }
+  return out;
+}
 function bbTrailTick(e, dt) {
   const id = e.tagCosmetics && e.tagCosmetics.footstepTrails;
   if(!id || id === "default") return;
-  if(e.dead || !e.mesh || !e.mesh.visible) { e.trX = e.x; e.trZ = e.z; return; }
-  if(e.trX === undefined) { e.trX = e.x; e.trZ = e.z; e.trAcc = 0; e.trSide = 1; return; }
+  if(e.dead) { e.trX = e.x; e.trZ = e.z; return; }
+  if(e.trX === undefined) { e.trX = e.x; e.trZ = e.z; e.trAcc = 0; e.trSide = 1; e.trHue = 0; return; }
   const dx = e.x - e.trX, dz = e.z - e.trZ, moved = Math.hypot(dx, dz); e.trX = e.x; e.trZ = e.z;
   if(moved < 0.05 || moved > 70) return;
   const it = bbFlairItem("footstepTrails", id); if(!it) return;
   const c = it.cfg; e.trAcc = (e.trAcc || 0) + moved;
   if(e.trAcc < (c.gap || 10)) return;
-  e.trAcc = 0; e.trSide = -(e.trSide || 1);
-  for(const p of bbTrailParams(c, e.x, e.z, dx, dz, moved, e.trSide)) bbAddParticle(p);
-}
-function bbTrailParams(c, x, z, dx, dz, moved, side) {
-  const out = [], nx = -dz / moved, nz = dx / moved, off = c.wide ? 0 : (c.feet ? 6 * side : 0);
-  for(let i = 0; i < (c.per || 1); i++) {
-    const j = c.jit || 0;
-    out.push({ x: x - dx / moved * 6 + nx * off + (Math.random() - 0.5) * j, y: c.shape === "disc" ? 0.6 : 2 + Math.random() * 3, z: z - dz / moved * 6 + nz * off + (Math.random() - 0.5) * j,
-      vx: (Math.random() - 0.5) * 6, vy: c.rise || 0, vz: (Math.random() - 0.5) * 6, g: 0, life: c.life * (0.85 + Math.random() * 0.3), size: c.size, col: bbPickColor(c), shape: c.shape });
-  }
-  return out;
+  e.trAcc = 0; e.trSide = -(e.trSide || 1); e.trHue = ((e.trHue || 0) + 0.045) % 1;
+  for(const p of bbTrailParams(c, e.x, e.z, dx, dz, moved, e.trSide, e.trHue)) bbAddParticle(p);
 }
 function bbFlairTick(dt) {
   for(let i = bbParts.length - 1; i >= 0; i--) {
-    const p = bbParts[i]; p.life -= dt;
-    if(p.life <= 0) { scene.remove(p.m); bbParts.splice(i, 1); continue; }
-    p.vy -= p.g * dt; const m = p.m;
-    m.position.x += p.vx * dt; m.position.y += p.vy * dt; m.position.z += p.vz * dt;
-    if(m.position.y < 1 && p.g > 0) { m.position.y = 1; p.vy = 0; p.vx *= 0.6; p.vz *= 0.6; }
-    if(!p.flat) { m.rotation.x += dt * 4; m.rotation.y += dt * 3; }
-    const u = 1 - p.life / p.max; m.scale.setScalar(Math.max(0.01, p.size * (1 - u * u)));
+    const p = bbParts[i];
+    if(!bbStepP(p, dt)) { scene.remove(p.m); bbParts.splice(i, 1); continue; }
+    const m = p.m; m.visible = !(p.wait > 0); if(!m.visible) continue;
+    m.position.set(p.x, p.y, p.z);
+    if(p.shape === "bolt") m.rotation.set(0, Math.atan2(p.vx, p.vz), 0);
+    else if(!p.flat) { m.rotation.x += dt * 4; m.rotation.y += dt * 3; }
+    m.scale.setScalar(Math.max(0.01, bbPScale(p)));
   }
 }
 function bbFlairClear() { for(const p of bbParts) scene.remove(p.m); bbParts.length = 0; }
 function bbFlairPreview(cat, it) {
-  const c = it.cfg, cols = c.cols === "rainbow" ? [0xff4a4a, 0xffd54a, 0x5affb0, 0x5ac8ff, 0xc47aff] : c.cols, hex = n => "#" + n.toString(16).padStart(6, "0");
-  const dots = Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 6.283, r = cat.flair === "burst" ? 26 + (i % 3) * 8 : 6 + i * 3.4; return `<i style="left:${cat.flair === "burst" ? 50 + Math.cos(a) * r : 6 + i * 6.2}%;top:${cat.flair === "burst" ? 50 + Math.sin(a) * r * 0.9 : 62 + (i % 2 ? 8 : -8)}%;background:${hex(cols[i % cols.length])};box-shadow:0 0 8px ${hex(cols[i % cols.length])}"></i>`; }).join("");
+  const cs = (it.cfg.layers ? it.cfg.layers[0] : it.cfg).cols, cols = cs === "rainbow" ? [0xff4a4a, 0xffd54a, 0x5affb0, 0x5ac8ff, 0xc47aff] : cs, hex = n => "#" + n.toString(16).padStart(6, "0");
+  const dots = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * 6.283, r = cat.flair === "burst" ? 24 + (i % 3) * 9 : 6 + i * 3.4; return `<i style="left:${cat.flair === "burst" ? 50 + Math.cos(a) * r : 6 + i * 5.8}%;top:${cat.flair === "burst" ? 50 + Math.sin(a) * r * 0.9 : 62 + (i % 2 ? 9 : -9)}%;background:${hex(cols[i % cols.length])};box-shadow:0 0 8px ${hex(cols[i % cols.length])}"></i>`; }).join("");
   return `<div class="bb-flair-prev ${cat.flair}"><div class="bb-flair-ico">${cat.flair === "burst" ? "\ud83d\udca5" : "\ud83d\udc63"}</div>${dots}</div>`;
 }
-
 // ===================== DAILY MARKET (3 rotating items, fixed price per rarity) =====================
-const BB_MARKET_PRICE = { Common: 200, Uncommon: 400, Rare: 800, Epic: 1800, Legendary: 4000 };
+const BB_MARKET_PRICE = { Common: 250, Uncommon: 500, Rare: 1000, Epic: 2200, Legendary: 4800 };
 const BB_MARKET_W = { Common: 30, Uncommon: 28, Rare: 22, Epic: 14, Legendary: 6 };
 function bbMarketDay() { return Math.floor(Date.now() / 86400000); }
 function bbMarketPicks() {
@@ -3118,44 +3196,55 @@ function bbFlairInspect(catKey, id) {
   if(!p || !it || !p.owned[catKey] || !p.owned[catKey].includes(id)) return;
   bbFlairInspClose();
   const ov = document.createElement("div"); ov.id = "bb-flair-insp";
-  ov.innerHTML = `<section class="bfi-card"><div class="bfi-head"><div><h2>${escapeHtml(it.name)}</h2><p>${escapeHtml(cat.label)} \u00b7 ${it.rarity}</p></div><button type="button" data-x>Back to Inventory</button></div><canvas width="760" height="400"></canvas><p>${cat.flair === "burst" ? "This plays where you eliminate an opponent." : "This follows your champion as you move."} Inspecting is free and does not change what you have equipped.</p><div class="bfi-btns"><button type="button" data-replay>Replay</button></div></section>`;
+  ov.innerHTML = `<section class="bfi-card"><div class="bfi-head"><div><h2>${escapeHtml(it.name)}</h2><p>${escapeHtml(cat.label)} \u00b7 ${it.rarity}</p></div><button type="button" data-x>Back to Inventory</button></div><canvas width="760" height="420"></canvas><p>${cat.flair === "burst" ? "This plays where you eliminate an opponent." : "This follows your champion as you move."} Inspecting is free and does not change what you have equipped.</p><div class="bfi-btns"><button type="button" data-replay>Replay</button></div></section>`;
   document.body.appendChild(ov);
   const cv = ov.querySelector("canvas"), ctx = cv.getContext("2d"), c = it.cfg, W = cv.width, H = cv.height;
-  const S = 2.6, sx = x => W / 2 + x * S, sy = (z, y) => H * 0.66 + z * 1.0 - y * S;
-  let parts = [], rings = [], last = performance.now(), raf = 0, burstT = 0, runner = { x: -150, dir: 1, acc: 0, side: 1 };
-  const spawnBurst = () => { parts.push(...bbBurstParams(0, 0, c)); if(c.ring) rings.push({ col: c.ring, max: (c.ringR || 55) * 1.5, life: 0.6, ml: 0.6 }); if(c.ring2) rings.push({ col: c.ring2, max: (c.ringR || 55) * 2.2, life: 0.8, ml: 0.8 }); };
+  const S = 2.6, GY = H * 0.68, sx = x => W / 2 + x * S, sy = (z, y) => GY + z * 1.0 - y * S;
+  let parts = [], rings = [], fx = [], last = performance.now(), raf = 0, burstT = 0, runner = { x: -150, dir: 1, acc: 0, side: 1, hue: 0 };
+  const spawnBurst = () => {
+    parts.push(...bbBurstParams(0, 0, c));
+    if(c.ring) rings.push({ col: c.ring, max: (c.ringR || 55) * 1.5, life: 0.6, ml: 0.6 });
+    if(c.ring2) rings.push({ col: c.ring2, max: (c.ringR || 55) * 2.2, life: 0.8, ml: 0.8 });
+    if(c.flash) fx.push({ k: "flash", life: 0.35, ml: 0.35, col: 0xffffff });
+    if(c.pillar) fx.push({ k: "pillar", life: 0.7, ml: 0.7, col: c.pillar });
+  };
   const draw = p => {
-    const u = 1 - p.life / p.max, s = Math.max(0.5, p.size * S * 0.9 * (1 - u * u)), X = sx(p.x), Y = sy(p.z, p.y);
+    if(p.wait > 0) return;
+    const s = Math.max(0.5, bbPScale(p) * S * 0.9), X = sx(p.x), Y = sy(p.z, p.y);
     ctx.fillStyle = bbHex(p.col); ctx.strokeStyle = ctx.fillStyle;
-    if(p.shape === "disc") { ctx.beginPath(); ctx.ellipse(X, Y, s * 1.6, s * 0.7, 0, 0, 6.3); ctx.fill(); }
-    else if(p.shape === "box") { ctx.fillRect(X - s / 2, Y - s / 2, s, s); }
+    if(p.shape === "disc") { ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.ellipse(X, Y, s * 1.6, s * 0.7, 0, 0, 6.3); ctx.fill(); ctx.globalAlpha = 1; }
+    else if(p.shape === "ring") { ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(X, Y, s * 1.8, s * 0.8, 0, 0, 6.3); ctx.stroke(); }
+    else if(p.shape === "box") { ctx.fillRect(X - s * 0.8, Y - s * 0.3, s * 1.6, s * 0.6); }
+    else if(p.shape === "blade") { ctx.lineWidth = Math.max(1.5, s * 0.4); ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X, Y - s * 1.6); ctx.stroke(); }
     else if(p.shape === "star") { ctx.beginPath(); for(let k = 0; k < 8; k++) { const r = k % 2 ? s * 0.45 : s * 1.1, a = k * Math.PI / 4; ctx.lineTo(X + Math.cos(a) * r, Y + Math.sin(a) * r); } ctx.closePath(); ctx.fill(); }
-    else if(p.shape === "petal" || p.shape === "coin") { ctx.beginPath(); ctx.ellipse(X, Y, s * 1.1, s * 0.6, p.x, 0, 6.3); ctx.fill(); }
-    else if(p.shape === "bolt") { ctx.lineWidth = Math.max(1.5, s * 0.5); ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X - p.vx * 0.05, Y + p.vz * 0.03 - p.vy * 0.05); ctx.stroke(); }
+    else if(p.shape === "petal" || p.shape === "coin") { ctx.beginPath(); ctx.ellipse(X, Y, s * 1.1, s * 0.6, p.x * 0.1, 0, 6.3); ctx.fill(); }
+    else if(p.shape === "bolt") { ctx.lineWidth = Math.max(1.5, s * 0.5); ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X - p.vx * 0.04, Y + p.vz * 0.03 - p.vy * 0.04); ctx.stroke(); }
     else { ctx.beginPath(); ctx.arc(X, Y, s, 0, 6.3); ctx.fill(); }
   };
   const frame = now => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    ctx.clearRect(0, 0, W, H);
-    const g = ctx.createRadialGradient(W / 2, H * 0.7, 20, W / 2, H * 0.7, W * 0.6); g.addColorStop(0, "#3a2a6a"); g.addColorStop(1, "#0b0818"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#ffffff10"; ctx.beginPath(); ctx.ellipse(W / 2, H * 0.68, W * 0.42, 60, 0, 0, 6.3); ctx.fill();
+    const g = ctx.createRadialGradient(W / 2, GY, 20, W / 2, GY, W * 0.62); g.addColorStop(0, "#3a2a6a"); g.addColorStop(1, "#0b0818"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#ffffff10"; ctx.beginPath(); ctx.ellipse(W / 2, GY + 6, W * 0.42, 62, 0, 0, 6.3); ctx.fill();
     if(cat.flair === "burst") {
-      burstT -= dt; if(burstT <= 0) { burstT = 2.4; spawnBurst(); }
-      ctx.font = "44px sans-serif"; ctx.textAlign = "center"; ctx.globalAlpha = Math.max(0, 1 - Math.max(0, 2.4 - burstT) * 6); ctx.fillText("\ud83c\udfaf", W / 2, H * 0.66 + 10); ctx.globalAlpha = 1;
+      burstT -= dt; if(burstT <= 0) { burstT = 3.2; spawnBurst(); }
+      ctx.font = "44px sans-serif"; ctx.textAlign = "center"; ctx.globalAlpha = Math.max(0, 1 - Math.max(0, 3.2 - burstT) * 5); ctx.fillText("\ud83c\udfaf", W / 2, GY + 12); ctx.globalAlpha = 1;
     } else {
       const nx = runner.x + runner.dir * 90 * dt; runner.acc += Math.abs(nx - runner.x); runner.x = nx;
-      if(runner.x > 160) runner.dir = -1; if(runner.x < -160) runner.dir = 1;
-      if(runner.acc >= (c.gap || 10)) { runner.acc = 0; runner.side = -runner.side; parts.push(...bbTrailParams(c, runner.x, 0, runner.dir, 0, 1, runner.side)); }
+      if(runner.x > 170) runner.dir = -1; if(runner.x < -170) runner.dir = 1;
+      if(runner.acc >= (c.gap || 10)) { runner.acc = 0; runner.side = -runner.side; runner.hue = (runner.hue + 0.045) % 1; parts.push(...bbTrailParams(c, runner.x, 0, runner.dir, 0, 1, runner.side, runner.hue)); }
     }
-    for(let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; q.life -= dt; if(q.life <= 0) { parts.splice(i, 1); continue; } q.vy -= q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; if(q.y < 1 && q.g > 0) { q.y = 1; q.vy = 0; q.vx *= 0.6; q.vz *= 0.6; } draw(q); }
-    for(let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.life -= dt; if(r.life <= 0) { rings.splice(i, 1); continue; } const u = 1 - r.life / r.ml; ctx.strokeStyle = bbHex(r.col); ctx.globalAlpha = 1 - u; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(W / 2, H * 0.66, r.max * u * S, r.max * u * S * 0.4, 0, 0, 6.3); ctx.stroke(); ctx.globalAlpha = 1; }
-    if(cat.flair === "trail") { ctx.font = "40px sans-serif"; ctx.textAlign = "center"; ctx.fillText("\ud83c\udfc3", sx(runner.x), H * 0.66 - 8); }
+    for(let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; f.life -= dt; if(f.life <= 0) { fx.splice(i, 1); continue; } const u = 1 - f.life / f.ml;
+      if(f.k === "flash") { const r = 30 + u * 150; const gg = ctx.createRadialGradient(W / 2, GY, 2, W / 2, GY, r); gg.addColorStop(0, "rgba(255,255,255," + (0.9 * (1 - u)) + ")"); gg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = gg; ctx.fillRect(0, 0, W, H); }
+      else { ctx.globalAlpha = 0.6 * (1 - u); const gg = ctx.createLinearGradient(0, 0, 0, GY); gg.addColorStop(0, "rgba(255,255,255,0)"); gg.addColorStop(1, bbHex(f.col)); ctx.fillStyle = gg; const w = 26 * (1 - u * 0.7); ctx.fillRect(W / 2 - w, 0, w * 2, GY); ctx.globalAlpha = 1; } }
+    for(let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; if(!bbStepP(q, dt)) { parts.splice(i, 1); continue; } draw(q); }
+    for(let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.life -= dt; if(r.life <= 0) { rings.splice(i, 1); continue; } const u = 1 - r.life / r.ml; ctx.strokeStyle = bbHex(r.col); ctx.globalAlpha = 1 - u; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(W / 2, GY, r.max * u * S, r.max * u * S * 0.4, 0, 0, 6.3); ctx.stroke(); ctx.globalAlpha = 1; }
+    if(cat.flair === "trail") { ctx.font = "40px sans-serif"; ctx.textAlign = "center"; ctx.fillText("\ud83c\udfc3", sx(runner.x), GY - 6); }
     raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);
   bbFlairInsp = { ov, stop: () => cancelAnimationFrame(raf) };
   ov.querySelector("[data-x]").onclick = bbFlairInspClose;
-  ov.querySelector("[data-replay]").onclick = () => { parts = []; rings = []; burstT = 0; runner = { x: -150, dir: 1, acc: 0, side: 1 }; };
+  ov.querySelector("[data-replay]").onclick = () => { parts = []; rings = []; fx = []; burstT = 0; runner = { x: -150, dir: 1, acc: 0, side: 1, hue: 0 }; };
   ov.addEventListener("click", e => { if(e.target === ov) bbFlairInspClose(); });
 }
 function bbFlairInspClose() { if(bbFlairInsp) { bbFlairInsp.stop(); bbFlairInsp.ov.remove(); bbFlairInsp = null; } }
@@ -6870,8 +6959,8 @@ function syncHUD() {
       `COUNTER CHARGE ${Math.round(charge)} / 40${targetEnt.guard > 0 ? " \u00b7 GUARD UP" : (sq ? " \u00b7 SQUIRE" : "")}`;
     document.getElementById("riposte-fill").style.width = (charge / 40 * 100) + "%";
   }
-  const ab1LabelKey = controlScheme === "wasd" ? "[E]" : "[R-SHIFT]";
-  const ab2LabelKey = controlScheme === "wasd" ? "[Q]" : "[/]";
+  const ab1LabelKey = controlScheme === "wasd" ? "[Q]" : "[/]";
+  const ab2LabelKey = controlScheme === "wasd" ? "[E]" : "[R-SHIFT]";
   const ab3LabelKey = controlScheme === "wasd" ? "[F]" : "[.]";
 
   const playerName = targetEnt.username || (targetEnt === pl ? activeUsername() : `${c.e} ${c.n}`);
@@ -8698,7 +8787,7 @@ function controlsHTML() {
 function bbAbilityRows(c) {
   const ch1 = c.a1cdSquire ? `${c.a1cd}s / ${c.a1cdSquire}s Squire` : `${c.a1cd}s`, ch2 = c.a2cdAlt ? `${c.a2cd}s / ${c.a2cdAlt}s` : `${c.a2cd}s`;
   const row = (key, n, chip, d) => `<div class="cd-ability"><span class="key-badge">${key}</span><div class="cd-ab-body"><b>${n}</b> <span class="cd-chip">${chip}</span><br>${d}</div></div>`;
-  return c.swapKeys ? row("Q", c.a1n, ch1, c.a1d) + row("E", c.a2n, ch2, c.a2d) : row("Q", c.a2n, ch2, c.a2d) + row("E", c.a1n, ch1, c.a1d);
+  return row("Q", c.a1n, ch1, c.a1d) + row("E", c.a2n, ch2, c.a2d);
 }
 function championBadgeHTML(champion,detail=false){
  const base=detail?"cd-rarity":"hc-rarity";
@@ -9807,8 +9896,8 @@ function upd(dt) {
       mz = -cos * forward - sin * strafe;
       e.a = -yaw - Math.PI / 2;
       at = M.down;
-      ab1 = HEROES[e.ci].swapKeys ? P1_ab2 : P1_ab1;
-      ab2 = HEROES[e.ci].swapKeys ? P1_ab1 : P1_ab2;
+      ab1 = P1_ab2;
+      ab2 = P1_ab1;
 
       const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : bbBaseSp(e)) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * bbMoveMul(e);
       const slowMod = ((e.sporeSlowT > 0) ? (1 - BALANCE_PATCH.mycelis.podSlow) : ((e.upWeakSlowUntil||0)>matchTime?.7:(e.slow > 0 ? 0.6 : 1.0))) * (e.jackpotSlowT>0?0.6:1);
@@ -9822,7 +9911,7 @@ function upd(dt) {
       if(P1_ab3 && e.stun<=0 && e.c4<=0)ability3(e);
     } else if(e.ai) {
       [mx, mz, at, ab1, ab2] = updateAI(e, dt);
-      if(bbFlashLevel(e) > 0.5) { at = 0; ab1 = 0; ab2 = 0; }
+      { const fl = bbFlashLevel(e); if(fl > 0.2) { at = 0; ab1 = 0; ab2 = 0; mx = Math.cos(matchTime * 3 + e.bobPhase) * fl; mz = Math.sin(matchTime * 2.3 + e.bobPhase * 2) * fl; e.a += Math.sin(matchTime * 9 + e.bobPhase) * 0.09 * fl; } }
       const baseSpd = (e.ci === 6 && e.form === 1 ? 210 : bbBaseSp(e)) * (e.speedBoost > 0 ? 1.35 : 1.0) * (e.stimT>0?1.35:1) * (e.upSpeed||1) * (e.springUntil>matchTime?1.3:1) * (e.ci===JACKPOT.hero && e.jackpotAllInT>0 ? JACKPOT.allInSpeedMultiplier : 1) * bbMoveMul(e);
       const slowMod = ((e.sporeSlowT > 0) ? (1 - BALANCE_PATCH.mycelis.podSlow) : ((e.upWeakSlowUntil||0)>matchTime?.7:(e.slow > 0 ? 0.6 : 1.0))) * (e.jackpotSlowT>0?0.6:1);
       const s = baseSpd * slowMod * (e.fire > 0 ? 0.8 : 1.0) * (e.guard > 0 ? (hasUp(e,6,0)?.85:BALANCE_PATCH.dentley.guardMove) : 1.0) * (e.guardBoost > 0 ? BALANCE_PATCH.dentley.releaseBoost : 1.0);
@@ -10787,14 +10876,15 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "BRAWLBOUND · WINTER UPDATE",
   "game": [
-    "SHINIES LEADERBOARD: A new Shinies tab on the Leaderboard ranks who earned the most Shinies from Dec 6 to Dec 17. The top 3 win prizes: #1 gets 5,000 Shinies and the golden Midas Touch nametag background, #2 gets 3,000 and #3 gets 1,500.",
+    "ABILITY KEYS: Every champion's main ability is now on Q (Chain Hook, Cluster Bomb, Marinara, Spore Pod, Shield Guard, Medkit, Bungee Snare and so on) and the second ability is on E. The champion cards and the ability bars show Q first.",
+    "INVENTORY: The Inventory has a new layout with a category sidebar, rarity filters, an Equipped only filter, a collection counter and large previews.",
+    "SHINIES LEADERBOARD: A new Shinies tab on the Leaderboard ranks who earned the most Shinies from Dec 6 to Dec 17. Prizes are cosmetics: #1 gets the golden Midas Touch nametag background, #2 gets the silver Moonlit Silver background and #3 gets the bronze Bronze Dawn background.",
     "SPECTATING: In an online match, press Space while spectating to open the menu. You return to the match when it ends.",
     "INSPECT: You can now inspect Elimination Bursts and Footstep Trails you own, with a live demo.",
     "MAP VOTE: The map vote hides everything behind it so it looks like its own page.",
     "DAILY MARKET: The Market has a big animated button in the Shop and a new page layout.",
-    "MICA: Metamorphosis is now on Q and her other ability is on E.",
-    "DAILY MARKET: Open it from the Shinies Shop. Three cosmetics rotate every day (one flair item, one champion skin or aura, one nametag item) and everyone sees the same three. Prices are fixed by rarity: Common 200, Uncommon 400, Rare 800, Epic 1,800 and Legendary 4,000 Shinies.",
-    "NEW CRATES: The Finishing Blow Crate (400 Shinies) has 12 Elimination Bursts that play where you eliminate someone, and the Trailblazer Crate (300 Shinies) has 12 Footstep Trails that follow you as you move. Everyone in the match can see them.",
+    "DAILY MARKET: Open it from the Shinies Shop. Three cosmetics rotate every day (one flair item, one champion skin or aura, one nametag item) and everyone sees the same three. Prices are fixed by rarity: Common 250, Uncommon 500, Rare 1,000, Epic 2,200 and Legendary 4,800 Shinies.",
+    "NEW CRATES: The Finishing Blow Crate (400 Shinies) has 12 Elimination Bursts and the Trailblazer Crate (300 Shinies) has 12 Footstep Trails. Every burst and trail now has its own look, trails stay on the ground for a couple of seconds, and you can inspect any you own with a live demo.",
     "MATCH INTRO: The champion introduction at the start of a match now lasts 5 seconds instead of 3.",
     "NEW CHAMPIONS: Mica, a shapeshifter with a fast Skitter form and a heavy Bastion form, and Tinker, a builder with a Med Station, a Turret and a wrench that repairs his buildings. Each costs 1,000 Shinies and has 2 weapon skins and 2 champion skins.",
     "WINTER GIFT RUSH: A limited-time event through December 17. Presents appear on the map during matches and give Snowflakes, and a rare golden gift is worth 3. Spend Snowflakes on a limited nametag border, font and champion aura, and finish event challenges for more.",
@@ -10804,7 +10894,6 @@ const VERSION_UPDATES = {
     "MAP VOTE: The map vote is now its own full screen with big arena cards, a champion picker and a live vote list.",
     "CHAMPION UPGRADES: Every champion's round upgrades were reworked with shorter wording. All of Captain Oink's upgrades are new, and several upgrades that came with a hidden downside are now simple buffs.",
     "CRATES: Crate opening has its own full-screen page with a big reel and reveal. The skin you unlock is now shown large. Crates are listed from cheapest to most expensive, and rewards from Common to Legendary.",
-    "ABILITY LAYOUT: In a match the Q ability now sits first and E second, and the champion card lists Q first too.",
     "NAMETAGS: One more color, border, design and font. Dragon Regalia now has its own dragon-horn look.",
     "LEADERBOARD: You need at least 10 total wins to win a Quick Match leaderboard prize. Champion leaderboards have no win requirement.",
     "MENU: The Coming Soon button hints that good things come with others.",
@@ -10814,11 +10903,11 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "rework",
-      "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.5s). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.3s, slower shots). Metamorphosis (6s, Q) changes form over 2.2s while you move at 75% less speed. The other ability is on E."
+      "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.5s). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.3s, slower shots). Metamorphosis (6s, Q) changes form over 2.2s while you move at 75% less speed. Her other ability is on E."
     },
     {
       "type": "rework",
-      "text": "Mica: Prismatic Glare (E, 9s) flashes enemies within 140 units. Enemies looking at her get a full white-screen flash and are slowed by 75% for the full duration. Enemies looking away are mostly blinded and slowed less, and enemies behind cover only get a little blinding and slowness. It also gives Mica +25% speed for 2s. Focused Prism (E, 11s) has a 1.2s wind-up during which you move and turn 50% slower, then fires a beam for 50 damage."
+      "text": "Mica: Prismatic Glare (E, 9s) flashes everyone within 140 units, bots included. Enemies looking at her get a full white-screen flash and are slowed by 78% for the full duration, then recover as it fades. Enemies looking away are mostly blinded and slowed less, and enemies behind cover only get a little blinding and slowness. Flashed bots stumble around and cannot attack. It also gives Mica +25% speed for 2s. Focused Prism (E, 11s) has a 1.2s wind-up during which you move and turn 50% slower, then fires a beam for 50 damage."
     },
     {
       "type": "rework",
@@ -11624,7 +11713,7 @@ const TUT=[
  ['\ud83c\udfae','Welcome to Brawlbound!','Be the last champion standing. Pick a champion, then play Solo against bots or jump into a Quick Match.'],
  ['\ud83d\udd90\ufe0f','Move and aim','Use W A S D to move and the mouse to aim. Click the arena once to capture your mouse, and press Esc to release it.'],
  ['\ud83d\udd2b','Fight','Hold the left mouse button to attack. Every champion has a different weapon, range and speed, so try them all.'],
- ['\u26a1','Use your abilities','Press E for Ability 1 and Q for Ability 2 (F for Ability 3 on some champions). Watch the bars at the bottom to see when they are ready.'],
+ ['\u26a1','Use your abilities','Press Q for Ability 1 and E for Ability 2 (F for Ability 3 on some champions). Watch the bars at the bottom to see when they are ready.'],
  ['\ud83c\udf2a\ufe0f','Beat the storm','The safe ring keeps shrinking. Stay inside it, or you take damage every second.'],
  ['\u2728','Earn Shinies','Eliminations and Quick Match wins earn Shinies. Spend them on crates full of cosmetics and to unlock champions like Tether, Jackpot and Phoenix.'],
  ['\ud83c\udfc6','Quick Match and ranks','Quick Match finds the fullest lobby and starts by itself once two or more players are in. Your K/D is tracked for the leaderboard.']
@@ -11718,9 +11807,9 @@ async function bbShinyClaim(){
  const p=activeProfile();if(!p||p.shinyPrize||Date.now()<BB_SH_END)return;
  const r=await sbc.rpc('bb_shinies_rank');const rank=r&&r.data;
  if(!(rank>=1&&rank<=3)){showEconomyToast('You did not place in the top 3.');return;}
- const amt=[5000,3000,1500][rank-1];p.shinies+=amt;
- if(rank===1&&p.owned.backgrounds&&!p.owned.backgrounds.includes('design-midas'))p.owned.backgrounds.push('design-midas');
- p.shinyPrize=rank;saveAccountBook();updateEconomyDisplays();showEconomyToast('Prize claimed: +'+amt+' Shinies'+(rank===1?' and the Midas Touch nametag background!':'!'));
+ const prize=[['design-midas','Midas Touch'],['design-silver','Moonlit Silver'],['design-bronze','Bronze Dawn']][rank-1];
+ if(p.owned.backgrounds&&!p.owned.backgrounds.includes(prize[0]))p.owned.backgrounds.push(prize[0]);
+ p.shinyPrize=rank;saveAccountBook();updateEconomyDisplays();showEconomyToast('Prize claimed: the '+prize[1]+' nametag background! Equip it in your Inventory.');
  showLeaderboard('sh');
 }
 async function bbShinyBoard(tabs,bind){
@@ -11728,7 +11817,7 @@ async function bbShinyBoard(tabs,bind){
  const p=activeProfile(),ended=Date.now()>=BB_SH_END,left=Math.max(0,Math.ceil((BB_SH_END-Date.now())/86400000));
  await bbShinyPush();
  const {data,error}=await sbc.rpc('bb_shinies_top',{p_limit:50});
- const prizes='<div class="lb-prizes"><div class="lb-reset">\u23f3 '+(ended?'The event has ended. Top 3 can claim their prize.':'Ends <b>December 17</b> \u00b7 '+left+' day'+(left===1?'':'s')+' left')+'</div><div class="lb-prize p1">\ud83d\udc51 <b>#1</b> 5,000 Shinies + the golden <b>Midas Touch</b> nametag background</div><div class="lb-prize p2">\ud83e\udd48 <b>#2</b> 3,000 Shinies</div><div class="lb-prize p3">\ud83e\udd49 <b>#3</b> 1,500 Shinies</div></div>';
+ const prizes='<div class="lb-prizes"><div class="lb-reset">\u23f3 '+(ended?'The event has ended. Top 3 can claim their prize.':'Ends <b>December 17</b> \u00b7 '+left+' day'+(left===1?'':'s')+' left')+'</div><div class="lb-prize p1">\ud83d\udc51 <b>#1</b> the golden <b>Midas Touch</b> nametag background</div><div class="lb-prize p2">\ud83e\udd48 <b>#2</b> the silver <b>Moonlit Silver</b> nametag background</div><div class="lb-prize p3">\ud83e\udd49 <b>#3</b> the bronze <b>Bronze Dawn</b> nametag background</div></div>';
  const mine='<div class="sub" style="margin:8px 0">You have earned <b>'+Math.floor((p&&p.eventEarned)||0).toLocaleString()+'</b> Shinies so far. Only Shinies you earn count, not refunds or what you spend.</div>';
  let body;
  if(error){body='<div class="sub" style="margin:18px 0">The Shinies rankings are not available yet.</div>';}
