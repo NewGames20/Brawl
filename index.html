@@ -1035,6 +1035,68 @@ body.bb-econ-open #bb-btns{display:none!important}
 .cd-ability{border-radius:12px!important;border:2px solid #ffffff14!important}
 .key-badge{font-family:'Lilita One',sans-serif!important}
 .menu-announcement{animation:mbPulse 2.4s ease-in-out infinite;border-radius:12px}
+
+/* ================= GRAPHICS & GUI 2.0 ================= */
+::selection{background:#ffcf3a;color:#2a1300}
+*{scrollbar-width:thin;scrollbar-color:#6a4ad0 #120c26}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#120c26}::-webkit-scrollbar-thumb{background:linear-gradient(#8a6aff,#5a3ac0);border-radius:99px;border:2px solid #120c26}
+#bb-vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(6,3,18,.5) 100%)}
+/* HUD */
+#hud-player{border:2px solid rgba(255,255,255,.16)!important;border-radius:20px!important;padding:12px 18px!important;min-width:268px!important;background:linear-gradient(160deg,rgba(40,30,84,.86),rgba(12,9,28,.9))!important;backdrop-filter:blur(10px);box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 0 1px rgba(140,110,255,.12),inset 0 1px 0 rgba(255,255,255,.14)!important}
+#hud-player-name{font:400 19px 'Lilita One','Outfit',sans-serif!important;letter-spacing:1px;text-shadow:0 2px 0 #0008}
+#hud-hp-bar{position:relative;height:18px!important;border-radius:99px!important;background:rgba(0,0,0,.6)!important;border:2px solid rgba(255,255,255,.2);box-shadow:inset 0 2px 5px rgba(0,0,0,.7)!important;margin-top:8px!important}
+#hud-hp-fill{border-radius:99px!important;background:linear-gradient(180deg,#a6ffc6,#37d97f 50%,#1b9a56)!important;box-shadow:0 0 14px rgba(70,255,150,.65)!important;transition:width .18s ease!important}
+#hud-hp-bar::after{content:"";position:absolute;left:4px;right:4px;top:2px;height:5px;border-radius:99px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+#hud-hp-bar.low #hud-hp-fill{background:linear-gradient(180deg,#ffb0a0,#ff4a3a 50%,#b81a1a)!important;box-shadow:0 0 18px rgba(255,60,40,.9)!important;animation:bbLow .7s ease-in-out infinite alternate}
+@keyframes bbLow{to{filter:brightness(1.35)}}
+#hud-player-hp{font:800 13px 'Outfit',sans-serif!important;letter-spacing:.5px;margin-top:6px}
+#hud-currency{font:800 12px 'Outfit',sans-serif!important;color:#ffe27a!important}
+.cd-bar{border-radius:14px!important;border:2px solid rgba(255,255,255,.2)!important;background:linear-gradient(180deg,rgba(34,26,70,.9),rgba(12,9,26,.94))!important;box-shadow:0 6px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)!important;transition:box-shadow .2s,border-color .2s,transform .15s}
+.cd-fill{background:linear-gradient(0deg,rgba(110,190,255,.55),rgba(140,120,255,.25))!important;border-bottom:3px solid #8fd0ff!important}
+.cd-bar.ready{border-color:#ffe27a!important;box-shadow:0 0 22px rgba(255,214,90,.55),0 6px 20px rgba(0,0,0,.55)!important;transform:translateY(-2px)}
+.cd-bar.ready .cd-fill{background:linear-gradient(0deg,rgba(255,214,90,.6),rgba(255,160,40,.25))!important;border-bottom-color:#ffe27a!important}
+.cd-text{font:800 12px 'Outfit',sans-serif!important;letter-spacing:.4px;position:relative;z-index:2}
+#compass{border-radius:99px!important;padding:6px 18px!important;background:linear-gradient(180deg,rgba(40,30,84,.85),rgba(12,9,28,.9))!important;border:2px solid rgba(255,255,255,.16)!important;backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#storm-timer-disp{font:400 15px 'Lilita One',sans-serif!important;letter-spacing:1.5px;color:#9ff0ff!important}
+.kf-entry{border-radius:99px!important;padding:5px 16px!important;background:linear-gradient(90deg,rgba(40,30,84,.9),rgba(12,9,28,.9))!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#announcer{font:400 clamp(30px,5vw,56px) 'Lilita One','Space Grotesk',sans-serif!important;letter-spacing:4px!important;text-shadow:0 4px 0 #140a24,0 0 30px rgba(255,200,60,.6)!important}
+#center-msg{font-family:'Lilita One',sans-serif!important;text-shadow:0 6px 0 #140a24,0 0 40px rgba(255,200,60,.7)!important}
+#crosshair{width:22px!important;height:22px!important}
+#crosshair::before{top:10px!important;width:22px!important;height:2px!important;background:linear-gradient(90deg,#fff 0,#fff 30%,transparent 38%,transparent 62%,#fff 70%,#fff 100%)!important}
+#crosshair::after{left:10px!important;height:22px!important;width:2px!important;background:linear-gradient(180deg,#fff 0,#fff 30%,transparent 38%,transparent 62%,#fff 70%,#fff 100%)!important}
+#crosshair.hit{filter:drop-shadow(0 0 8px #ff5a4a);transform:translate(-50%,-50%) rotate(45deg) scale(1.35)!important}
+#crosshair.hit::before,#crosshair.hit::after{background:#ff5a4a!important}
+#bb-whirl-hud{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:60;min-width:340px;max-width:92vw;padding:10px 18px 12px;border:3px solid #140a24;border-radius:18px;background:linear-gradient(160deg,rgba(255,196,80,.96),rgba(255,120,30,.94));color:#3a1c00;text-align:center;font-family:'Outfit',sans-serif;box-shadow:0 0 0 2px #fff6 inset,0 0 34px rgba(255,170,50,.8),0 8px 24px rgba(0,0,0,.5);display:none;animation:bwPulse .8s ease-in-out infinite alternate;pointer-events:none}
+#bb-whirl-hud .bw-top{display:flex;align-items:center;justify-content:center;gap:10px;font:400 20px 'Lilita One',sans-serif;letter-spacing:2px}
+#bb-whirl-hud .bw-ico{font-size:26px;display:inline-block;animation:baSpin 1s linear infinite}
+#bb-whirl-hud .bw-hits{margin-left:8px;padding:2px 10px;border-radius:99px;background:#140a24;color:#ffe27a;font-size:14px}
+#bb-whirl-hud .bw-bar{height:10px;margin:7px 0 5px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}
+#bb-whirl-hud .bw-bar i{display:block;height:100%;background:linear-gradient(90deg,#fff6c8,#fff);border-radius:99px;transition:width .1s linear}
+#bb-whirl-hud .bw-sub{font:800 11px 'Outfit',sans-serif;letter-spacing:.3px}
+#bb-whirl-hud.hit{filter:brightness(1.25) saturate(1.3);transform:translateX(-50%) scale(1.04)}
+@keyframes bwPulse{to{box-shadow:0 0 0 2px #fff6 inset,0 0 52px rgba(255,190,60,1),0 8px 24px rgba(0,0,0,.5)}}
+/* menu background */
+#ov::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 25%,rgba(130,90,255,.32),transparent 38%),radial-gradient(circle at 80% 70%,rgba(255,170,60,.22),transparent 40%),radial-gradient(circle at 60% 15%,rgba(60,200,255,.18),transparent 36%);animation:bbOrbs 18s ease-in-out infinite alternate}
+@keyframes bbOrbs{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(3%,2%) scale(1.12)}}
+.lobby-panel{border-radius:20px!important;border:2px solid rgba(255,255,255,.12)!important;background:linear-gradient(160deg,rgba(40,30,84,.55),rgba(12,9,28,.6))!important;backdrop-filter:blur(8px)}
+.hero-card{border-radius:18px!important;border:2px solid rgba(255,255,255,.12)!important;background:linear-gradient(170deg,rgba(44,34,92,.78),rgba(14,10,32,.9))!important}
+.hero-card .hc-name{font:400 17px 'Lilita One',sans-serif!important;letter-spacing:1px}
+.champ-detail{border:2px solid rgba(255,255,255,.14)!important;background:linear-gradient(170deg,rgba(40,30,84,.8),rgba(12,9,28,.92))!important;backdrop-filter:blur(8px)}
+.menu-updates summary{border-radius:14px!important;font-family:'Lilita One',sans-serif!important;letter-spacing:1.5px}
+/* modals */
+.economy-card{border:3px solid #140a24!important;border-radius:26px!important;background:linear-gradient(160deg,rgba(42,32,90,.98),rgba(13,9,30,.99))!important;box-shadow:0 0 0 2px rgba(255,255,255,.07),0 34px 100px rgba(0,0,0,.75),0 0 70px rgba(122,60,200,.28)!important;animation:bbPop .28s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes bbPop{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+.economy-title{font:400 32px 'Lilita One',sans-serif!important;letter-spacing:2px;color:#ffe27a!important;text-shadow:0 3px 0 #140a24}
+.economy-wallet{padding:6px 16px;border-radius:99px;background:#0b0716;border:2px solid #ffd54a55;color:#ffe27a!important;font:400 17px 'Lilita One',sans-serif!important}
+.economy-close{width:44px;height:44px;border-radius:50%!important;border:3px solid #140a24!important;background:linear-gradient(#ff8a7a,#e0443a)!important;color:#fff!important;font:400 26px 'Lilita One',sans-serif!important;line-height:1;cursor:pointer;box-shadow:0 4px 0 #140a24;transition:transform .12s}
+.economy-close:hover{transform:rotate(90deg) scale(1.08)}
+.economy-action{border-radius:14px!important;border:3px solid #140a24!important;border-bottom-width:5px!important;font-family:'Lilita One','Outfit',sans-serif!important;letter-spacing:1px;transition:transform .12s,filter .12s}
+.economy-action:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+.economy-action.primary{background:linear-gradient(#ffe27a,#ffa42a)!important;color:#3a1c00!important}
+.economy-tab{border-radius:12px!important;font-family:'Outfit',sans-serif!important;font-weight:800!important}
+#economy-toast{border-radius:99px!important;border:3px solid #140a24!important;background:linear-gradient(#7af0a8,#2fc874)!important;color:#06301a!important;font:400 17px 'Lilita One',sans-serif!important;letter-spacing:1px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.result-card{border:3px solid #140a24!important;border-radius:26px!important}
+#bb-confetti{position:fixed;inset:0;z-index:300;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1263,7 +1325,7 @@ HEROES.push({n:"Patch",e:"◈",w:"⌖",wn:"FIELD BLASTER",role:"Survivalist",rol
 HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role:"Controler",roleCol:"#e6a963",hp:165,sp:155,col:0xc47845,cd:1.15,melee:false,atkRange:235,ab1Range:170,ab2Range:130,
  ad:"Throw one yo-yo up to 225 units. While outbound, touching its head OR attached string deals 5 damage every 0.3s, sharing one timer per enemy. It snaps back at 1600 speed (outbound: 235), dealing 15 damage and a 0.7s stun once per enemy touched by the returning head. The returning string deals no damage. Cover blocks both directions and clips the damaging string.",
  a1n:"Bungee Snare",a1cd:14,a1d:"Plant a visible, 50 HP anchor up to 150 units ahead. It takes 0.4s to finish placing, and during that time it cannot snare anyone (the circle visibly grows so players can react). Waits 6s. Any enemy stepping into its visible 70-unit circle takes 10 damage and is tethered for 4s. Each enemy has their own tether timer. They can move within 70 units; crossing that boundary yanks them toward the center for 10 damage and a 0.8s stun. No yank-count limit; yanks on the same enemy are at least 1.3s apart. Enemies can destroy the anchor; its owner cannot damage it. One anchor per Tether. Solid cover blocks placement and pulls.",
- a2n:"Yo-Yo Whirl",a2cd:10,a2d:"Spin the yo-yo around you for 1.5 seconds. A ring of string 55 units wide hits every enemy touching it for 4 damage every 0.3 seconds and knocks them back. While spinning you move 35% slower and take 25% less damage. Cooldown 10 seconds.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and a spinning string ring that keeps divers off him. Free for every player."});
+ a2n:"Yo-Yo Whirl",a2cd:10,a2d:"Spin the yo-yo around you for 2 seconds. A glowing string ring 60 units wide hits every enemy touching it for 3 damage every 0.2 seconds and knocks them back hard. While spinning you move 25% faster and take 25% less damage. A banner and your ability bar show when it is active and how many times it has hit. Cooldown 10 seconds.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and a spinning string ring that keeps divers off him. Free for every player."});
 HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:180,col:0xe8552a,cd:.2,melee:false,atkRange:212,ab1Range:200,ab2Range:300,isNew:false,
  ad:"Fires fast, short-range bullets for 6 damage every 0.2 seconds. Damage starts to drop after 110 units, down to a minimum of 3, and bullets reach about 210 units.",
  a1n:"Flare Dash",a1cd:7,a1d:"Dash 120 units in your direction of movement over 0.25 seconds, leaving an ember trail for 3 seconds. Trail is 30 units wide. Enemies touching it take 2 damage every 0.1s. You are immune to your own embers. Damage stops once an enemy leaves the trail. For 1.5 seconds after dashing, your Ember SMG fires 25% faster.",
@@ -1735,6 +1797,7 @@ NAMEPLATE_CATEGORIES.push({key:"footstepTrails",label:"Footstep Trails",flair:"t
  {id:"trail-stars",name:"Star Trail",rarity:"Epic",cfg:{gap:8,layers:[{shape:"star",cols:[0xffd54a,0xfff3a0,0xffffff],size:4.3,life:2.3,rise:22,jit:14,per:2},{shape:"sphere",cols:[0xffd54a],size:2,life:1.5,rise:6,jit:6,per:2}]}},
  {id:"trail-rainbow",name:"Rainbow Road",rarity:"Legendary",cfg:{gap:6,layers:[{shape:"disc",cols:"rainbow",seq:true,size:7.5,life:2.9,wide:true},{shape:"star",cols:"rainbow",size:3.2,life:1.9,rise:20,jit:12}]}}
 ]});
+NAMEPLATE_CATEGORIES.find(c=>c.key==="eliminationBursts").items.push({id:"burst-kings-ransom",name:"King\u2019s Ransom",rarity:"Legendary",masteryOnly:true,eventOnly:true,cfg:{ring:0xffd54a,ring2:0xfff3a0,ringR:120,flash:true,pillar:0xffd54a,layers:[{mode:"rain",n:70,R:80,cols:[0xffd54a,0xffe99a,0xf0a020,0xffffff],shape:"coin",size:4.4,life:2.0,fall:130},{mode:"implode",n:26,R:70,cols:[0xffd54a,0xfff3a0],shape:"star",size:4,life:.5},{wait:.5,n:48,cols:[0xffd54a,0xfff3a0,0xffffff],shape:"star",spd:[180,380],up:120,g:260,size:4.4,life:1.8},{wait:.5,mode:"ring",n:36,cols:[0xffd54a],spd:[250,250],shape:"coin",size:3.6,life:1.3}]}});
 const SHOP_CATEGORIES = [...NAMEPLATE_CATEGORIES, ...SKIN_CATEGORIES];
 SHOP_CATEGORIES.sort((a,b)=>a.cratePrice-b.cratePrice);
 const USERNAME_FILTER_TERMS = ["fuck","shit","bitch","bastard","asshole","cunt","whore","slut","faggot","nigger","nigga","nazi","retard","kike","chink","tranny","pussy","penis","vagina","hitler","cocksucker","motherfucker","bullshit","porn","pedo","molest","dickhead","wanker","jerkoff","blowjob","handjob","cumshot","dildo","rapist","nigg","fagg","fuk","shiit"];
@@ -2832,7 +2895,7 @@ function bbMoveMul(e) {
     if(e.micaHasteT > 0) m *= 1.25;
   }
   if(e.tinkSlowT > 0) m *= 0.5;
-  if(e.whirlT > 0) m *= 0.65;
+  if(e.whirlT > 0) m *= 1.25;
   { const fl = bbFlashLevel(e); if(fl > 0) m *= 1 - 0.85 * fl; }
   return m;
 }
@@ -2981,45 +3044,81 @@ function bbNewChampTick(e, dt) {
 }
 
 // ===================== TETHER: YO-YO WHIRL =====================
-function bbWhirlR(e) { return hasUp(e, 9, 2) ? 70 : 55; }
+function bbWhirlR(e) { return hasUp(e, 9, 2) ? 75 : 60; }
+function bbWhirlDur(e) { return hasUp(e, 9, 3) ? 3 : 2; }
 function bbWhirl(e) {
   if(e.dead || e.stun > 0 || e.whirlT > 0) return;
-  e.whirlT = hasUp(e, 9, 3) ? 2 : 1.5; e.whirlHitT = 0;
-  Snd.play("ability"); spawn3DRing(e.x, e.z, bbWhirlR(e), 0xffd494);
+  e.whirlT = bbWhirlDur(e); e.whirlHitT = 0; e.whirlHits = 0; e.whirlMax = e.whirlT;
+  Snd.play("ability"); spawn3DRing(e.x, e.z, bbWhirlR(e), 0xffd494); spawn3DRing(e.x, e.z, bbWhirlR(e) * 0.6, 0xffffff);
+  if(e === pl) { try { screenShake = Math.max(screenShake, 6); } catch(err) {} }
+}
+function bbWhirlBuild(e) {
+  const g = new THREE.Group(), R = bbWhirlR(e);
+  const B = (col, op, extra) => new THREE.MeshBasicMaterial(Object.assign({ color: col, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }, extra || {}));
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(R, 56), B(0xffb347, 0.18)); disc.rotation.x = -Math.PI / 2; disc.position.y = 1.1; g.add(disc);
+  const edge = new THREE.Mesh(new THREE.RingGeometry(R - 2.2, R + 2.2, 72), B(0xfff0c0, 0.9)); edge.rotation.x = -Math.PI / 2; edge.position.y = 1.6; g.add(edge);
+  const inner = new THREE.Mesh(new THREE.RingGeometry(R * 0.5 - 1, R * 0.5 + 1, 56), B(0xffd27a, 0.35)); inner.rotation.x = -Math.PI / 2; inner.position.y = 1.4; g.add(inner);
+  const sw = new THREE.Group(); const sweep = new THREE.Mesh(new THREE.RingGeometry(R - 16, R + 3, 40, 1, 0, Math.PI * 0.85), B(0xffd27a, 0.42)); sweep.rotation.x = -Math.PI / 2; sweep.position.y = 2.4; sw.add(sweep); g.add(sw);
+  const tube = new THREE.Mesh(new THREE.TorusGeometry(R, 1.6, 8, 72), B(0xfff4d0, 0.55)); tube.rotation.x = Math.PI / 2; tube.position.y = 15; g.add(tube);
+  const str = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 1, 8), B(0xfff4d0, 0.95)); g.add(str);
+  const yo = new THREE.Group();
+  yo.add(new THREE.Mesh(new THREE.SphereGeometry(7, 14, 12), new THREE.MeshStandardMaterial({ color: 0xc67b45, emissive: 0xff9a2e, emissiveIntensity: 0.9 })));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(7.6, 1.8, 8, 20), B(0xffe3a0, 0.95)); yo.add(rim); g.add(yo);
+  const ghosts = []; for(let i = 0; i < 6; i++) { const gm = new THREE.Mesh(new THREE.SphereGeometry(6 - i * 0.7, 8, 6), B(0xffc15a, 0.5 - i * 0.07)); g.add(gm); ghosts.push(gm); }
+  g.userData = { yo, str, sw, disc, edge, tube, ghosts, R, spin: 0, flash: 0, ring: rim };
+  return g;
+}
+function bbWhirlHud(e) {
+  let el = document.getElementById("bb-whirl-hud");
+  const watching = e === pl || (isSpectating && e === spectateTarget);
+  if(!(e.whirlT > 0) || !watching) { if(el && el.dataset.o === e.netId) el.style.display = "none"; return; }
+  if(!el) { el = document.createElement("div"); el.id = "bb-whirl-hud"; el.innerHTML = '<div class="bw-top"><span class="bw-ico">\ud83e\ude80</span><b>YO-YO WHIRL ACTIVE</b><span class="bw-hits"></span></div><div class="bw-bar"><i></i></div><div class="bw-sub"></div>'; document.body.appendChild(el); }
+  el.dataset.o = e.netId; el.style.display = "block";
+  el.querySelector(".bw-bar i").style.width = Math.max(0, e.whirlT / (e.whirlMax || bbWhirlDur(e)) * 100) + "%";
+  el.querySelector(".bw-hits").textContent = (e.whirlHits || 0) > 0 ? "HITS " + e.whirlHits : "NO HITS YET";
+  el.querySelector(".bw-sub").textContent = e.whirlT.toFixed(1) + "s left \u00b7 ring " + bbWhirlR(e) + " units \u00b7 3 dmg every 0.2s \u00b7 +25% speed \u00b7 -25% damage taken";
+  el.classList.toggle("hit", (e.whirlFlash || 0) > 0);
 }
 function bbWhirlTick(e, dt) {
   if(e.dead) e.whirlT = 0;
   const on = e.whirlT > 0;
+  if(e.whirlFlash > 0) e.whirlFlash = Math.max(0, e.whirlFlash - dt);
   if(on) {
     e.whirlT = Math.max(0, e.whirlT - dt);
     if(!isMultiplayer || isLobbyLeader) {
       e.whirlHitT = (e.whirlHitT || 0) - dt;
       if(e.whirlHitT <= 0) {
-        e.whirlHitT = 0.3; const R = bbWhirlR(e);
+        e.whirlHitT = 0.2; const R = bbWhirlR(e);
         for(const t of E) {
           if(t === e || t.dead || !areEnemies(e, t)) continue;
           const tp = getCombatPosition(t, e), dx = tp.x - e.x, dz = tp.z - e.z;
-          if(Math.hypot(dx, dz) < R + t.r && hasLOS(e.x, e.z, tp.x, tp.z)) hurt(t, 4, Math.atan2(dz, dx), 260, e);
+          if(Math.hypot(dx, dz) < R + t.r && hasLOS(e.x, e.z, tp.x, tp.z)) {
+            hurt(t, 3, Math.atan2(dz, dx), 420, e);
+            e.whirlHits = (e.whirlHits || 0) + 1; e.whirlFlash = 0.18;
+            spawn3DRing(t.x, t.z, 26, 0xffd27a); spawnSparks(t.x, t.z, 0xffc15a, 6);
+            if(e === pl) { try { playHitConfirm(); screenShake = Math.max(screenShake, 3); } catch(err) {} }
+          }
         }
-        bbStructBlast(e.x, e.z, R, 4, e);
+        bbStructBlast(e.x, e.z, R, 3, e);
       }
     }
   }
   if(on && e.mesh) {
-    if(!e.whirlFx) {
-      const g = new THREE.Group(), R = bbWhirlR(e);
-      const ringM = new THREE.Mesh(new THREE.TorusGeometry(R, 1.3, 6, 56), new THREE.MeshBasicMaterial({ color: 0xffdf9b, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
-      ringM.rotation.x = Math.PI / 2; ringM.position.y = 9; g.add(ringM);
-      const yo = new THREE.Mesh(new THREE.SphereGeometry(5.5, 12, 10), new THREE.MeshStandardMaterial({ color: 0xc67b45, emissive: 0xffa040, emissiveIntensity: 0.6 })); g.add(yo);
-      const str = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xffedbd })); str.frustumCulled = false; g.add(str);
-      g.userData = { yo, str, R, spin: 0, ringM }; e.mesh.add(g); e.whirlFx = g;
-    }
-    const u = e.whirlFx.userData; u.spin += dt * 15;
-    const x = Math.cos(u.spin) * u.R, z = Math.sin(u.spin) * u.R;
-    u.yo.position.set(x, 9, z);
-    const pos = u.str.geometry.attributes.position; pos.setXYZ(0, 0, 9, 0); pos.setXYZ(1, x, 9, z); pos.needsUpdate = true;
-    u.ringM.material.opacity = 0.35 + 0.25 * Math.sin(u.spin * 2);
+    if(!e.whirlFx) { e.whirlFx = bbWhirlBuild(e); e.mesh.add(e.whirlFx); }
+    const u = e.whirlFx.userData; u.spin += dt * 16; const R = u.R;
+    const x = Math.cos(u.spin) * R, z = Math.sin(u.spin) * R, y = 15;
+    u.yo.position.set(x, y, z); u.yo.rotation.y = -u.spin; u.ring.rotation.x = Math.PI / 2;
+    u.sw.rotation.y = -u.spin;
+    const dir = new THREE.Vector3(x, 0, z), len = dir.length() || 1; dir.divideScalar(len);
+    u.str.position.set(x / 2, y, z / 2); u.str.scale.set(1, len, 1);
+    u.str.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    u.ghosts.forEach((gm, i) => { const a = u.spin - (i + 1) * 0.22; gm.position.set(Math.cos(a) * R, y, Math.sin(a) * R); });
+    const pulse = 0.5 + 0.5 * Math.sin(u.spin * 1.4), fl = (e.whirlFlash || 0) > 0 ? 1 : 0;
+    u.edge.material.opacity = 0.7 + 0.25 * pulse + fl * 0.3; u.disc.material.opacity = 0.14 + 0.08 * pulse + fl * 0.22;
+    u.tube.material.opacity = 0.45 + 0.2 * pulse; u.tube.position.y = y;
+    u.disc.material.color.setHex(fl ? 0xff6a3a : 0xffb347);
   } else if(e.whirlFx) { if(e.mesh) e.mesh.remove(e.whirlFx); disposeHierarchy(e.whirlFx); e.whirlFx = null; }
+  try { bbWhirlHud(e); } catch(err) {}
 }
 function bbStructBlast(x, z, r, d, att) {
   if(isMultiplayer && !isLobbyLeader) return;
@@ -3160,10 +3259,11 @@ function bbSyncStructs(list) {
 function bbClearStructs() { bbFlairClear(); for(const q of Structs) disposeHierarchy(q.mesh); Structs = []; for(const f of bbFxList) disposeHierarchy(f.mesh); bbFxList.length = 0; }
 
 function bbNewHud2() {
-  const t = isSpectating ? spectateTarget : pl; if(!t || (t.ci !== 11 && t.ci !== 12)) return;
+  const t = isSpectating ? spectateTarget : pl; if(!t || (t.ci !== 9 && t.ci !== 11 && t.ci !== 12)) return;
   const qA = bbQa1(t.ci), k1 = qA ? (controlScheme === "wasd" ? "[Q]" : "[/]") : (controlScheme === "wasd" ? "[E]" : "[R-SHIFT]"), k2 = qA ? (controlScheme === "wasd" ? "[E]" : "[R-SHIFT]") : (controlScheme === "wasd" ? "[Q]" : "[/]");
   const f1 = document.getElementById("cd1-fill"), l1 = document.getElementById("cd1-label"), f2 = document.getElementById("cd2-fill"), l2 = document.getElementById("cd2-label");
   if(!f1 || !l1 || !f2 || !l2) return;
+  if(t.ci === 9) { if(t.whirlT > 0) { l2.innerText = `${k2} WHIRL ACTIVE ${t.whirlT.toFixed(1)}s \u00b7 ${t.whirlHits || 0} hits`; f2.style.width = Math.max(0, t.whirlT / (t.whirlMax || 2) * 100) + "%"; } return; }
   if(t.ci === 12) { if(bbHasStation(t)) l1.innerText = `${k1} Remove Med Station`; return; }
   const su = startupAbilityCooldownRemaining(), bast = t.form === 1, a2name = bast ? "Focused Prism" : "Prismatic Glare";
   if(su > 0) { const prog = Math.max(0, 1 - su / ROUND_START_ABILITY_COOLDOWN) * 100; f1.style.width = prog + "%"; f2.style.width = prog + "%"; l1.innerText = `${k1} Metamorphosis \u00b7 ${Math.ceil(su)}s`; l2.innerText = `${k2} ${a2name} \u00b7 ${Math.ceil(su)}s`; return; }
@@ -3291,6 +3391,7 @@ function bbTrailTick(e, dt) {
   for(const p of bbTrailParams(c, e.x, e.z, dx, dz, moved, e.trSide, e.trHue)) bbAddParticle(p);
 }
 function bbFlairTick(dt) {
+  try { bbSkyTick(); } catch(e) {}
   for(let i = bbParts.length - 1; i >= 0; i--) {
     const p = bbParts[i];
     if(!bbStepP(p, dt)) { scene.remove(p.m); bbParts.splice(i, 1); continue; }
@@ -3472,6 +3573,40 @@ function bbRecapOpen(force) {
 
 
 setInterval(() => { const m = document.getElementById("economy-modal"); document.body.classList.toggle("bb-econ-open", !!m && m.classList.contains("show")); }, 250);
+
+// ===================== GRAPHICS 2.0 (sky, vignette, hit marker, confetti, HUD state) =====================
+function bbHitMarker() { const c = document.getElementById("crosshair"); if(!c) return; c.classList.add("hit"); clearTimeout(c._bbT); c._bbT = setTimeout(() => c.classList.remove("hit"), 150); }
+function bbConfetti() {
+  const cv = document.createElement("canvas"); cv.id = "bb-confetti"; cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+  const ctx = cv.getContext("2d"), cols = ["#ff5a7a", "#ffd54a", "#5affb0", "#5ac8ff", "#c47aff", "#ffffff"];
+  const ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.5, vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 5, s: 6 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let t = 0, last = performance.now();
+  const f = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt; ctx.clearRect(0, 0, cv.width, cv.height);
+    for(const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
+    if(t < 4.5) requestAnimationFrame(f); else cv.remove(); };
+  requestAnimationFrame(f);
+}
+function bbSkyInit() {
+  if(window.__bbSky || typeof scene === "undefined" || typeof renderer === "undefined") return;
+  const mat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color(0x2f6fc0) }, mid: { value: new THREE.Color(0x7fb4de) }, bot: { value: new THREE.Color(0xe6eef2) }, sun: { value: new THREE.Vector3(0.45, 0.5, -0.45).normalize() } },
+    vertexShader: "varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+    fragmentShader: "varying vec3 vP;uniform vec3 top,mid,bot,sun;void main(){float h=clamp(vP.y,-.1,1.);vec3 c=mix(bot,mid,smoothstep(-.04,.3,h));c=mix(c,top,smoothstep(.22,.95,h));float d=max(dot(vP,sun),0.);c+=vec3(1.,.93,.75)*(pow(d,220.)*1.6+pow(d,10.)*.22);gl_FragColor=vec4(c,1.);}" });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1280, 28, 18), mat); sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky); window.__bbSky = sky;
+  const v = document.createElement("div"); v.id = "bb-vignette"; document.body.appendChild(v);
+}
+function bbSkyTick() {
+  const s = window.__bbSky; if(!s) return;
+  s.position.copy(cameraHolder.position);
+  const u = s.material.uniforms, bg = scene.background;
+  if(bg && bg.isColor) { u.mid.value.copy(bg); u.top.value.copy(bg).multiplyScalar(0.5).lerp(new THREE.Color(0x2a58b0), 0.35); u.bot.value.copy(scene.fog ? scene.fog.color : bg).lerp(new THREE.Color(0xffffff), 0.25); }
+}
+setInterval(() => { try { bbSkyInit(); } catch(e) {} }, 700);
+setInterval(() => {
+  const hb = document.getElementById("hud-hp-bar"), hf = document.getElementById("hud-hp-fill");
+  if(hb && hf) { const w = parseFloat(hf.style.width); hb.classList.toggle("low", w > 0 && w < 30); }
+  for(const id of ["cd1-fill", "cd2-fill", "cd3-fill"]) { const f = document.getElementById(id); if(f && f.parentElement) f.parentElement.classList.toggle("ready", parseFloat(f.style.width) >= 99.5); }
+}, 120);
 // ===================== QUICK MATCH PAGE =====================
 let bbQmBots = false, bbQmStart = 0, bbQmActive = false, bbQmResultT = 0, bbQmKey = "";
 function bbQmFmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
@@ -3557,7 +3692,7 @@ setInterval(bbQmTick, 250);
 
 // --- GRAPHICS PRESETS ---
 // scale = render resolution (1 = full). Lower presets also drop shadows, extra light, dust, sparks, glows and flame particles.
-const GFX = { high: { scale: 0.92, shadow: 1024, soft: true, rim: true, dust: 56, sparks: 0.78, glow: true, grid: true, amb: 0.66 } };
+const GFX = { high: { scale: Math.min(window.devicePixelRatio || 1, 1.5), shadow: 2048, soft: true, rim: true, dust: 110, sparks: 1, glow: true, grid: true, amb: 0.66 } };
 let gfxLevel="high";
 if(!GFX[gfxLevel]) gfxLevel = "high";
 let gfxSizeKey = "";
@@ -3937,7 +4072,7 @@ scene.add(cameraHolder);
 const renderer = new THREE.WebGLRenderer({ canvas: canvas3D, antialias: true, powerPreference: "high-performance" });
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.88;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.96;
 
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.66);
 scene.add(ambientLight);
@@ -4373,6 +4508,7 @@ function playHitConfirm() {
   if(nowT - lastHitSfx < 90) return;
   lastHitSfx = nowT;
   Snd.play("hitconfirm");
+  try { bbHitMarker(); } catch(e) {}
 }
 
 function applyLocalHitFeedback(dmg) {
@@ -5669,7 +5805,7 @@ function removePeerEntity(peerId) {
 function applyAbilitySnapshotState(entity, item) {
  applyTetherSpringSnapshot(entity,item);
  entity.springUntil=matchTime+(Number(item.ts)||0);
- applyTetherPullSnapshot(entity,item);applyPhoenixSnapshot(entity,item);entity.tinkSlowT=Math.max(0,Number(item.tsl)||0);entity.whirlT=Math.max(0,Number(item.wh)||0);
+ applyTetherPullSnapshot(entity,item);applyPhoenixSnapshot(entity,item);entity.tinkSlowT=Math.max(0,Number(item.tsl)||0);entity.whirlT=Math.max(0,Number(item.wh)||0);entity.whirlHits=Number(item.whh)||0;if(entity.whirlT>0&&!entity.whirlMax)entity.whirlMax=entity.whirlT;
  if(Number.isInteger(item.ru))entity.roundUpgrade=item.ru;
  entity.upBoostAmount=Number(item.ub)||0;entity.upBoostUntil=matchTime+(Number(item.ut)||0);entity.upSpeed=item.ut>0?1+entity.upBoostAmount:1;
  if(Array.isArray(item.us))entity.upShields=item.us.map(q=>({amount:q.amount,until:matchTime+q.remaining}));
@@ -7236,6 +7372,7 @@ function showResultScreen(isVictory, winnerId = null, stats = []) {
  clearProjectileHitNotices();
  if(state==="result")return;
  if(bbSpecMenu)bbSpecMenuClose();
+ try{if(!isMultiplayer&&window.bbTutorialMatchEnd)window.bbTutorialMatchEnd();}catch(e){}
  progressDaily("matches");if(isVictory)progressDaily("wins");try{bbEventMatchEnd(isVictory);}catch(e){}
  const masterySummary=completeMasteryMatch(stats,isVictory);
   const winShinies = isVictory && pl && matchIsQuickMatch ? awardShinies(SHINY_REWARDS.win, "Quick Match victory", false) : 0;
@@ -7255,6 +7392,7 @@ function showResultScreen(isVictory, winnerId = null, stats = []) {
   lockPrompt.style.display = "none";
   damageOverlay.style.opacity = 0;
   Snd.play(isVictory ? "win" : "lose");
+  try { if(isVictory) bbConfetti(); } catch(e) {}
 
   const w=winnerId?E.find(e=>e.netId===winnerId):null;
  let winnerTag=document.getElementById("bb-result-winner");
@@ -8103,7 +8241,7 @@ setInterval(() => {
       kx: Math.round(e.kx),
       kz: Math.round(e.kz),
       kl: e.killedBy,
-      fm: e.form, mh: e.mhp, tsl: e.tinkSlowT>0?e.tinkSlowT:0, wh: e.whirlT>0?e.whirlT:0, gd: e.guard > 0 ? e.guard : 0, rp: e.riposte, gb:e.guardBoost||0, dc3:e.c3, hr:!!e.huskRecallUsed,
+      fm: e.form, mh: e.mhp, tsl: e.tinkSlowT>0?e.tinkSlowT:0, wh: e.whirlT>0?e.whirlT:0, whh: e.whirlHits||0, gd: e.guard > 0 ? e.guard : 0, rp: e.riposte, gb:e.guardBoost||0, dc3:e.c3, hr:!!e.huskRecallUsed,
       c2: e.c2, c3: e.c3, c4:e.c4, ru:e.roundUpgrade, ub:e.upBoostAmount||0, ut:Math.max(0,(e.upBoostUntil||0)-matchTime), us:(e.upShields||[]).filter(q=>q.until>matchTime).map(q=>({amount:q.amount,remaining:q.until-matchTime})),
       jft:e.jackpotFlipT||0,jrt:e.jackpotCoinRevealT||0,jfp:!!e.jackpotFlipPending,jhl:e.jackpotLoaded||null,jhb:!!e.jackpotPendingHeads,
       jph:!!e.jackpotPityHead,jct:e.jackpotCoinT||0,jah:e.jackpotAutoHeads||0,
@@ -9680,14 +9818,14 @@ const UPGRADE_NAMES=[["Shockwave Hammer", "Freight Train", "Double Slam", "Retur
 const UPGRADE_DESCRIPTIONS=[["A missed swing sends a 10-damage wave 40 units beyond hammer reach. No knockback, no wall penetration, and no repeat hits on hammer targets.", "Charge travels 25% farther (about 173 units). Cooldown, damage and stun unchanged.", "Slam deals 12 damage. A warned second blast after 0.7s covers half the radius for 6 damage, with no stun or knockback.", "Reflecting an enemy projectile heals 12 HP. Once per 5s. No overheal.", "Incoming knockback reduced by 40%. Damage, stuns, roots, hooks and other forced movement unchanged."], ["Completing a wall hook grants +25% movement speed for 2s. Enemy hooks do not activate it.", "Cannonball explosion radius +20%. Damage unchanged.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.", "After Cannonball, fire a normal attack within 3s for 20% less recovery. Existing attack cooldown is not reset.", "Your Cannonball explosion pushes you away by up to 35 units without self-damage. Walls stop movement. Cannonball cooldown: 11s."], ["Peel cooldown: 10s. Trap lifetime: 4s. Only one active peel.", "Normal bananas travel 15% farther before returning. Attack cooldown: 0.9s. Damage unchanged.", "An enemy triggering your peel grants +25% movement speed for 2s.", "Peel Trap deals 12 damage instead of 5. Stun and knockback unchanged.", "Cluster Bomb releases four bananas immediately, then two warned bananas after 0.7s. Delayed bananas deal 11 damage each."], ["Marinara lasts 4s, but deals 20% less damage per second (8 DPS). Slow unchanged.", "Normal meatballs deal 32 damage to the first enemy and pierce once for 10 damage to another. Walls stop them.", "Backdraft travels 15% farther and spreads its five flame patches along the longer route. Cooldown: 9.5s instead of 9s.", "A normal meatball hitting an enemy grants +15% movement speed for 1.5s. Once per 3s.", "Marinara ends with a warned 6-damage burst in its existing area. Cooldown: 8.5s. No added stun or knockback."], ["Blink cooldown: 5.5s. Travel distance reduced by 15%. Still one charge.", "Blink leaves a stationary decoy for 1.2s. It flickers after 0.3s and has no collision, attack absorption or health bar.", "Barrage fires eight darts for 7 damage each. The extra dart extends the sequence at the same firing rate.", "Enemy damage leaving you alive below 30% HP grants +15% movement speed for 1.5s. Once per 15s.", "Four consecutive normal darts hitting the same enemy reduce remaining Blink cooldown by 0.5s. Misses or another target reset progress. Once per 6s."], ["Spore Pod cooldown: 6s, starting on trigger or expiry. Untriggered lifetime: 4s. One active pod.", "Root Entangle burst radius +15%. Cooldown: 10s. Damage and root duration unchanged.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "A triggered pod leaves a visible cloud for 1.5s. Previously missed enemies receive 10 poison damage over 5s and a 30% slow for 3s. Once per enemy per pod; cannot stack with its original poison.", "A direct Root Entangle hit grants +15% movement speed for 1.5s. Burst-only hits do not count."], ["Shield Guard slows movement by 15% instead of 25%. Attacks and other abilities remain blocked.", "Counter Lunge travels 15% farther. Cooldown: 9.5s. Damage, charge spending and stun unchanged.", "Armor break starts Squire at 70 HP instead of 60. Armor HP and rearming health unchanged.", "Rearming takes 1s instead of 1.5s. Taking damage still interrupts it.", "Shield Bash deals 15 damage instead of 10. Stun and knockback unchanged."], ["Attack interval is 0.6s instead of 0.7s. Damage rolls unchanged. Not active during All In.", "Rolling a 1 heals you for 10 HP instead of hurting you. Other results unchanged.", "Bullets never roll 5 damage; they roll 10 to 30 instead.", "Initial All In duration: 9.5s instead of 8s. Eliminations reset it to the normal 8s.", "A 30-damage bullet heals you for 5 HP. Once per 3s."], ["Medkit heals 40 HP over 3s. Cooldown: 14s. Enemy damage interrupts remaining healing.", "Stim lasts 3.5s. Cooldown: 12s. Movement speed remains +35%.", "Grenade blast radius +20%. Maximum damage unchanged. Falloff uses the larger radius, including self-damage.", "Blaster projectile speed +25%; lifetime reduced to preserve maximum range. Damage and attack interval unchanged.", "Grenade throw speed +35%. Damage, fuse and explosion radius unchanged."]];
 UPGRADE_NAMES.push(['Long String','Reinforced Anchor','Wide Whirl','Long Whirl','Quick Spool']);
 UPGRADE_NAMES.push(['Hot Rounds','Wide Embers','Quick Flare','Second Spark','Cinder Armor']);
-UPGRADE_DESCRIPTIONS.push(['Yo-yo range: 250 instead of 225. Damage and stun unchanged.','Anchors have 65 HP instead of 50. No extra yanks or duration.','Yo-Yo Whirl ring is 70 units wide instead of 55.','Yo-Yo Whirl lasts 2s instead of 1.5s.','Yo-yo attack interval is 0.9s instead of 1.15s. Damage and stun unchanged.']);
+UPGRADE_DESCRIPTIONS.push(['Yo-yo range: 250 instead of 225. Damage and stun unchanged.','Anchors have 65 HP instead of 50. No extra yanks or duration.','Yo-Yo Whirl ring is 75 units wide instead of 60.','Yo-Yo Whirl lasts 3s instead of 2s.','Yo-yo attack interval is 0.9s instead of 1.15s. Damage and stun unchanged.']);
 UPGRADE_DESCRIPTIONS.push(['Ember SMG damage drop-off starts 30% farther away. Damage per bullet unchanged.','Flare Dash trail is 38 units wide instead of 30. Damage unchanged.','Flare Dash cooldown: 5.5s instead of 7s.','Every Rebirth activation window is 1 second longer.','Rebirth revives you with 15% more max HP than normal.']);
 UPGRADE_NAMES.push(['Sharp Prisms','Quick Shift','Wide Flash','Focused Lens','Hard Shell']);
 UPGRADE_DESCRIPTIONS.push(['Skitter Chromadarts deal 9 damage instead of 8. Bastion damage unchanged.','Metamorphosis takes 1.8 seconds instead of 2.2.','Prismatic Glare radius is 170 units instead of 140.','Focused Prism wind-up is 0.8 seconds instead of 1.','Bastion has 255 max HP instead of 235.']);
 UPGRADE_NAMES.push(['Heavy Spanner','Reinforced Station','Overclock','Quick Build','Spare Parts']);
 UPGRADE_DESCRIPTIONS.push(['Spanner Toss deals 23 damage instead of 20, and repairs 50% of that.','Med Station has 70 HP instead of 50.','Turret fires every 0.16 seconds instead of 0.2.','Med Station cooldown is 11 seconds instead of 13.','Turret lasts 12 seconds instead of 10.']);
 UPGRADE_NAMES.splice(0,UPGRADE_NAMES.length,...JSON.parse('[["Shockwave Hammer", "Freight Train", "Double Slam", "Return to Sender", "Moving Mountain"], ["Long Chain", "Heavy Cannonball", "Reel and Roast", "Extra Shell", "Quick Cannon"], ["Fresh Peel", "Long Return", "Slipstream", "Sharp Peel", "Delayed Harvest"], ["Thick Sauce", "Meatball Skewer", "Backdraft Express", "Takeout Order", "Boiling Point"], ["Quick Blink", "Afterimage", "Extended Barrage", "Emergency Thrusters", "Target Lock"], ["Quick Cultivation", "Overgrowth", "Potent Spores", "Spreading Spores", "Forest Footwork"], ["Walking Fortress", "Longer Lunge", "Second Wind", "Quick Repairs", "Heavy Bash"], ["Quick Draw", "Safe Bet", "Lucky Streak", "Extended Credit", "Pocket Aces"], ["Field Dressing", "Extended Stim", "Blast Radius", "Field Tuning", "Long Throw"], ["Long String", "Reinforced Anchor", "Wide Whirl", "Long Whirl", "Quick Spool"], ["Hot Rounds", "Wide Embers", "Quick Flare", "Second Spark", "Cinder Armor"], ["Sharp Prisms", "Quick Shift", "Wide Flash", "Focused Lens", "Hard Shell"], ["Heavy Spanner", "Reinforced Station", "Overclock", "Quick Build", "Spare Parts"]]'));
-UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 25% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 20% farther.", "Cannonball deals 35 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 8.5s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "Peel Trap deals 12 damage instead of 5.", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Shield Bash deals 15 damage instead of 10."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "Yo-Yo Whirl ring is 70 units wide instead of 55.", "Yo-Yo Whirl lasts 2s instead of 1.5s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Dash trail is 38 units wide instead of 30.", "Flare Dash cooldown is 5.5s instead of 7s.", "Every Rebirth window is 1 second longer.", "Rebirth revives you with 10% more max HP."], ["Chromadarts deal 9 damage instead of 8.", "Metamorphosis takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 170 units instead of 140.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 70 HP instead of 50.", "Turret fires every 0.16s instead of 0.2s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
+UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 25% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 20% farther.", "Cannonball deals 35 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 8.5s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "Peel Trap deals 12 damage instead of 5.", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Shield Bash deals 15 damage instead of 10."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "Yo-Yo Whirl ring is 75 units wide instead of 60.", "Yo-Yo Whirl lasts 3s instead of 2s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Dash trail is 38 units wide instead of 30.", "Flare Dash cooldown is 5.5s instead of 7s.", "Every Rebirth window is 1 second longer.", "Rebirth revives you with 10% more max HP."], ["Chromadarts deal 9 damage instead of 8.", "Metamorphosis takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 170 units instead of 140.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 70 HP instead of 50.", "Turret fires every 0.16s instead of 0.2s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
  let seed=(Number(arenaLayoutSeed)>>>0)^0x9e3779b9;
@@ -11077,9 +11215,16 @@ requestAnimationFrame(loop);
 // Future champion balance entries must use {type: "buff" | "nerf" | "rework", text: "..."}.
 // Buff = improvement (green), Nerf = reduction (red), Rework = roughly balanced gains/losses (yellow).
 // Put description-only corrections and other non-balance changes in game, not champions.
+// ALWAYS: put every new balance change and every new update at the TOP of its list (champions / game), newest first,
+// and raise freshChampions / freshGame so the newest entries show a yellow NEW tag. Players should see right away what is different.
 const VERSION_UPDATES = {
   "version": "BRAWLBOUND · WINTER UPDATE",
   "game": [
+    "GRAPHICS: A gradient sky with a sun glow, sharper rendering on high-DPI screens, bigger shadow quality, more floating dust, a soft screen vignette and confetti on victory.",
+    "HUD: New glass-style player panel with a glossy health bar that pulses when low, ability bars that glow when ready, a new crosshair with a hit marker, and a bolder storm timer, killfeed and announcer.",
+    "MENUS: Animated menu background, chunkier modals and buttons, a spinning close button and a new look for toasts and cards.",
+    "TUTORIAL: The tutorial now ends with a practice match and there is no option to skip it. Finish the practice match to earn 500 Shinies.",
+    "SHINIES LEADERBOARD: The #1 player now also wins the exclusive Legendary King’s Ransom Elimination Burst, on top of the golden Midas Touch nametag background.",
     "FOOTSTEP TRAILS: Trails now fade much faster so they give away your position less.",
     "AURAS: Epic and Legendary champion auras look much better, with light pillars, rising sparks, orbiting orbs, pulse rings and, for Legendary, rays and wings. The pictures in the Inventory and Shop were redrawn to match.",
     "CHAMPION INFO: Every champion description now lists how fast the weapon fires, its range, and the numbers for every ability.",
@@ -11093,7 +11238,6 @@ const VERSION_UPDATES = {
     "NEW CRATES: The Finishing Blow Crate (400 Shinies) holds 12 Elimination Bursts that play where you eliminate someone, and the Trailblazer Crate (300 Shinies) holds 12 Footstep Trails that follow you as you move. Every one has its own look, and other players can see them.",
     "INSPECT: You can inspect any Elimination Burst or Footstep Trail you own with a live demo, just like champion skins.",
     "INVENTORY: The Inventory is bigger and has a category sidebar, rarity filters, an Equipped only filter, a collection counter and large previews. Champion aura pictures were redrawn in the Inventory and the Shinies Shop.",
-    "SHINIES LEADERBOARD: A new Shinies tab on the Leaderboard ranks who earned the most Shinies from Dec 6 to Dec 17. Prizes are cosmetics: #1 gets the golden Midas Touch nametag background, #2 the silver Moonlit Silver background and #3 the bronze Bronze Dawn background.",
     "LEADERBOARD: You need at least 10 total wins to win a Quick Match leaderboard prize. Champion leaderboards have no win requirement. The BrawlTester1 and BrawlTester2 test accounts no longer appear on any leaderboard.",
     "QUICK MATCH PAGE: Quick Match now opens its own page. You join the fullest lobby that is not full. While you wait alone you can play bots, visit the Shinies Shop or check the Leaderboard, with a wait timer and a Quit button. When someone joins, you leave the bot match and the countdown starts.",
     "SPECTATING: In an online match, press Space while spectating to open the menu. You return to the match automatically when it ends.",
@@ -11110,47 +11254,11 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "rework",
-      "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.4s, with a slightly wider hitbox). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.3s, with slower shots). Metamorphosis (Q, 6s) changes form over 2.2s while you move 75% slower."
+      "text": "Tether: Recoil Spring is replaced by Yo-Yo Whirl (10s). Spin the yo-yo around you for 2s: a glowing string ring 60 units wide hits touching enemies for 3 damage every 0.2s and knocks them back hard. You move 25% faster and take 25% less damage while it spins, and a banner and your ability bar show when it is active and how many hits it landed. Upgrades: Wide Whirl (75 units wide) and Long Whirl (3s) replace Spring Shoes and Soft Landing."
     },
     {
       "type": "rework",
-      "text": "Mica: Prismatic Glare (E, 9s) flashes everyone within 140 units, bots included. Enemies looking at her get a full white-screen flash and are slowed by 85% for the full duration, then recover as it fades. Enemies looking away are mostly blinded and slowed less, and enemies behind cover only get a little blinding and slowness. Flashed bots stumble around and cannot attack. It also gives Mica +25% speed for 2s. Focused Prism (E, 11s) has a 1.2s wind-up during which you move and turn 50% slower, then fires a beam for 50 damage."
-    },
-    {
-      "type": "rework",
-      "text": "Tinker (new): A builder with 195 HP and speed 145. Spanner Toss deals 20 damage every 1s and repairs his own buildings for 50% of its damage. Med Station (E, 13s) has 50 HP, lasts 8s and heals everyone nearby 2 HP every 0.3s (enemies get a quarter). Use it again to remove the station early and get 2s back on the cooldown."
-    },
-    {
-      "type": "rework",
-      "text": "Tinker: Tinker's Turret (Q, 16s) has 45 HP, lasts 10s after a 1s set-up, and fires 2-damage shots every 0.2s at the closest enemy within 250 units. Each hit slows the target by 50% for 0.7s. Only one at a time, and the cooldown starts when it is placed. Tinker's buildings can now be damaged by anything: explosions, melee, abilities, Toybox crates and more. Bruno cannot reflect the Turret's shots."
-    },
-    {
-      "type": "rework",
-      "text": "Phoenix: Ember SMG deals 6 damage every 0.2s, starting to fall off after 110 units, and bullets reach about 210 units. Speed is 180. Flare Dash cooldown is 7s and it travels 120 units, and for 1.5s after dashing the SMG fires 25% faster."
-    },
-    {
-      "type": "rework",
-      "text": "Phoenix: Rebirth freezes you for 0.5s after reviving (was 0.4s). Its activation window is spent if you survive it, and its Cinder Armor upgrade gives 10% more HP on revive (was 15%)."
-    },
-    {
-      "type": "buff",
-      "text": "Captain Oink: Scrap Cannon pellets last 0.34s (was 0.32s), so the shotgun reaches about 140 units (was 131), with a tighter spread (0.17, was 0.18). Cannonball blast radius is 90 units (was 80)."
-    },
-    {
-      "type": "rework",
-      "text": "Captain Oink upgrades: Long Chain (Chain Hook reaches 20% farther), Heavy Cannonball (35 damage), Reel and Roast (+50% shotgun damage after a pull), Extra Shell (6 pellets) and Quick Cannon (8.5s cooldown). They replace the old set."
-    },
-    {
-      "type": "nerf",
-      "text": "Tether: Quick Spool now attacks every 1.0s (was 0.9s)."
-    },
-    {
-      "type": "buff",
-      "text": "Upgrades that quietly made something worse are now pure buffs: Mango's Fresh Peel and Long Return, Sizzle's Thick Sauce and Backdraft Express, Quackbot's Quick Blink, and Dentley's Longer Lunge."
-    },
-    {
-      "type": "rework",
-      "text": "Every champion's round upgrades were reworked with shorter wording."
+      "text": "Upgrades that gave a short shield after using an ability were replaced with real buffs: Heavy Bash (Dentley's Shield Bash deals 15 instead of 10), Sharp Peel (Mango's Peel Trap deals 12 instead of 5) and Potent Spores (Mycelis's Spore Pod poison deals 28 instead of 20)."
     },
     {
       "type": "buff",
@@ -11166,13 +11274,51 @@ const VERSION_UPDATES = {
     },
     {
       "type": "rework",
-      "text": "Tether: Recoil Spring is replaced by Yo-Yo Whirl (10s). Spin the yo-yo around you for 1.5s: a 55-unit ring of string hits touching enemies for 4 damage every 0.3s and knocks them back. You move 35% slower and take 25% less damage while it spins. Upgrades: Wide Whirl (70 units wide) and Long Whirl (2s) replace Spring Shoes and Soft Landing."
+      "text": "Tinker (new): A builder with 195 HP and speed 145. Spanner Toss deals 20 damage every 1s and repairs his own buildings for 50% of its damage. Med Station (E, 13s) has 50 HP, lasts 8s and heals everyone nearby 2 HP every 0.3s (enemies get a quarter). Use it again to remove the station early and get 2s back on the cooldown."
     },
     {
       "type": "rework",
-      "text": "Upgrades that gave a short shield after using an ability were replaced with real buffs: Heavy Bash (Dentley's Shield Bash deals 15 instead of 10), Sharp Peel (Mango's Peel Trap deals 12 instead of 5) and Potent Spores (Mycelis's Spore Pod poison deals 28 instead of 20)."
+      "text": "Tinker: Tinker's Turret (Q, 16s) has 45 HP, lasts 10s after a 1s set-up, and fires 2-damage shots every 0.2s at the closest enemy within 250 units. Each hit slows the target by 50% for 0.7s. Only one at a time, and the cooldown starts when it is placed. Tinker's buildings can now be damaged by anything: explosions, melee, abilities, Toybox crates and more. Bruno cannot reflect the Turret's shots."
+    },
+    {
+      "type": "rework",
+      "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.4s, with a slightly wider hitbox). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.3s, with slower shots). Metamorphosis (Q, 6s) changes form over 2.2s while you move 75% slower."
+    },
+    {
+      "type": "rework",
+      "text": "Mica: Prismatic Glare (E, 9s) flashes everyone within 140 units, bots included. Enemies looking at her get a full white-screen flash and are slowed by 85% for the full duration, then recover as it fades. Enemies looking away are mostly blinded and slowed less, and enemies behind cover only get a little blinding and slowness. Flashed bots stumble around and cannot attack. It also gives Mica +25% speed for 2s. Focused Prism (E, 11s) has a 1.2s wind-up during which you move and turn 50% slower, then fires a beam for 50 damage."
+    },
+    {
+      "type": "rework",
+      "text": "Phoenix: Ember SMG deals 6 damage every 0.2s, starting to fall off after 110 units, and bullets reach about 210 units. Speed is 180. Flare Dash cooldown is 7s and it travels 120 units, and for 1.5s after dashing the SMG fires 25% faster."
+    },
+    {
+      "type": "rework",
+      "text": "Phoenix: Rebirth freezes you for 0.5s after reviving (was 0.4s). Its activation window is spent if you survive it, and its Cinder Armor upgrade gives 10% more HP on revive (was 15%)."
+    },
+    {
+      "type": "rework",
+      "text": "Captain Oink upgrades: Long Chain (Chain Hook reaches 20% farther), Heavy Cannonball (35 damage), Reel and Roast (+50% shotgun damage after a pull), Extra Shell (6 pellets) and Quick Cannon (8.5s cooldown). They replace the old set."
+    },
+    {
+      "type": "buff",
+      "text": "Captain Oink: Scrap Cannon pellets last 0.34s (was 0.32s), so the shotgun reaches about 140 units (was 131), with a tighter spread (0.17, was 0.18). Cannonball blast radius is 90 units (was 80)."
+    },
+    {
+      "type": "nerf",
+      "text": "Tether: Quick Spool now attacks every 1.0s (was 0.9s)."
+    },
+    {
+      "type": "buff",
+      "text": "Upgrades that quietly made something worse are now pure buffs: Mango's Fresh Peel and Long Return, Sizzle's Thick Sauce and Backdraft Express, Quackbot's Quick Blink, and Dentley's Longer Lunge."
+    },
+    {
+      "type": "rework",
+      "text": "Every champion's round upgrades were reworked with shorter wording."
     }
-  ]
+  ],
+  "freshChampions": 12,
+  "freshGame": 10
 };
 
 // =================== END EDIT SECTION ===================
@@ -11263,7 +11409,9 @@ const VERSION_UPDATES = {
     const list = panel.querySelector(selector);
     list.replaceChildren();
 
+    let _ni = 0;
     for (const note of notes) {
+      const _fresh = (_ni++) < (selector === "#updates-balance-list" ? (VERSION_UPDATES.freshChampions || 0) : (VERSION_UPDATES.freshGame || 0));
       if(selector==="#updates-balance-list" && (!note || typeof note!=="object" || !["buff","nerf","rework"].includes(String(note.type||"").toLowerCase()))) {
         console.error('Champion balance entries require a buff, nerf, or rework type:',note);continue;
       }
@@ -11291,6 +11439,7 @@ const VERSION_UPDATES = {
         }
       }
 
+      if (_fresh) { const nb = document.createElement("span"); nb.className = "change-label"; nb.style.cssText = "color:#ffd75c;margin-right:6px"; nb.textContent = "NEW"; item.insertBefore(nb, item.firstChild); }
       list.appendChild(item);
     }
   }
@@ -11968,22 +12117,28 @@ const TUT=[
  ['\ud83c\udfc6','Quick Match and ranks','Quick Match finds the fullest lobby and starts by itself once two or more players are in. Your K/D is tracked for the leaderboard.']
 ];
 function showTutorial(fromAccount){
- let i=0;
- const finish=(practice,completed)=>{LS.set('bb_tutorial_done','1');if(completed&&LS.get('bb_tutorial_paid')!=='1'){LS.set('bb_tutorial_paid','1');try{awardShinies(500,'Tutorial',false);showEconomyToast('Tutorial complete: +500 Shinies!');}catch(e){}}upload(true);hide();if(practice&&typeof launchSoloMatch==='function')setTimeout(()=>launchSoloMatch(),150);else if(!fromAccount)setTimeout(maybeDaily,250);};
+ let i=0;const forced=!fromAccount;
+ const startPractice=()=>{LS.set('bb_tutorial_prac','1');hide();if(typeof launchSoloMatch==='function')setTimeout(()=>launchSoloMatch(),150);};
  const draw=()=>{
   const s=TUT[i],last=i===TUT.length-1;
   panel('<div class="tut-ico">'+s[0]+'</div><h3>'+s[1]+'</h3><div class="sub tut-txt">'+s[2]+'</div>'+
-  (LS.get('bb_tutorial_paid')!=='1'?'<div class="tut-reward">\ud83c\udf81 Finish the tutorial to earn <b>500 \u2728 Shinies</b>!</div>':'')+'<div class="tut-dots">'+TUT.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('')+'</div>'+
-  (last?'<button class="big green" id="t-prac">TRY A PRACTICE MATCH</button><button class="big" id="t-done">I\'M READY!</button>':'<div class="row">'+(i>0?'<button class="big dark" id="t-back">BACK</button>':'')+'<button class="big" id="t-next">NEXT</button></div>')+
-  '<button class="link" id="t-skip">Skip tutorial</button>');
+  (LS.get('bb_tutorial_paid')!=='1'?'<div class="tut-reward">\ud83c\udf81 Finish the practice match to earn <b>500 \u2728 Shinies</b>!</div>':'')+'<div class="tut-dots">'+TUT.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('')+'</div>'+
+  (last?'<button class="big green" id="t-prac">START THE PRACTICE MATCH</button>'+(forced?'<div class="hint">The practice match is part of the tutorial. Play it to the end to finish.</div>':'<button class="big dark" id="t-done">CLOSE</button>'):'<div class="row">'+(i>0?'<button class="big dark" id="t-back">BACK</button>':'')+'<button class="big" id="t-next">NEXT</button></div>')+
+  (forced?'':'<button class="link" id="t-skip">Close</button>'));
   if($('t-back'))$('t-back').onclick=()=>{i--;draw();};
   if($('t-next'))$('t-next').onclick=()=>{i++;draw();};
-  if($('t-prac'))$('t-prac').onclick=()=>finish(true,true);
-  if($('t-done'))$('t-done').onclick=()=>finish(false,true);
-  $('t-skip').onclick=()=>finish(false,false);
+  if($('t-prac'))$('t-prac').onclick=startPractice;
+  if($('t-done'))$('t-done').onclick=hide;
+  if($('t-skip'))$('t-skip').onclick=hide;
  };
  draw();
 }
+window.bbTutorialMatchEnd=function(){
+ if(LS.get('bb_tutorial_prac')!=='1')return;
+ LS.set('bb_tutorial_prac','0');LS.set('bb_tutorial_done','1');
+ if(LS.get('bb_tutorial_paid')!=='1'){LS.set('bb_tutorial_paid','1');try{awardShinies(500,'Tutorial',false);showEconomyToast('Tutorial complete: +500 Shinies!');}catch(e){}}
+ upload(true);
+};
 async function signOut(){
  try{await flushPending();await upload(true);}catch(e){}
  try{await sbc.auth.signOut();}catch(e){}
@@ -12059,7 +12214,8 @@ async function bbShinyClaim(){
  if(!(rank>=1&&rank<=3)){showEconomyToast('You did not place in the top 3.');return;}
  const prize=[['design-midas','Midas Touch'],['design-silver','Moonlit Silver'],['design-bronze','Bronze Dawn']][rank-1];
  if(p.owned.backgrounds&&!p.owned.backgrounds.includes(prize[0]))p.owned.backgrounds.push(prize[0]);
- p.shinyPrize=rank;saveAccountBook();updateEconomyDisplays();showEconomyToast('Prize claimed: the '+prize[1]+' nametag background! Equip it in your Inventory.');
+ if(rank===1&&p.owned.eliminationBursts&&!p.owned.eliminationBursts.includes('burst-kings-ransom'))p.owned.eliminationBursts.push('burst-kings-ransom');
+ p.shinyPrize=rank;saveAccountBook();updateEconomyDisplays();showEconomyToast('Prize claimed: the '+prize[1]+' nametag background'+(rank===1?' and the exclusive King\'s Ransom Elimination Burst':'')+'! Equip them in your Inventory.');
  showLeaderboard('sh');
 }
 async function bbShinyBoard(tabs,bind){
@@ -12067,7 +12223,7 @@ async function bbShinyBoard(tabs,bind){
  const p=activeProfile(),ended=Date.now()>=BB_SH_END,left=Math.max(0,Math.ceil((BB_SH_END-Date.now())/86400000));
  await bbShinyPush();
  const res=await sbc.rpc('bb_shinies_top',{p_limit:50});const error=res.error,data=bbLbClean(res.data);
- const prizes='<div class="lb-prizes"><div class="lb-reset">\u23f3 '+(ended?'The event has ended. Top 3 can claim their prize.':'Ends <b>December 17</b> \u00b7 '+left+' day'+(left===1?'':'s')+' left')+'</div><div class="lb-prize p1">\ud83d\udc51 <b>#1</b> the golden <b>Midas Touch</b> nametag background</div><div class="lb-prize p2">\ud83e\udd48 <b>#2</b> the silver <b>Moonlit Silver</b> nametag background</div><div class="lb-prize p3">\ud83e\udd49 <b>#3</b> the bronze <b>Bronze Dawn</b> nametag background</div></div>';
+ const prizes='<div class="lb-prizes"><div class="lb-reset">\u23f3 '+(ended?'The event has ended. Top 3 can claim their prize.':'Ends <b>December 17</b> \u00b7 '+left+' day'+(left===1?'':'s')+' left')+'</div><div class="lb-prize p1">\ud83d\udc51 <b>#1</b> the golden <b>Midas Touch</b> nametag background <b>and</b> the exclusive Legendary <b>King\u2019s Ransom</b> Elimination Burst</div><div class="lb-prize p2">\ud83e\udd48 <b>#2</b> the silver <b>Moonlit Silver</b> nametag background</div><div class="lb-prize p3">\ud83e\udd49 <b>#3</b> the bronze <b>Bronze Dawn</b> nametag background</div></div>';
  const mine='<div class="sub" style="margin:8px 0">You have earned <b>'+Math.floor((p&&p.eventEarned)||0).toLocaleString()+'</b> Shinies so far. Only Shinies you earn count, not refunds or what you spend.</div>';
  let body;
  if(error){body='<div class="sub" style="margin:18px 0">The Shinies rankings are not available yet.</div>';}
