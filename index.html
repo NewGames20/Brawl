@@ -1277,7 +1277,7 @@ const HEROES = [
    n:"Mycelis", e:"\ud83c\udf44", w:"\ud83e\ude84", wn:"Chitinous Spore Staff",
    role: "Tactician", roleCol: "#7d5ba6",
    hp: 175, sp: 150, col: 0x472f59, cd: 0.95,
-   a1n:"Spore Pod", a1cd: BALANCE_PATCH.mycelis.podCooldown, a1d:"Plant a hidden pod 50 units ahead. It waits for up to 6 seconds. Triggering it releases a cloud that poisons affected enemies for 20 total damage over 5 seconds (4 per second) and slows movement by 60% for 3 seconds, leaving 40% normal movement speed during that time. Poison continues for the full 5 seconds. The 7-second cooldown begins when the pod triggers or expires.",
+   a1n:"Spore Pod", a1cd: BALANCE_PATCH.mycelis.podCooldown, a1d:"Plant a hidden pod 50 units ahead. It waits for up to 6 seconds. Triggering it releases a cloud that poisons affected enemies for 20 total damage over 5 seconds (4 per second) and slows movement by 60% for 3 seconds. Poison continues for the full 5 seconds. The 7-second cooldown begins when the pod triggers or expires.",
    a2n:"Root Entangle", a2cd: 9.0,
    ad:"Cannot be reflected: these are shots of magical powers beyond reflection. Fire a spore bolt for 20 damage and knockback. Spore Pod poison deals 20 total damage over 5 seconds and slows movement by 60% for 3 seconds; Root Entangle uses a separate damage-over-time effect.", a2d:"Launch an overgrowth projectile for 10 direct damage. On impact, a burst in a 55-unit radius roots affected enemies for 1.8 seconds and deals 10 damage over 3 seconds, with no instant burst damage. A direct hit plus the full damage-over-time effect deals 20 total damage before damage reduction; enemies hit only by the burst take 10 over time.",
    melee: false, d:"A tactician who shapes the fight with concealed traps and precise root projectiles. Spore Pod punishes enemies who chase through a planted route, while Root Entangle can hold a target in place for follow-up attacks. Spore Pod poisons enemies for 20 damage over 5 seconds and slows movement by 60% for 3 seconds. Root Entangle deals 10 direct damage plus 10 over 3 seconds and roots for 1.8 seconds. Mycelis relies on preparation and accurate placement to control fights."
@@ -1340,7 +1340,7 @@ HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism 
 HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:195,sp:145,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:true,
  ad:"Hurl a heavy wrench for 20 damage every 1 second. Your wrench can hit your own buildings: it does no damage to them and repairs them for 50% of its damage (10 HP).",
  a1n:"Med Station",a1cd:13,a1d:"Place a 50 HP healing station about 50 units ahead. It lasts 8 seconds and heals everyone within 90 units in quick pulses: Tinker and allies get 2 HP every 0.3 seconds (about 6.7 HP per second), enemies a quarter as much (about 1.7 HP per second). Enemies can destroy it. One at a time. Press the ability again to remove it early (this does not change the cooldown).",
- a2n:"Tinker's Turret",a2cd:16,a2d:"Place a 55 HP turret that lasts 8 seconds, after a 1-second set-up. It targets the closest enemy within 250 units in line of sight and fires every 0.2 seconds for 3 damage (shots travel about 285 units), but overheats after 12 shots and jams for 1.5 seconds, smoking with a red glow so enemies know it is safe to rush (about 9 damage per second overall). Hitting it with your wrench vents the heat instantly; each hit slows the target by 50% for 0.7 seconds (does not stack). It turns at about 180 degrees per second, so fast movement beats it. One at a time. The cooldown starts when it is placed.",
+ a2n:"Tinker's Turret",a2cd:16,a2d:"Place a 55 HP turret that lasts 8 seconds, after a 1-second set-up. It targets the closest enemy within 250 units in line of sight and fires every 0.2 seconds for 3 damage (shots travel about 285 units), but overheats after 12 shots and jams for 1.5 seconds, smoking with a red glow so enemies know it is safe to rush (about 9 damage per second overall). Each hit slows the target by 50% for 0.7 seconds (does not stack). It turns at about 160 degrees per second, so fast movement beats it. One at a time. The cooldown starts when it is placed.",
  d:"A sturdy builder who holds ground with a healing station and a stubborn little turret. Keep your buildings alive with your own wrench and fight around them."});
 
 // ===== Description details: every weapon shows its speed and range =====
@@ -3209,7 +3209,6 @@ function bbStructHit(p) {
     if(q.hp <= 0 || Math.hypot(q.x - p.x, q.z - p.z) >= q.r + 4 || p.y < -4 || p.y > 50) continue;
     if(p.fromStruct && p.o === q.owner) continue;
     if(p.o === q.owner) {
-      if(p.normal && p.o.ci === 12 && q.kind === "turret" && ((q.jamT || 0) > 0 || (q.heat || 0) > 0)) { q.jamT = 0; q.heat = 0; spawnSparks(q.x, q.z, 0x9fe8ff, 8); spawn3DRing(q.x, q.z, 24, 0x9fe8ff); spawnDamageNumber(q.x, q.z, "VENTED", "#9fe8ff"); if(q.hp < q.max) q.hp = Math.min(q.max, q.hp + Math.round((p.d || 0) * 0.5)); return true; }
       if(p.normal && p.o.ci === 12 && q.hp < q.max) { const heal = Math.round((p.d || 0) * 0.5); q.hp = Math.min(q.max, q.hp + heal); spawnSparks(q.x, q.z, 0x65ff88, 4); spawnDamageNumber(q.x, q.z, "+" + heal, "#45d988"); return true; }
       continue;
     }
@@ -3251,7 +3250,7 @@ function bbTickStructs(dt) {
           let best = null, bd = 250;
           for(const t of E) { if(t.dead || t === q.owner || !areEnemies(q.owner, t)) continue; const d = Math.hypot(t.x - q.x, t.z - q.z); if(d < bd && hasLOS(q.x, q.z, t.x, t.z)) { bd = d; best = t; } }
           if(best) {
-            const want = Math.atan2(best.z - q.z, best.x - q.x), diff = Math.atan2(Math.sin(want - q.ang), Math.cos(want - q.ang)), maxTurn = Math.PI * dt;
+            const want = Math.atan2(best.z - q.z, best.x - q.x), diff = Math.atan2(Math.sin(want - q.ang), Math.cos(want - q.ang)), maxTurn = (Math.PI * 160 / 180) * dt;
             q.ang += Math.max(-maxTurn, Math.min(maxTurn, diff));
             q.fireT -= dt;
             if(q.age > 1 && q.fireT <= 0 && !(q.jamT > 0) && Math.abs(diff) < 0.12) { q.fireT = hasUp(q.owner, 12, 2) ? 0.16 : 0.2; bbTurretShot(q); }
@@ -11300,7 +11299,7 @@ const VERSION_UPDATES = {
       "text": "Mycelis upgrades: Quick Cultivation no longer shortens how long the pod lasts (Spore Pod cooldown is now just 7s → 6s), and Overgrowth no longer makes Root Entangle's cooldown longer (burst radius 55 → 63 only)."
     },
     {
-      "type": "rework",
+      "type": "nerf",
       "text": "Jackpot: Lucky Revolver odds are more spread out. 10 is now 25% (was 22%), 15 is 20%, 5 is 18%, 20 is 17.5%, 25 is 12% (was 14%) and 30 is 9% (was 11.5%), so 5 is now a little more common than 20. On the die, 6 is now exactly as likely as the other numbers."
     },
     {
@@ -11329,7 +11328,7 @@ const VERSION_UPDATES = {
     },
     {
       "type": "rework",
-      "text": "Tinker: Tinker's Turret has 55 HP (was 45), lasts 8s (was 10s) and hits for 3 (was 2). After 12 shots it overheats and jams for 1.5s, smoking with a red glow. Hitting it with your wrench vents the heat instantly. The Med Station no longer gives back any cooldown when removed early."
+      "text": "Tinker: Tinker's Turret has 55 HP (was 45), lasts 8s (was 10s) and hits for 3 (was 2). After 12 shots it overheats and jams for 1.5s, smoking with a red glow. The turret turns at 160 degrees per second (was 180). The Med Station no longer gives back any cooldown when removed early."
     },
     {
       "type": "nerf",
