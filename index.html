@@ -1272,7 +1272,7 @@ const HEROES = [
    hp: 105, sp: 190, col: 0x309bb0, cd: 0.25,
    a1n:"Blink", a1cd: 6.0, a1d:"Dashes instantly forward in up to fifteen short steps, with no wind-up and no pause afterward. Walls stop the movement, so Blink can slip around cover but cannot pass through it.",
    a2n:"Barrage", a2cd: BALANCE_PATCH.quackbot.barrageCooldown,
-   ad:"Fire quick plasma darts for 7 damage each with a tight, simple firing spread. Every shot adds 8 heat. At 100 heat the blaster overheats and cannot fire for 1.6 seconds. It starts cooling 0.4 seconds after you stop firing and sheds 45 heat per second, so short bursts keep it cool. Blink vents 40 heat and Barrage adds none.", a2d:"Instantly queue seven plasma darts in a rapid burst, one every 0.05 seconds (the whole burst takes 0.3 seconds), with no wind-up. Each dart deals 7.5 damage, letting the full stream punish a target who stays in the firing lane.",
+   ad:"Fire quick plasma darts for 7 damage each with a tight, simple firing spread. Every shot adds 8 heat. At 100 heat the blaster overheats and cannot fire for 2 seconds. It starts cooling 0.7 seconds after you stop firing and sheds 20 heat per second, so short bursts and pauses keep it cool. Blink vents 25 heat and Barrage adds none.", a2d:"Instantly queue seven plasma darts in a rapid burst, one every 0.05 seconds (the whole burst takes 0.3 seconds), with no wind-up. Each dart deals 7.5 damage, letting the full stream punish a target who stays in the firing lane.",
    melee: false, d:"A very fast but fragile assassin built around accurate, repeated shots. Blink changes position quickly, and Barrage adds a concentrated burst when an opponent is exposed. Quackbot relies on movement and timing to avoid trading hits with tougher champions."
  },
  {
@@ -1335,15 +1335,15 @@ HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"
  passiveName:"Ashen Return",passive:"Once per round, when you would die, you revive at 50% HP. Your screen goes black and fades back in over a 1.0s revival, during which you are frozen and invulnerable. You then get 1.0s more of invulnerability, but you stay stunned for the first 0.5s of it and can move and shoot for the last 0.5s. A 100-unit burst goes off when you revive, dealing 15 damage with light knockback. You cannot use abilities for the first 3s after reviving. Dying to the storm does not trigger it.",
  d:""});
 
-HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:125,sp:180,col:0x44d1e0,cd:.4,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:true,
+HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:125,sp:180,col:0x44d1e0,cd:.4,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:false,
  ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.4 seconds (with a slightly wider hitbox). Bastion fires a Prism Cannon for 30 damage every 1.3 seconds. Darts reach about 280 units and Prism Cannon shots about 322 units. Skitter has 125 HP and speed 180; Bastion has 235 HP and speed 125.",
  a1n:"Metamorphosis",a1cd:6,a1d:"Change form over 2.2 seconds: Skitter has 125 HP and speed 180, Bastion has 235 HP and speed 125. You can still move at 75% less speed, but cannot attack or use Ability 2. You are fully vulnerable and damage does not interrupt it. Press again to cancel (you are slowed 50% for 1 second). Your health percentage carries over to the new form, so changing form never restores health. The 6-second cooldown starts when the change finishes.",
  a2n:"Prismatic Glare / Focused Prism",a2cd:9,a2cdAlt:11,a2d:"Skitter, Prismatic Glare (9s): a 360-degree flash in a 140-unit radius. Enemies looking at Mica get a full white flash and are slowed by 75% for 1.6 seconds, then both fade out over 0.9 seconds (2.5 seconds total). Enemies in range who look away get 70% of the flash and slow (a 53% slow) for the same 2.5 seconds. Enemies behind cover get only 25% (a 19% slow). Mica also gains +25% movement speed for 2 seconds. Bastion, Focused Prism (11s): after a clear 1.2-second wind-up with an aim line (you move and turn 50% slower), fire a long, narrow beam for 50 damage. Bastion takes 25% less damage while charging.",
  d:"A crystal shapeshifter: a fast skirmisher one moment, a slow heavy cannon the next. Pick your form before the fight, because changing in the middle of one leaves you slow and exposed."});
-HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:195,sp:145,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:true,
+HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:195,sp:145,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:false,
  ad:"Hurl a heavy wrench for 20 damage every 1 second. Your wrench can hit your own buildings: it does no damage to them and repairs them for 50% of its damage (10 HP).",
- a1n:"Med Station",a1cd:13,a1d:"Place a 50 HP healing station about 40 units ahead. It takes 1.2 seconds to build: you must stay within 85 units, you cannot attack or use abilities, and you move at half speed while building (getting stunned or walking away cancels it). Buildings cannot be placed within 75 units of another building. It lasts 8 seconds and heals everyone within 80 units in quick pulses: Tinker and allies get 1.5 HP every 0.3 seconds (about 5 HP per second), enemies a quarter as much (about 1.3 HP per second). Enemies can destroy it. One at a time. Press the ability again to remove it early (this does not change the cooldown).",
- a2n:"Tinker's Turret",a2cd:16,a2d:"Place a 55 HP turret that lasts 8 seconds. It takes 1.5 seconds to build under the same rules as the Med Station (stay within 85 units, no attacking or abilities, half speed, a stun cancels it), and it cannot be placed within 75 units of another building. It targets the closest enemy within 220 units in line of sight, needs 0.45 seconds to lock on every time it picks a new target, and fires every 0.28 seconds for 3 damage (shots travel about 285 units). It overheats after 12 shots and jams for 1.5 seconds, smoking with a red glow so enemies know it is safe to rush (about 7 damage per second overall). Each hit slows the target by 25% for 0.5 seconds (does not stack). It turns at about 160 degrees per second, so fast movement beats it. One at a time. The cooldown starts when it is placed.",
+ a1n:"Med Station",a1cd:13,a1d:"Place a 50 HP healing station about 40 units ahead. It takes 1.2 seconds to build: you cannot move, attack or use abilities while building (a stun or being knocked more than 85 units away cancels it). A light red ring shows where another building cannot be placed. Buildings cannot be placed within 75 units of another building. It lasts 8 seconds and heals everyone within 80 units in quick pulses: Tinker and allies get 1.5 HP every 0.3 seconds (about 5 HP per second), enemies a quarter as much (about 1.3 HP per second). Enemies can destroy it. One at a time. Press the ability again to remove it early (this does not change the cooldown).",
+ a2n:"Tinker's Turret",a2cd:16,a2d:"Place a 55 HP turret that lasts 8 seconds. It takes 1.5 seconds to build under the same rules as the Med Station (you cannot move, attack or use abilities; a stun or a big knockback cancels it), and it cannot be placed within 75 units of another building. It targets the closest enemy within 220 units in line of sight, needs 0.45 seconds to lock on every time it picks a new target, and fires every 0.28 seconds for 3 damage (shots travel about 285 units). It overheats after 12 shots and jams for 1.5 seconds, smoking with a red glow so enemies know it is safe to rush (about 7 damage per second overall). Each hit slows the target by 25% for 0.5 seconds (does not stack). It turns at about 160 degrees per second, so fast movement beats it. One at a time. The cooldown starts when it is placed.",
  d:"A sturdy builder who holds ground with a healing station and a stubborn little turret. Keep your buildings alive with your own wrench and fight around them."});
 
 // ===== Description details: every weapon shows its speed and range =====
@@ -2957,7 +2957,7 @@ function bbMoveMul(e) {
     if(e.micaHasteT > 0) m *= 1.25;
   }
   if(e.tinkSlowT > 0) m *= 0.75;
-  if(e.ci === 12 && bbTinkBusy(e)) m *= 0.5;
+  if(e.ci === 12 && bbTinkBusy(e)) return 0;
   if(e.whirlT > 0) m *= 1.2;
   { const fl = bbFlashLevel(e); if(fl > 0) m *= 1 - 0.75 * fl; }
   return m;
@@ -3336,6 +3336,8 @@ function bbTickStructs(dt) {
       if(q.hp <= 0 || q.life <= 0) { if(q.hp <= 0) { spawnSparks(q.x, q.z, 0xffa040, 10); spawn3DRing(q.x, q.z, 26, 0xffa040); } disposeHierarchy(q.mesh); Structs.splice(i, 1); continue; }
     }
     { const bp = q.buildT > 0 ? 1 - q.buildT / (q.buildMax || 1.5) : 1; q.mesh.scale.set(1, 0.3 + 0.7 * bp, 1); }
+    if(!q.mesh.userData.noPlace) { const rr = q.r + (q.kind === "station" ? 13 : 17) + 45, nr = new THREE.Mesh(new THREE.RingGeometry(rr - 1.6, rr, 64), new THREE.MeshBasicMaterial({ color: 0xff8a8a, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide })); nr.rotation.x = -Math.PI / 2; nr.position.y = 0.7; q.mesh.add(nr); q.mesh.userData.noPlace = nr; }
+    q.mesh.userData.noPlace.visible = q.owner === pl || (isSpectating && q.owner === spectateTarget);
     const ud = q.mesh.userData, r = Math.max(0.001, q.hp / q.max);
     ud.fill.scale.x = r; ud.fill.position.x = -11 * (1 - r);
     ud.bar.lookAt(cameraHolder.position);
@@ -6810,7 +6812,7 @@ function executeAbility1(e) {
     Zones.push({ kind: "marinara", x: placeX, z: placeZ, r: BALANCE_PATCH.sizzle.sauceRadius, life: hasUp(e,3,0)?4:BALANCE_PATCH.sizzle.sauceDuration, owner: e, mesh });
   } else if(e.ci === 4) {
     e.c2 = c.a1cd;
-    if(!((e.qbOverheatT||0)>0))e.qbHeat=Math.max(0,(e.qbHeat||0)-40);
+    if(!((e.qbOverheatT||0)>0))e.qbHeat=Math.max(0,(e.qbHeat||0)-QB_HEAT.blink);
     for(const sq of tetherAnchors){if(sq.bindings&&sq.bindings.length)sq.bindings=sq.bindings.filter(b=>b.target!==e);}
     e.snareImmuneUntil=matchTime+1.2;
     spawn3DRing(e.x, e.z, 28, 0x36c0eb);
@@ -10790,7 +10792,7 @@ function phoenixStreak(e){
 }
 
 // ---- Quackbot overheat: shots add heat, full heat jams the blaster, stopping fire cools it ----
-const QB_HEAT={perShot:8,max:100,rest:.4,cool:45,lock:1.6,after:35};
+const QB_HEAT={perShot:8,max:100,rest:.7,cool:20,lock:2,after:35,blink:25};
 function bbQbHeatAdd(e){
  e.qbHeat=Math.min(QB_HEAT.max,(e.qbHeat||0)+QB_HEAT.perShot);e.qbRest=QB_HEAT.rest;
  if(e.qbHeat>=QB_HEAT.max&&!((e.qbOverheatT||0)>0)){e.qbOverheatT=QB_HEAT.lock;spawn3DRing(e.x,e.z,26,0xff3a2a);spawnSparks(e.x,e.z,0xff5a2a,10);try{Snd.play('bounce');}catch(_){}if(e===pl)try{spawnDamageNumber(e.x,e.z,'OVERHEATED','#ff6a4a');}catch(_){}}
@@ -11496,7 +11498,7 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "nerf",
-      "text": "Tinker: Buildings can no longer be placed within 75 units of another building, so the Med Station cannot be tucked in front of the Turret. Building takes time: Med Station 1.2s and Turret 1.5s, during which Tinker must stay within 85 units, cannot attack or use abilities, and moves at half speed (a stun or walking away cancels it). The Turret needs 0.45s to lock on every time it picks a new target, fires every 0.28s (was 0.2s), reaches 220 units (was 250), and its slow is 25% for 0.5s (was 50% for 0.7s). The Med Station heals 1.5 HP per pulse (was 2), reaches 80 units (was 90) and is placed 40 units ahead."
+      "text": "Tinker: Buildings can no longer be placed within 75 units of another building, so the Med Station cannot be tucked in front of the Turret. Building takes time: Med Station 1.2s and Turret 1.5s, during which Tinker cannot move, attack or use abilities (a stun or a big knockback cancels it). A light red ring around each building shows where another building cannot be placed. The Turret needs 0.45s to lock on every time it picks a new target, fires every 0.28s (was 0.2s), reaches 220 units (was 250), and its slow is 25% for 0.5s (was 50% for 0.7s). The Med Station heals 1.5 HP per pulse (was 2), reaches 80 units (was 90) and is placed 40 units ahead."
     },
     {
       "type": "buff",
@@ -11504,7 +11506,7 @@ const VERSION_UPDATES = {
     },
     {
       "type": "rework",
-      "text": "Quackbot: The Cybernetic Plasma Blaster now overheats. Every shot adds 8 heat; at 100 heat the blaster jams for 1.6s. Heat starts to drain 0.4s after you stop firing and drains 45 per second. Blink vents 40 heat and Barrage adds none. A heat bar shows above the ability bars."
+      "text": "Quackbot: The Cybernetic Plasma Blaster now overheats. Every shot adds 8 heat; at 100 heat the blaster jams for 2s. Heat starts to drain 0.7s after you stop firing and drains 20 per second. Blink vents 25 heat and Barrage adds none. A heat bar shows above the ability bars."
     },
     {
       "type": "buff",
