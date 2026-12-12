@@ -1226,6 +1226,8 @@ const PATCH_UPDATES = {
 };
 // HEROES: hp=max health, sp=movement speed, cd=attack cooldown, a1cd/a2cd=ability cooldown.
 // Update descriptions if you alter settings. Text is not regenerated automatically.
+// CHAMPION CARDS: no short `d:` summary is shown any more, so do not write one for new champions.
+// If a champion has a passive, give it passiveName + passive (shown on the card, like Sir Dentley and Phoenix).
 // CHAIN=hook tuning; RADII=collision size in roster order; DAILY_POOL=targets/payouts.
 const HEROES = [
  {
@@ -1268,9 +1270,9 @@ const HEROES = [
    n:"Quackbot", e:"\ud83e\udd16", w:"\ud83e\udd86", wn:"Cybernetic Plasma Blaster",
    role: "Assassin", roleCol: "#2b9bc4",
    hp: 105, sp: 190, col: 0x309bb0, cd: 0.25,
-   a1n:"Blink", a1cd: 6.0, a1d:"Winds up for 0.3 seconds (you can still move, but cannot attack or use abilities, and a stun cancels it), then dashes instantly forward in up to fifteen short steps. Walls stop the movement, so Blink can slip around cover but cannot pass through it. After teleporting you stand still for 0.3 seconds, though you can still attack and use abilities.",
+   a1n:"Blink", a1cd: 6.0, a1d:"Dashes instantly forward in up to fifteen short steps, with no wind-up and no pause afterward. Walls stop the movement, so Blink can slip around cover but cannot pass through it.",
    a2n:"Barrage", a2cd: BALANCE_PATCH.quackbot.barrageCooldown,
-   ad:"Fire quick plasma darts for 7 damage each with a tight, simple firing spread. Quackbot's short attack cooldown favors steady aim and repeated pressure over one large hit.", a2d:"After a visible 0.4 second wind-up (a stun cancels it), queue seven plasma darts in a rapid burst. Each dart deals 7.5 damage, letting the full stream punish a target who stays in the firing lane.",
+   ad:"Fire quick plasma darts for 7 damage each with a tight, simple firing spread. Quackbot's short attack cooldown favors steady aim and repeated pressure over one large hit.", a2d:"Instantly queue seven plasma darts in a rapid burst, with no wind-up. Each dart deals 7.5 damage, letting the full stream punish a target who stays in the firing lane.",
    melee: false, d:"A very fast but fragile assassin built around accurate, repeated shots. Blink changes position quickly, and Barrage adds a concentrated burst when an opponent is exposed. Quackbot relies on movement and timing to avoid trading hits with tougher champions."
  },
  {
@@ -1330,7 +1332,8 @@ HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"
  ad:"Fires fast, short-range bullets for 5 damage every 0.2 seconds. Damage starts to drop smoothly after 100 units, in steps of 0.1, down to 3 at the end of its range, and bullets reach 200 units.",
  a1n:"Rising Blaze",a1cd:13,a1d:"For 3 seconds you take 35% less damage and your Ember SMG deals 30% more damage. Every SMG hit adds 0.15s to the duration, up to 1.5s extra, so it can last as long as 4.5s. Each SMG hit also heals you 1 HP, up to 15 HP per use.",
  a2n:"Flare Streak",a2cd:10,a2d:"Fires a fast shot up to 400 units. An enemy it hits is ignited for 14 damage over 3 seconds. The shot leaves a trail along its whole path that lasts 4 seconds, and enemies standing in the trail burn for 6 damage per second. Burn from the shot and the trail does not stack: the stronger one applies, and a new source only refreshes it.",
- d:"A fast-burning survivalist. Passive, Ashen Return: once per round, when you would die, you revive at 50% HP and are invulnerable for 1.5s. A 100-unit burst goes off when you revive, dealing 15 damage with light knockback. You are frozen for the first 0.5s, can move and shoot for the remaining 1.0s, and cannot use abilities for the first 3s after reviving. Dying to the storm does not trigger it."});
+ passiveName:"Ashen Return",passive:"Once per round, when you would die, you revive at 50% HP and are invulnerable for 1.5s. Your screen goes black and fades back in over the first 1.0s of the revival, while you are frozen; you can move and shoot for the last 0.5s. A 100-unit burst goes off when you revive, dealing 15 damage with light knockback. You cannot use abilities for the first 3s after reviving. Dying to the storm does not trigger it.",
+ d:""});
 
 HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:125,sp:180,col:0x44d1e0,cd:.4,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:true,
  ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.4 seconds (with a slightly wider hitbox). Bastion fires a Prism Cannon for 30 damage every 1.3 seconds. Darts reach about 280 units and Prism Cannon shots about 322 units. Skitter has 125 HP and speed 180; Bastion has 235 HP and speed 125.",
@@ -2980,6 +2983,7 @@ function bbBeamFx(e) {
   spawnSparks(e.x + Math.cos(e.a) * len, e.z + Math.sin(e.a) * len, 0xc4a8ff, 8);
 }
 function bbNewGlobalTick(dt) {
+  { const wh = document.getElementById("bb-whirl-hud"); if(wh && wh.style.display !== "none") { const foc = isSpectating ? spectateTarget : pl; if(state !== "play" || !foc || foc.ci !== 9 || foc.dead || !(foc.whirlT > 0)) wh.style.display = "none"; } }
   const fl = (pl && !pl.dead && state === "play") ? bbFlashLevel(pl) : 0;
   let ov = document.getElementById("bb-blind");
   if(fl > 0 && !ov) { ov = document.createElement("div"); ov.id = "bb-blind"; document.body.appendChild(ov); }
@@ -6782,7 +6786,7 @@ function ability1(e) {
   if(startupAbilityCooldownRemaining()>0)return;
   if(hostVisibilityPaused && isMultiplayer) return;
   if(dentleyGuardActive(e) && !canReleaseDentleyGuard(e)) return;
-  if(e.ci === 4) { if((e.qbWindT||0) > 0 || e.c2 > 0) return; startQuackbotWind(e, 1, "AB1"); return; }
+  if(e.ci === 4 && e.c2 > 0) return;
   if(isMultiplayer) sendActionIntent("AB1", e.a, e.x, e.z);
   executeAbility1(e);
 }
@@ -6929,7 +6933,7 @@ function ability2(e) {
   if(hostVisibilityPaused && isMultiplayer) return;
   if(dentleyGuardActive(e)) return;
   if(e.ci === 6 && e.form === 1 && !canRecallDentleyHusk(e)) return;
-  if(e.ci === 4) { if((e.qbWindT||0) > 0 || e.c3 > 0) return; startQuackbotWind(e, 2, "AB2"); return; }
+  if(e.ci === 4 && e.c3 > 0) return;
   if(isMultiplayer) sendActionIntent("AB2", e.a, e.x, e.z);
   executeAbility2(e);
 }
@@ -9196,7 +9200,7 @@ function champDetailHTML(ci) {
     </div>
     <div class="cd-summary">Body size: ${["Largest","Large","Small","Medium","Smallest","Medium","Medium-large","Small","Medium","Medium","Small","Small","Medium"][ci]}</div>
     <div class="cd-weapon">${c.w} <b>${c.wn}</b> \u2014 ${c.ad}</div>
-    <div class="cd-summary">${c.d}</div>
+    
     ${c.passive ? `<div class="cd-ability"><span class="cd-passive-label">P</span><div class="cd-ab-body"><b>Passive \u00b7 ${c.passiveName || "Passive"}</b><br>${c.passive}</div></div>` : ""}
     ${bbAbilityRows(c)}
     ${c.a3n ? `<div class="cd-ability"><span class="key-badge">${controlScheme==="wasd"?"F":"."}</span><div class="cd-ab-body"><b>${c.a3n}</b> <span class="cd-chip">${c.a3cd}s</span><br>${c.a3d}</div></div>` : ""}
@@ -10589,9 +10593,9 @@ function placeTetherAnchor(e){
 }
 
 // ================= PHOENIX + TETHER PULL (v1.4) =================
-const PHX={dashDist:120,dashTime:.25,trailLife:4,trailW:30,tickEvery:.1,tickDmg:0,maxTicks:1e9,windows:[5,4,3,2,1.5],drTime:1.5,lockAfterRevive:3,freeze:.5,streakRange:400};
+const PHX={dashDist:120,dashTime:.25,trailLife:4,trailW:30,tickEvery:.1,tickDmg:0,maxTicks:1e9,windows:[5,4,3,2,1.5],drTime:1.5,lockAfterRevive:3,freeze:1,streakRange:400};
 let phxTrails=[],phxTrailSerial=0,phxFx=[],phxBolts=[];
-function clearPhxTrails(){try{for(const tr of phxTrails){disposeHierarchy(tr.group);if(tr.owner)tr.owner.phxTrail=null;}phxTrails.length=0;for(const b of phxBolts)disposeHierarchy(b.g);phxBolts.length=0;}catch(e){}}
+function clearPhxTrails(){try{for(const tr of phxTrails){disposeHierarchy(tr.group);if(tr.owner)tr.owner.phxTrail=null;}phxTrails.length=0;for(const b of phxBolts)disposeHierarchy(b.g);phxBolts.length=0;}catch(e){}try{phxReviveFadeClear();}catch(e){}}
 function phoenixWindow(e){return PHX.drTime+(hasUp(e,10,3)?.5:0);}
 function phxIgnite(t,owner,rate,dur,trail){
  if(!t||t.dead)return;
@@ -10652,6 +10656,21 @@ function phxBurnFx(e,dt){
  for(const f of g.userData.flames){f.position.y=9+Math.sin(t*9+f.userData.ph)*3;f.scale.y=.8+.6*Math.abs(Math.sin(t*8+f.userData.ph*1.7));}
  g.userData.top.scale.y=.8+.4*Math.abs(Math.sin(t*10));g.userData.shell.material.opacity=.14+.1*Math.sin(t*12);
  e.bnSpark=(e.bnSpark||0)-dt;if(e.bnSpark<=0){e.bnSpark=.16;spawnSparks(e.x,e.z,0xff8a2a,2);}
+}
+
+// ---- Phoenix revival: screen goes black, then fades back to normal over the revival time ----
+let phxFadeTimer=0;
+function phxReviveFade(){
+ let el=document.getElementById('bb-revive-fade');
+ if(!el){el=document.createElement('div');el.id='bb-revive-fade';el.style.cssText='position:fixed;inset:0;z-index:99965;background:#000;pointer-events:none;opacity:0;display:none';document.body.appendChild(el);}
+ el.style.transition='none';el.style.display='block';el.style.opacity='1';void el.offsetWidth;
+ el.style.transition='opacity '+PHX.freeze+'s cubic-bezier(.4,0,.6,1)';el.style.opacity='0';
+ clearTimeout(phxFadeTimer);phxFadeTimer=setTimeout(()=>{el.style.display='none';},PHX.freeze*1000+150);
+}
+function phxReviveFadeClear(){
+ clearTimeout(phxFadeTimer);
+ const el=document.getElementById('bb-revive-fade');if(el){el.style.transition='none';el.style.opacity='0';el.style.display='none';}
+ const wh=document.getElementById('bb-whirl-hud');if(wh)wh.style.display='none';
 }
 function phoenixLocked(e){return e.ci!==10||e.dead||e.stun>0||startupAbilityCooldownRemaining()>0||matchTime<(e.rbLockUntil||0);}
 function phoenixBlaze(e){
@@ -10745,6 +10764,7 @@ function phoenixExplosion(x,z,e){
  Snd.play('death');
 }
 function phoenixRevive(t,a){
+ if(t===pl){try{phxReviveFade();}catch(_){}}
  t.rbCount=(t.rbCount||0)+1;t.rbT=0;t.rbUsed=true;
  t.hp=Math.max(1,Math.round(t.mhp*(hasUp(t,10,4)?.65:.5)));
  t.rbDRT=phoenixWindow(t);t.rbLockUntil=matchTime+PHX.lockAfterRevive;t.rbSeq=(t.rbSeq||0)+1;t.stun=PHX.freeze;t.kx=0;t.kz=0;t.phxDashT=0;
@@ -10761,7 +10781,7 @@ function applyPhoenixSnapshot(e,item){
  if(e.ci!==10)return;
  if(Number.isFinite(item.rbt))e.rbT=item.rbt;if(Number.isFinite(item.bz))e.blazeT=item.bz;
  e.rbUsed=!!item.rbu;e.rbCount=item.rbc|0;e.rbDRT=Number(item.rbd)||0;
- if((item.rbs|0)>(e.rbSeq||0)){e.rbSeq=item.rbs|0;e.rbLockUntil=matchTime+PHX.lockAfterRevive;phoenixExplosion(e.x,e.z,e);}
+ if((item.rbs|0)>(e.rbSeq||0)){e.rbSeq=item.rbs|0;e.rbLockUntil=matchTime+PHX.lockAfterRevive;phoenixExplosion(e.x,e.z,e);if(e===pl){try{phxReviveFade();}catch(_){}}}
 }
 function phoenixHudRebirth(e,key1,key2){
  const f1=document.getElementById('cd1-fill'),l1=document.getElementById('cd1-label'),f2=document.getElementById('cd2-fill'),l2=document.getElementById('cd2-label');
@@ -11337,18 +11357,25 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "BRAWLBOUND \u00b7 WINTER UPDATE",
   "game": [
+    "Champion cards no longer show the short summary paragraph. Passives are listed on the card, the same way as Sir Dentley, and Phoenix now lists Ashen Return.",
+    "Phoenix's revival is more readable: your screen goes black when you die and fades back to normal over the 1-second revival.",
+    "Fixed the Yo-Yo Whirl timer banner staying on screen after a round or after switching champions.",
     "Flare Streak is now a big, bright bolt with an impact flash. When it hits you get a hit sound and an IGNITED popup, and anyone set on fire by the shot or its trail visibly bursts into flames. It looks the same when it hits a wall.",
     "If the host switches to another tab, the game freezes for everyone and a message explains why, with a 10-second countdown. If the host is not back in time, the round ends, the host is removed from the lobby and another player becomes the host.",
     "Patch's Grenade bar no longer says LOCKED during the first 3 seconds of a round."
   ],
   "champions": [
     {
+      "type": "buff",
+      "text": "Quackbot: Blink and Barrage no longer have a wind-up. Blink no longer makes you stand still for 0.3s afterward."
+    },
+    {
       "type": "nerf",
       "text": "Mycelis: Spore Pod slows movement by 50% for 3s (was 60%). The poison is unchanged."
     },
     {
       "type": "rework",
-      "text": "Phoenix: Reworked. Ember SMG deals 5 damage every 0.2s, starting to fall off smoothly after 100 units, in steps of 0.1, down to 3 damage, and bullets reach 200 units. Passive, Ashen Return: once per round, when Phoenix would die, he revives at 50% HP and is invulnerable for 1.5s, with a 100-unit burst that deals 15 damage and light knockback. He is frozen for the first 0.5s, can move and shoot for the remaining 1.0s, and cannot use abilities for 3s after reviving. Dying to the storm does not trigger it. Q, Flare Streak (10s cooldown): a bright, fast shot up to 400 units that ignites an enemy for 14 damage over 3s and leaves a trail along its path for 4s. Enemies standing in the trail burn for 6 damage per second. Burn from the shot and the trail does not stack: the stronger one applies and a new source only refreshes it. E, Rising Blaze (13s cooldown): for 3s Phoenix takes 35% less damage and his SMG deals 30% more damage. Each SMG hit adds 0.15s, up to 1.5s extra (4.5s total), and heals 1 HP, up to 15 HP per use. Rebirth and Flare Dash are removed."
+      "text": "Phoenix: Reworked. Ember SMG deals 5 damage every 0.2s, starting to fall off smoothly after 100 units, in steps of 0.1, down to 3 damage, and bullets reach 200 units. Passive, Ashen Return: once per round, when Phoenix would die, he revives at 50% HP and is invulnerable for 1.5s, with a 100-unit burst that deals 15 damage and light knockback. The revival takes 1.0s: his screen goes black and fades back in while he is frozen, then he can move and shoot for the remaining 0.5s of invulnerability. He cannot use abilities for 3s after reviving. Dying to the storm does not trigger it. Q, Flare Streak (10s cooldown): a bright, fast shot up to 400 units that ignites an enemy for 14 damage over 3s and leaves a trail along its path for 4s. Enemies standing in the trail burn for 6 damage per second. Burn from the shot and the trail does not stack: the stronger one applies and a new source only refreshes it. E, Rising Blaze (13s cooldown): for 3s Phoenix takes 35% less damage and his SMG deals 30% more damage. Each SMG hit adds 0.15s, up to 1.5s extra (4.5s total), and heals 1 HP, up to 15 HP per use. Rebirth and Flare Dash are removed."
     }
   ],
   "freshChampions": 0,
