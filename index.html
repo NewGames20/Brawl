@@ -1326,11 +1326,11 @@ HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role
  ad:"Throw one yo-yo up to 225 units. While outbound, touching its head OR attached string deals 5 damage every 0.3s, sharing one timer per enemy. It snaps back at 1600 speed (outbound: 235), dealing 15 damage and a 0.7s stun once per enemy touched by the returning head. The returning string deals no damage. Cover blocks both directions and clips the damaging string.",
  a1n:"Bungee Snare",a1cd:14,a1d:"Plant a visible, 40 HP anchor up to 140 units ahead. It takes 0.7s to finish placing, and during that time it cannot snare anyone (it shows a red PLACING countdown and a growing circle, then turns gold when ready). Waits 6s. Any enemy stepping into its visible 70-unit circle takes 10 damage and is tethered for 4s. Each enemy has their own tether timer. They can move within 70 units; crossing that boundary yanks them toward the center for 10 damage and a 0.8s stun. No yank-count limit; yanks on the same enemy are at least 1.3s apart. Enemies can destroy the anchor; its owner cannot damage it. One anchor per Tether. Solid cover blocks placement and pulls.",
  a2n:"Yo-Yo Whirl",a2cd:10,a2d:"Spin the yo-yo around you for 2 seconds. A glowing string ring 70 units wide hits every enemy touching it for 4 damage every 0.2 seconds and knocks them back hard. While spinning you move 20% faster and take 25% less damage. A banner and your ability bar show when it is active and how many times it has hit. Cooldown 10 seconds.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and a spinning string ring that keeps divers off him. Free for every player."});
-HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:180,col:0xe8552a,cd:.2,melee:false,atkRange:212,ab1Range:200,ab2Range:300,isNew:false,
- ad:"Fires fast, short-range bullets for 6 damage every 0.2 seconds. Damage starts to drop after 110 units, down to a minimum of 3, and bullets reach about 210 units.",
- a1n:"Flare Dash",a1cd:7,a1d:"Dash 120 units in your direction of movement over 0.25 seconds, leaving an ember trail for 3 seconds. Trail is 30 units wide. Enemies touching it take 2 damage every 0.1s. You are immune to your own embers. Damage stops once an enemy leaves the trail. For 1.5 seconds after dashing, your Ember SMG fires 25% faster.",
- a2n:"Rebirth",a2cd:3,a2d:"Prepare a second life. If you are eliminated inside the activation window, you revive where you fell and release a fiery explosion that deals 15 damage and knocks back anyone touching it. You are frozen for 0.5s, then take 75% less damage for 1s. Your first revival restores 65% max HP, and each later revival restores 10% less (minimum 35%). If you activate Rebirth and do not die before the window ends, it is spent and cannot be used again. Dying to the storm cannot be revived. A fire ring shows everyone when it is active. Windows shrink with each revival: 5s, 4s, 3s, 2s, then 1.5s. Resets every round.",
- d:"A fast-burning survivalist. Rain embers at close range, dash to lay down a burning trail, and bet on Rebirth to cheat elimination."});
+HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:180,col:0xe8552a,cd:.2,melee:false,atkRange:200,ab1Range:0,ab2Range:400,isNew:false,
+ ad:"Fires fast, short-range bullets for 5 damage every 0.2 seconds. Damage starts to drop smoothly after 100 units, in steps of 0.1, down to 3 at the end of its range, and bullets reach 200 units.",
+ a1n:"Rising Blaze",a1cd:14,a1d:"For 3 seconds you take 30% less damage and your Ember SMG deals 20% more damage. Every SMG hit adds 0.1s to the duration, up to 1s extra, so it can last as long as 4s.",
+ a2n:"Flare Streak",a2cd:9,a2d:"Fires a fast shot up to 400 units. An enemy it hits is ignited for 10 damage over 3 seconds. The shot leaves a trail along its whole path that lasts 2 seconds, and enemies standing in the trail burn for 4 damage per second. Burn from the shot and the trail does not stack. A new source only refreshes it.",
+ d:"A fast-burning survivalist. Passive, Ashen Return: once per round, when you would die, you revive at 50% HP and are invulnerable for 1.5s. A 100-unit burst goes off when you revive, dealing 15 damage with light knockback. You are frozen for the first 0.5s, can move and shoot for the remaining 1.0s, and cannot use abilities for the first 3s after reviving. Dying to the storm does not trigger it."});
 
 HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:125,sp:180,col:0x44d1e0,cd:.4,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:true,
  ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.4 seconds (with a slightly wider hitbox). Bastion fires a Prism Cannon for 30 damage every 1.3 seconds. Darts reach about 280 units and Prism Cannon shots about 322 units. Skitter has 125 HP and speed 180; Bastion has 235 HP and speed 125.",
@@ -5924,7 +5924,7 @@ function mk(ci, x, z, playerNum, netId = null, team = null, username = null, tag
     chargeVx: 0, chargeVz: 0, chargeT: 0,
     lungeVx: 0, lungeVz: 0, lungeA: 0, lungeT: 0, lungeDamage: 0, lungeKb: 0, lungeStun: 0, lungeFinisher: false, lungeHit: new Set(),
     activePod: null,
-    phxDashT:0, rbT:0, rbUsed:false, rbCount:0, rbDRT:0, rbSeq:0, tpull:null,
+    phxDashT:0, blazeT:0, blazeExtra:0, phxBurn:null, rbT:0, rbUsed:false, rbCount:0, rbDRT:0, rbSeq:0, tpull:null,
     sporePoison: 0,
     sporeSlowT: 0,
     sporeAttacker: null,
@@ -6249,7 +6249,7 @@ function showProjectileHit(username,damage,label){
 function hurt(t, rawDmg, a, kb, attacker = null, damageType = "impact") {
   if(t.dead || t.feintInvuln > 0) return;
   if(isMultiplayer && !isLobbyLeader) return;
-  if(t.rbDRT>0&&rawDmg>0)rawDmg*=.25;if(t.whirlT>0&&rawDmg>0)rawDmg*=.75;
+  if(t.ci===10&&t.rbDRT>0&&damageType!=="storm")return;if(t.ci===10&&t.blazeT>0&&rawDmg>0)rawDmg*=.7;if(t.whirlT>0&&rawDmg>0)rawDmg*=.75;
   if(t.ci===11&&t.prismT>0&&rawDmg>0)rawDmg*=.75;
   if(t.chain && t.chain.inv) return; // Captain Oink is invulnerable while his chain is out / hooking
   if(teamMode && attacker && attacker !== t && attacker.team === t.team) return;
@@ -6319,7 +6319,7 @@ function hurt(t, rawDmg, a, kb, attacker = null, damageType = "impact") {
     playHitConfirm();
   }
 
-  if(t.hp<=0&&t.ci===10&&t.rbT>0&&damageType!=="storm"){phoenixRevive(t,a);return;}
+  if(t.hp<=0&&t.ci===10&&!t.rbUsed&&damageType!=="storm"){phoenixRevive(t,a);return;}
   if(t.hp <= 0 && t.ci === 6 && t.form === 0 && !t.armorBreakUsed) { breakArmor(t, a); return; } // armor can break only once
   if(t.hp <= 0) {
     t.hp = 0;
@@ -6588,7 +6588,7 @@ function executeBasicAttack(e) {
  if(e.tetherSpring)return;
  if(e.ci===11){if(bbMicaBusy(e))return;if(e.form===1){e.c1=1.3;shot(e,e.a,{t:'s',vis:'prism_b',glow:0xb48cff,s:400,d:30,kb:70,life:.805});}else{e.c1=.4;shot(e,e.a+(Math.random()-.5)*.06,{t:'s',vis:'prism_s',glow:0x44d1e0,s:560,d:hasUp(e,11,0)?9:8,kb:0,life:.5,hr:13});}Snd.play('shoot');return;}
  if(e.ci===12){e.c1=1;shot(e,e.a,{t:'s',vis:'spanner',glow:0xffb347,s:460,d:hasUp(e,12,0)?23:20,kb:30,life:.65});Snd.play('shoot');return;}
- if(e.ci===10){e.c1=HEROES[10].cd/(matchTime<(e.phxHasteUntil||0)?1.25:1);shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:6,kb:0,life:.33,falloff:true});Snd.play('shoot');return;}
+ if(e.ci===10){e.c1=HEROES[10].cd;shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:(e.blazeT>0?6:5),kb:0,life:.3125,falloff:true});Snd.play('shoot');return;}
  if(e.ci===9){if(P.some(p=>p.t==='yoyo'&&p.o===e))return;e.c1=hasUp(e,9,4)?1.0:HEROES[9].cd;shot(e,e.a,{t:'yoyo',s:235,d:5,kb:0,life:4,unreflectable:true});Snd.play('bounce');return;}
  if(e.ci===8){if(e.liveGrenade)return;e.c1=.6;shot(e,e.a,{t:"s",s:550,d:12,kb:35,life:1});Snd.play("shoot");return;}
 
@@ -6650,7 +6650,7 @@ function executeAbility1(e) {
  if(e.tetherSpring)return;
  if(e.ci===11){bbMicaMeta(e);return;}
  if(e.ci===12){bbTinkerStation(e);return;}
- if(e.ci===10){phoenixDash(e);return;}
+ if(e.ci===10){phoenixBlaze(e);return;}
  if(e.ci===9){if(e.c2>0||startupAbilityCooldownRemaining()>0)return;placeTetherAnchor(e);return;}
  if(e.liveGrenade)return;
  if(e.ci===8){if(e.liveGrenade||e.c2>0||startupAbilityCooldownRemaining()>0)return;e.c2=hasUp(e,8,0)?14:13;e.medkitT=hasUp(e,8,0)?3:4;return;}
@@ -6799,6 +6799,7 @@ function applyMycelisRootDot(target, attacker, angle) {
   target.kz=(target.kz||0)+Math.sin(angle)*20;
 }
 function tickMycelisEffects(e, dt) {
+ if(e.phxBurn){const b=e.phxBurn;if(b.until<=matchTime||e.dead){e.phxBurn=null;}else if(!isMultiplayer||isLobbyLeader){hurt(e,b.rate*Math.max(0,dt),0,0,b.owner,'magic');}}
  if(e.upWeakPoisons)for(let i=e.upWeakPoisons.length-1;i>=0;i--){const q=e.upWeakPoisons[i],step=Math.min(dt,q.remaining);q.remaining-=step;hurt(e,2*step,0,0,q.owner,'unblockable');if(q.remaining<=0)e.upWeakPoisons.splice(i,1);}
   const cfg = BALANCE_PATCH.mycelis;
   e.sporeSlowT=Math.max(0,(e.sporeSlowT||0)-Math.max(0,dt));
@@ -6824,7 +6825,7 @@ function executeAbility2(e) {
  if(e.tetherSpring)return;
  if(e.ci===11){bbMicaA2(e);return;}
  if(e.ci===12){bbTinkerTurret(e);return;}
- if(e.ci===10){phoenixRebirthActivate(e);return;}
+ if(e.ci===10){phoenixStreak(e);return;}
  if(e.ci===9){if(e.c3>0||startupAbilityCooldownRemaining()>0)return;e.c3=HEROES[9].a2cd;bbWhirl(e);return;}
  if(e.ci===8){if(e.c3>0||startupAbilityCooldownRemaining()>0)return;e.c3=hasUp(e,8,1)?12:11;e.stimT=hasUp(e,8,1)?3.5:3;return;}
 
@@ -7281,7 +7282,7 @@ function updateAI(e, dt) {
     e.ai.ab2=(e.c3<=0&&canSeeTarget&&targetDist<240&&!Structs.some(q=>q.owner===e&&q.kind==='turret'))?1:0;
   }
   if(e.ci===9){e.ai.ab2=canSeeTarget&&targetDist<130&&e.c3<=0?1:0;e.ai.ab1=canSeeTarget&&targetDist<175&&e.c2<=0?1:0;}
-  if(e.ci===10){e.ai.ab1=(canSeeTarget&&targetDist>70&&targetDist<260&&e.c2<=0&&Math.random()<.4)?1:0;e.ai.ab2=(!e.rbUsed&&e.rbT<=0&&canSeeTarget&&targetDist<320&&e.hp<e.mhp*.75)?1:0;}
+  if(e.ci===10){e.ai.ab1=(canSeeTarget&&targetDist<220&&e.c2<=0)?1:0;e.ai.ab2=(canSeeTarget&&targetDist>110&&targetDist<380&&e.c3<=0&&Math.random()<.4)?1:0;}
   return [e.ai.mx, e.ai.mz, e.ai.at, e.ai.ab1, e.ai.ab2];
 }
 
@@ -7342,7 +7343,7 @@ function syncHUD() {
   const cd2Prog = sq ? (targetEnt.huskRecallUsed||!targetEnt.husk ? 0 : Math.max(0,Math.min(1,1-targetEnt.c3/BALANCE_PATCH.dentley.recallDelay))) : targetEnt.c3 <= 0 ? 1 : Math.max(0,Math.min(1,1 - targetEnt.c3 / c.a2cd));
   document.getElementById("cd2-fill").style.width = (cd2Prog * 100) + "%";
   document.getElementById("cd2-label").innerText = `${ab2LabelKey} ${sq ? (!targetEnt.husk?"ARMOR LOST":targetEnt.huskRecallUsed?"RECALL USED":targetEnt.c3>0?"Recall Armor "+Math.ceil(targetEnt.c3)+"s":"Recall Armor") : c.a2n}`;
-  if(targetEnt.ci===10)phoenixHudRebirth(targetEnt,ab2LabelKey);
+  if(targetEnt.ci===10)phoenixHudRebirth(targetEnt,ab1LabelKey,ab2LabelKey);
 
 
   const startupRemaining=startupAbilityCooldownRemaining();
@@ -8267,7 +8268,7 @@ setInterval(() => {
       sl: e.slow > 0 ? e.slow : 0,
       po: e.sporePoison > 0 ? e.sporePoison : 0,
       psl: e.sporeSlowT > 0 ? e.sporeSlowT : 0,
-      sb: e.speedBoost > 0 ? e.speedBoost : 0,ts:Math.max(0,(e.springUntil||0)-matchTime),tps:e.tetherPullSeq||0,tpx:e.tpLast?e.tpLast.x:0,tpz:e.tpLast?e.tpLast.z:0,tpd:e.tpLast?e.tpLast.dur:0,rbt:Math.max(0,e.rbT||0),rbs:e.rbSeq||0,rbc:e.rbCount||0,rbu:!!e.rbUsed,rbd:e.rbDRT||0,tss:e.tetherSpringSeq||0,tsp:tetherSpringSnapshot(e),
+      sb: e.speedBoost > 0 ? e.speedBoost : 0,ts:Math.max(0,(e.springUntil||0)-matchTime),tps:e.tetherPullSeq||0,tpx:e.tpLast?e.tpLast.x:0,tpz:e.tpLast?e.tpLast.z:0,tpd:e.tpLast?e.tpLast.dur:0,rbt:Math.max(0,e.rbT||0),bz:Math.max(0,e.blazeT||0),rbs:e.rbSeq||0,rbc:e.rbCount||0,rbu:!!e.rbUsed,rbd:e.rbDRT||0,tss:e.tetherSpringSeq||0,tsp:tetherSpringSnapshot(e),
       kx: Math.round(e.kx),
       kz: Math.round(e.kz),
       kl: e.killedBy,
@@ -9851,15 +9852,15 @@ const UPGRADE_DESCRIPTIONS=[["A missed swing sends a 10-damage wave 40 units bey
 UPGRADE_NAMES.push(['Long String','Reinforced Anchor','Wide Whirl','Long Whirl','Quick Spool']);
 UPGRADE_NAMES.push(['Hot Rounds','Wide Embers','Quick Flare','Second Spark','Cinder Armor']);
 UPGRADE_DESCRIPTIONS.push(['Yo-yo range: 250 instead of 225. Damage and stun unchanged.','Anchors have 65 HP instead of 50. No extra yanks or duration.','Yo-Yo Whirl ring is 75 units wide instead of 60.','Yo-Yo Whirl lasts 3s instead of 2s.','Yo-yo attack interval is 0.9s instead of 1.15s. Damage and stun unchanged.']);
-UPGRADE_DESCRIPTIONS.push(['Ember SMG damage drop-off starts 30% farther away. Damage per bullet unchanged.','Flare Dash trail is 38 units wide instead of 30. Damage unchanged.','Flare Dash cooldown: 5.5s instead of 7s.','Every Rebirth activation window is 1 second longer.','Rebirth revives you with 15% more max HP than normal.']);
+UPGRADE_DESCRIPTIONS.push(['Ember SMG damage drop-off starts 30% farther away. Damage per bullet unchanged.','Flare Streak trail is 38 units wide instead of 30. Damage unchanged.','Flare Streak cooldown: 7s instead of 9s.','Ashen Return invulnerability lasts 0.5 seconds longer.','Ashen Return revives you with 10% more max HP than normal.']);
 UPGRADE_NAMES.push(['Sharp Prisms','Quick Shift','Wide Flash','Focused Lens','Hard Shell']);
 UPGRADE_DESCRIPTIONS.push(['Skitter Chromadarts deal 9 damage instead of 8. Bastion damage unchanged.','Metamorphosis takes 1.8 seconds instead of 2.2.','Prismatic Glare radius is 170 units instead of 140.','Focused Prism wind-up is 0.8 seconds instead of 1.','Bastion has 255 max HP instead of 235.']);
 UPGRADE_NAMES.push(['Heavy Spanner','Reinforced Station','Overclock','Quick Build','Spare Parts']);
 UPGRADE_DESCRIPTIONS.push(['Spanner Toss deals 23 damage instead of 20, and repairs 50% of that.','Med Station has 70 HP instead of 50.','Turret fires every 0.16 seconds instead of 0.2.','Med Station cooldown is 11 seconds instead of 13.','Turret lasts 12 seconds instead of 10.']);
 UPGRADE_NAMES.splice(0,UPGRADE_NAMES.length,...JSON.parse('[["Shockwave Hammer", "Freight Train", "Double Slam", "Return to Sender", "Moving Mountain"], ["Long Chain", "Heavy Cannonball", "Reel and Roast", "Extra Shell", "Quick Cannon"], ["Fresh Peel", "Long Return", "Slipstream", "Sharp Peel", "Delayed Harvest"], ["Thick Sauce", "Meatball Skewer", "Backdraft Express", "Takeout Order", "Boiling Point"], ["Quick Blink", "Afterimage", "Extended Barrage", "Emergency Thrusters", "Target Lock"], ["Quick Cultivation", "Overgrowth", "Potent Spores", "Spreading Spores", "Forest Footwork"], ["Walking Fortress", "Longer Lunge", "Second Wind", "Quick Repairs", "Heavy Bash"], ["Quick Draw", "Safe Bet", "Lucky Streak", "Extended Credit", "Pocket Aces"], ["Field Dressing", "Extended Stim", "Blast Radius", "Field Tuning", "Long Throw"], ["Long String", "Reinforced Anchor", "Wide Whirl", "Long Whirl", "Quick Spool"], ["Hot Rounds", "Wide Embers", "Quick Flare", "Second Spark", "Cinder Armor"], ["Sharp Prisms", "Quick Shift", "Wide Flash", "Focused Lens", "Hard Shell"], ["Heavy Spanner", "Reinforced Station", "Overclock", "Quick Build", "Spare Parts"]]'));
-UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 20% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 20% farther.", "Cannonball deals 35 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 8.5s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "Peel Trap deals 12 damage instead of 5.", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Shield Bash deals 15 damage instead of 10."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "Yo-Yo Whirl ring is 75 units wide instead of 60.", "Yo-Yo Whirl lasts 3s instead of 2s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Dash trail is 38 units wide instead of 30.", "Flare Dash cooldown is 5.5s instead of 7s.", "Every Rebirth window is 1 second longer.", "Rebirth revives you with 10% more max HP."], ["Chromadarts deal 9 damage instead of 8.", "Metamorphosis takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 170 units instead of 140.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 70 HP instead of 50.", "Turret fires every 0.16s instead of 0.2s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
+UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 20% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 20% farther.", "Cannonball deals 35 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 8.5s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "Peel Trap deals 12 damage instead of 5.", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Shield Bash deals 15 damage instead of 10."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "Yo-Yo Whirl ring is 75 units wide instead of 60.", "Yo-Yo Whirl lasts 3s instead of 2s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Streak trail is 38 units wide instead of 30.", "Flare Streak cooldown is 7s instead of 9s.", "Ashen Return invulnerability is 0.5s longer.", "Ashen Return revives you with 10% more max HP."], ["Chromadarts deal 9 damage instead of 8.", "Metamorphosis takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 170 units instead of 140.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 70 HP instead of 50.", "Turret fires every 0.16s instead of 0.2s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
 // Every upgrade states what it was before (X \u2192 Y). ALWAYS write future upgrades the same way.
-UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer. (Before: a miss does nothing.)", "Charge distance: 135 \\u2192 162 units (20% farther).", "Slam damage: 15 \\u2192 12, but a smaller blast 0.7s later (half the radius) deals 6 more, 18 in total.", "Reflecting a projectile heals you 12 HP, once every 5s. (Before: reflecting heals nothing.)", "Knockback you take: 100% \\u2192 60%."], ["Chain Hook reach: 200 \\u2192 240 units.", "Cannonball damage: 25 \\u2192 35.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s. (Before: no bonus, 8 \\u2192 12 per pellet.)", "Shotgun pellets: 5 \\u2192 6.", "Cannonball cooldown: 10s \\u2192 8.5s."], ["Peel Trap cooldown: 12s \\u2192 10s.", "Banana Boomerang distance: about 147 \\u2192 about 169 units.", "When an enemy steps on your peel you gain +25% speed for 2s. (Before: no speed gain.)", "Peel Trap damage: 5 \\u2192 12.", "Cluster Bomb: 6 bananas at once \\u2192 4 at once, then 2 more 0.7s later for 11 damage each."], ["Marinara duration: 3s \\u2192 4s.", "Meatball damage: 35 \\u2192 32, but it now pierces and hits a second enemy for 10. (Before: one target only.)", "Backdraft distance: 15% farther than before.", "A meatball hit gives you +15% speed for 1.5s, once every 3s. (Before: no speed gain.)", "Marinara cooldown: 7.5s \\u2192 8.5s, but it now ends with a 6-damage burst. (Before: no burst.)"], ["Blink cooldown: 6s \\u2192 5.5s.", "Blink now leaves a decoy behind for 1.2s. (Before: no decoy.)", "Barrage darts: 7 \\u2192 8.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s, once every 15s. (Before: no speed gain.)", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s, once every 6s. (Before: no reduction.)"], ["Spore Pod cooldown: 7s \\u2192 6s.", "Root Entangle burst radius: 55 \\u2192 63 units.", "Spore Pod poison: 20 \\u2192 28 total damage over the same 5s.", "Triggered pods now leave a cloud for 1.5s. Enemies who missed the pod take 10 poison damage over 5s and are slowed 30% for 3s. (Before: no cloud.)", "A direct Root Entangle hit gives you +15% speed for 1.5s. (Before: no speed gain.)"], ["Shield Guard slow: 25% \\u2192 15%.", "Counter Lunge distance: 15% farther than before.", "Squire starting HP: 60 \\u2192 70.", "Rearming time: 1.5s \\u2192 1s.", "Shield Bash damage: 10 \\u2192 15."], ["Attack interval: 0.7s \\u2192 0.6s (not during All In).", "Rolling a 1 now heals you 10 HP. (Before: it dealt 15 damage to you.)", "Bullets can never roll 5 damage. (Before: 5 was about 18% of rolls.)", "Your first All In lasts 9.5s. (Before: 8s.)", "A 30-damage bullet heals you 5 HP, once every 3s. (Before: no heal.)"], ["Medkit: 30 HP over 4s with a 13s cooldown \\u2192 40 HP over 3s with a 14s cooldown.", "Stim: 3s duration, 11s cooldown \\u2192 3.5s duration, 12s cooldown.", "Grenade blast radius: 95 \\u2192 114 units (20% bigger).", "Blaster bullet speed: 550 \\u2192 688 (25% faster, same range).", "Grenade throw speed: 35% faster than before."], ["Yo-yo range: 225 \\u2192 250 units.", "Bungee Snare HP: 40 \\u2192 55.", "Yo-Yo Whirl ring: 70 \\u2192 85 units wide.", "Yo-Yo Whirl duration: 2s \\u2192 3s.", "Yo-yo attack interval: 1.15s \\u2192 1.0s."], ["Ember SMG damage falloff starts later: 110 \\u2192 143 units.", "Flare Dash trail width: 30 \\u2192 38 units.", "Flare Dash cooldown: 7s \\u2192 5.5s.", "Every Rebirth window is 1s longer. (Before: 5s, 4s, 3s, 2s, 1.5s.)", "Rebirth revives you with 10% more max HP than before."], ["Chromadart damage: 8 \\u2192 9.", "Metamorphosis time: 2.2s \\u2192 1.8s.", "Prismatic Glare radius: 140 \\u2192 170 units.", "Focused Prism wind-up: 1.2s \\u2192 1.0s.", "Bastion max HP: 235 \\u2192 255."], ["Spanner Toss damage: 20 \\u2192 23.", "Med Station HP: 50 \\u2192 70.", "Turret fire interval: 0.2s \\u2192 0.16s.", "Med Station cooldown: 13s \\u2192 11s.", "Turret lifetime: 8s \\u2192 10s."]]'));
+UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer. (Before: a miss does nothing.)", "Charge distance: 135 \\u2192 162 units (20% farther).", "Slam damage: 15 \\u2192 12, but a smaller blast 0.7s later (half the radius) deals 6 more, 18 in total.", "Reflecting a projectile heals you 12 HP, once every 5s. (Before: reflecting heals nothing.)", "Knockback you take: 100% \\u2192 60%."], ["Chain Hook reach: 200 \\u2192 240 units.", "Cannonball damage: 25 \\u2192 35.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s. (Before: no bonus, 8 \\u2192 12 per pellet.)", "Shotgun pellets: 5 \\u2192 6.", "Cannonball cooldown: 10s \\u2192 8.5s."], ["Peel Trap cooldown: 12s \\u2192 10s.", "Banana Boomerang distance: about 147 \\u2192 about 169 units.", "When an enemy steps on your peel you gain +25% speed for 2s. (Before: no speed gain.)", "Peel Trap damage: 5 \\u2192 12.", "Cluster Bomb: 6 bananas at once \\u2192 4 at once, then 2 more 0.7s later for 11 damage each."], ["Marinara duration: 3s \\u2192 4s.", "Meatball damage: 35 \\u2192 32, but it now pierces and hits a second enemy for 10. (Before: one target only.)", "Backdraft distance: 15% farther than before.", "A meatball hit gives you +15% speed for 1.5s, once every 3s. (Before: no speed gain.)", "Marinara cooldown: 7.5s \\u2192 8.5s, but it now ends with a 6-damage burst. (Before: no burst.)"], ["Blink cooldown: 6s \\u2192 5.5s.", "Blink now leaves a decoy behind for 1.2s. (Before: no decoy.)", "Barrage darts: 7 \\u2192 8.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s, once every 15s. (Before: no speed gain.)", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s, once every 6s. (Before: no reduction.)"], ["Spore Pod cooldown: 7s \\u2192 6s.", "Root Entangle burst radius: 55 \\u2192 63 units.", "Spore Pod poison: 20 \\u2192 28 total damage over the same 5s.", "Triggered pods now leave a cloud for 1.5s. Enemies who missed the pod take 10 poison damage over 5s and are slowed 30% for 3s. (Before: no cloud.)", "A direct Root Entangle hit gives you +15% speed for 1.5s. (Before: no speed gain.)"], ["Shield Guard slow: 25% \\u2192 15%.", "Counter Lunge distance: 15% farther than before.", "Squire starting HP: 60 \\u2192 70.", "Rearming time: 1.5s \\u2192 1s.", "Shield Bash damage: 10 \\u2192 15."], ["Attack interval: 0.7s \\u2192 0.6s (not during All In).", "Rolling a 1 now heals you 10 HP. (Before: it dealt 15 damage to you.)", "Bullets can never roll 5 damage. (Before: 5 was about 18% of rolls.)", "Your first All In lasts 9.5s. (Before: 8s.)", "A 30-damage bullet heals you 5 HP, once every 3s. (Before: no heal.)"], ["Medkit: 30 HP over 4s with a 13s cooldown \\u2192 40 HP over 3s with a 14s cooldown.", "Stim: 3s duration, 11s cooldown \\u2192 3.5s duration, 12s cooldown.", "Grenade blast radius: 95 \\u2192 114 units (20% bigger).", "Blaster bullet speed: 550 \\u2192 688 (25% faster, same range).", "Grenade throw speed: 35% faster than before."], ["Yo-yo range: 225 \\u2192 250 units.", "Bungee Snare HP: 40 \\u2192 55.", "Yo-Yo Whirl ring: 70 \\u2192 85 units wide.", "Yo-Yo Whirl duration: 2s \\u2192 3s.", "Yo-yo attack interval: 1.15s \\u2192 1.0s."], ["Ember SMG damage falloff starts later: 100 \\u2192 130 units.", "Flare Streak trail width: 30 \\u2192 38 units.", "Flare Streak cooldown: 9s \\u2192 7s.", "Ashen Return invulnerability: 1.5s \\u2192 2s.", "Ashen Return revive HP: 50% \\u2192 60%."], ["Chromadart damage: 8 \\u2192 9.", "Metamorphosis time: 2.2s \\u2192 1.8s.", "Prismatic Glare radius: 140 \\u2192 170 units.", "Focused Prism wind-up: 1.2s \\u2192 1.0s.", "Bastion max HP: 235 \\u2192 255."], ["Spanner Toss damage: 20 \\u2192 23.", "Med Station HP: 50 \\u2192 70.", "Turret fire interval: 0.2s \\u2192 0.16s.", "Med Station cooldown: 13s \\u2192 11s.", "Turret lifetime: 8s \\u2192 10s."]]'));
 
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
@@ -10432,7 +10433,7 @@ function upd(dt) {
            && p.y>=(t.y||0)-5 && p.y<=(t.y||0)+38
            && Math.hypot(targetPos.x - p.x, targetPos.z - p.z) < t.r + (p.hr || 9)) {
           p.hit.add(t);
-          hurt(t, p.falloff?p.d*phxFalloff(p):p.d, Math.atan2(p.vz, p.vx), p.kb, p.o, "projectile");if(p.slowT&&!t.dead)t.tinkSlowT=Math.max(t.tinkSlowT||0,p.slowT);
+          hurt(t, p.falloff?Math.round(p.d*phxFalloff(p)*10)/10:p.d, Math.atan2(p.vz, p.vx), p.kb, p.o, "projectile");if(p.falloff&&p.o&&p.o.ci===10&&p.o.blazeT>0&&(p.o.blazeExtra||0)<1){const bx=Math.min(.1,1-(p.o.blazeExtra||0));p.o.blazeExtra=(p.o.blazeExtra||0)+bx;p.o.blazeT+=bx;}if(p.slowT&&!t.dead)t.tinkSlowT=Math.max(t.tinkSlowT||0,p.slowT);
           
           if(p.normal&&hasUp(p.o,3,3)&&upProc(p.o,'takeout',3))upBoost(p.o,.15,1.5);
           if(p.t==='vine'&&hasUp(p.o,5,4))upBoost(p.o,.15,1.5);
@@ -10579,19 +10580,40 @@ function placeTetherAnchor(e){
 }
 
 // ================= PHOENIX + TETHER PULL (v1.4) =================
-const PHX={dashDist:120,dashTime:.25,trailLife:3,trailW:30,tickEvery:.1,tickDmg:2,maxTicks:1e9,windows:[5,4,3,2,1.5],drTime:1,lockAfterRevive:3,freeze:.5};
+const PHX={dashDist:120,dashTime:.25,trailLife:2,trailW:30,tickEvery:.1,tickDmg:0,maxTicks:1e9,windows:[5,4,3,2,1.5],drTime:1.5,lockAfterRevive:3,freeze:.5,streakRange:400};
 let phxTrails=[],phxTrailSerial=0,phxFx=[];
 function clearPhxTrails(){try{for(const tr of phxTrails){disposeHierarchy(tr.group);if(tr.owner)tr.owner.phxTrail=null;}phxTrails.length=0;}catch(e){}}
-function phoenixWindow(e){return PHX.windows[Math.min(e.rbCount||0,PHX.windows.length-1)]+(hasUp(e,10,3)?1:0);}
-function phoenixDash(e){
- if(e.ci!==10||e.dead||e.stun>0||e.phxDashT>0||e.c2>0||startupAbilityCooldownRemaining()>0)return;
- e.c2=hasUp(e,10,2)?5.5:HEROES[10].a1cd;e.phxHasteUntil=matchTime+1.5;
- let dx=Math.cos(e.a),dz=Math.sin(e.a);const sp=Math.hypot(e.pvx||0,e.pvz||0);
- if(sp>25){dx=e.pvx/sp;dz=e.pvz/sp;}
- e.phxDashT=PHX.dashTime;e.phxDashDX=dx;e.phxDashDZ=dz;
- const tr={id:++phxTrailSerial,owner:e,pts:[{x:e.x,z:e.z,t:matchTime}],state:new Map(),group:new THREE.Group(),segs:[],active:true,width:hasUp(e,10,1)?38:PHX.trailW};
- scene.add(tr.group);phxTrails.push(tr);e.phxTrail=tr;
- Snd.play('ability');spawn3DRing(e.x,e.z,26,0xff8a2a);spawnSparks(e.x,e.z,0xffa040,8);
+function phoenixWindow(e){return PHX.drTime+(hasUp(e,10,3)?.5:0);}
+function phxIgnite(t,owner,rate,dur){
+ if(!t||t.dead)return;
+ const b=t.phxBurn;
+ if(b&&b.until>matchTime){b.until=Math.max(b.until,matchTime+dur);b.owner=owner;}
+ else t.phxBurn={rate,until:matchTime+dur,owner};
+}
+function phoenixLocked(e){return e.ci!==10||e.dead||e.stun>0||startupAbilityCooldownRemaining()>0||matchTime<(e.rbLockUntil||0);}
+function phoenixBlaze(e){
+ if(phoenixLocked(e)||e.c2>0)return;
+ e.c2=HEROES[10].a1cd;e.blazeT=3;e.blazeExtra=0;
+ Snd.play('ability');spawn3DRing(e.x,e.z,30,0xffb347);spawnSparks(e.x,e.z,0xffa040,10);
+}
+function phoenixStreak(e){
+ if(phoenixLocked(e)||e.c3>0)return;
+ e.c3=hasUp(e,10,2)?7:HEROES[10].a2cd;
+ const dx=Math.cos(e.a),dz=Math.sin(e.a),auth=!isMultiplayer||isLobbyLeader;
+ let dist=0;
+ while(dist<PHX.streakRange){const nd=Math.min(PHX.streakRange,dist+4);if(blocked(e.x+dx*nd,e.z+dz*nd,2))break;dist=nd;}
+ let victim=null,vd=dist;
+ for(const o of E){
+  if(o===e||o.dead||!areEnemies(e,o))continue;
+  const px=o.x-e.x,pz=o.z-e.z,u=px*dx+pz*dz;
+  if(u<0||u>dist)continue;
+  if(Math.hypot(px-dx*u,pz-dz*u)<o.r+4&&u<=vd){vd=u;victim=o;}
+ }
+ const end={x:e.x+dx*vd,z:e.z+dz*vd,t:matchTime};
+ const tr={id:++phxTrailSerial,owner:e,pts:[{x:e.x,z:e.z,t:matchTime},end],state:new Map(),group:new THREE.Group(),segs:[],active:false,width:hasUp(e,10,1)?38:PHX.trailW};
+ scene.add(tr.group);phxTrails.push(tr);
+ if(victim&&auth){phxIgnite(victim,e,10/3,3);spawnSparks(victim.x,victim.z,0xff8a2a,6);}
+ Snd.play('ability');spawn3DRing(e.x,e.z,24,0xff8a2a);spawnSparks(e.x,e.z,0xffa040,8);
 }
 function startQuackbotWind(e, kind, queued) {
   e.qbKind = kind; e.qbQueued = queued;
@@ -10639,12 +10661,6 @@ function tickQuackbotUnit(e, dt) {
     g.userData.ring.material.opacity = 0.35 + 0.6 * u;
   } else if(e.qbFx) { disposeHierarchy(e.qbFx); e.qbFx = null; }
 }
-function phoenixRebirthActivate(e){
- if(e.ci!==10||e.dead||e.rbUsed||e.rbT>0||startupAbilityCooldownRemaining()>0||matchTime<(e.rbLockUntil||0))return;
- e.rbUsed=true;e.rbT=phoenixWindow(e);
- Snd.play('ability');spawn3DRing(e.x,e.z,34,0xffd25a);spawnSparks(e.x,e.z,0xffc04a,10);
- spawnDamageNumber(e.x,e.z,'REBIRTH READY','#ffb347');
-}
 function phoenixAnnounce(e){
  try{
   const me=e===pl,nm=(e.username||'Phoenix');
@@ -10665,37 +10681,35 @@ function phoenixExplosion(x,z,e){
  Snd.play('death');
 }
 function phoenixRevive(t,a){
- t.rbCount=(t.rbCount||0)+1;t.rbT=0;t.rbUsed=false;
- {const pct=Math.min(1,Math.max(.35,.65-.10*(t.rbCount-1))+(hasUp(t,10,4)?.10:0));t.hp=Math.max(1,Math.round(t.mhp*pct));}
- t.rbDRT=PHX.drTime;t.rbLockUntil=matchTime+PHX.lockAfterRevive;t.rbSeq=(t.rbSeq||0)+1;t.stun=PHX.freeze;t.kx=0;t.kz=0;t.phxDashT=0;
- if(t.phxTrail){t.phxTrail.active=false;t.phxTrail=null;}
+ t.rbCount=(t.rbCount||0)+1;t.rbT=0;t.rbUsed=true;
+ t.hp=Math.max(1,Math.round(t.mhp*(hasUp(t,10,4)?.6:.5)));
+ t.rbDRT=phoenixWindow(t);t.rbLockUntil=matchTime+PHX.lockAfterRevive;t.rbSeq=(t.rbSeq||0)+1;t.stun=PHX.freeze;t.kx=0;t.kz=0;t.phxDashT=0;
+ t.phxBurn=null;
  phoenixExplosion(t.x,t.z,t);
- bbStructBlast(t.x,t.z,95,15,t);
-for(const o of E){
+ bbStructBlast(t.x,t.z,100,15,t);
+ for(const o of E){
   if(o===t||o.dead||!areEnemies(t,o))continue;
   const dx=o.x-t.x,dz=o.z-t.z,d=Math.hypot(dx,dz);
-  if(d<95+o.r){const ang=Math.atan2(dz,dx);o.kx=(o.kx||0)+Math.cos(ang)*170;o.kz=(o.kz||0)+Math.sin(ang)*170;if(!isMultiplayer||isLobbyLeader)hurt(o,15,ang,0,t,'magic');}
+  if(d<100+o.r){const ang=Math.atan2(dz,dx);o.kx=(o.kx||0)+Math.cos(ang)*90;o.kz=(o.kz||0)+Math.sin(ang)*90;if(!isMultiplayer||isLobbyLeader)hurt(o,15,ang,0,t,'magic');}
  }
 }
 function applyPhoenixSnapshot(e,item){
  if(e.ci!==10)return;
- if(Number.isFinite(item.rbt))e.rbT=item.rbt;
+ if(Number.isFinite(item.rbt))e.rbT=item.rbt;if(Number.isFinite(item.bz))e.blazeT=item.bz;
  e.rbUsed=!!item.rbu;e.rbCount=item.rbc|0;e.rbDRT=Number(item.rbd)||0;
  if((item.rbs|0)>(e.rbSeq||0)){e.rbSeq=item.rbs|0;e.rbLockUntil=matchTime+PHX.lockAfterRevive;phoenixExplosion(e.x,e.z,e);}
 }
-function phoenixHudRebirth(e,key){
- const fill=document.getElementById('cd2-fill'),label=document.getElementById('cd2-label');if(!fill||!label)return;
- const win=phoenixWindow(e);
- if(e.rbT>0){fill.style.width=(e.rbT/win*100)+'%';label.innerText=`${key} REBIRTH ACTIVE \u00b7 ${e.rbT.toFixed(1)}s`;}
- else if(e.rbUsed){fill.style.width='0%';label.innerText=`${key} Rebirth spent`;}
- else if(matchTime<(e.rbLockUntil||0)){fill.style.width=(100-(e.rbLockUntil-matchTime)/PHX.lockAfterRevive*100)+'%';label.innerText=`${key} Rebirth ready in ${Math.ceil(e.rbLockUntil-matchTime)}s`;}
- else{fill.style.width='100%';label.innerText=`${key} Rebirth \u00b7 ${win}s`;}
+function phoenixHudRebirth(e,key1,key2){
+ const f1=document.getElementById('cd1-fill'),l1=document.getElementById('cd1-label'),f2=document.getElementById('cd2-fill'),l2=document.getElementById('cd2-label');
+ if(!f1||!l1||!f2||!l2)return;
+ if(e.blazeT>0){f1.style.width=(Math.min(1,e.blazeT/4)*100)+'%';l1.innerText=`${key1} Rising Blaze ACTIVE \u00b7 ${e.blazeT.toFixed(1)}s`;}
+ if(matchTime<(e.rbLockUntil||0)){const left=e.rbLockUntil-matchTime,p=(100-left/PHX.lockAfterRevive*100)+'%';f1.style.width=p;f2.style.width=p;l1.innerText=`${key1} Rising Blaze locked ${Math.ceil(left)}s`;l2.innerText=`${key2} Flare Streak locked ${Math.ceil(left)}s`;}
 }
 function tickPhoenixUnit(e,dt){
  if(e.ci!==10)return;
  e.rbDRT=Math.max(0,(e.rbDRT||0)-dt);
- if(e.rbT>0)e.rbT=Math.max(0,e.rbT-dt);
- if(e.rbT>0&&!e.dead){
+ if(e.blazeT>0)e.blazeT=Math.max(0,e.blazeT-dt);
+ if(e.blazeT>0&&!e.dead){
   if(!e.rbFx){
    const g=new THREE.Group(),add=(m)=>{g.add(m);return m;};
    const ring=add(new THREE.Mesh(new THREE.TorusGeometry(23,1.4,6,40).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:0xff8a1a,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending})));ring.position.y=2;
@@ -10703,7 +10717,7 @@ function tickPhoenixUnit(e,dt){
    const flames=[];for(let i=0;i<8;i++){const a=i/8*Math.PI*2,f=add(new THREE.Mesh(new THREE.ConeGeometry(3.4,13,6),new THREE.MeshBasicMaterial({color:i%2?0xffd25a:0xff7a22,transparent:true,opacity:.9,depthWrite:false})));f.position.set(Math.cos(a)*22,7,Math.sin(a)*22);f.userData.ph=i;flames.push(f);}
    g.userData={ring,flames,shell};scene.add(g);e.rbFx=g;
   }
-  const g=e.rbFx,t=performance.now()/1000,fast=e.rbT<1.5?14:6;
+  const g=e.rbFx,t=performance.now()/1000,fast=e.blazeT<1.5?14:6;
   g.position.set(e.x,0,e.z);g.userData.ring.rotation.y+=dt*2;
   const pulse=.75+.25*Math.sin(t*fast);g.userData.shell.material.opacity=.1+.12*pulse;g.userData.ring.material.opacity=.55+.4*pulse;
   for(const f of g.userData.flames){f.position.y=7+Math.sin(t*8+f.userData.ph)*2.4;f.scale.y=.8+.5*Math.abs(Math.sin(t*7+f.userData.ph));}
@@ -10774,7 +10788,7 @@ function tickPhoenixTrails(dt){
    if(!st.inside){st.inside=true;st.count=0;}
    if(st.count<PHX.maxTicks&&matchTime>=st.next){
     st.count++;st.next=matchTime+PHX.tickEvery;
-    hurt(t,PHX.tickDmg,Math.atan2(t.z-tr.owner.z,t.x-tr.owner.x),0,tr.owner,'magic');
+    phxIgnite(t,tr.owner,4,.3);
     spawnSparks(t.x,t.z,0xff8a2a,3);
    }
   }
@@ -10790,7 +10804,7 @@ let phxFxEl=null;
 function phoenixScreenFx(){
  if(!phxFxEl){phxFxEl=document.createElement('div');phxFxEl.id='bb-phx-fx';document.body.appendChild(phxFxEl);}
  const e=pl;let mode='';
- if(e&&e.ci===10&&!e.dead&&state==='play'){if(e.rbDRT>0)mode='shield';else if(e.rbT>0)mode='armed';}
+ if(e&&e.ci===10&&!e.dead&&state==='play'){if(e.rbDRT>0)mode='shield';}
  if(phxFxEl.dataset.m!==mode){phxFxEl.dataset.m=mode;phxFxEl.className=mode;}
 }
 // ---- Tether: real pull instead of teleport ----
@@ -10846,8 +10860,8 @@ function buildPhoenixSMG(isViewmodel){
  return g;
 }
 function phxFalloff(p){
- const d=p.age*(p.s||600),near=110*(p.o&&hasUp(p.o,10,0)?1.3:1),far=212*(p.o&&hasUp(p.o,10,0)?1.3:1);
- return d<=near?1:Math.max(.5,1-(d-near)/(far-near)*.5);
+ const d=p.age*(p.s||600),near=100*(p.o&&hasUp(p.o,10,0)?1.3:1),far=200*(p.o&&hasUp(p.o,10,0)?1.3:1);
+ if(d<=near)return 1;const u=Math.min(1,(d-near)/(far-near)),sm=u*u*(3-2*u);return 1-.4*sm;
 }
 function recoilTether(e){
  if(e.tetherSpring||e.dead||e.stun>0)return;
@@ -11255,152 +11269,20 @@ requestAnimationFrame(loop);
 // ALWAYS: put every new balance change and every new update at the TOP of its list (champions / game), newest first,
 // and raise freshChampions / freshGame so the newest entries show a yellow NEW tag. Players should see right away what is different.
 const VERSION_UPDATES = {
-  "version": "BRAWLBOUND · WINTER UPDATE",
-  "game": [
-    "UPDATES TAB: The panel is now called Updates and has a new Champion Upgrades section that lists every champion's current upgrades. Every upgrade now says what it was before (for example 7s → 6s).",
-    "RANGES: Every champion's description now says how far its bullets or weapon reach. Always list the range for future champions too.",
-    "STORM KILLS: If you die to the storm, the player who last damaged you within 8 seconds gets the kill.",
-    "FIXES: Phoenix's flame trail now disappears when the round ends. Mica's Glare no longer leaves a white screen tint or flashes too long. Mycelis's E ability no longer gets stuck unusable.",
-    "PERFORMANCE: Graphics are lighter for better FPS (lower render scale, cheaper shadows, no sky or vignette, less dust). Footstep trails also disappear faster.",
-    "GRAPHICS: A gradient sky with a sun glow, sharper rendering on high-DPI screens, bigger shadow quality, more floating dust, a soft screen vignette and confetti on victory.",
-    "HUD: New glass-style player panel with a glossy health bar that pulses when low, ability bars that glow when ready, a new crosshair with a hit marker, and a bolder storm timer, killfeed and announcer.",
-    "MENUS: Animated menu background, chunkier modals and buttons, a spinning close button and a new look for toasts and cards.",
-    "TUTORIAL: The tutorial now ends with a practice match and there is no option to skip it. Finish the practice match to earn 500 Shinies.",
-    "SHINIES LEADERBOARD: The #1 player now also wins the exclusive Legendary King’s Ransom Elimination Burst, on top of the golden Midas Touch nametag background.",
-    "FOOTSTEP TRAILS: Trails now fade much faster so they give away your position less.",
-    "AURAS: Epic and Legendary champion auras look much better, with light pillars, rising sparks, orbiting orbs, pulse rings and, for Legendary, rays and wings. The pictures in the Inventory and Shop were redrawn to match.",
-    "CHAMPION INFO: Every champion description now lists how fast the weapon fires, its range, and the numbers for every ability.",
-    "SPECTATING: The spectator banner tells you to press Space for the menu. From that menu you can open the Leaderboard while the match keeps going.",
-    "MENU: Buttons, champion cards and headings got a new, bolder look.",
-    "NEW CHAMPIONS: Mica, a shapeshifter with a fast Skitter form and a heavy Bastion form, and Tinker, a builder with a Med Station, a Turret and a wrench that repairs his buildings. Each costs 1,000 Shinies and has 2 weapon skins and 2 champion skins. Both carry a yellow NEW! tag.",
-    "WINTER GIFT RUSH: A limited-time event through December 17. Presents appear on the map during matches and give Snowflakes, and a rare golden gift is worth 3. Spend Snowflakes on a limited nametag border, font and champion aura, and finish event challenges for more.",
-    "CHRISTMAS DEALS: Unlock every paid champion you do not own yet for 25% off, or get both new champions for 10% off.",
-    "BLIZZARD: The storm is icy blue and snow falls across the arena during the event, with a quiet wind sound. No gameplay change.",
-    "DAILY MARKET: Open it from the big animated button at the top of the Shinies Shop. Three cosmetics rotate every day (one Elimination Burst or Footstep Trail, one champion skin or aura, one nametag item) and everyone sees the same three. Prices are fixed by rarity: Common 250, Uncommon 500, Rare 1,000, Epic 2,200 and Legendary 4,800 Shinies.",
-    "NEW CRATES: The Finishing Blow Crate (400 Shinies) holds 12 Elimination Bursts that play where you eliminate someone, and the Trailblazer Crate (300 Shinies) holds 12 Footstep Trails that follow you as you move. Every one has its own look, and other players can see them.",
-    "INSPECT: You can inspect any Elimination Burst or Footstep Trail you own with a live demo, just like champion skins.",
-    "INVENTORY: The Inventory is bigger and has a category sidebar, rarity filters, an Equipped only filter, a collection counter and large previews. Champion aura pictures were redrawn in the Inventory and the Shinies Shop.",
-    "LEADERBOARD: You need at least 10 total wins to win a Quick Match leaderboard prize. Champion leaderboards have no win requirement. The BrawlTester1 and BrawlTester2 test accounts no longer appear on any leaderboard.",
-    "QUICK MATCH PAGE: Quick Match now opens its own page. You join the fullest lobby that is not full. While you wait alone you can play bots, visit the Shinies Shop or check the Leaderboard, with a wait timer and a Quit button. When someone joins, you leave the bot match and the countdown starts.",
-    "SPECTATING: In an online match, press Space while spectating to open the menu. You return to the match automatically when it ends.",
-    "MAP VOTE: The map vote is now its own full screen page with big arena cards, a champion picker and a live vote list. Nothing from the menu shows behind it.",
-    "MATCH INTRO: The champion introduction at the start of a match now lasts 5 seconds instead of 3.",
-    "ABILITY KEYS: These abilities are now on Q: Charge, Chain Hook, Cluster Bomb, Marinara, Barrage, Spore Pod, Shield Guard, Roll the Dice, Medkit, Bungee Snare, Rebirth, Metamorphosis and Tinker's Turret. Every other ability is on E. The champion cards and ability bars show the right key.",
-    "CRATES: Crate opening has its own full-screen page with a big reel and reveal. The skin you unlock is shown large. Crates are listed from cheapest to most expensive, and rewards from Common to Legendary.",
-    "NAMETAGS: One more color, border, design and font. Dragon Regalia now has its own dragon-horn look.",
-    "PHOENIX: Rebirth shows a 3s cooldown and its text now says that the ability is spent if you activate it and survive the window. The fire ring and flames show everyone when it is active, and they pulse faster in the last 1.5 seconds.",
-    "MENU: The Coming Soon button hints that good things come with others.",
-    "FIX: The champion you pick in the menu or in the map vote is now always the one you play.",
-    "WHAT'S NEW SCREEN: This Winter Update summary shows once for every account the next time you log in. You can always read it again in the Updates panel."
-  ],
+  "version": "BRAWLBOUND \u00b7 WINTER UPDATE",
+  "game": [],
   "champions": [
     {
       "type": "rework",
-      "text": "Mycelis upgrades: Quick Cultivation no longer shortens how long the pod lasts (Spore Pod cooldown is now just 7s → 6s), and Overgrowth no longer makes Root Entangle's cooldown longer (burst radius 55 → 63 only)."
-    },
-    {
-      "type": "nerf",
-      "text": "Jackpot: Lucky Revolver odds are more spread out. 10 is now 25% (was 22%), 15 is 20%, 5 is 18%, 20 is 17.5%, 25 is 12% (was 14%) and 30 is 9% (was 11.5%), so 5 is now a little more common than 20. On the die, 6 is now exactly as likely as the other numbers."
-    },
-    {
-      "type": "nerf",
-      "text": "Mango: Banana Boomerang flies about 147 units out (was about 160), travels slower going out (350) and coming back, and fires every 0.9s (was 0.85s) for 15 damage."
-    },
-    {
-      "type": "buff",
-      "text": "Patch: Cooked Grenade radius is 95 units (was 85) and its damage falls from 30 at the center to 25 at the very edge (was 20)."
+      "text": "Phoenix: Reworked. Ember SMG now deals 5 damage every 0.2s, starting to fall off smoothly after 100 units, in steps of 0.1, down to 3 damage, and bullets reach 200 units. Passive, Ashen Return: once per round, when Phoenix would die, he revives at 50% HP and is invulnerable for 1.5s, with a 100-unit burst that deals 15 damage and light knockback. He is frozen for the first 0.5s, can move and shoot for the remaining 1.0s, and cannot use abilities for 3s after reviving. Dying to the storm does not trigger it."
     },
     {
       "type": "rework",
-      "text": "Captain Oink: Shotgun pellets deal 8 damage (was 9), Chain Hook cooldown is 13s (was 12s) and a miss now takes 1.05s to reel back (was 0.95s). Cannonball flies faster (470 units per second, same range)."
-    },
-    {
-      "type": "rework",
-      "text": "Bruno: 290 HP (was 285). Charge goes 135 units (was 138) and stuns for 0.8s. Slam radius is 115 (was 110). Freight Train makes Charge go 20% farther (was 25%)."
-    },
-    {
-      "type": "rework",
-      "text": "Tether: Bungee Snare has 40 HP (was 50), can be placed up to 140 units ahead (was 150) and takes 0.7s to place (was 0.4s). While placing it is red and shows a PLACING countdown, then turns gold when it is ready. Reinforced Anchor gives 55 HP."
-    },
-    {
-      "type": "rework",
-      "text": "Tether: Yo-Yo Whirl ring is 70 units wide, hits for 4 damage every 0.2s and you move 20% faster while it spins. It shows a glowing string ring and an ACTIVE banner with a timer and hit counter."
-    },
-    {
-      "type": "rework",
-      "text": "Tinker: Tinker's Turret has 55 HP (was 45), lasts 8s (was 10s) and hits for 3 (was 2). After 12 shots it overheats and jams for 1.5s, smoking with a red glow. The turret turns at 160 degrees per second (was 180). The Med Station no longer gives back any cooldown when removed early."
-    },
-    {
-      "type": "nerf",
-      "text": "Mica: Skitter's Prismatic Glare slows by 75% (was 85%) at full strength. The flash and slow last 2.5s (was 2.6s): full strength for 1.6s, then a 0.9s fade. Looking away gives 70% strength and behind cover 25%."
-    },
-    {
-      "type": "rework",
-      "text": "Tether: Recoil Spring is replaced by Yo-Yo Whirl (10s). It lasts 2s, with a ring 70 units wide that hits for 4 damage every 0.2s and knocks back hard. You move 20% faster and take 25% less damage while it spins. Upgrades: Wide Whirl (85 units wide) and Long Whirl (3s) replace Spring Shoes and Soft Landing."
-    },
-    {
-      "type": "rework",
-      "text": "Upgrades that gave a short shield after using an ability were replaced with real buffs: Heavy Bash (Dentley's Shield Bash deals 15 instead of 10), Sharp Peel (Mango's Peel Trap deals 12 instead of 5) and Potent Spores (Mycelis's Spore Pod poison deals 28 instead of 20)."
-    },
-    {
-      "type": "buff",
-      "text": "Mycelis: The Spore Staff knockback is a little stronger. Descriptions for every champion now say how fast their weapon fires, and the Spore Staff fires every 0.95s."
-    },
-    {
-      "type": "buff",
-      "text": "Quackbot: Barrage fires a little faster, one dart every 0.05s (was 0.055s), so the whole 7-dart burst takes 0.3s."
-    },
-    {
-      "type": "buff",
-      "text": "Sir Dentley: Rearming now restores 90 HP (was 80)."
-    },
-    {
-      "type": "rework",
-      "text": "Tinker (new): A builder with 195 HP and speed 145. Spanner Toss deals 20 damage every 1s and repairs his own buildings for 50% of its damage. Med Station (E, 13s) has 50 HP, lasts 8s and heals everyone nearby 2 HP every 0.3s (enemies get a quarter). Use it again to remove the station early and get 2s back on the cooldown."
-    },
-    {
-      "type": "rework",
-      "text": "Tinker: Tinker's Turret (Q, 16s) has 45 HP, lasts 10s after a 1s set-up, and fires 2-damage shots every 0.2s at the closest enemy within 250 units. Each hit slows the target by 50% for 0.7s. Only one at a time, and the cooldown starts when it is placed. Tinker's buildings can now be damaged by anything: explosions, melee, abilities, Toybox crates and more. Bruno cannot reflect the Turret's shots."
-    },
-    {
-      "type": "rework",
-      "text": "Mica (new): A shapeshifter. Skitter has 125 HP and speed 180 and fires Chromadarts (8 damage every 0.4s, with a slightly wider hitbox). Bastion has 235 HP and speed 125 and fires a Prism Cannon (30 damage every 1.3s, with slower shots). Metamorphosis (Q, 6s) changes form over 2.2s while you move 75% slower."
-    },
-    {
-      "type": "rework",
-      "text": "Mica: Prismatic Glare (E, 9s) flashes everyone within 140 units, bots included. Enemies looking at her get a full white-screen flash and are slowed by 85% for the full duration, then recover as it fades. Enemies looking away are mostly blinded and slowed less, and enemies behind cover only get a little blinding and slowness. Flashed bots stumble around and cannot attack. It also gives Mica +25% speed for 2s. Focused Prism (E, 11s) has a 1.2s wind-up during which you move and turn 50% slower, then fires a beam for 50 damage."
-    },
-    {
-      "type": "rework",
-      "text": "Phoenix: Ember SMG deals 6 damage every 0.2s, starting to fall off after 110 units, and bullets reach about 210 units. Speed is 180. Flare Dash cooldown is 7s and it travels 120 units, and for 1.5s after dashing the SMG fires 25% faster."
-    },
-    {
-      "type": "rework",
-      "text": "Phoenix: Rebirth freezes you for 0.5s after reviving (was 0.4s). Its activation window is spent if you survive it, and its Cinder Armor upgrade gives 10% more HP on revive (was 15%)."
-    },
-    {
-      "type": "rework",
-      "text": "Captain Oink upgrades: Long Chain (Chain Hook reaches 20% farther), Heavy Cannonball (35 damage), Reel and Roast (+50% shotgun damage after a pull), Extra Shell (6 pellets) and Quick Cannon (8.5s cooldown). They replace the old set."
-    },
-    {
-      "type": "buff",
-      "text": "Captain Oink: Scrap Cannon pellets last 0.34s (was 0.32s), so the shotgun reaches about 140 units (was 131), with a tighter spread (0.17, was 0.18). Cannonball blast radius is 90 units (was 80)."
-    },
-    {
-      "type": "nerf",
-      "text": "Tether: Quick Spool now attacks every 1.0s (was 0.9s)."
-    },
-    {
-      "type": "buff",
-      "text": "Upgrades that quietly made something worse are now pure buffs: Mango's Fresh Peel and Long Return, Sizzle's Thick Sauce and Backdraft Express, Quackbot's Quick Blink, and Dentley's Longer Lunge."
-    },
-    {
-      "type": "rework",
-      "text": "Every champion's round upgrades were reworked with shorter wording."
+      "text": "Phoenix: Q is now Flare Streak (9s cooldown), a fast shot up to 400 units that ignites an enemy for 10 damage over 3s and leaves a trail for 2s that burns enemies for 4 damage per second. Burn from the shot and the trail does not stack, a new source only refreshes it. E is now Rising Blaze (14s cooldown): for 3s Phoenix takes 30% less damage and his SMG deals 20% more, and each SMG hit adds 0.1s, up to 1s extra. Rebirth and Flare Dash are removed."
     }
   ],
-  "freshChampions": 10,
-  "freshGame": 5
+  "freshChampions": 2,
+  "freshGame": 0
 };
 
 // =================== END EDIT SECTION ===================
@@ -12174,7 +12056,7 @@ const BB_NEWS=[
  ['\u26a1','New Quick Match page','Wait with bots, a timer and a quit button. Press Space while spectating to open the menu.'],
  ['\ud83d\uddfa\ufe0f','Map vote and crates','The map vote and crate opening are now full-screen pages.'],
  ['\ud83c\udf92','Bigger Inventory','A new layout with filters, previews you can inspect, and improved aura pictures.'],
- ['\u2696\ufe0f','Balance changes','Phoenix, Captain Oink, Mica, Tinker and upgrades changed. Some abilities moved to Q. Full list in the Updates panel on the main menu.']];
+ ['\u2696\ufe0f','Balance changes','Phoenix was reworked with a new passive, Flare Streak and Rising Blaze. Full list in the Updates panel on the main menu.']];
 const BB_EVENT_HOW=[
  ['\ud83c\udf81','1. Collect gifts','Presents pop up on the map during any match, solo bots included. Pick one up for a Snowflake. A rare golden gift is worth 3.'],
  ['\u2744\ufe0f','2. Finish event challenges','Collect 10 gifts (16 Snowflakes), eliminate 15 opponents (14), finish 5 matches (11) or win with 3 different champions (20). Find them in Daily Challenges.'],
