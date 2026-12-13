@@ -1356,8 +1356,8 @@ HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"A
  d:""});
 HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:"Diver",roleCol:"#c9a36b",hp:175,sp:150,col:0x8f6a42,cd:.6,melee:true,atkRange:100,ab1Range:300,ab2Range:260,isNew:true,
  ad:"Rake enemies with fast Stone Talons for 13 damage every 0.6 seconds (about 22 damage per second). The talons hit in a small 90-degree arc and reach about 100 units, farther than Bruno's hammer.",
- a1n:"Skyfall",a1cd:13,a1d:"Rise high into the air over 0.35 seconds and hover for up to 3 seconds, steering at 80% speed (no attacks). While airborne you cannot be hit by melee attacks, ground zones, area blasts or ground-rolling shots, and only shots aimed up high enough to reach you can still hit you (normal ground-level shots pass underneath). Rising also frees you from Tether's Snare. The camera rises with you and a shadow ring on the floor shows everyone where you will land. Press Skyfall or Plumage again to cancel and drop at any time, or let the timer run out: radius 65, knockback 160, a 0.9 second stun, and you take 25% less damage for 1 second. Damage grows with air time: dropping at 0.4 seconds deals 12, a full hover deals 30. The 13-second cooldown starts when you land.",
- a2n:"Plumage",a2cd:12,a2d:"Fluff up a golden feather shield with 45 HP for up to 5 seconds. Every point of damage it absorbs is stored as feather charge. Press again, or let the shield break or expire, to fire a fan of 5 feathers forward (about 230 units); each feather deals more damage the more the shield absorbed (4 to 12 each). Only works on the ground. The 12-second cooldown starts when the shield ends.",
+ a1n:"Skyfall",a1cd:13,a1d:"Rise high into the air over 0.35 seconds and hover for up to 3 seconds, steering at 80% speed (no attacks). While airborne you cannot be hit by melee attacks, ground zones, area blasts or ground-rolling shots, and only shots aimed up high enough to reach you can still hit you (normal ground-level shots pass underneath). Rising also frees you from Tether's Snare. The camera rises with you and a shadow ring on the floor shows everyone where you will land. Press Skyfall or Plumage again to cancel and drop at any time, or let the timer run out: radius 65, knockback 160, a 1.2 second stun, and you take 25% less damage for 1 second. Damage grows with air time: dropping at 0.4 seconds deals 12, a full hover deals 30. The 13-second cooldown starts when you land.",
+ a2n:"Plumage",a2cd:11,a2d:"Fluff up a golden feather shield with 45 HP for up to 5 seconds. Every point of damage it absorbs is stored as feather charge. Press again, or let the shield break or expire, to fire a fan of 5 feathers forward (about 230 units); each feather deals more damage the more the shield absorbed (4 to 12 each). Only works on the ground. The 11-second cooldown starts when the shield ends.",
  d:""});
 
 
@@ -3329,7 +3329,7 @@ function bbTinkerPlace(e, kind) {
 }
 
 function bbHasStation(e) { return Structs.some(q => q.owner === e && q.kind === "station" && q.hp > 0); }
-function bbCanToggleA1(e) { return e.ci === 12 && bbHasStation(e); }
+function bbCanToggleA1(e) { return (e.ci === 12 && bbHasStation(e)) || (e.ci === 14 && e.gruffAir && e.gruffT >= .15); }
 function bbTinkerStation(e) {
   if(e.dead || e.stun > 0 || startupAbilityCooldownRemaining() > 0 || bbTinkBusy(e)) return;
   const mine = Structs.find(q => q.owner === e && q.kind === "station" && q.hp > 0);
@@ -10680,7 +10680,7 @@ function upd(dt) {
 
       if(at && e.stun<=0 && e.c1 <= 0) attack(e);
       if(ab1 && e.stun<=0 && (e.c2 <= 0 || canReleaseDentleyGuard(e) || bbCanToggleA1(e))) ability1(e);
-      if(ab2 && e.stun<=0 && e.c3 <= 0) ability2(e);
+      if(ab2 && e.stun<=0 && (e.c3 <= 0 || (e.ci === 14 && (e.plumT > 0 || e.gruffAir)))) ability2(e);
       if(P1_ab3 && e.stun<=0 && e.c4<=0)ability3(e);
     } else if(e.ai) {
       [mx, mz, at, ab1, ab2] = updateAI(e, dt);
@@ -10693,7 +10693,7 @@ function upd(dt) {
 
       if(at && e.stun<=0 && e.c1 <= 0) attack(e);
       if(ab1 && e.stun<=0 && (e.c2 <= 0 || canReleaseDentleyGuard(e) || bbCanToggleA1(e))) ability1(e);
-      if(ab2 && e.stun<=0 && e.c3 <= 0) ability2(e);
+      if(ab2 && e.stun<=0 && (e.c3 <= 0 || (e.ci === 14 && (e.plumT > 0 || e.gruffAir)))) ability2(e);
     }
 
     if(e === pl) { P1_ab1 = 0; P1_ab2 = 0; P1_ab3 = 0; }
@@ -10703,7 +10703,7 @@ function upd(dt) {
     e.kx *= fr; e.kz *= fr;
 
     for(const o of E) {
-      if(o !== e && !o.dead) {
+      if(o !== e && !o.dead && !o.gruffAir && !e.gruffAir) {
         const dx = e.x - o.x, dz = e.z - o.z, d = Math.hypot(dx, dz), m = e.r + o.r;
         if(d > 0 && d < m) {
           moveChampion(e,(dx/d)*(m-d)*.5,(dz/d)*(m-d)*.5);
@@ -11330,7 +11330,7 @@ function bbKamoDetails(grp,headGrp){
 }
 
 // ======================= GRUFF: Stone Talons, Swoop and Slam, Wing Gust =======================
-const GRUFF={arcDeg:90,range:100,dmg:13,cd:.6,rise:.35,hover:3,lift:130,slamR:65,slamKb:160,slamStun:.9,slamDR:1,slamMin:12,slamMax:30,minAir:.4,swoopCd:13,gustCd:9,gustR:150,gustKb:440,gustSlow:1.6,gustReflect:.7,gustReflectBonus:1.25};
+const GRUFF={arcDeg:90,range:100,dmg:13,cd:.6,rise:.35,hover:3,lift:130,slamR:65,slamKb:160,slamStun:1.2,slamDR:1,slamMin:12,slamMax:30,minAir:.4,swoopCd:13,gustCd:9,gustR:150,gustKb:440,gustSlow:1.6,gustReflect:.7,gustReflectBonus:1.25};
 function bbGruffMaxAir(e){return GRUFF.rise+GRUFF.hover+(hasUp(e,14,1)?1:0);}
 function bbGruffAttack(e){
  if(e.gruffAir)return;
@@ -11341,10 +11341,10 @@ function bbGruffShadow(e,on){
  if(!on){if(e.gruffShadow){try{scene.remove(e.gruffShadow);disposeHierarchy(e.gruffShadow);}catch(_){}e.gruffShadow=null;}return;}
  if(e.gruffShadow)return;
  const g=new THREE.Group();
- const disc=new THREE.Mesh(new THREE.CircleGeometry(20,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.42,depthWrite:false}));
- const ring=new THREE.Mesh(new THREE.RingGeometry(20,24,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.95,side:THREE.DoubleSide}));
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(12,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.2,depthWrite:false}));
+ const ring=new THREE.Mesh(new THREE.RingGeometry(12,14.5,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.5,side:THREE.DoubleSide}));
  const rr=hasUp(e,14,4)?80:GRUFF.slamR;
- const outer=new THREE.Mesh(new THREE.RingGeometry(rr-1.5,rr,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff8a3a,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));
+ const outer=new THREE.Mesh(new THREE.RingGeometry(rr-1.5,rr,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff8a3a,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));
  g.add(disc,ring,outer);g.userData={outer};scene.add(g);e.gruffShadow=g;
 }
 function bbGruffSwoop(e){
@@ -11402,7 +11402,7 @@ function bbGruffTick(e,dt){
   e.gruffT+=dt;
   e.gruffRise=Math.min(1,e.gruffT/GRUFF.rise);e.y=GRUFF.lift*e.gruffRise;
   if(e.gruffT>=bbGruffMaxAir(e))bbGruffLand(e,false);
-  if(e.gruffShadow){e.gruffShadow.position.set(e.x,.9,e.z);const p=.5+.5*Math.sin(performance.now()/110);e.gruffShadow.userData.outer.material.opacity=.3+.3*p;}
+  if(e.gruffShadow){e.gruffShadow.position.set(e.x,.9,e.z);const p=.5+.5*Math.sin(performance.now()/110);e.gruffShadow.userData.outer.material.opacity=.14+.16*p;}
  }else if((e.gruffRise||0)>0){e.gruffRise=Math.max(0,e.gruffRise-dt*9);e.y=GRUFF.lift*e.gruffRise;}else if(e.y)e.y=0;
 }
 function bbGruffReset(e){
@@ -11411,7 +11411,7 @@ function bbGruffReset(e){
 }
 
 // ---- Plumage: a feather shield that turns absorbed damage into a feather volley ----
-const PLUM={hp:45,hpUp:70,time:5,cd:12,feathers:5,spread:.34,speed:520,life:.45,dmgDiv:3.5,dmgMin:4,dmgMax:12};
+const PLUM={hp:45,hpUp:70,time:5,cd:11,feathers:5,spread:.34,speed:520,life:.45,dmgDiv:3.5,dmgMin:4,dmgMax:12};
 function bbGruffPlumage(e){
  if(e.dead||e.stun>0)return;
  if(e.gruffAir){bbGruffLand(e,false);return;}
@@ -11449,29 +11449,14 @@ function bbGruffPlumHit(t,rawDmg){
  return rawDmg-ab;
 }
 function buildGruffWeapon(isViewmodel){
- // Stone Talons: a heavy carved-stone gauntlet with three long curved ivory claws.
+ // Stone Talons, simplified: a chunky stone fist with a gold wristband and three short ivory spikes.
  const g=new THREE.Group();g.name='StoneTalons';
- const slate=new THREE.MeshStandardMaterial({color:0x6d727a,roughness:.85,metalness:.05}),lightStone=new THREE.MeshStandardMaterial({color:0x9a9fa6,roughness:.8}),dark=new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:.9});
- const bone=new THREE.MeshStandardMaterial({color:0xf4ead0,roughness:.45,emissive:0x3a3322,emissiveIntensity:.25}),gold=new THREE.MeshStandardMaterial({color:0xf0b43a,roughness:.35,metalness:.7}),rune=new THREE.MeshStandardMaterial({color:0xffb347,emissive:0xff8a1f,emissiveIntensity:1.1});
+ const stone=new THREE.MeshStandardMaterial({color:0x8a8f97,roughness:.85}),dark=new THREE.MeshStandardMaterial({color:0x5a5e66,roughness:.9}),gold=new THREE.MeshStandardMaterial({color:0xf0b43a,roughness:.35,metalness:.7}),bone=new THREE.MeshStandardMaterial({color:0xf4ead0,roughness:.45});
  const add=(geo,x,y,z,mat,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;g.add(m);return m;};
- add(new THREE.BoxGeometry(10,7,13),0,0,-2,slate);
- add(new THREE.BoxGeometry(11.4,2.4,6),0,3.8,-4.5,lightStone);
- add(new THREE.BoxGeometry(11.4,2.4,5),0,-3.6,-1,dark);
- add(new THREE.TorusGeometry(5.6,1.1,8,18),0,0,-8.5,gold,0,0,0);
- add(new THREE.BoxGeometry(2.4,.5,5),0,4.2,-1,rune);
- for(const sx of [-1,1])add(new THREE.BoxGeometry(.5,2.6,5),sx*5.2,.4,-2,rune);
- for(const sx of [-3.6,0,3.6]){
-  add(new THREE.SphereGeometry(2.7,10,8),sx,.3,5,lightStone);
-  const radii=[1.9,1.6,1.2,.8,.4];let px=sx,py=.3,pz=7,pitch=.05;
-  for(let i=0;i<5;i++){
-   const len=5.6,r0=radii[i],r1=i<4?radii[i+1]:.05;
-   const seg=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,len,8).rotateX(Math.PI/2),bone);
-   const dy=-Math.sin(pitch)*len,dz=Math.cos(pitch)*len;
-   seg.position.set(px,py+dy/2,pz+dz/2);seg.rotation.x=pitch;seg.castShadow=true;g.add(seg);
-   py+=dy;pz+=dz;pitch+=.3;
-  }
- }
- for(let i=0;i<3;i++)add(new THREE.BoxGeometry(1.4,.5,9),(i-1)*2.4,1.5,-11,i===1?lightStone:dark,-.5,0,(i-1)*.3);
+ add(new THREE.BoxGeometry(11,9,13),0,0,3,stone);
+ add(new THREE.BoxGeometry(9,6,8),0,0,-6,dark);
+ add(new THREE.TorusGeometry(5.4,1.2,8,18),0,0,-2,gold);
+ for(const sx of [-3.6,0,3.6])add(new THREE.ConeGeometry(1.7,6,6).rotateX(Math.PI/2),sx,1.5,11.5,bone);
  if(isViewmodel){const arm=add(new THREE.CylinderGeometry(1.8,2.4,13,10),0,-6,-10,new THREE.MeshStandardMaterial({color:0xd99b77,roughness:.8}),-1.1);arm.userData.bbArm=true;}
  return g;
 }
@@ -12174,6 +12159,7 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "BRAWLBOUND \u00b7 WINTER UPDATE",
   "game": [
+    "Gruff: Skyfall can now be cancelled with Q (or E) at any time while airborne, Gruff's landing shadow is smaller and fainter and no longer blocks other players from walking underneath, the landing stun is 1.2s (was 0.9s), Plumage's cooldown is 11s (was 12s), and his Stone Talons weapon has a simpler look.",
     "Shop: the Christmas deal that made Mica and Tinker 10% cheaper is gone. Jackpot now costs 500 Shinies (was 750), Patch 250 (was 500) and Phoenix 750 (was 1,000). Mica, Tinker and Kamo cost 1,000.",
     "The name sign in every arena now matches the arena (wood for BBQ Bay, brass for Clockwork Workshop, toy blocks for Toybox Trouble) and the long Clockwork Workshop name now fits.",
     "Clockwork Workshop: the gaps between the second set of walls let small-to-medium champions through but not Sir Dentley, Captain Oink, Bruno or Mica's Bastion.",
@@ -12191,7 +12177,7 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "rework",
-      "text": "Gruff (new champion, 1,000 Shinies, melee diver): 175 HP, speed 150. Stone Talons rake a small 90-degree arc about 100 units out (farther than Bruno) for 13 damage every 0.6s (about 22 DPS). Skyfall (Q, 13s): rise over 0.35s and hover up to 3s at 80% speed with no attacks. Rising frees him from Tether's Snare. While airborne he cannot be hit by melee, ground zones, area blasts or ground-rolling shots, and only shots aimed up high enough reach him. The camera rises high with him and a shadow ring shows everyone where he will land. Pressing Skyfall or Plumage again cancels and drops him; so does the timer: radius 65, knockback 160, 0.9s stun and 25% less damage taken for 1s. Slam damage grows with air time, from 12 at 0.4s to 30 for a full hover. The cooldown starts when he lands. Plumage (E, 12s): a 45 HP golden feather shield for up to 5s. Damage it absorbs is stored; pressing again, or when the shield breaks or expires, fires 5 feathers forward for 4 to 12 damage each depending on the stored amount. Round upgrades: Hollow Bones, Thermals, Granite Claws, Thick Down (70 HP shield) and Meteor Drop.",
+      "text": "Gruff (new champion, 1,000 Shinies, melee diver): 175 HP, speed 150. Stone Talons rake a small 90-degree arc about 100 units out (farther than Bruno) for 13 damage every 0.6s (about 22 DPS). Skyfall (Q, 13s): rise over 0.35s and hover up to 3s at 80% speed with no attacks. Rising frees him from Tether's Snare. While airborne he cannot be hit by melee, ground zones, area blasts or ground-rolling shots, and only shots aimed up high enough reach him. The camera rises high with him and a shadow ring shows everyone where he will land. Pressing Skyfall or Plumage again cancels and drops him; so does the timer: radius 65, knockback 160, 1.2s stun and 25% less damage taken for 1s. Slam damage grows with air time, from 12 at 0.4s to 30 for a full hover. The cooldown starts when he lands. Plumage (E, 11s): a 45 HP golden feather shield for up to 5s. Damage it absorbs is stored; pressing again, or when the shield breaks or expires, fires 5 feathers forward for 4 to 12 damage each depending on the stored amount. Round upgrades: Hollow Bones, Thermals, Granite Claws, Thick Down (70 HP shield) and Meteor Drop.",
       "text": "Kamo: going invisible with Camouflage now frees him from Tether's Snare and stops it from tethering him while he is camouflaged."
     },
     {
