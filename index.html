@@ -1356,7 +1356,7 @@ HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"A
  d:""});
 HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:"Diver",roleCol:"#c9a36b",hp:175,sp:150,col:0x8f6a42,cd:.6,melee:true,atkRange:90,ab1Range:300,ab2Range:110,isNew:true,
  ad:"Rake enemies with fast Stone Talons for 13 damage every 0.6 seconds (about 22 damage per second). The talons hit in a small 90-degree arc and reach about 90 units, a medium melee range.",
- a1n:"Swoop and Slam",a1cd:13,a1d:"Rise high into the air over 0.35 seconds and hover for up to 2.5 seconds, steering at 80% speed (no attacks). While airborne you cannot be hit by melee attacks, ground zones, area blasts or ground-rolling shots (cannonballs, bombs, yo-yos); only flying projectiles can still hit you. The camera rises with you and a shadow ring on the floor shows everyone where you will land. When the timer ends, or you press the ability again, you drop straight down: radius 65, knockback 160, 0.5 second stun, and you take 25% less damage for 1 second. Damage grows with air time: dropping at 0.4 seconds deals 10, a full hover deals 25. The 13-second cooldown starts when you land.",
+ a1n:"Swoop and Slam",a1cd:13,a1d:"Rise high into the air over 0.35 seconds and hover for up to 2.5 seconds, steering at 80% speed (no attacks). While airborne you cannot be hit by melee attacks, ground zones, area blasts or ground-rolling shots (cannonballs, bombs, yo-yos); only shots aimed up high enough to reach you can still hit you (normal ground-level shots pass underneath). The camera rises with you and a shadow ring on the floor shows everyone where you will land. When the timer ends, or you press the ability again, you drop straight down: radius 65, knockback 160, 0.5 second stun, and you take 25% less damage for 1 second. Damage grows with air time: dropping at 0.4 seconds deals 10, a full hover deals 25. The 13-second cooldown starts when you land.",
  a2n:"Wing Gust",a2cd:9,a2d:"Burst out a huge 360-degree shockwave (about 150 units) that heavily knocks back nearby enemies and slows them by 50% for 1.6 seconds. For 0.7 seconds it reflects every incoming projectile back at its shooter for 25% more damage. The gust itself does no damage. You cannot use it while airborne.",
  d:""});
 
@@ -11326,7 +11326,7 @@ function bbKamoDetails(grp,headGrp){
 }
 
 // ======================= GRUFF: Stone Talons, Swoop and Slam, Wing Gust =======================
-const GRUFF={arcDeg:90,range:90,dmg:13,cd:.6,rise:.35,hover:2.5,lift:78,slamR:65,slamKb:160,slamStun:.5,slamDR:1,slamMin:10,slamMax:25,minAir:.4,swoopCd:13,gustCd:9,gustR:150,gustKb:440,gustSlow:1.6,gustReflect:.7,gustReflectBonus:1.25};
+const GRUFF={arcDeg:90,range:90,dmg:13,cd:.6,rise:.35,hover:2.5,lift:130,slamR:65,slamKb:160,slamStun:.5,slamDR:1,slamMin:10,slamMax:25,minAir:.4,swoopCd:13,gustCd:9,gustR:150,gustKb:440,gustSlow:1.6,gustReflect:.7,gustReflectBonus:1.25};
 function bbGruffMaxAir(e){return GRUFF.rise+GRUFF.hover+(hasUp(e,14,1)?1:0);}
 function bbGruffAttack(e){
  if(e.gruffAir)return;
@@ -11393,13 +11393,13 @@ function bbGruffTick(e,dt){
  if((e.gustT||0)>0)e.gustT=Math.max(0,e.gustT-dt);
  if(e.gruffAir){
   e.gruffT+=dt;
-  e.gruffRise=Math.min(1,e.gruffT/GRUFF.rise);
+  e.gruffRise=Math.min(1,e.gruffT/GRUFF.rise);e.y=GRUFF.lift*e.gruffRise;
   if(e.gruffT>=bbGruffMaxAir(e))bbGruffLand(e,false);
   if(e.gruffShadow){e.gruffShadow.position.set(e.x,.9,e.z);const p=.5+.5*Math.sin(performance.now()/110);e.gruffShadow.userData.outer.material.opacity=.3+.3*p;}
- }else if((e.gruffRise||0)>0){e.gruffRise=Math.max(0,e.gruffRise-dt*9);}
+ }else if((e.gruffRise||0)>0){e.gruffRise=Math.max(0,e.gruffRise-dt*9);e.y=GRUFF.lift*e.gruffRise;}else if(e.y)e.y=0;
 }
 function bbGruffReset(e){
- e.gruffAir=false;e.gruffRise=0;e.gruffDR=0;e.gustT=0;e.gruffSlowT=0;bbGruffShadow(e,false);
+ e.gruffAir=false;e.gruffRise=0;e.y=0;e.gruffDR=0;e.gustT=0;e.gruffSlowT=0;bbGruffShadow(e,false);
 }
 function buildGruffWeapon(isViewmodel){
  // Stone Talons: a heavy carved-stone gauntlet with three long curved ivory claws.
@@ -12144,7 +12144,7 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "rework",
-      "text": "Gruff (new champion, 1,000 Shinies, melee diver): 175 HP, speed 150. Stone Talons rake a small 90-degree arc about 90 units out for 13 damage every 0.6s (about 22 DPS). Swoop and Slam (Q, 13s): rise over 0.35s and hover up to 2.5s at 80% speed with no attacks. While airborne he cannot be hit by melee, ground zones, area blasts or ground-rolling shots (cannonballs, bombs, yo-yos), but flying projectiles still hit. The camera rises high with him and a shadow ring shows everyone where he will land. He then drops straight down (or when the ability is pressed again): radius 65, knockback 160, 0.5s stun and 25% less damage taken for 1s. Slam damage grows with air time, from 10 at 0.4s to 25 for a full hover. The cooldown starts when he lands. Wing Gust (E, 9s): a huge 150-unit, 360-degree shockwave that heavily knocks back nearby enemies, slows them 50% for 1.6s and, for 0.7s, reflects every incoming projectile back with 25% more damage (the gust itself does no damage, not usable while airborne). Round upgrades: Hollow Bones, Thermals, Granite Claws, Storm Wings (Gust cooldown 7s) and Meteor Drop."
+      "text": "Gruff (new champion, 1,000 Shinies, melee diver): 175 HP, speed 150. Stone Talons rake a small 90-degree arc about 90 units out for 13 damage every 0.6s (about 22 DPS). Swoop and Slam (Q, 13s): rise over 0.35s and hover up to 2.5s at 80% speed with no attacks. While airborne he cannot be hit by melee, ground zones, area blasts or ground-rolling shots (cannonballs, bombs, yo-yos), but only shots aimed up high enough to reach him still hit. The camera rises high with him and a shadow ring shows everyone where he will land. He then drops straight down (or when the ability is pressed again): radius 65, knockback 160, 0.5s stun and 25% less damage taken for 1s. Slam damage grows with air time, from 10 at 0.4s to 25 for a full hover. The cooldown starts when he lands. Wing Gust (E, 9s): a huge 150-unit, 360-degree shockwave that heavily knocks back nearby enemies, slows them 50% for 1.6s and, for 0.7s, reflects every incoming projectile back with 25% more damage (the gust itself does no damage, not usable while airborne). Round upgrades: Hollow Bones, Thermals, Granite Claws, Storm Wings (Gust cooldown 7s) and Meteor Drop."
     },
     {
       "type": "buff",
