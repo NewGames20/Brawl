@@ -1226,6 +1226,7 @@ const PATCH_UPDATES = {
 };
 // HEROES: hp=max health, sp=movement speed, cd=attack cooldown, a1cd/a2cd=ability cooldown.
 // Update descriptions if you alter settings. Text is not regenerated automatically.
+// NEW! BADGE: just set isNew:true on a champion. The NEW! badge is ALWAYS yellow (class patch-new is added automatically), never orange.
 // CHAMPION CARDS: no short `d:` summary is shown any more, so do not write one for new champions.
 // If a champion has a passive, give it passiveName + passive (shown on the card, like Sir Dentley and Phoenix).
 // CHAIN=hook tuning; RADII=collision size in roster order; DAILY_POOL=targets/payouts.
@@ -1355,8 +1356,8 @@ HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"A
  d:""});
 HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:"Diver",roleCol:"#c9a36b",hp:175,sp:150,col:0x8f6a42,cd:.6,melee:true,atkRange:90,ab1Range:300,ab2Range:110,isNew:true,
  ad:"Rake enemies with fast Stone Talons for 13 damage every 0.6 seconds (about 22 damage per second). The talons hit in a small 90-degree arc and reach about 90 units, a medium melee range.",
- a1n:"Swoop and Slam",a1cd:13,a1d:"Rise over 0.35 seconds and hover for up to 2.5 seconds, steering at 80% speed (no attacks). While airborne you cannot be hit by melee attacks, ground zones or ground-rolling shots (cannonballs, bombs, yo-yos); flying projectiles can still hit you. The camera lifts and a shadow ring on the floor shows everyone where you will land. When the timer ends, or you press the ability again, you drop straight down: radius 65, knockback 160, 0.5 second stun, and you take 25% less damage for 1 second. Damage grows with air time: dropping at 0.4 seconds deals 10, a full hover deals 25. The 13-second cooldown starts when you land.",
- a2n:"Wing Gust",a2cd:10,a2d:"Burst out a 360-degree shockwave (about 110 units) that heavily knocks back nearby enemies, slows them by 50% for 1.3 seconds, and reflects every incoming projectile for 0.5 seconds. It does no damage. You cannot use it while airborne.",
+ a1n:"Swoop and Slam",a1cd:13,a1d:"Rise high into the air over 0.35 seconds and hover for up to 2.5 seconds, steering at 80% speed (no attacks). While airborne you cannot be hit by melee attacks, ground zones, area blasts or ground-rolling shots (cannonballs, bombs, yo-yos); only flying projectiles can still hit you. The camera rises with you and a shadow ring on the floor shows everyone where you will land. When the timer ends, or you press the ability again, you drop straight down: radius 65, knockback 160, 0.5 second stun, and you take 25% less damage for 1 second. Damage grows with air time: dropping at 0.4 seconds deals 10, a full hover deals 25. The 13-second cooldown starts when you land.",
+ a2n:"Wing Gust",a2cd:9,a2d:"Burst out a huge 360-degree shockwave (about 150 units) that heavily knocks back nearby enemies and slows them by 50% for 1.6 seconds. For 0.7 seconds it reflects every incoming projectile back at its shooter for 25% more damage. The gust itself does no damage. You cannot use it while airborne.",
  d:""});
 
 
@@ -6614,6 +6615,8 @@ function showProjectileHit(username,damage,label){
 
 function hurt(t, rawDmg, a, kb, attacker = null, damageType = "impact") {
   if(t.dead || t.feintInvuln > 0) return;
+  // Swoop and Slam: while airborne, only flying projectiles (and the storm) can hurt Gruff; melee, zones, blasts and other ground attacks cannot.
+  if(t.gruffAir && damageType !== "projectile" && damageType !== "boomerang" && damageType !== "storm") return;
   if(isMultiplayer && !isLobbyLeader) return;
   if(t.ci===10&&t.rbDRT>0&&damageType!=="storm")return;if(t.ci===10&&t.blazeT>0&&rawDmg>0)rawDmg*=.65;if(t.whirlT>0&&rawDmg>0)rawDmg*=.7;if(t.ci===14&&t.gruffDR>0&&rawDmg>0)rawDmg*=.75;
   if(t.ci===11&&t.prismT>0&&rawDmg>0)rawDmg*=.7;
@@ -9554,7 +9557,7 @@ function bbAbilityRows(c) {
 }
 function championBadgeHTML(champion,detail=false){
  const base=detail?"cd-rarity":"hc-rarity";
- if(champion.isNew)return `<span class="${base} ${detail?"cd-new":"hc-new"}${(champion===HEROES[8]||champion===HEROES[11]||champion===HEROES[12])?" patch-new":""}">NEW!</span>`;
+ if(champion.isNew)return `<span class="${base} ${detail?"cd-new":"hc-new"}${" patch-new"}">NEW!</span>`;
  return champion.rarity?`<span class="${base}">${escapeHtml(champion.rarity)}${detail?" CHAMPION":""}</span>`:"";
 }
 
@@ -10258,7 +10261,7 @@ UPGRADE_DESCRIPTIONS.push(['Spanner Toss deals 23 damage instead of 20, and repa
 UPGRADE_NAMES.splice(0,UPGRADE_NAMES.length,...JSON.parse('[["Shockwave Hammer", "Freight Train", "Double Slam", "Return to Sender", "Moving Mountain"], ["Long Chain", "Heavy Cannonball", "Reel and Roast", "Extra Shell", "Quick Cannon"], ["Fresh Peel", "Long Return", "Slipstream", "Sticky Peel", "Delayed Harvest"], ["Thick Sauce", "Quick Prep", "Backdraft Express", "Takeout Order", "Wide Pot"], ["Quick Blink", "Heat Sink", "Extended Barrage", "Emergency Thrusters", "Target Lock"], ["Quick Cultivation", "Overgrowth", "Potent Spores", "Wide Pod", "Forest Footwork"], ["Walking Fortress", "Longer Lunge", "Second Wind", "Quick Repairs", "Heavy Bash"], ["Quick Draw", "Safe Bet", "Lucky Streak", "Extended Credit", "Marked Deck"], ["Field Dressing", "Stim Rounds", "Blast Radius", "Field Tuning", "Long Throw"], ["Long String", "Reinforced Anchor", "Wide Whirl", "Long Whirl", "Quick Spool"], ["Hot Rounds", "Wide Embers", "Quick Flare", "Second Spark", "Cinder Armor"], ["Sharp Prisms", "Quick Shift", "Wide Flash", "Focused Lens", "Hard Shell"], ["Heavy Spanner", "Reinforced Station", "Overclock", "Quick Build", "Spare Parts"], ["Quick Tongue", "Long Tongue", "Sticky Gloop", "Second Skin", "Fast Fade"], ["Hollow Bones", "Thermals", "Granite Claws", "Storm Wings", "Meteor Drop"]]'));
 UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 20% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 20% farther.", "Cannonball deals 35 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 8.5s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "Peel Trap deals 12 damage instead of 5.", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Shield Bash deals 15 damage instead of 10."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "Yo-Yo Whirl ring is 75 units wide instead of 60.", "Yo-Yo Whirl lasts 3s instead of 2s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Streak trail is 45 units wide instead of 30.", "Flare Streak cooldown is 8.5s instead of 10s.", "Ashen Return invulnerability is 0.5s longer.", "Ashen Return revives you at 65% HP instead of 50%."], ["Chromadarts deal 9 damage instead of 8.", "Metamorphosis takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 170 units instead of 140.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 70 HP instead of 50.", "Turret fires every 0.22s instead of 0.28s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
 // Every upgrade states what it was before (X \u2192 Y). ALWAYS write future upgrades the same way.
-UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer. (Before: a miss does nothing.)", "Charge distance: 135 \\u2192 162 units (20% farther).", "Slam damage: 15 \\u2192 12, but a smaller blast 0.7s later (half the radius) deals 6 more, 18 in total.", "Reflecting a projectile heals you 12 HP, once every 5s. (Before: reflecting heals nothing.)", "Knockback you take: 100% \\u2192 60%."], ["Chain Hook reach: 200 \\u2192 240 units.", "Cannonball damage: 25 \\u2192 35.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s. (Before: no bonus, 8 \\u2192 12 per pellet.)", "Shotgun pellets: 5 \\u2192 6.", "Cannonball cooldown: 10s \\u2192 8.5s."], ["Peel Trap cooldown: 12s \\u2192 10s.", "Banana Boomerang distance: about 147 \\u2192 about 169 units.", "When an enemy steps on your peel you gain +25% speed for 2s. (Before: no speed gain.)", "Peel Trap stun: 1.7s \\u2192 2.1s.", "Cluster Bomb: 6 bananas at once \\u2192 4 at once, then 4 more 0.7s later that fill the gap, for 11 damage each (8 in total)."], ["Marinara duration: 3s \\u2192 4s.", "Meatball attack interval: 1.15s \\u2192 1.05s.", "Backdraft distance: 15% farther than before.", "A meatball hit gives you +15% speed for 1.5s, once every 3s. (Before: no speed gain.)", "Marinara pool radius: 60 \\u2192 75 units."], ["Blink cooldown: 6s \\u2192 5.5s.", "Blaster cooling starts 0.3s after you stop firing (instead of 0.5s) and sheds 30 heat per second (instead of 25).", "Barrage darts: 7 \\u2192 8.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s, once every 10s. (Before: no speed gain.)", "Hitting the same enemy with 3 normal darts in a row cuts your Blink cooldown by 1s and vents 10 heat, once every 5s. (Before: 4 darts, 0.5s, once every 6s.)"], ["Spore Pod cooldown: 7s \\u2192 6.5s.", "Root Entangle hitbox is a little bigger (hit radius 9 \\u2192 13), so it is more likely to hit.", "Spore Pod poison: 20 \\u2192 28 total damage over the same 5s.", "Spore Pod burst radius: 55 \\u2192 65 units.", "A direct Root Entangle hit gives you +15% speed for 2s. (Before: no speed gain.)"], ["Shield Guard slow: 25% \\u2192 15%.", "Counter Lunge distance: 15% farther than before.", "Squire starting HP: 60 \\u2192 80.", "Rearming time: 1.5s \\u2192 1s.", "Shield Bash damage: 10 \\u2192 17."], ["Attack interval: 0.7s \\u2192 0.6s (not during All In).", "Rolling a 1 now heals you 10 HP. (Before: it dealt 15 damage to you.)", "Bullets can never roll 5 damage. (Before: 5 was about 18% of rolls.)", "Your first All In lasts 9s. (Before: 8s.)", "Every 5th bullet is a guaranteed 30-damage bullet (not during All In). (Before: bullets only rolled.)"], ["Medkit: 30 HP over 4s with a 13s cooldown \\u2192 40 HP over 3s with a 14s cooldown.", "While Stim is active, your blaster deals 25% more damage (12 \\u2192 15).", "Grenade blast radius: 95 \\u2192 114 units (20% bigger).", "Blaster bullet speed: 550 \\u2192 688 (25% faster, same range).", "Grenade throw speed: 35% faster than before."], ["Yo-yo range: 225 \\u2192 250 units.", "Bungee Snare HP: 45 \\u2192 60.", "Yo-Yo Whirl ring: 75 \\u2192 90 units wide.", "Yo-Yo Whirl duration: 2s \\u2192 3s.", "Yo-yo attack interval: 1.15s \\u2192 1.0s."], ["Ember SMG damage falloff starts later: 100 \\u2192 130 units.", "Flare Streak trail width: 30 \\u2192 45 units.", "Flare Streak cooldown: 10s \\u2192 8.5s.", "Ashen Return invulnerability: 2s \\u2192 2.5s.", "Ashen Return revive HP: 50% \\u2192 65%."], ["Chromadart damage: 8 \\u2192 9.", "Metamorphosis time: 2.2s \\u2192 1.8s.", "Prismatic Glare radius: 140 \\u2192 170 units.", "Focused Prism wind-up: 1.2s \\u2192 1.0s.", "Bastion max HP: 240 \\u2192 260."], ["Spanner Toss damage: 20 \\u2192 25.", "Med Station HP: 50 \\u2192 70.", "Turret fire interval: 0.25s \\u2192 0.2s.", "Med Station cooldown: 13s \\u2192 11s.", "Turret lifetime: 8s \\u2192 9.5s."], ["Tongue Snatch cooldown: 12s \\u2192 10s.", "Tongue Snatch reach: 270 \\u2192 320 units.", "Tag Spitter damage: 10 \\u2192 12 per glob.", "Camouflage duration: 6s \\u2192 7s.", "Camouflage cooldown: 14s \\u2192 12s."], ["Swoop and Slam cooldown: 13s \\u2192 11s.", "Swoop and Slam hover lasts 1s longer (3.5s instead of 2.5s).", "Stone Talons deal 15 damage instead of 13.", "Wing Gust cooldown: 10s \\u2192 8s.", "Slam radius: 65 \\u2192 80 units."]]'));
+UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer. (Before: a miss does nothing.)", "Charge distance: 135 \\u2192 162 units (20% farther).", "Slam damage: 15 \\u2192 12, but a smaller blast 0.7s later (half the radius) deals 6 more, 18 in total.", "Reflecting a projectile heals you 12 HP, once every 5s. (Before: reflecting heals nothing.)", "Knockback you take: 100% \\u2192 60%."], ["Chain Hook reach: 200 \\u2192 240 units.", "Cannonball damage: 25 \\u2192 35.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s. (Before: no bonus, 8 \\u2192 12 per pellet.)", "Shotgun pellets: 5 \\u2192 6.", "Cannonball cooldown: 10s \\u2192 8.5s."], ["Peel Trap cooldown: 12s \\u2192 10s.", "Banana Boomerang distance: about 147 \\u2192 about 169 units.", "When an enemy steps on your peel you gain +25% speed for 2s. (Before: no speed gain.)", "Peel Trap stun: 1.7s \\u2192 2.1s.", "Cluster Bomb: 6 bananas at once \\u2192 4 at once, then 4 more 0.7s later that fill the gap, for 11 damage each (8 in total)."], ["Marinara duration: 3s \\u2192 4s.", "Meatball attack interval: 1.15s \\u2192 1.05s.", "Backdraft distance: 15% farther than before.", "A meatball hit gives you +15% speed for 1.5s, once every 3s. (Before: no speed gain.)", "Marinara pool radius: 60 \\u2192 75 units."], ["Blink cooldown: 6s \\u2192 5.5s.", "Blaster cooling starts 0.3s after you stop firing (instead of 0.5s) and sheds 30 heat per second (instead of 25).", "Barrage darts: 7 \\u2192 8.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s, once every 10s. (Before: no speed gain.)", "Hitting the same enemy with 3 normal darts in a row cuts your Blink cooldown by 1s and vents 10 heat, once every 5s. (Before: 4 darts, 0.5s, once every 6s.)"], ["Spore Pod cooldown: 7s \\u2192 6.5s.", "Root Entangle hitbox is a little bigger (hit radius 9 \\u2192 13), so it is more likely to hit.", "Spore Pod poison: 20 \\u2192 28 total damage over the same 5s.", "Spore Pod burst radius: 55 \\u2192 65 units.", "A direct Root Entangle hit gives you +15% speed for 2s. (Before: no speed gain.)"], ["Shield Guard slow: 25% \\u2192 15%.", "Counter Lunge distance: 15% farther than before.", "Squire starting HP: 60 \\u2192 80.", "Rearming time: 1.5s \\u2192 1s.", "Shield Bash damage: 10 \\u2192 17."], ["Attack interval: 0.7s \\u2192 0.6s (not during All In).", "Rolling a 1 now heals you 10 HP. (Before: it dealt 15 damage to you.)", "Bullets can never roll 5 damage. (Before: 5 was about 18% of rolls.)", "Your first All In lasts 9s. (Before: 8s.)", "Every 5th bullet is a guaranteed 30-damage bullet (not during All In). (Before: bullets only rolled.)"], ["Medkit: 30 HP over 4s with a 13s cooldown \\u2192 40 HP over 3s with a 14s cooldown.", "While Stim is active, your blaster deals 25% more damage (12 \\u2192 15).", "Grenade blast radius: 95 \\u2192 114 units (20% bigger).", "Blaster bullet speed: 550 \\u2192 688 (25% faster, same range).", "Grenade throw speed: 35% faster than before."], ["Yo-yo range: 225 \\u2192 250 units.", "Bungee Snare HP: 45 \\u2192 60.", "Yo-Yo Whirl ring: 75 \\u2192 90 units wide.", "Yo-Yo Whirl duration: 2s \\u2192 3s.", "Yo-yo attack interval: 1.15s \\u2192 1.0s."], ["Ember SMG damage falloff starts later: 100 \\u2192 130 units.", "Flare Streak trail width: 30 \\u2192 45 units.", "Flare Streak cooldown: 10s \\u2192 8.5s.", "Ashen Return invulnerability: 2s \\u2192 2.5s.", "Ashen Return revive HP: 50% \\u2192 65%."], ["Chromadart damage: 8 \\u2192 9.", "Metamorphosis time: 2.2s \\u2192 1.8s.", "Prismatic Glare radius: 140 \\u2192 170 units.", "Focused Prism wind-up: 1.2s \\u2192 1.0s.", "Bastion max HP: 240 \\u2192 260."], ["Spanner Toss damage: 20 \\u2192 25.", "Med Station HP: 50 \\u2192 70.", "Turret fire interval: 0.25s \\u2192 0.2s.", "Med Station cooldown: 13s \\u2192 11s.", "Turret lifetime: 8s \\u2192 9.5s."], ["Tongue Snatch cooldown: 12s \\u2192 10s.", "Tongue Snatch reach: 270 \\u2192 320 units.", "Tag Spitter damage: 10 \\u2192 12 per glob.", "Camouflage duration: 6s \\u2192 7s.", "Camouflage cooldown: 14s \\u2192 12s."], ["Swoop and Slam cooldown: 13s \\u2192 11s.", "Swoop and Slam hover lasts 1s longer (3.5s instead of 2.5s).", "Stone Talons deal 15 damage instead of 13.", "Wing Gust cooldown: 9s \\u2192 7s.", "Slam radius: 65 \\u2192 80 units."]]'));
 
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
@@ -10292,7 +10295,7 @@ function updateCountdownFacing(dt) {
  const follow=1-Math.exp(-Math.max(0,dt)*15);
  for(const e of E){if(e.dead)continue;
   if(e!==pl&&!e.ai){if(Number.isFinite(e.targetA))e.a=lerpAngle(e.a,e.targetA,follow);const p=Number.isFinite(e.targetP)?e.targetP:0;e.pitch=(Number.isFinite(e.pitch)?e.pitch:0)+(p-(Number.isFinite(e.pitch)?e.pitch:0))*follow;}
-  if(e.mesh){e.mesh.position.set(e.x,30*(e.gruffRise||0),e.z);e.mesh.rotation.y=-e.a+Math.PI/2;if(e!==pl)e.mesh.visible=!(isSpectating&&e===spectateTarget);if(e.mesh.hpGrp)e.mesh.hpGrp.lookAt(cameraHolder.position);}
+  if(e.mesh){e.mesh.position.set(e.x,GRUFF.lift*(e.gruffRise||0),e.z);e.mesh.rotation.y=-e.a+Math.PI/2;if(e!==pl)e.mesh.visible=!(isSpectating&&e===spectateTarget);if(e.mesh.hpGrp)e.mesh.hpGrp.lookAt(cameraHolder.position);}
  }
 }
 
@@ -10350,7 +10353,7 @@ function upd(dt) {
     if(st) {
       const shake = Math.min(2.4, screenShake * 0.12);
       const phase = matchTime * 86;
-      cameraHolder.position.set(st.x + Math.sin(phase) * shake, 22 + 33*(st.gruffRise||0) + (tetherSpringSquash(st)-1)*7 + Math.cos(phase * 1.13) * shake, st.z + Math.cos(phase) * shake);
+      cameraHolder.position.set(st.x + Math.sin(phase) * shake, 22 + GRUFF.lift*(st.gruffRise||0) + (tetherSpringSquash(st)-1)*7 + Math.cos(phase * 1.13) * shake, st.z + Math.cos(phase) * shake);
       cameraHolder.rotation.y = -st.a - Math.PI / 2;
       camera.rotation.x = st.pitch || 0;
       camera.rotation.z = Math.sin(phase * 0.72) * Math.min(0.04, screenShake * 0.002);
@@ -10361,7 +10364,7 @@ function upd(dt) {
   } else if(pl && !pl.dead) {
     const shake = Math.min(2.4, screenShake * 0.12);
     const phase = matchTime * 86;
-    cameraHolder.position.set(pl.x + Math.sin(phase) * shake, 22 + 33*(pl.gruffRise||0) + (tetherSpringSquash(pl)-1)*7 + Math.cos(phase * 1.13) * shake, pl.z + Math.cos(phase) * shake);
+    cameraHolder.position.set(pl.x + Math.sin(phase) * shake, 22 + GRUFF.lift*(pl.gruffRise||0) + (tetherSpringSquash(pl)-1)*7 + Math.cos(phase * 1.13) * shake, pl.z + Math.cos(phase) * shake);
     camera.rotation.z = Math.sin(phase * 0.72) * Math.min(0.04, screenShake * 0.002);
   }
 
@@ -10727,7 +10730,7 @@ function upd(dt) {
 
     if(e.mesh) {
       const bobY = (e === pl) ? 0 : Math.sin(matchTime * 2.1 + (e.bobPhase || 0)) * 1.2;
-      e.mesh.position.set(e.x, bobY + 30 * (e.gruffRise || 0), e.z);
+      e.mesh.position.set(e.x, bobY + GRUFF.lift * (e.gruffRise || 0), e.z);
       e.mesh.rotation.y = -e.a + Math.PI / 2;
 
       // Team-colored HP bars + rings: green for you/allies, red for enemies
@@ -10800,7 +10803,7 @@ function upd(dt) {
         if(p.t === "yoyo") { finalize = true; break; }
         p.gustRef = true; p.o = gg; p.vx = -p.vx; p.vz = -p.vz; if(p.vy) p.vy = -p.vy;
         if(p.t === "b") { p.out = true; p.age = 0; }
-        p.hit = new Set(); p.life = Math.max(p.life || 0, 0.6); p.rot = (p.rot || 0) + Math.PI;
+        p.hit = new Set(); p.d = (p.d || 0) * GRUFF.gustReflectBonus; p.life = Math.max(p.life || 0, 0.6); p.rot = (p.rot || 0) + Math.PI;
         try { spawnSparks(p.x, p.z, 0xfff0c0, 6); spawn3DRing(p.x, p.z, 18, 0xe8e0c8); } catch(_) {}
         break;
       }
@@ -11323,7 +11326,7 @@ function bbKamoDetails(grp,headGrp){
 }
 
 // ======================= GRUFF: Stone Talons, Swoop and Slam, Wing Gust =======================
-const GRUFF={arcDeg:90,range:90,dmg:13,cd:.6,rise:.35,hover:2.5,slamR:65,slamKb:160,slamStun:.5,slamDR:1,slamMin:10,slamMax:25,minAir:.4,swoopCd:13,gustCd:10,gustR:110,gustKb:340,gustSlow:1.3,gustReflect:.5};
+const GRUFF={arcDeg:90,range:90,dmg:13,cd:.6,rise:.35,hover:2.5,lift:78,slamR:65,slamKb:160,slamStun:.5,slamDR:1,slamMin:10,slamMax:25,minAir:.4,swoopCd:13,gustCd:9,gustR:150,gustKb:440,gustSlow:1.6,gustReflect:.7,gustReflectBonus:1.25};
 function bbGruffMaxAir(e){return GRUFF.rise+GRUFF.hover+(hasUp(e,14,1)?1:0);}
 function bbGruffAttack(e){
  if(e.gruffAir)return;
@@ -11366,8 +11369,12 @@ function bbGruffLand(e,noSlam){
 }
 function bbGruffGust(e){
  if(e.dead||e.stun>0||e.gruffAir||e.c3>0||startupAbilityCooldownRemaining()>0)return;
- e.c3=hasUp(e,14,3)?8:GRUFF.gustCd;e.gustT=GRUFF.gustReflect;
- try{spawn3DRing(e.x,e.z,GRUFF.gustR,0xf0e8d0);spawn3DRing(e.x,e.z,GRUFF.gustR*.55,0xffffff);spawnSparks(e.x,e.z,0xf0e8d0,14);Snd.play('ability');}catch(_){}
+ e.c3=hasUp(e,14,3)?7:GRUFF.gustCd;e.gustT=GRUFF.gustReflect;
+ try{
+  spawn3DRing(e.x,e.z,GRUFF.gustR,0xf0e8d0);spawn3DRing(e.x,e.z,GRUFF.gustR*.6,0xffffff);spawnSparks(e.x,e.z,0xf0e8d0,22);Snd.play('ability');
+  setTimeout(()=>{try{spawn3DRing(e.x,e.z,GRUFF.gustR*.8,0xcfe8ff);spawnSparks(e.x,e.z,0xcfe8ff,12);}catch(_){}},90);
+  setTimeout(()=>{try{spawn3DRing(e.x,e.z,GRUFF.gustR*.45,0xffffff);}catch(_){}},180);
+ }catch(_){}
  if(isMultiplayer&&!isLobbyLeader)return;
  for(const v of E){
   if(v===e||v.dead||!areEnemies(e,v))continue;
@@ -11395,14 +11402,30 @@ function bbGruffReset(e){
  e.gruffAir=false;e.gruffRise=0;e.gruffDR=0;e.gustT=0;e.gruffSlowT=0;bbGruffShadow(e,false);
 }
 function buildGruffWeapon(isViewmodel){
+ // Stone Talons: a heavy carved-stone gauntlet with three long curved ivory claws.
  const g=new THREE.Group();g.name='StoneTalons';
- const stone=new THREE.MeshStandardMaterial({color:0x8a857c,roughness:.8,metalness:.1}),dark=new THREE.MeshStandardMaterial({color:0x4a463f,roughness:.8}),bone=new THREE.MeshStandardMaterial({color:0xe6dcc0,roughness:.5});
+ const slate=new THREE.MeshStandardMaterial({color:0x6d727a,roughness:.85,metalness:.05}),lightStone=new THREE.MeshStandardMaterial({color:0x9a9fa6,roughness:.8}),dark=new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:.9});
+ const bone=new THREE.MeshStandardMaterial({color:0xf4ead0,roughness:.45,emissive:0x3a3322,emissiveIntensity:.25}),gold=new THREE.MeshStandardMaterial({color:0xf0b43a,roughness:.35,metalness:.7}),rune=new THREE.MeshStandardMaterial({color:0xffb347,emissive:0xff8a1f,emissiveIntensity:1.1});
  const add=(geo,x,y,z,mat,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;g.add(m);return m;};
- add(new THREE.BoxGeometry(8,5,8),0,0,0,stone);
- add(new THREE.BoxGeometry(9,2,5),0,2.6,-1,dark);
- for(const sx of [-2.8,0,2.8])add(new THREE.ConeGeometry(1.5,12,6),sx,-.8,10,stone,Math.PI/2+.25);
- for(const sx of [-2.8,0,2.8])add(new THREE.ConeGeometry(.6,3,5),sx,-1.6,16.4,bone,Math.PI/2+.35);
- if(isViewmodel){const arm=add(new THREE.CylinderGeometry(1.5,2,11,10),1,-8,-4,new THREE.MeshStandardMaterial({color:0xd99b77,roughness:.8}),-0.8);arm.userData.bbArm=true;}
+ add(new THREE.BoxGeometry(10,7,13),0,0,-2,slate);
+ add(new THREE.BoxGeometry(11.4,2.4,6),0,3.8,-4.5,lightStone);
+ add(new THREE.BoxGeometry(11.4,2.4,5),0,-3.6,-1,dark);
+ add(new THREE.TorusGeometry(5.6,1.1,8,18),0,0,-8.5,gold,0,0,0);
+ add(new THREE.BoxGeometry(2.4,.5,5),0,4.2,-1,rune);
+ for(const sx of [-1,1])add(new THREE.BoxGeometry(.5,2.6,5),sx*5.2,.4,-2,rune);
+ for(const sx of [-3.6,0,3.6]){
+  add(new THREE.SphereGeometry(2.7,10,8),sx,.3,5,lightStone);
+  const radii=[1.9,1.6,1.2,.8,.4];let px=sx,py=.3,pz=7,pitch=.05;
+  for(let i=0;i<5;i++){
+   const len=5.6,r0=radii[i],r1=i<4?radii[i+1]:.05;
+   const seg=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,len,8).rotateX(Math.PI/2),bone);
+   const dy=-Math.sin(pitch)*len,dz=Math.cos(pitch)*len;
+   seg.position.set(px,py+dy/2,pz+dz/2);seg.rotation.x=pitch;seg.castShadow=true;g.add(seg);
+   py+=dy;pz+=dz;pitch+=.3;
+  }
+ }
+ for(let i=0;i<3;i++)add(new THREE.BoxGeometry(1.4,.5,9),(i-1)*2.4,1.5,-11,i===1?lightStone:dark,-.5,0,(i-1)*.3);
+ if(isViewmodel){const arm=add(new THREE.CylinderGeometry(1.8,2.4,13,10),0,-6,-10,new THREE.MeshStandardMaterial({color:0xd99b77,roughness:.8}),-1.1);arm.userData.bbArm=true;}
  return g;
 }
 function bbGruffDetails(grp,headGrp){
@@ -11786,7 +11809,7 @@ function tickTetherYoyo(p,dt){
   p.x=nx;p.z=nz;if(wasOut)p.travel+=speed*subdt;
   const end={x:p.x,z:p.z},endVis=tetherVisibleStringEnd(p),stamp=matchTime-dt+(i+1)*subdt;
   if(auth)for(const t of E){
-   if(t.dead||!areEnemies(p.o,t))continue;
+   if(t.dead||t.gruffAir||!areEnemies(p.o,t))continue;
    const headTouch=Math.hypot(t.x-p.x,t.z-p.z)<=t.r+7&&hasLOS(p.x,p.z,t.x,t.z);
    let lineTouch=false,covered=false;
    if(wasOut){const c=tetherSegmentContact(p.o.x,p.o.z,end.x,end.z,t.x,t.z);lineTouch=c.distance<=t.r+2.5;if(lineTouch&&!headTouch)covered=!hasLOS(p.o.x,p.o.z,c.x,c.z);}
@@ -11837,7 +11860,7 @@ function tickTetherAnchors(dt){
     q.lastPositions=q.lastPositions||new Map();
     for(const t of E){
      const prev=q.lastPositions.get(t);q.lastPositions.set(t,{x:t.x,z:t.z});
-     if(t.dead||t.feintInvuln>0||(t.snareImmuneUntil||0)>matchTime||(t.chain&&t.chain.inv)||bbKamoCamoOn(t)||!areEnemies(q.owner,t)||q.bindings.some(b=>b.target===t)||(q.bound&&q.bound.has(t)))continue;
+     if(t.dead||t.feintInvuln>0||(t.snareImmuneUntil||0)>matchTime||(t.chain&&t.chain.inv)||bbKamoCamoOn(t)||t.gruffAir||!areEnemies(q.owner,t)||q.bindings.some(b=>b.target===t)||(q.bound&&q.bound.has(t)))continue;
      if(tetherAnchorContact(q,t,prev)){
       hurt(t,10,Math.atan2(t.z-q.z,t.x-q.x),0,q.owner);
       if(t.dead)continue;
@@ -11848,7 +11871,7 @@ function tickTetherAnchors(dt){
     }
     for(const b of q.bindings){
      const t=b.target;
-     if(bbKamoCamoOn(t)){b.life=0;continue;}
+     if(bbKamoCamoOn(t)||t.gruffAir){b.life=0;continue;}
      if(t.dead||t.feintInvuln>0||(t.chain&&t.chain.inv)||matchTime+1e-7<b.nextYank||Math.hypot(t.x-q.x,t.z-q.z)<=70||!hasLOS(q.x,q.z,t.x,t.z))continue;
      if((t.tetherImmuneUntil||0)>matchTime){b.nextYank=Math.max(b.nextYank,matchTime+.25);continue;}
      const angle=Math.atan2(q.z-t.z,q.x-t.x),distance=Math.hypot(t.x-q.x,t.z-q.z);
@@ -12121,7 +12144,7 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "rework",
-      "text": "Gruff (new champion, 1,000 Shinies, melee diver): 175 HP, speed 150. Stone Talons rake a small 90-degree arc about 90 units out for 13 damage every 0.6s (about 22 DPS). Swoop and Slam (Q, 13s): rise over 0.35s and hover up to 2.5s at 80% speed with no attacks. While airborne he cannot be hit by melee, ground zones or ground-rolling shots (cannonballs, bombs, yo-yos), but flying projectiles still hit. The camera lifts and a shadow ring shows everyone where he will land. He then drops straight down (or when the ability is pressed again): radius 65, knockback 160, 0.5s stun and 25% less damage taken for 1s. Slam damage grows with air time, from 10 at 0.4s to 25 for a full hover. The cooldown starts when he lands. Wing Gust (E, 10s): a 360-degree shockwave that heavily knocks back nearby enemies, slows them 50% for 1.3s and reflects every incoming projectile for 0.5s (no damage, not usable while airborne). Round upgrades: Hollow Bones, Thermals, Granite Claws, Storm Wings and Meteor Drop."
+      "text": "Gruff (new champion, 1,000 Shinies, melee diver): 175 HP, speed 150. Stone Talons rake a small 90-degree arc about 90 units out for 13 damage every 0.6s (about 22 DPS). Swoop and Slam (Q, 13s): rise over 0.35s and hover up to 2.5s at 80% speed with no attacks. While airborne he cannot be hit by melee, ground zones, area blasts or ground-rolling shots (cannonballs, bombs, yo-yos), but flying projectiles still hit. The camera rises high with him and a shadow ring shows everyone where he will land. He then drops straight down (or when the ability is pressed again): radius 65, knockback 160, 0.5s stun and 25% less damage taken for 1s. Slam damage grows with air time, from 10 at 0.4s to 25 for a full hover. The cooldown starts when he lands. Wing Gust (E, 9s): a huge 150-unit, 360-degree shockwave that heavily knocks back nearby enemies, slows them 50% for 1.6s and, for 0.7s, reflects every incoming projectile back with 25% more damage (the gust itself does no damage, not usable while airborne). Round upgrades: Hollow Bones, Thermals, Granite Claws, Storm Wings (Gust cooldown 7s) and Meteor Drop."
     },
     {
       "type": "buff",
