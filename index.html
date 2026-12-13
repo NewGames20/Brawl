@@ -1349,7 +1349,7 @@ HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss
 HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"Ambusher",roleCol:"#7ee05a",hp:130,sp:175,col:0x6fbf4a,cd:.5,melee:false,atkRange:300,ab1Range:270,ab2Range:0,isNew:true,
  ad:"Spits fast, sticky globs for 10 damage every 0.5 seconds (20 damage per second). Globs travel at 450 units per second and reach about 300 units. Each hit paints the target for 3 seconds: only Kamo sees a glowing outline of painted enemies, even through walls.",
  a1n:"Tongue Snatch",a1cd:12,a1d:"Flick a tongue up to 270 units at 850 speed. A hit deals 10 damage, disarms the target for 2 seconds (no basic attacks, abilities still work, and their weapon disappears from their model) and slows them 25% for 1.7 seconds. Works on every champion, melee or ranged. The 12-second cooldown starts when the tongue is back in.",
- a2n:"Camouflage",a2cd:14,a2d:"Turn invisible for 5 seconds and move 30% faster. You are not invulnerable. While camouflaged you have no nameplate and only a faint green shimmer shows where you are. Your first attack or ability breaks it and deals +50% damage (that hit only). Taking damage reveals you for 1.5 seconds (marked REVEALED) but does not end the effect. The 14-second cooldown starts when Camouflage ends.",
+ a2n:"Camouflage",a2cd:14,a2d:"Turn fully invisible for 5 seconds (not invulnerable) and move 30% faster. Enemies and bots cannot see or target you, and you have no nameplate. Your first attack or ability breaks it and deals +100% damage (double, that hit only). Taking damage reveals you for 1.5 seconds (marked REVEALED) but does not end the effect. The 14-second cooldown starts when Camouflage ends.",
  d:""});
 
 
@@ -1754,12 +1754,17 @@ SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').items.push(
  {id:'mica-aurora',hero:11,name:'Aurora Prism',rarity:'Rare',base:'#1f2a4a',accent:'#7ff6c8',glow:'#44f0b0'},
  {id:'mica-nova',hero:11,name:'Supernova Lens',rarity:'Epic',base:'#3a1448',accent:'#ffd36a',glow:'#ff7ad9'},
  {id:'tinker-chrome',hero:12,name:'Chrome Spanner',rarity:'Rare',base:'#8a96a8',accent:'#e8f0ff',glow:'#9fd0ff'},
- {id:'tinker-forge',hero:12,name:'Forgemaster Wrench',rarity:'Epic',base:'#3a1a10',accent:'#ffb347',glow:'#ff6a1a'});
+ {id:'tinker-forge',hero:12,name:'Forgemaster Wrench',rarity:'Epic',base:'#3a1a10',accent:'#ffb347',glow:'#ff6a1a'},
+ {id:'kamo-glitter',hero:13,name:'Glitterglob Spitter',rarity:'Rare',base:'#b04ab0',accent:'#ffe0fa',glow:'#ff7cf0'},
+ {id:'kamo-toxic',hero:13,name:'Toxic Gunk Spitter',rarity:'Epic',base:'#2a4a10',accent:'#c6ff3a',glow:'#8aff20'});
 SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push(
  {id:'mica-amethyst',hero:11,name:'Amethyst Mica',rarity:'Uncommon',base:'#5a3a9a',accent:'#e0c8ff',glow:'#b48cff'},
  {id:'mica-solar',hero:11,name:'Solar Prism Mica',rarity:'Epic',base:'#d68a20',accent:'#fff0a0',glow:'#ffb02e'},
  {id:'tinker-rust',hero:12,name:'Rustbucket Tinker',rarity:'Uncommon',base:'#7a4a2a',accent:'#d8a070',glow:'#c0702a'},
- {id:'tinker-neon',hero:12,name:'Neon Workshop Tinker',rarity:'Epic',base:'#1a2a4a',accent:'#7ff6ff',glow:'#20d8ff'});
+ {id:'tinker-neon',hero:12,name:'Neon Workshop Tinker',rarity:'Epic',base:'#1a2a4a',accent:'#7ff6ff',glow:'#20d8ff'},
+ {id:'kamo-desert',hero:13,name:'Dune Chameleon Kamo',rarity:'Uncommon',base:'#c89a4a',accent:'#ffe0a0',glow:'#e0a040'},
+ {id:'kamo-frost',hero:13,name:'Frostscale Kamo',rarity:'Rare',base:'#6ab6e8',accent:'#e0f6ff',glow:'#9fe0ff'},
+ {id:'kamo-neon',hero:13,name:'Neon Rave Kamo',rarity:'Epic',base:'#7a2ae0',accent:'#ff7cf0',glow:'#c040ff'});
 const MASTERY_NAMES=[['Titanfall','Arena Colossus'],['Royal Broadside','Dread Admiral'],['Solar Crescent','Sun Temple Mango'],['Starlight Supper','Celestial Chef'],['Ion Needle','Quantum Quackbot'],['Eclipse Scepter','Eclipse Mycelis'],['Kingsguard Edge','Sovereign Dentley'],['Royal Flush','Casino Sovereign'],['Trailblazer','Field Commander'],['Golden Spool','Master of Strings'],['Cinder Barrel','Ashen Sovereign'],['Prism Lance','Spectral Mica'],['Master Spanner','Grand Engineer Tinker'],['Painted Spitter','Master of Disguise']];
 for(let hero=0;hero<HEROES.length;hero++){
  const colors=[['#30221a','#ffe08a','#ff9d38'],['#122c48','#99edff','#46bfff'],['#3d2037','#ffdc7a','#ff963a'],['#291838','#e8baff','#bd78ff'],['#122c36','#8effdf','#30eacd'],['#291b40','#e9aaff','#b47aff'],['#273248','#fff0ba','#ffd16b'],['#35172e','#ffe09b','#ff68b5'],['#183d30','#b8ffcf','#51e7b2'],['#413049','#ffd19a','#f5a35b'],['#4a1a0c','#ffd27a','#ff6a1f'],['#10343c','#b8fff6','#44f0e0'],['#3a2410','#ffd9a0','#ffa63a'],['#1f3a22','#b8ff7a','#6fe04a']][hero];
@@ -1969,7 +1974,7 @@ function normalizeStoredProfile(profile) {
   for(const category of NAMEPLATE_CATEGORIES) if(!owned[category.key].includes(equipped[category.key])) equipped[category.key] = "default";
   const balance = Math.max(0, Math.floor(Number(profile && profile.shinies) || 0));
   return {
-    id, username, shinies: balance, owned, equipped, unlockedChampions: Array.isArray(profile?.unlockedChampions)?profile.unlockedChampions.filter(ci=>[7,8,10,11,12].includes(ci)):[],
+    id, username, shinies: balance, owned, equipped, unlockedChampions: Array.isArray(profile?.unlockedChampions)?profile.unlockedChampions.filter(ci=>[7,8,10,11,12,13].includes(ci)):[],
     pendingCrate: normalizePendingCrate(profile&&profile.pendingCrate),
     dailyChallenges: normalizeDailyChallenges(profile&&profile.dailyChallenges),
     mastery: normalizeMastery(profile&&profile.mastery),
@@ -2437,26 +2442,26 @@ function openShop() {
   renderEconomyModal();
 }
 
-function ownsChampion(ci,profile=activeProfile()){return ![7,8,10,11,12].includes(ci)||!!profile?.unlockedChampions?.includes(ci);}
+function ownsChampion(ci,profile=activeProfile()){return ![7,8,10,11,12,13].includes(ci)||!!profile?.unlockedChampions?.includes(ci);}
 function unlockJackpot(){
  const profile=activeProfile();if(!profile){openAccountModal(true);return false;}if(ownsChampion(7,profile))return true;
- if(profile.shinies<750){showEconomyToast(`Jackpot costs 750 Shinies. You need ${750-profile.shinies} more.`);return false;}
- bbConfirm('Permanently unlock Jackpot for 750 Shinies?').then(approved=>{
-  if(!approved||activeProfile()!==profile||ownsChampion(7,profile)||profile.shinies<750)return;
-  profile.shinies-=750;profile.unlockedChampions=[...new Set([...(profile.unlockedChampions||[]),7])];saveAccountBook();updateEconomyDisplays();showEconomyToast('Jackpot permanently unlocked!');const card=ov.querySelector('.hero-card[data-i="7"]');if(card)card.click();
+ if(profile.shinies<500){showEconomyToast(`Jackpot costs 500 Shinies. You need ${500-profile.shinies} more.`);return false;}
+ bbConfirm('Permanently unlock Jackpot for 500 Shinies?').then(approved=>{
+  if(!approved||activeProfile()!==profile||ownsChampion(7,profile)||profile.shinies<500)return;
+  profile.shinies-=500;profile.unlockedChampions=[...new Set([...(profile.unlockedChampions||[]),7])];saveAccountBook();updateEconomyDisplays();showEconomyToast('Jackpot permanently unlocked!');const card=ov.querySelector('.hero-card[data-i="7"]');if(card)card.click();
  });return false;
 }
 window.unlockJackpot=unlockJackpot;
-function refreshJackpotUnlockLabel(){const canAfford=!!activeProfile()&&activeProfile().shinies>=750;document.querySelectorAll('.jackpot-unlock-price').forEach(label=>{label.style.color=canAfford?'#45d988':'#ff6262';label.hidden=ownsChampion(7);});}
-function bbUnlockChamp(ci){const p=activeProfile();if(!p){openAccountModal(true);return false;}if(ownsChampion(ci,p))return true;const price=1000,name=HEROES[ci].n;if(p.shinies<price){showEconomyToast(`${name} costs ${price} Shinies. You need ${price-p.shinies} more.`);return false;}bbConfirm(`Permanently unlock ${name} for ${price} Shinies?`).then(ok=>{if(!ok||activeProfile()!==p||ownsChampion(ci,p)||p.shinies<price)return;p.shinies-=price;p.unlockedChampions=[...new Set([...(p.unlockedChampions||[]),ci])];saveAccountBook();updateEconomyDisplays();showEconomyToast(name+' unlocked!');ov.querySelector(`.hero-card[data-i="${ci}"]`)?.click();});return false;}
-function unlockPatch(){const p=activeProfile();if(!p){openAccountModal(true);return false;}if(ownsChampion(8,p))return true;if(p.shinies<500){showEconomyToast(`Patch costs 500 Shinies. You need ${500-p.shinies} more.`);return false;}bbConfirm('Permanently unlock Patch for 500 Shinies?').then(ok=>{if(!ok||activeProfile()!==p||ownsChampion(8,p)||p.shinies<500)return;p.shinies-=500;p.unlockedChampions=[...new Set([...(p.unlockedChampions||[]),8])];saveAccountBook();updateEconomyDisplays();showEconomyToast('Patch unlocked!');ov.querySelector('.hero-card[data-i="8"]')?.click();});return false;}
-function refreshPatchUnlockLabel(){document.querySelectorAll('.patch-unlock-price').forEach(el=>{el.hidden=ownsChampion(8);el.style.color=(activeProfile()?.shinies||0)>=500?'#a8e3ae':'#edb38b';});}
+function refreshJackpotUnlockLabel(){const canAfford=!!activeProfile()&&activeProfile().shinies>=500;document.querySelectorAll('.jackpot-unlock-price').forEach(label=>{label.style.color=canAfford?'#45d988':'#ff6262';label.hidden=ownsChampion(7);});}
+function bbUnlockChamp(ci){const p=activeProfile();if(!p){openAccountModal(true);return false;}if(ownsChampion(ci,p))return true;const price=({10:750})[ci]||1000,name=HEROES[ci].n;if(p.shinies<price){showEconomyToast(`${name} costs ${price} Shinies. You need ${price-p.shinies} more.`);return false;}bbConfirm(`Permanently unlock ${name} for ${price} Shinies?`).then(ok=>{if(!ok||activeProfile()!==p||ownsChampion(ci,p)||p.shinies<price)return;p.shinies-=price;p.unlockedChampions=[...new Set([...(p.unlockedChampions||[]),ci])];saveAccountBook();updateEconomyDisplays();showEconomyToast(name+' unlocked!');ov.querySelector(`.hero-card[data-i="${ci}"]`)?.click();});return false;}
+function unlockPatch(){const p=activeProfile();if(!p){openAccountModal(true);return false;}if(ownsChampion(8,p))return true;if(p.shinies<250){showEconomyToast(`Patch costs 250 Shinies. You need ${250-p.shinies} more.`);return false;}bbConfirm('Permanently unlock Patch for 250 Shinies?').then(ok=>{if(!ok||activeProfile()!==p||ownsChampion(8,p)||p.shinies<250)return;p.shinies-=250;p.unlockedChampions=[...new Set([...(p.unlockedChampions||[]),8])];saveAccountBook();updateEconomyDisplays();showEconomyToast('Patch unlocked!');ov.querySelector('.hero-card[data-i="8"]')?.click();});return false;}
+function refreshPatchUnlockLabel(){document.querySelectorAll('.patch-unlock-price').forEach(el=>{el.hidden=ownsChampion(8);el.style.color=(activeProfile()?.shinies||0)>=250?'#a8e3ae':'#edb38b';});}
 
 function requireLocalAccount() {
   if(p1HeroChoice>=11&&!ownsChampion(p1HeroChoice)){if(!activeProfile())openAccountModal(true);else showEconomyToast('Unlock '+HEROES[p1HeroChoice].n+' for 1000 Shinies first.');return false;}
-  if(p1HeroChoice===10&&!ownsChampion(10)){if(!activeProfile())openAccountModal(true);else showEconomyToast('Unlock Phoenix for 1000 Shinies first.');return false;}
-  if(p1HeroChoice===8&&!ownsChampion(8)){if(!activeProfile())openAccountModal(true);else showEconomyToast("Unlock Patch for 500 Shinies first.");return false;}
-  if(activeProfile()) {if(p1HeroChoice===7&&!ownsChampion(7)){showEconomyToast("Unlock Jackpot for 750 Shinies first.");return false;}return true;}
+  if(p1HeroChoice===10&&!ownsChampion(10)){if(!activeProfile())openAccountModal(true);else showEconomyToast('Unlock Phoenix for 750 Shinies first.');return false;}
+  if(p1HeroChoice===8&&!ownsChampion(8)){if(!activeProfile())openAccountModal(true);else showEconomyToast("Unlock Patch for 250 Shinies first.");return false;}
+  if(activeProfile()) {if(p1HeroChoice===7&&!ownsChampion(7)){showEconomyToast("Unlock Jackpot for 500 Shinies first.");return false;}return true;}
   openAccountModal(true);
   return false;
 }
@@ -2702,11 +2707,10 @@ let bbEventAuraHero = -1;
 function bbEventAuraHeroPick() { return bbEventAuraHero >= 0 && HEROES[bbEventAuraHero] ? bbEventAuraHero : Math.max(0, Math.min(HEROES.length - 1, p1HeroChoice >= 0 ? p1HeroChoice : 0)); }
 // Champion prices for bundles. When the two new champions are added, put their ids in BB_DEALS "new".champs,
 // add their prices here, and add them to ownsChampion() / the unlockedChampions filter.
-const BB_CHAMP_PRICES = { 7: 750, 8: 500, 10: 1000, 11: 1000, 12: 1000 };
+const BB_CHAMP_PRICES = { 7: 500, 8: 250, 10: 750, 11: 1000, 12: 1000, 13: 1000 };
 const BB_DEALS = [
-  { id: "classic", title: "\ud83c\udf84 Christmas Deal", blurb: "Every paid champion you do not own yet", champs: [7, 8, 10], off: 0.25 },
-  { id: "new", title: "\ud83c\udf81 New Champions Deal", blurb: "Both new champions", champs: [11, 12], off: 0.10 }
-];
+  { id: "classic", title: "\ud83c\udf84 Christmas Deal", blurb: "Every paid champion you do not own yet", champs: [7, 8, 10], off: 0.25 }
+  ];
 function bbDealInfo(d, p) {
   const left = d.champs.filter(ci => !ownsChampion(ci, p));
   const sum = left.reduce((s, ci) => s + (BB_CHAMP_PRICES[ci] || 0), 0);
@@ -3544,6 +3548,7 @@ function bbTrailTick(e, dt) {
   if(e.trX === undefined) { e.trX = e.x; e.trZ = e.z; e.trAcc = 0; e.trSide = 1; e.trHue = 0; return; }
   const dx = e.x - e.trX, dz = e.z - e.trZ, moved = Math.hypot(dx, dz); e.trX = e.x; e.trZ = e.z;
   if(moved < 0.05 || moved > 70) return;
+  if(bbKamoHidden(e)) return;
   const it = bbFlairItem("footstepTrails", id); if(!it) return;
   const c = it.cfg; e.trAcc = (e.trAcc || 0) + moved;
   if(e.trAcc < (c.gap || 10)) return;
@@ -5810,7 +5815,7 @@ function setupViewmodel(heroIndex,sourceEntity=null) {
   const selected=source&&source.skins?sanitizeSkinSelection(source.skins):getSkinSelection();
   const wep=buildEquippedWeapon(heroIndex,selected,true);bbOutline(wep,.5);
   // Original first-person sizes restored; no automatic shrinking or recentering.
-  const viewmodelScale=heroIndex===8?.34:heroIndex===JACKPOT.hero?0.22:0.48;
+  const viewmodelScale=heroIndex===8?.34:heroIndex===JACKPOT.hero?0.22:heroIndex===13?0.34:0.48;
   wep.scale.setScalar(viewmodelScale);
   viewmodelHolder.bbWeaponSkinId=wep.userData.bbWeaponSkinId;
   viewmodelHolder.add(wep);
@@ -7488,7 +7493,7 @@ function updateAI(e, dt) {
     if(e.ai.threat){for(const [k,v] of e.ai.threat){if(k.dead||v<1)e.ai.threat.delete(k);else e.ai.threat.set(k,v*0.88);}}
     let bestScore = 1e9, found = null;
     for(const o of E) {
-      if(o !== e && !o.dead && !(teamMode && o.team === e.team)) {
+      if(o !== e && !o.dead && !(teamMode && o.team === e.team) && !bbKamoHidden(o)) {
         const d = Math.hypot(o.x - e.x, o.z - e.z);
         const visible = (inVisionCone(e, o.x, o.z, e.ai.fov) || d < 65 || (e.ai.threat&&e.ai.threat.has(o)&&e.ai.alertTimer>0)) && hasLOS(e.x, e.z, o.x, o.z);
         const hpRatio = o.hp / Math.max(1, o.mhp);
@@ -7504,6 +7509,7 @@ function updateAI(e, dt) {
     }
     if(found || !curT || curT.dead) e.ai.currentTarget = found;
   }
+  if(e.ai.currentTarget && bbKamoHidden(e.ai.currentTarget)) e.ai.currentTarget = null;
   if(e.ai.currentTarget) {
     const hasSight = hasLOS(e.x, e.z, e.ai.currentTarget.x, e.ai.currentTarget.z);
     if(!hasSight && e.ai.alertTimer <= 0) {
@@ -9537,7 +9543,7 @@ function champDetailHTML(ci) {
     <div class="cd-hero">
       <span class="cd-emoji">${ci===8?patchEmblem():c.e}</span>
       <div>
-        <div class="cd-name">${c.n}</div>${ci===8?`<div class="patch-unlock-price">${ownsChampion(8)?"OWNED":"UNLOCK · 500 SHINIES"}</div>`:""}${ci===10?`<div class="patch-unlock-price">${ownsChampion(10)?"OWNED":"UNLOCK · 1000 SHINIES"}</div>`:""}
+        <div class="cd-name">${c.n}</div>${ci===8?`<div class="patch-unlock-price">${ownsChampion(8)?"OWNED":"UNLOCK · 250 SHINIES"}</div>`:""}${ci===10?`<div class="patch-unlock-price">${ownsChampion(10)?"OWNED":"UNLOCK · 750 SHINIES"}</div>`:""}
         ${championBadgeHTML(c,true)}
         <div class="cd-role" style="color:${c.roleCol};">${c.role} \u00b7 ${c.rangeLabel || (c.melee ? "Melee" : "Ranged")}</div>
       </div>
@@ -9624,9 +9630,9 @@ function menu(msg) {
               <div class="hc-name">${c.n}</div>
               <button type="button" class="bb-card-challenges" onclick="event.preventDefault();event.stopPropagation();openMastery(${i})">Champion Challenges</button>
               ${championBadgeHTML(c)}
-              ${i===7&&!ownsChampion(7)?`<div class="jackpot-unlock-price" style="color:${(activeProfile()?.shinies||0)>=750?'#45d988':'#ff6262'}">LOCKED - 750 Shinies</div>`:""}
-              ${i===10&&!ownsChampion(10)?`<div class="patch-unlock-price">LOCKED · 1000 SHINIES</div>`:""}
-              ${i===8&&!ownsChampion(8)?`<div class="patch-unlock-price">LOCKED · 500 SHINIES</div>`:""}
+              ${i===7&&!ownsChampion(7)?`<div class="jackpot-unlock-price" style="color:${(activeProfile()?.shinies||0)>=500?'#45d988':'#ff6262'}">LOCKED - 500 Shinies</div>`:""}
+              ${i===10&&!ownsChampion(10)?`<div class="patch-unlock-price">LOCKED · 750 SHINIES</div>`:""}
+              ${i===8&&!ownsChampion(8)?`<div class="patch-unlock-price">LOCKED · 250 SHINIES</div>`:""}
               ${i>=11&&!ownsChampion(i)?`<div class="patch-unlock-price">LOCKED · 1000 SHINIES</div>`:""}
               <div class="hc-role" style="color:${c.roleCol};">${c.role}</div>
               <div class="hc-stats"><span>\u2764 ${c.hp}</span><span>\u26a1 ${c.sp}</span></div>
@@ -10222,7 +10228,7 @@ UPGRADE_DESCRIPTIONS.push(['Spanner Toss deals 23 damage instead of 20, and repa
 UPGRADE_NAMES.splice(0,UPGRADE_NAMES.length,...JSON.parse('[["Shockwave Hammer", "Freight Train", "Double Slam", "Return to Sender", "Moving Mountain"], ["Long Chain", "Heavy Cannonball", "Reel and Roast", "Extra Shell", "Quick Cannon"], ["Fresh Peel", "Long Return", "Slipstream", "Sticky Peel", "Delayed Harvest"], ["Thick Sauce", "Quick Prep", "Backdraft Express", "Takeout Order", "Wide Pot"], ["Quick Blink", "Heat Sink", "Extended Barrage", "Emergency Thrusters", "Target Lock"], ["Quick Cultivation", "Overgrowth", "Potent Spores", "Wide Pod", "Forest Footwork"], ["Walking Fortress", "Longer Lunge", "Second Wind", "Quick Repairs", "Heavy Bash"], ["Quick Draw", "Safe Bet", "Lucky Streak", "Extended Credit", "Marked Deck"], ["Field Dressing", "Stim Rounds", "Blast Radius", "Field Tuning", "Long Throw"], ["Long String", "Reinforced Anchor", "Wide Whirl", "Long Whirl", "Quick Spool"], ["Hot Rounds", "Wide Embers", "Quick Flare", "Second Spark", "Cinder Armor"], ["Sharp Prisms", "Quick Shift", "Wide Flash", "Focused Lens", "Hard Shell"], ["Heavy Spanner", "Reinforced Station", "Overclock", "Quick Build", "Spare Parts"], ["Quick Tongue", "Long Tongue", "Sticky Gloop", "Second Skin", "Fast Fade"]]'));
 UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 20% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 20% farther.", "Cannonball deals 35 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 8.5s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "Peel Trap deals 12 damage instead of 5.", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Shield Bash deals 15 damage instead of 10."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "Yo-Yo Whirl ring is 75 units wide instead of 60.", "Yo-Yo Whirl lasts 3s instead of 2s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Streak trail is 45 units wide instead of 30.", "Flare Streak cooldown is 8.5s instead of 10s.", "Ashen Return invulnerability is 0.5s longer.", "Ashen Return revives you at 65% HP instead of 50%."], ["Chromadarts deal 9 damage instead of 8.", "Metamorphosis takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 170 units instead of 140.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 70 HP instead of 50.", "Turret fires every 0.22s instead of 0.28s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
 // Every upgrade states what it was before (X \u2192 Y). ALWAYS write future upgrades the same way.
-UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer. (Before: a miss does nothing.)", "Charge distance: 135 \\u2192 162 units (20% farther).", "Slam damage: 15 \\u2192 12, but a smaller blast 0.7s later (half the radius) deals 6 more, 18 in total.", "Reflecting a projectile heals you 12 HP, once every 5s. (Before: reflecting heals nothing.)", "Knockback you take: 100% \\u2192 60%."], ["Chain Hook reach: 200 \\u2192 240 units.", "Cannonball damage: 25 \\u2192 35.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s. (Before: no bonus, 8 \\u2192 12 per pellet.)", "Shotgun pellets: 5 \\u2192 6.", "Cannonball cooldown: 10s \\u2192 8.5s."], ["Peel Trap cooldown: 12s \\u2192 10s.", "Banana Boomerang distance: about 147 \\u2192 about 169 units.", "When an enemy steps on your peel you gain +25% speed for 2s. (Before: no speed gain.)", "Peel Trap stun: 1.7s \\u2192 2.1s.", "Cluster Bomb: 6 bananas at once \\u2192 4 at once, then 4 more 0.7s later that fill the gap, for 11 damage each (8 in total)."], ["Marinara duration: 3s \\u2192 4s.", "Meatball attack interval: 1.15s \\u2192 1.05s.", "Backdraft distance: 15% farther than before.", "A meatball hit gives you +15% speed for 1.5s, once every 3s. (Before: no speed gain.)", "Marinara pool radius: 60 \\u2192 75 units."], ["Blink cooldown: 6s \\u2192 5.5s.", "Blaster cooling starts 0.3s after you stop firing (instead of 0.5s) and sheds 30 heat per second (instead of 25).", "Barrage darts: 7 \\u2192 8.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s, once every 10s. (Before: no speed gain.)", "Hitting the same enemy with 3 normal darts in a row cuts your Blink cooldown by 1s and vents 10 heat, once every 5s. (Before: 4 darts, 0.5s, once every 6s.)"], ["Spore Pod cooldown: 7s \\u2192 6.5s.", "Root Entangle hitbox is a little bigger (hit radius 9 \\u2192 13), so it is more likely to hit.", "Spore Pod poison: 20 \\u2192 28 total damage over the same 5s.", "Spore Pod burst radius: 55 \\u2192 65 units.", "A direct Root Entangle hit gives you +15% speed for 2s. (Before: no speed gain.)"], ["Shield Guard slow: 25% \\u2192 15%.", "Counter Lunge distance: 15% farther than before.", "Squire starting HP: 60 \\u2192 80.", "Rearming time: 1.5s \\u2192 1s.", "Shield Bash damage: 10 \\u2192 17."], ["Attack interval: 0.7s \\u2192 0.6s (not during All In).", "Rolling a 1 now heals you 10 HP. (Before: it dealt 15 damage to you.)", "Bullets can never roll 5 damage. (Before: 5 was about 18% of rolls.)", "Your first All In lasts 9s. (Before: 8s.)", "Every 5th bullet is a guaranteed 30-damage bullet (not during All In). (Before: bullets only rolled.)"], ["Medkit: 30 HP over 4s with a 13s cooldown \\u2192 40 HP over 3s with a 14s cooldown.", "While Stim is active, your blaster deals 25% more damage (12 \\u2192 15).", "Grenade blast radius: 95 \\u2192 114 units (20% bigger).", "Blaster bullet speed: 550 \\u2192 688 (25% faster, same range).", "Grenade throw speed: 35% faster than before."], ["Yo-yo range: 225 \\u2192 250 units.", "Bungee Snare HP: 45 \\u2192 60.", "Yo-Yo Whirl ring: 75 \\u2192 90 units wide.", "Yo-Yo Whirl duration: 2s \\u2192 3s.", "Yo-yo attack interval: 1.15s \\u2192 1.0s."], ["Ember SMG damage falloff starts later: 100 \\u2192 130 units.", "Flare Streak trail width: 30 \\u2192 45 units.", "Flare Streak cooldown: 10s \\u2192 8.5s.", "Ashen Return invulnerability: 2s \\u2192 2.5s.", "Ashen Return revive HP: 50% \\u2192 65%."], ["Chromadart damage: 8 \\u2192 9.", "Metamorphosis time: 2.2s \\u2192 1.8s.", "Prismatic Glare radius: 140 \\u2192 170 units.", "Focused Prism wind-up: 1.2s \\u2192 1.0s.", "Bastion max HP: 240 \\u2192 260."], ["Spanner Toss damage: 20 \\u2192 25.", "Med Station HP: 50 \\u2192 70.", "Turret fire interval: 0.25s \\u2192 0.2s.", "Med Station cooldown: 13s \\u2192 11s.", "Turret lifetime: 8s \\u2192 9.5s."], ["Tongue Snatch cooldown: 12s \\u2192 10s.", "Tongue Snatch reach: 270 \\u2192 320 units.", "Tag Spitter damage: 10 \\u2192 12 per glob.", "Camouflage duration: 5s \\u2192 6.5s.", "Camouflage cooldown: 14s \\u2192 11s."]]'));
+UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer. (Before: a miss does nothing.)", "Charge distance: 135 \\u2192 162 units (20% farther).", "Slam damage: 15 \\u2192 12, but a smaller blast 0.7s later (half the radius) deals 6 more, 18 in total.", "Reflecting a projectile heals you 12 HP, once every 5s. (Before: reflecting heals nothing.)", "Knockback you take: 100% \\u2192 60%."], ["Chain Hook reach: 200 \\u2192 240 units.", "Cannonball damage: 25 \\u2192 35.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s. (Before: no bonus, 8 \\u2192 12 per pellet.)", "Shotgun pellets: 5 \\u2192 6.", "Cannonball cooldown: 10s \\u2192 8.5s."], ["Peel Trap cooldown: 12s \\u2192 10s.", "Banana Boomerang distance: about 147 \\u2192 about 169 units.", "When an enemy steps on your peel you gain +25% speed for 2s. (Before: no speed gain.)", "Peel Trap stun: 1.7s \\u2192 2.1s.", "Cluster Bomb: 6 bananas at once \\u2192 4 at once, then 4 more 0.7s later that fill the gap, for 11 damage each (8 in total)."], ["Marinara duration: 3s \\u2192 4s.", "Meatball attack interval: 1.15s \\u2192 1.05s.", "Backdraft distance: 15% farther than before.", "A meatball hit gives you +15% speed for 1.5s, once every 3s. (Before: no speed gain.)", "Marinara pool radius: 60 \\u2192 75 units."], ["Blink cooldown: 6s \\u2192 5.5s.", "Blaster cooling starts 0.3s after you stop firing (instead of 0.5s) and sheds 30 heat per second (instead of 25).", "Barrage darts: 7 \\u2192 8.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s, once every 10s. (Before: no speed gain.)", "Hitting the same enemy with 3 normal darts in a row cuts your Blink cooldown by 1s and vents 10 heat, once every 5s. (Before: 4 darts, 0.5s, once every 6s.)"], ["Spore Pod cooldown: 7s \\u2192 6.5s.", "Root Entangle hitbox is a little bigger (hit radius 9 \\u2192 13), so it is more likely to hit.", "Spore Pod poison: 20 \\u2192 28 total damage over the same 5s.", "Spore Pod burst radius: 55 \\u2192 65 units.", "A direct Root Entangle hit gives you +15% speed for 2s. (Before: no speed gain.)"], ["Shield Guard slow: 25% \\u2192 15%.", "Counter Lunge distance: 15% farther than before.", "Squire starting HP: 60 \\u2192 80.", "Rearming time: 1.5s \\u2192 1s.", "Shield Bash damage: 10 \\u2192 17."], ["Attack interval: 0.7s \\u2192 0.6s (not during All In).", "Rolling a 1 now heals you 10 HP. (Before: it dealt 15 damage to you.)", "Bullets can never roll 5 damage. (Before: 5 was about 18% of rolls.)", "Your first All In lasts 9s. (Before: 8s.)", "Every 5th bullet is a guaranteed 30-damage bullet (not during All In). (Before: bullets only rolled.)"], ["Medkit: 30 HP over 4s with a 13s cooldown \\u2192 40 HP over 3s with a 14s cooldown.", "While Stim is active, your blaster deals 25% more damage (12 \\u2192 15).", "Grenade blast radius: 95 \\u2192 114 units (20% bigger).", "Blaster bullet speed: 550 \\u2192 688 (25% faster, same range).", "Grenade throw speed: 35% faster than before."], ["Yo-yo range: 225 \\u2192 250 units.", "Bungee Snare HP: 45 \\u2192 60.", "Yo-Yo Whirl ring: 75 \\u2192 90 units wide.", "Yo-Yo Whirl duration: 2s \\u2192 3s.", "Yo-yo attack interval: 1.15s \\u2192 1.0s."], ["Ember SMG damage falloff starts later: 100 \\u2192 130 units.", "Flare Streak trail width: 30 \\u2192 45 units.", "Flare Streak cooldown: 10s \\u2192 8.5s.", "Ashen Return invulnerability: 2s \\u2192 2.5s.", "Ashen Return revive HP: 50% \\u2192 65%."], ["Chromadart damage: 8 \\u2192 9.", "Metamorphosis time: 2.2s \\u2192 1.8s.", "Prismatic Glare radius: 140 \\u2192 170 units.", "Focused Prism wind-up: 1.2s \\u2192 1.0s.", "Bastion max HP: 240 \\u2192 260."], ["Spanner Toss damage: 20 \\u2192 25.", "Med Station HP: 50 \\u2192 70.", "Turret fire interval: 0.25s \\u2192 0.2s.", "Med Station cooldown: 13s \\u2192 11s.", "Turret lifetime: 8s \\u2192 9.5s."], ["Tongue Snatch cooldown: 12s \\u2192 10s.", "Tongue Snatch reach: 270 \\u2192 320 units.", "Tag Spitter damage: 10 \\u2192 12 per glob.", "Camouflage duration: 5s \\u2192 6.5s.", "Camouflage cooldown: 14s \\u2192 12s."]]'));
 
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
@@ -11075,23 +11081,32 @@ function bbQbHeatTick(e,dt){
 // Tongue Snatch disarms ANY champion (melee or ranged): no basic attacks for 2s, abilities still work, the weapon vanishes.
 // Cooldowns start when the ability ENDS: the tongue's 12s starts when it is back in, Camouflage's 14s starts when it ends.
 const KAMO={tongueRange:270,tongueSpeed:850,retractSpeed:1300,disarm:2,slowT:1.7,reveal:1.5,camoDur:5,tongueCd:12,camoCd:14};
+function bbKamoHidden(o){return !!o&&o.ci===13&&(o.kamoCamoT||0)>0&&!((o.kamoRevealT||0)>0);}
+function bbKamoName(v){return (v&&(v.username||v.name))||(v&&HEROES[v.ci]?HEROES[v.ci].n:'enemy');}
+function bbKamoToast(text){
+ let el=document.getElementById('bb-kamo-toast');
+ if(!el){el=document.createElement('div');el.id='bb-kamo-toast';el.style.cssText='position:fixed;left:50%;top:22%;transform:translate(-50%,-8px);z-index:76;max-width:min(92vw,520px);padding:9px 16px;border:1px solid #ff8fb0;border-radius:9px;background:rgba(40,12,24,.95);color:#ffd9e6;font:900 13px "Space Grotesk",sans-serif;letter-spacing:.6px;text-align:center;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease';document.body.appendChild(el);}
+ el.textContent=text;el.style.opacity='1';el.style.transform='translate(-50%,0)';
+ clearTimeout(el._t);el._t=setTimeout(()=>{el.style.opacity='0';el.style.transform='translate(-50%,-8px)';},2400);
+}
+function bbKamoMine(e){return e===pl||(isSpectating&&spectateTarget===e);}
 function bbKamoCamoOn(e){return !!e&&e.ci===13&&(e.kamoCamoT||0)>0;}
 function bbKamoBreak(e){
  if(!((e.kamoCamoT||0)>0))return false;
  e.kamoCamoT=0;e.kamoRevealT=0;
- try{spawn3DRing(e.x,e.z,34,0x9bff4a);spawnSparks(e.x,e.z,0xb8ff7a,8);spawnDamageNumber(e.x,e.z,'AMBUSH +50%','#9bff4a');Snd.play('bounce');}catch(_){}
+ try{spawn3DRing(e.x,e.z,34,0x9bff4a);spawnSparks(e.x,e.z,0xb8ff7a,8);spawnDamageNumber(e.x,e.z,'AMBUSH x2','#9bff4a');Snd.play('bounce');}catch(_){}
  return true;
 }
 function bbKamoCamo(e){
  if(e.dead||e.stun>0||e.c3>0||(e.kamoCamoT||0)>0||startupAbilityCooldownRemaining()>0)return;
  e.kamoCamoT=hasUp(e,13,3)?6.5:KAMO.camoDur;e.kamoRevealT=0;
- e.c3=hasUp(e,13,4)?11:KAMO.camoCd;
- try{spawn3DRing(e.x,e.z,40,0x6fe04a);spawnSparks(e.x,e.z,0x9bff4a,10);Snd.play('ability');}catch(_){}
+ e.c3=hasUp(e,13,4)?12:KAMO.camoCd;
+ try{if(bbKamoMine(e)){spawn3DRing(e.x,e.z,40,0x6fe04a);spawnSparks(e.x,e.z,0x9bff4a,10);}Snd.play('ability');}catch(_){}
 }
 function bbKamoAttack(e){
  const amb=bbKamoCamoOn(e);
  e.c1=.5;
- shot(e,e.a,{t:'s',vis:amb?'globAmb':'glob',glow:amb?0xfff3a0:0x9bff4a,s:450,d:(hasUp(e,13,2)?12:10)*(amb?1.5:1),kb:0,life:.66,paint:true,ambush:amb});
+ shot(e,e.a,{t:'s',vis:amb?'globAmb':'glob',glow:amb?0xfff3a0:0x9bff4a,s:450,d:(hasUp(e,13,2)?12:10)*(amb?2:1),kb:0,life:.66,paint:true,ambush:amb});
  try{Snd.play('shoot');}catch(_){}
  if(amb)bbKamoBreak(e);
 }
@@ -11103,10 +11118,12 @@ function bbKamoTongue(e){
  if(amb)bbKamoBreak(e);
  try{Snd.play('ability');}catch(_){}
  const g=new THREE.Group();
- const cord=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,1,8).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:0xff6f95}));
- const tip=new THREE.Mesh(new THREE.SphereGeometry(4.4,12,10),new THREE.MeshBasicMaterial({color:0xffb0c4}));
- const glow=new THREE.Mesh(new THREE.SphereGeometry(7,12,10),new THREE.MeshBasicMaterial({color:0xff6f95,transparent:true,opacity:.28,depthWrite:false,blending:THREE.AdditiveBlending}));
- tip.add(glow);g.add(cord,tip);scene.add(g);
+ const cord=new THREE.Mesh(new THREE.BoxGeometry(1,.7,1),new THREE.MeshBasicMaterial({color:0xff5f8d,transparent:true,opacity:.95}));
+ const edge=new THREE.Mesh(new THREE.BoxGeometry(1,.4,1),new THREE.MeshBasicMaterial({color:0xffd0de}));
+ cord.add(edge);edge.scale.set(.35,1,1);edge.position.y=.5;
+ const tip=new THREE.Mesh(new THREE.CircleGeometry(10,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffb0c4,transparent:true,opacity:.95,side:THREE.DoubleSide}));
+ const tipRing=new THREE.Mesh(new THREE.RingGeometry(10,13,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff5f8d,transparent:true,opacity:.8,side:THREE.DoubleSide}));
+ tip.add(tipRing);g.add(cord,tip);scene.add(g);
  Object.assign(e.kamoTongue,{mesh:g,cord,tip});
 }
 function bbKamoTongueEnd(e){
@@ -11115,7 +11132,7 @@ function bbKamoTongueEnd(e){
  e.kamoTongue=null;
 }
 function bbKamoTongueHit(e,v,t){
- hurt(v,10*(t.amb?1.5:1),t.a,0,e);
+ hurt(v,10*(t.amb?2:1),t.a,0,e);
  if(v.dead)return;
  v.disarmT=Math.max(v.disarmT||0,KAMO.disarm);v.kamoSlowT=Math.max(v.kamoSlowT||0,KAMO.slowT);
  try{spawn3DRing(v.x,v.z,28,0x9bff4a);spawnSparks(v.x,v.z,0xffb0c4,8);Snd.play('bounce');}catch(_){}
@@ -11132,7 +11149,7 @@ function bbKamoTongueTick(e,dt){
    for(const v of E){
     if(v===e||v.dead||!areEnemies(e,v))continue;
     const tp=getCombatPosition(v,e);
-    if(Math.hypot(tp.x-px,tp.z-pz)<v.r+4){t.hit=v;end=d;stop=true;if(auth)bbKamoTongueHit(e,v,t);break;}
+    if(Math.hypot(tp.x-px,tp.z-pz)<v.r+4){t.hit=v;end=d;stop=true;if(auth)bbKamoTongueHit(e,v,t);if(bbKamoMine(e)){e.kamoSnatchV=v;bbKamoToast('TONGUE SNATCH \u00b7 snatched '+bbKamoName(v)+"'s weapon for "+KAMO.disarm+'s');}break;}
    }
   }
   t.d=Math.max(t.d,end);
@@ -11142,8 +11159,8 @@ function bbKamoTongueTick(e,dt){
   if(t.d<=0){bbKamoTongueEnd(e);return;}
  }
  const ex=sx+Math.cos(t.a)*t.d,ez=sz+Math.sin(t.a)*t.d,len=Math.max(.5,t.d);
- t.cord.position.set((sx+ex)/2,22,(sz+ez)/2);t.cord.scale.set(1,1,len);t.cord.rotation.y=Math.atan2(Math.cos(t.a),Math.sin(t.a));
- t.tip.position.set(ex,22,ez);t.tip.scale.setScalar(t.hit&&!t.out?1.5:1);
+ t.cord.position.set((sx+ex)/2,2.4,(sz+ez)/2);t.cord.scale.set(9,1,len);t.cord.rotation.y=Math.atan2(Math.cos(t.a),Math.sin(t.a));
+ t.tip.position.set(ex,2.8,ez);t.tip.scale.setScalar(t.hit&&!t.out?1.5:1);
 }
 function bbKamoMakeGhost(){
  const g=new THREE.Group(),mat=new THREE.MeshBasicMaterial({color:0x9bff4a,transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending});
@@ -11191,14 +11208,7 @@ function bbKamoVisuals(e,dt){
   for(const c of m.children){if(c===e.kamoGhost||c.userData.kamoKeep)continue;if(c.userData.kamoWas!==undefined){c.visible=c.userData.kamoWas;delete c.userData.kamoWas;}}
   if(dis&&m.weapon)m.weapon.visible=false;
  }
- if(camo&&!friendly){
-  if(!e.kamoGhost){e.kamoGhost=bbKamoMakeGhost();m.add(e.kamoGhost);}
-  const gh=e.kamoGhost;gh.visible=true;
-  gh.userData.mat.opacity=rev?.45+.2*Math.sin(now*22):.08+.07*Math.sin(now*7+e.x*.05);
-  gh.userData.mat.color.setHex(rev?0xff6a4a:0x9bff4a);
-  gh.userData.ring.material.color.setHex(rev?0xff6a4a:0x9bff4a);
-  gh.userData.ring.material.opacity=rev?.7:.14+.1*Math.sin(now*5);
- }else if(e.kamoGhost)e.kamoGhost.visible=false;
+ if(e.kamoGhost)e.kamoGhost.visible=false;
  if(rev&&camo)bbKamoLabel(e,'kamoRevLabel','REVEALED','#ff9a7a',72);
  else if(e.kamoRevLabel)bbKamoDropLabel(e,'kamoRevLabel');
 }
@@ -11207,7 +11217,7 @@ function bbKamoTick(e,dt){
  if((e.kamoSlowT||0)>0)e.kamoSlowT=Math.max(0,e.kamoSlowT-dt);
  if((e.paintT||0)>0){e.paintT=Math.max(0,e.paintT-dt);if(e.paintT<=0)e.paintedBy=null;}
  if(e.ci===13){
-  if((e.kamoCamoT||0)>0){e.kamoCamoT=Math.max(0,e.kamoCamoT-dt);if(e.kamoCamoT<=0){e.kamoRevealT=0;try{spawn3DRing(e.x,e.z,30,0x6fe04a);spawnSparks(e.x,e.z,0x9bff4a,6);}catch(_){}}}
+  if((e.kamoCamoT||0)>0){e.kamoCamoT=Math.max(0,e.kamoCamoT-dt);if(e.kamoCamoT<=0){e.kamoRevealT=0;try{if(bbKamoMine(e)){spawn3DRing(e.x,e.z,30,0x6fe04a);spawnSparks(e.x,e.z,0x9bff4a,6);}}catch(_){}}}
   if((e.kamoRevealT||0)>0)e.kamoRevealT=Math.max(0,e.kamoRevealT-dt);
   bbKamoTongueTick(e,dt);
  }
@@ -11221,8 +11231,9 @@ function kamoHud(){
  let el=document.getElementById('bb-kamo-hud');
  const foc=isSpectating?spectateTarget:pl,lines=[];
  if(state==='play'&&foc&&!foc.dead){
-  if(foc.ci===13&&(foc.kamoCamoT||0)>0)lines.push(((foc.kamoRevealT||0)>0?'REVEALED '+foc.kamoRevealT.toFixed(1)+'s \u00b7 ':'')+'CAMOUFLAGE '+foc.kamoCamoT.toFixed(1)+'s \u00b7 first hit +50%');
-  if((foc.disarmT||0)>0)lines.push('DISARMED '+foc.disarmT.toFixed(1)+'s \u00b7 no basic attacks');
+  if(foc.ci===13&&(foc.kamoCamoT||0)>0)lines.push(((foc.kamoRevealT||0)>0?'REVEALED '+foc.kamoRevealT.toFixed(1)+'s \u00b7 ':'')+'CAMOUFLAGE '+foc.kamoCamoT.toFixed(1)+'s \u00b7 first hit x2');
+  if(foc.ci===13&&foc.kamoSnatchV&&(foc.kamoSnatchV.disarmT||0)>0&&!foc.kamoSnatchV.dead)lines.push('SNATCHED '+bbKamoName(foc.kamoSnatchV).toUpperCase()+"'S WEAPON \u00b7 "+foc.kamoSnatchV.disarmT.toFixed(1)+'s');
+  if((foc.disarmT||0)>0)lines.push('DISARMED \u00b7 no basic attacks');
  }
  if(!lines.length){if(el)el.style.display='none';return;}
  if(!el){el=document.createElement('div');el.id='bb-kamo-hud';el.style.cssText='position:fixed;left:50%;bottom:170px;transform:translateX(-50%);padding:6px 14px;border:1px solid #9bff4a99;border-radius:6px;background:#0b1721ed;color:#d9ffc0;font:800 11px "Space Grotesk",sans-serif;letter-spacing:1px;z-index:6;pointer-events:none;text-align:center;line-height:1.5';document.body.appendChild(el);}
@@ -11939,7 +11950,9 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "BRAWLBOUND \u00b7 WINTER UPDATE",
   "game": [
-    "New champion: Kamo, a ranged ambusher. Tag Spitter globs paint enemies (only Kamo sees the outline, even through walls), Tongue Snatch disarms any champion for 2s and slows them, and Camouflage makes him invisible and 30% faster until his first hit, which deals +50% damage.",
+    "Shop: the Christmas deal that made Mica and Tinker 10% cheaper is gone. Jackpot now costs 500 Shinies (was 750), Patch 250 (was 500) and Phoenix 750 (was 1,000). Mica, Tinker and Kamo cost 1,000.",
+    "Kamo: Camouflage is now fully invisible (bots cannot see or target him either) until he takes damage, which reveals him for 1.5s. His first hit out of Camouflage now deals double damage. Fast Fade now makes the cooldown 12s. His weapon is smaller on screen, Tongue Snatch is a flat ribbon on the floor, and a hit shows a notice and a timer only Kamo sees. Kamo now has his own weapon and champion skins.",
+    "New champion: Kamo (1,000 Shinies), a ranged ambusher. Tag Spitter globs paint enemies (only Kamo sees the outline, even through walls), Tongue Snatch disarms any champion for 2s and slows them, and Camouflage makes him invisible and 30% faster until his first hit, which deals double damage.",
     "The name sign in every arena now matches the arena (wood for BBQ Bay, brass for Clockwork Workshop, toy blocks for Toybox Trouble) and the long Clockwork Workshop name now fits.",
     "Clockwork Workshop: the gaps between the second set of walls let small-to-medium champions through but not Sir Dentley, Captain Oink, Bruno or Mica's Bastion.",
     "Conveyor Kitchen was replaced by Clockwork Workshop: every 20-25 seconds the gears shift and two sets of walls swap places. A warning appears at the top of the screen 2 seconds before, then the gears glow for 3 seconds while the walls move. Anyone standing where a wall appears is moved out safely.",
@@ -12818,7 +12831,7 @@ function showDailyReward(plan){
 const BB_VERSION='2026.12-winter-final';
 const BB_NEWS=[
  ['\ud83d\udc8e','Meet Mica','A shapeshifter: fast Skitter or heavy Bastion with a blinding flash. 1,000 Shinies.'],
- ['\ud83e\udd8e','Meet Kamo','An ambusher: paint enemies with sticky globs, snatch their weapons with a tongue, and strike from camouflage. Free for everyone.'],
+ ['\ud83e\udd8e','Meet Kamo','An ambusher: paint enemies with sticky globs, snatch their weapons with a tongue, and strike from camouflage. 1,000 Shinies.'],
  ['\ud83d\udee0\ufe0f','Meet Tinker','A builder with a Med Station, a Turret and a wrench that repairs. 1,000 Shinies.'],
  ['\ud83d\uded2','Daily Market','Three cosmetics rotate every day at fixed prices. Find it in the Shinies Shop.'],
  ['\ud83d\udca5','Two new crates','Elimination Bursts (400) and Footstep Trails (300), 12 of each, all with their own look.'],
@@ -12831,7 +12844,7 @@ const BB_EVENT_HOW=[
  ['\ud83c\udf81','1. Collect gifts','Presents pop up on the map during any match, solo bots included. Pick one up for a Snowflake. A rare golden gift is worth 3.'],
  ['\u2744\ufe0f','2. Finish event challenges','Collect 10 gifts (16 Snowflakes), eliminate 15 opponents (14), finish 5 matches (11) or win with 3 different champions (20). Find them in Daily Challenges.'],
  ['\ud83d\udecd\ufe0f','3. Spend Snowflakes in the Shop','Limited items: the Frostweave nametag border (45), the Winter Script nametag font (55) and a Winter aura for any champion (75).'],
- ['\ud83c\udf84','4. Christmas Deals','Unlock every paid champion you do not own for 25% off, or both new champions for 10% off. These cost Shinies, not Snowflakes.'],
+ ['\ud83c\udf84','4. Christmas Deals','Unlock every paid champion you do not own for 25% off. These cost Shinies, not Snowflakes.'],
  ['\u23f0','5. Ends December 17','Gifts stop and the shop closes when the event ends, so spend your Snowflakes in time.']];
 function maybeWhatsNew(){
  let p=null;try{p=activeProfile();}catch(e){}
