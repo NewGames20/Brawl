@@ -1348,7 +1348,7 @@ HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss
 
 HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"Ambusher",roleCol:"#7ee05a",hp:130,sp:175,col:0x6fbf4a,cd:.5,melee:false,atkRange:300,ab1Range:270,ab2Range:0,isNew:true,
  ad:"Spits fast, sticky globs for 10 damage every 0.5 seconds (20 damage per second). Globs travel at 450 units per second and reach about 300 units. Each hit paints the target for 3 seconds: only Kamo sees a glowing outline of painted enemies, even through walls.",
- a1n:"Tongue Snatch",a1cd:12,a1d:"Flick a fast tongue up to 270 units (speed 1250). A hit deals 10 damage, disarms the target (no basic attacks, abilities still work, and their weapon disappears from their model) for 2 seconds if they are ranged or 2.5 seconds if they are melee, and slows them 25% for 1.7 seconds. The 12-second cooldown starts when the tongue is back in.",
+ a1n:"Tongue Snatch",a1cd:12,a1d:"Flick a fast tongue up to 270 units (speed 1250). The tongue is wide (about 22 units across). A hit deals 10 damage, disarms the target (no basic attacks, abilities still work, and their weapon disappears from their model) for 2.5 seconds if they are ranged or 3 seconds if they are melee, slows them 25% for 1.7 seconds and drags them 50 units toward you. If the tongue misses, 3 seconds of the cooldown are refunded. The 12-second cooldown starts when the tongue is back in.",
  a2n:"Camouflage",a2cd:14,a2d:"Turn fully invisible for 6 seconds (not invulnerable) and move 30% faster. Enemies and bots cannot see or target you, and you have no nameplate. Your first attack or ability breaks it and deals +100% damage (double, that hit only). Taking damage reveals you for 1 second (marked REVEALED) but does not end the effect. The 14-second cooldown starts when Camouflage ends.",
  d:""});
 
@@ -11085,7 +11085,7 @@ function bbQbHeatTick(e,dt){
 // ======================= KAMO: Tag Spitter, Tongue Snatch and Camouflage =======================
 // Tongue Snatch disarms ANY champion (melee or ranged): no basic attacks for 2s, abilities still work, the weapon vanishes.
 // Cooldowns start when the ability ENDS: the tongue's 12s starts when it is back in, Camouflage's 14s starts when it ends.
-const KAMO={tongueRange:270,tongueSpeed:1250,retractSpeed:1800,disarm:2,disarmMelee:2.5,slowT:1.7,reveal:1,camoDur:6,tongueCd:12,camoCd:14};
+const KAMO={tongueHalfWidth:11,tongueRange:270,tongueSpeed:1250,retractSpeed:1800,disarm:2.5,disarmMelee:3,pull:50,missRefund:3,slowT:1.7,reveal:1,camoDur:6,tongueCd:12,camoCd:14};
 function bbKamoDisarmFor(v){return (v&&HEROES[v.ci]&&HEROES[v.ci].melee)?KAMO.disarmMelee:KAMO.disarm;}
 function bbKamoHidden(o){return !!o&&o.ci===13&&(o.kamoCamoT||0)>0&&!((o.kamoRevealT||0)>0);}
 function bbKamoName(v){return (v&&(v.username||v.name))||(v&&HEROES[v.ci]?HEROES[v.ci].n:'enemy');}
@@ -11127,8 +11127,8 @@ function bbKamoTongue(e){
  const cord=new THREE.Mesh(new THREE.BoxGeometry(1,.7,1),new THREE.MeshBasicMaterial({color:0xff5f8d,transparent:true,opacity:.95}));
  const edge=new THREE.Mesh(new THREE.BoxGeometry(1,.4,1),new THREE.MeshBasicMaterial({color:0xffd0de}));
  cord.add(edge);edge.scale.set(.35,1,1);edge.position.y=.5;
- const tip=new THREE.Mesh(new THREE.CircleGeometry(10,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffb0c4,transparent:true,opacity:.95,side:THREE.DoubleSide}));
- const tipRing=new THREE.Mesh(new THREE.RingGeometry(10,13,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff5f8d,transparent:true,opacity:.8,side:THREE.DoubleSide}));
+ const tip=new THREE.Mesh(new THREE.CircleGeometry(KAMO.tongueHalfWidth+3,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffb0c4,transparent:true,opacity:.95,side:THREE.DoubleSide}));
+ const tipRing=new THREE.Mesh(new THREE.RingGeometry(KAMO.tongueHalfWidth+3,KAMO.tongueHalfWidth+6,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff5f8d,transparent:true,opacity:.8,side:THREE.DoubleSide}));
  tip.add(tipRing);g.add(cord,tip);scene.add(g);
  Object.assign(e.kamoTongue,{mesh:g,cord,tip});
 }
@@ -11142,6 +11142,13 @@ function bbKamoTongueHit(e,v,t){
  if(v.dead)return;
  v.disarmT=Math.max(v.disarmT||0,bbKamoDisarmFor(v));v.kamoSlowT=Math.max(v.kamoSlowT||0,KAMO.slowT);
  try{spawn3DRing(v.x,v.z,28,0x9bff4a);spawnSparks(v.x,v.z,0xffb0c4,8);Snd.play('bounce');}catch(_){}
+ // drag the target toward Kamo (stops at walls and never pulls them into his body)
+ const dx=e.x-v.x,dz=e.z-v.z,dist=Math.hypot(dx,dz),amt=Math.min(KAMO.pull,Math.max(0,dist-(e.r+v.r+6)));
+ if(amt>1){
+  const ang=Math.atan2(dz,dx);let tx=v.x,tz=v.z;
+  for(let d=0;d<amt;d+=2){const n=Math.min(2,amt-d),nx=tx+Math.cos(ang)*n,nz=tz+Math.sin(ang)*n;if(blocked(nx,nz,v.r))break;tx=nx;tz=nz;}
+  if(Math.hypot(tx-v.x,tz-v.z)>1){try{startTetherPull(v,tx,tz,.22);v.tpullSrc=null;}catch(_){}}
+ }
 }
 function bbKamoTongueTick(e,dt){
  const t=e.kamoTongue;if(!t)return;
@@ -11155,17 +11162,17 @@ function bbKamoTongueTick(e,dt){
    for(const v of E){
     if(v===e||v.dead||!areEnemies(e,v))continue;
     const tp=getCombatPosition(v,e);
-    if(Math.hypot(tp.x-px,tp.z-pz)<v.r+4){t.hit=v;end=d;stop=true;if(auth)bbKamoTongueHit(e,v,t);if(bbKamoMine(e)){e.kamoSnatchV=v;bbKamoToast('TONGUE SNATCH \u00b7 snatched '+bbKamoName(v)+"'s weapon for "+bbKamoDisarmFor(v)+'s');}break;}
+    if(Math.hypot(tp.x-px,tp.z-pz)<v.r+KAMO.tongueHalfWidth){t.hit=v;end=d;stop=true;if(auth)bbKamoTongueHit(e,v,t);if(bbKamoMine(e)){e.kamoSnatchV=v;bbKamoToast('TONGUE SNATCH \u00b7 snatched '+bbKamoName(v)+"'s weapon for "+bbKamoDisarmFor(v)+'s');}break;}
    }
   }
   t.d=Math.max(t.d,end);
   if(stop||t.d>=t.max-.01)t.out=false;
  }else{
   t.d-=KAMO.retractSpeed*dt;
-  if(t.d<=0){bbKamoTongueEnd(e);return;}
+  if(t.d<=0){if(!t.hit&&!e.dead)e.c2=Math.max(0,e.c2-KAMO.missRefund);bbKamoTongueEnd(e);return;}
  }
  const ex=sx+Math.cos(t.a)*t.d,ez=sz+Math.sin(t.a)*t.d,len=Math.max(.5,t.d);
- t.cord.position.set((sx+ex)/2,2.4,(sz+ez)/2);t.cord.scale.set(9,1,len);t.cord.rotation.y=Math.atan2(Math.cos(t.a),Math.sin(t.a));
+ t.cord.position.set((sx+ex)/2,2.4,(sz+ez)/2);t.cord.scale.set(KAMO.tongueHalfWidth*2,1,len);t.cord.rotation.y=Math.atan2(Math.cos(t.a),Math.sin(t.a));
  t.tip.position.set(ex,2.8,ez);t.tip.scale.setScalar(t.hit&&!t.out?1.5:1);
 }
 function bbKamoMakeGhost(){
@@ -11973,7 +11980,7 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "rework",
-      "text": "Kamo (new champion, 1,000 Shinies, ranged ambusher): 130 HP, speed 175. Tag Spitter fires sticky globs for 10 damage every 0.5s (20 DPS) at projectile speed 450, reaching about 300 units. Each hit paints the target for 3s, and only Kamo sees the outline, even through walls. Tongue Snatch (12s): a fast flat tongue flicks 270 units (speed 1250), hits for 10 damage, disarms the target (no basic attacks, abilities still work, their weapon vanishes) for 2s if they are ranged or 2.5s if they are melee, and slows them 25% for 1.7s. Only Kamo sees a notice and a timer for the snatch. Camouflage (14s): Kamo is fully invisible for 6s, including to bots, and 30% faster, with no nameplate, but not invulnerable. His first attack or ability out of Camouflage breaks it and deals double damage (that hit only). Taking damage reveals him for 1s but does not end the effect. Cooldowns start when each ability ends. Round upgrades: Quick Tongue (10s cooldown), Long Tongue (320 units), Sticky Gloop (12 damage), Second Skin (Camouflage lasts 7s) and Fast Fade (Camouflage cooldown 12s). He also has his own weapon and champion skins."
+      "text": "Kamo (new champion, 1,000 Shinies, ranged ambusher): 130 HP, speed 175. Tag Spitter fires sticky globs for 10 damage every 0.5s (20 DPS) at projectile speed 450, reaching about 300 units. Each hit paints the target for 3s, and only Kamo sees the outline, even through walls. Tongue Snatch (12s): a fast flat tongue flicks 270 units (speed 1250), hits for 10 damage, disarms the target (no basic attacks, abilities still work, their weapon vanishes) for 2.5s if they are ranged or 3s if they are melee, slows them 25% for 1.7s and drags them 50 units toward Kamo. A miss refunds 3s of the cooldown. Only Kamo sees a notice and a timer for the snatch. Camouflage (14s): Kamo is fully invisible for 6s, including to bots, and 30% faster, with no nameplate, but not invulnerable. His first attack or ability out of Camouflage breaks it and deals double damage (that hit only). Taking damage reveals him for 1s but does not end the effect. Cooldowns start when each ability ends. Round upgrades: Quick Tongue (10s cooldown), Long Tongue (320 units), Sticky Gloop (12 damage), Second Skin (Camouflage lasts 7s) and Fast Fade (Camouflage cooldown 12s). He also has his own weapon and champion skins."
     },
     {
       "type": "rework",
