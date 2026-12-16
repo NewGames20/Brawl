@@ -1268,7 +1268,7 @@ const HEROES = [
    melee: false, d:"A fragile ranged specialist who controls lanes with heavy meatball shots and lingering fire. Marinara makes a section of the arena costly to hold, while Backdraft creates distance and leaves a dangerous trail behind. Sizzle performs best when she can see a route ahead and keep opponents outside close range."
  },
  {
-   n:"Quackbot", e:"\ud83e\udd16", w:"\ud83e\udd86", wn:"Cybernetic Plasma Blaster",
+   n:"Quackbot", e:"\ud83e\udd16", w:"\ud83e\udd86", wn:"Plasma Blaster",
    role: "Assassin", roleCol: "#2b9bc4",
    hp: 105, sp: 190, col: 0x309bb0, cd: 0.25,
    a1n:"Blink", a1cd: 6.0, a1d:"Dashes instantly forward in up to fifteen short steps, with no wind-up and no pause afterward. Walls stop the movement, so Blink can slip around cover but cannot pass through it.",
@@ -1307,7 +1307,7 @@ const HEROES = [
    ab2Range: 110,
 
    passiveName: "Hollow Armor",
-   passive: "Dentley's armor can break once per match. At 0 armor HP, he becomes a 60 HP Squire. The armor bursts for 25 damage and knocks back nearby enemies, while Squire is knocked away from the dropped husk. Squire moves faster and gains 50% damage reduction for 1 second after the armor breaks. The husk lasts 10 seconds and can be destroyed. Stand still within 50 units of it for 1.5 seconds to rearm with 90 HP. Taking damage interrupts the rearming channel.",
+   passive: "Dentley's armor can break once per match. At 0 armor HP, he becomes a 60 HP Squire. The armor bursts for 25 damage and knocks back nearby enemies, while Squire is knocked away from the dropped husk. Squire moves faster and gains 50% damage reduction for 1 second after the armor breaks. The husk has 110 HP, lasts 10 seconds and can be destroyed. Stand still within 50 units of it for 1.5 seconds to rearm with 90 HP. Taking damage interrupts the rearming channel.",
 
    d: "A duelist who turns defense into a counterattack. In armor, Shield Guard builds Counter Charge to strengthen Counter Lunge, while early shield release creates a brief opportunity to reposition. If his armor breaks, Dentley survives once as a faster, vulnerable Squire. Use Dagger Feint to evade attacks and Recall Armor to reposition the surviving husk, then find an opening to stand still and rearm."
 }
@@ -1315,7 +1315,7 @@ const HEROES = [
 
 
 HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",role:"Gambler",roleCol:"#f2c14e",hp:155,sp:165,col:0x8c3d39,cd:0.7,
- a1n:"Roll the Dice",a1cd:9,a2n:"All In",a2cd:16,a3cd:1,melee:false,atkRange:500,
+ a1n:"Roll the Dice",a1cd:9,a2n:"All In",a2cd:16,a3cd:1,melee:false,atkRange:450,
  ad:"Fire every 0.7 seconds. Each bullet rolls its own damage: 10 is the most common roll (about 25%), then 15, 5, 20, 25 and 30 (about 9%).",
  a1d:"Roll a visible die: 1 takes 15 damage; 2 slows you by 40% for 2 seconds; 3 heals 25; 4 grants 35% speed for 3 seconds; 5 absorbs 40 damage; 6 heals 40, boosts your speed, and makes your next 3 bullets each deal 30 damage.",
  a2d:"Wager 20% of your current HP. For 8 seconds, move 30% faster and every bullet rolls 15, 20, 25 or 30 damage. Every kill heals twice the original wager and restarts the 8-second window without another wager. Payouts can exceed max HP until damage removes the excess; normal healing cannot refill excess HP.",
@@ -1338,12 +1338,12 @@ HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"
 
 
 
-HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:125,sp:180,hpText:"125/240",spText:"180/125",col:0x44d1e0,cd:.4,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:false,
- ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.4 seconds (with a slightly wider hitbox). Bastion fires a Prism Cannon for 30 damage every 1.25 seconds. Darts reach about 275 units and Prism Cannon shots about 330 units. Skitter has 125 HP and speed 180; Bastion has 240 HP and speed 125.",
- a1n:"Shapeshift",a1cd:6,a1d:"Change form over 2.2 seconds: Skitter has 125 HP and speed 180, Bastion has 240 HP and speed 125. You can still move at 70% less speed, but cannot attack or use Ability 2. You are fully vulnerable and damage does not interrupt it. Press again to cancel (you are slowed 50% for 1 second). Your health percentage carries over to the new form, so changing form never restores health. The 6-second cooldown starts when the change finishes.",
+HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:130,sp:180,hpText:"130/240",spText:"180/125",col:0x44d1e0,cd:.4,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:false,
+ ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.4 seconds. Bastion fires a Prism Cannon for 30 damage every 1.2 seconds. Darts reach about 275 units and Prism Cannon shots about 350 units. Skitter has 130 HP and speed 180; Bastion has 240 HP and speed 125.",
+ a1n:"Shapeshift",a1cd:6,a1d:"Change form over 2.2 seconds: Skitter has 130 HP and speed 180, Bastion has 240 HP and speed 125. You can still move at 70% less speed, but cannot attack or use Ability 2. You are fully vulnerable and damage does not interrupt it. Press again to cancel (you are slowed 50% for 1 second). Your health percentage carries over to the new form, so changing form never restores health. The 6-second cooldown starts when the change finishes.",
  a2n:"Prismatic Glare / Focused Prism",a2cd:9,a2cdAlt:11,a2d:"Skitter, Prismatic Glare (9s): after a short 0.4-second warning (a ring and a FLASH! marker show everyone it is coming), a 360-degree flash goes off in a 140-unit radius. Enemies looking at Mica get a full white flash and are slowed by 75% for 1.6 seconds, then both fade out over 0.9 seconds (2.5 seconds total). Enemies in range who look away are slowed 50% for the same 2.5 seconds. Enemies behind cover are slowed 20%. Mica also gains +25% movement speed for 2 seconds. Bastion, Focused Prism (11s): after a clear 1.2-second wind-up with an aim line (you move and turn 50% slower), fire a long, narrow beam for 50 damage. Bastion takes 40% less damage while charging, and the beam's hitbox is a little wider. Changing form always makes Ability 2 ready.",
  d:"A crystal shapeshifter: a fast skirmisher one moment, a slow heavy cannon the next. Pick your form before the fight, because changing in the middle of one leaves you slow and exposed."});
-HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:195,sp:145,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:false,
+HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:200,sp:145,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:false,
  ad:"Hurl a heavy wrench for 20 damage every 1 second. Your wrench can hit your own buildings: it does no damage to them and repairs them for 50% of its damage (10 HP).",
  a1n:"Med Station",a1cd:13,a1d:"Place a 50 HP healing station about 40 units ahead. It takes 1 second to build: you cannot move, attack or use abilities while building (a stun or being knocked more than 85 units away cancels it). A light red ring shows where another building cannot be placed. Buildings cannot be placed within 70 units of another building. It lasts 8 seconds and heals everyone within 80 units in quick pulses: Tinker and allies get 1.5 HP every 0.3 seconds (about 5 HP per second), enemies a quarter as much (about 1.3 HP per second). Enemies can destroy it. One at a time. Press the ability again to remove it early (this does not change the cooldown).",
  a2n:"Tinker's Turret",a2cd:16,a2d:"Place a 60 HP turret that lasts 8 seconds. It takes 1.5 seconds to build under the same rules as the Med Station (you cannot move, attack or use abilities; a stun or a big knockback cancels it), and it cannot be placed within 70 units of another building. It targets the closest enemy within 220 units in line of sight, needs 0.5 seconds to lock on every time it picks a new target, and fires every 0.25 seconds for 3 damage (shots travel about 285 units). It overheats after 12 shots and jams for 1.5 seconds, smoking with a red glow so enemies know it is safe to rush (about 8 damage per second overall). Each hit slows the target by 40% for 0.6 seconds (does not stack). It turns at about 160 degrees per second, so fast movement beats it. One at a time. The cooldown starts when it is placed.",
@@ -1354,8 +1354,8 @@ HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"A
  a1n:"Tongue Snatch",a1cd:12,a1d:"Flick a fast tongue up to 270 units (speed 1300). The tongue is wide (about 22 units across). A hit deals 10 damage, disarms the target (no basic attacks, abilities still work, and their weapon disappears from their model) for 2.5 seconds if they are ranged or 3 seconds if they are melee, slows them 30% for 2 seconds and drags them 65 units toward you. If the tongue misses, 3 seconds of the cooldown are refunded. The 12-second cooldown starts when the tongue is back in.",
  a2n:"Camouflage",a2cd:14,a2d:"Turn fully invisible for 6 seconds (not invulnerable) and move 30% faster. You break free of any trap (Tether's Snare, Oink's hook and similar) and cannot be slowed while invisible. Enemies and bots cannot see or target you, and you have no nameplate. Attacks and Tongue Snatch from hiding deal 50% more damage, but expose you for 1 second before you vanish again. Taking damage also reveals you for 1 second (marked REVEALED). Neither ends the effect. The 14-second cooldown starts when Camouflage ends.",
  d:""});
-HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:"Diver",roleCol:"#c9a36b",hp:180,sp:150,col:0x8f6a42,cd:.6,melee:true,atkRange:100,ab1Range:300,ab2Range:260,isNew:true,
- ad:"Rake enemies with fast Stone Talons for 13 damage every 0.6 seconds (about 22 damage per second). The talons hit in a small 90-degree arc and reach about 100 units, farther than Bruno's hammer.",
+HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:"Diver",roleCol:"#c9a36b",hp:180,sp:150,col:0x8f6a42,cd:.7,melee:true,atkRange:90,ab1Range:300,ab2Range:260,isNew:true,
+ ad:"Rake enemies with fast Stone Talons for 13 damage every 0.7 seconds (about 19 damage per second). The talons hit in a small 90-degree arc and reach about 90 units, farther than Bruno's hammer.",
  a1n:"Skyfall",a1cd:15,a1d:"Rise high into the air over 0.35 seconds and hover for up to 3 seconds, steering at 110% speed (no attacks). While airborne you cannot be hit by melee attacks, ground zones, area blasts or ground-rolling shots, and only shots aimed up high enough to reach you can still hit you (normal ground-level shots pass underneath). If you are already tethered when you press it, you are pulled to the ground and Skyfall is wasted; if you are already airborne, you cannot be tethered. The camera rises with you and a shadow ring on the floor shows everyone where you will land. Press Skyfall or Plumage again to cancel and drop at any time, or let the timer run out: radius 70, knockback 200, and you take 40% less damage for 1 second. Damage and stun grow with air time: dropping at 0.4 seconds deals 10 damage and a 0.5 second stun, a full hover deals 30 damage and a 1.5 second stun. The 15-second cooldown starts when you land.",
  a2n:"Plumage",a2cd:11,a2d:"Fluff up a golden feather shield with 50 HP for up to 5 seconds. Every point of damage it absorbs is stored as feather charge. Press again, or let the shield break or expire, to fire a fan of 5 feathers forward (about 230 units); each feather deals more damage the more the shield absorbed (5 to 12 each). Only works on the ground. The 11-second cooldown starts when the shield ends.",
  d:""});
@@ -1371,14 +1371,14 @@ HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:
   R(2,'ad',"Throw a Banana Boomerang for 15 damage.","Throw a Banana Boomerang for 15 damage every 0.85 seconds. It flies about 150 units out before curving back, and only one can be in the air at a time.");
   R(3,'ad',"for 35 damage and knockback.","for 35 damage and knockback, once every 1.15 seconds, reaching about 600 units.");
   R(3,'a2d',"Burst backward to make space and leave five patches of flame along the retreat path. Each patch burns and slows enemies who cross it for a short time.","Burst backward to make space and leave five flame patches (20 units wide, 16 units apart) along the retreat path. They last 2.2 seconds, and enemies standing in them take 19 damage per second and are slowed by 40%.");
-  R(4,'ad',"Fire quick plasma darts for 7 damage each with a tight, simple firing spread.","Fire quick plasma darts for 7 damage each, one every 0.25 seconds, about 260 units of range, with a tight, simple firing spread.");
+  R(4,'ad',"Fire quick plasma darts for 7 damage each with a tight, simple firing spread.","Fire quick plasma darts for 7 damage each, one every 0.25 seconds, about 275 units of range, with a tight, simple firing spread.");
   R(4,'a2d',"queue seven plasma darts in a rapid burst.","queue seven plasma darts in a rapid burst, one every 0.05 seconds (the whole burst takes 0.3 seconds).");
   R(5,'ad',"Fire a spore bolt for 20 damage and knockback.","The Chitinous Spore Staff fires a spore bolt every 0.95 seconds for 20 damage and strong knockback, reaching about 350 units.");
   R(6,'ad',"A 3-hit combo deals 15 / 15 / 25 damage.","A 3-hit combo deals 15 / 15 / 25 damage, with a swing every 0.5 seconds.");
   R(9,'ad',"Throw one yo-yo up to 225 units.","Throw one yo-yo up to 225 units, once every 1.15 seconds.");
   HEROES[0].ad+=" Hammer reach: 80 units.";
   HEROES[6].ad+=" Weapon reach: Longsword 70 units, Dagger 50 units.";
-  HEROES[7].ad+=" Bullets travel about 515 units.";
+  HEROES[7].ad+=" Bullets travel about 450 units.";
   HEROES[8].ad+=" Bullets travel about 550 units.";
   HEROES[12].ad+=" The wrench flies about 300 units.";
   })();
@@ -1413,10 +1413,10 @@ const CRATE_RARITY_ODDS = [
 ];
 const ATTACK_TUNING = {
  bruno:{range:80,damage:25,knockback:360},
- oink:{speed:410,damage:8,knockback:100,life:0.317,spread:0.17},
+ oink:{speed:410,damage:8,knockback:100,life:0.317,spread:0.19},
  mango:{speed:300,damage:15,knockback:140,life:99},
  sizzle:{speed:380,damage:35,knockback:95,life:1.6},
- quackbot:{speed:540,damage:7,knockback:35,life:0.48,spread:0.12},
+ quackbot:{speed:540,damage:7,knockback:35,life:0.509,spread:0.12},
  mycelis:{speed:410,damage:20,knockback:105,life:0.85}
 };
 // ================= END EDIT ZONE =================
@@ -3022,7 +3022,7 @@ function bbMoveMul(e) {
   return m;
 }
 function bbMicaBusy(e) { return (e.micaT || 0) > 0 || (e.prismT || 0) > 0; }
-function bbMicaMax(e, form) { return form === 1 ? (hasUp(e, 11, 4) ? 260 : 240) : 125; }
+function bbMicaMax(e, form) { return form === 1 ? (hasUp(e, 11, 4) ? 260 : 240) : 130; }
 function bbMicaMeta(e) {
   if(e.dead || e.stun > 0) return;
   if(e.micaT > 0) { e.micaT = 0; e.micaSlowT = 1; e.c2 = 1.5; spawn3DRing(e.x, e.z, 22, 0xff8a8a); Snd.play("bounce"); return; }
@@ -7006,7 +7006,7 @@ function executeBasicAttack(e) {
  if(e.ci===13){bbKamoAttack(e);return;}
  if(e.ci===14){bbGruffAttack(e);return;}
  if(e.ci===4){if((e.qbOverheatT||0)>0)return;bbQbHeatAdd(e);}
- if(e.ci===11){if(bbMicaBusy(e))return;if(e.form===1){e.c1=1.25;shot(e,e.a,{t:'s',vis:'prism_b',glow:0xb48cff,s:400,d:30,kb:70,life:.825});}else{e.c1=.4;shot(e,e.a+(Math.random()-.5)*.06,{t:'s',vis:'prism_s',glow:0x44d1e0,s:560,d:hasUp(e,11,0)?9:8,kb:0,life:.49,hr:13});}Snd.play('shoot');return;}
+ if(e.ci===11){if(bbMicaBusy(e))return;if(e.form===1){e.c1=1.2;shot(e,e.a,{t:'s',vis:'prism_b',glow:0xb48cff,s:400,d:30,kb:70,life:.875});}else{e.c1=.4;shot(e,e.a+(Math.random()-.5)*.06,{t:'s',vis:'prism_s',glow:0x44d1e0,s:560,d:hasUp(e,11,0)?9:8,kb:0,life:.49,hr:13});}Snd.play('shoot');return;}
  if(e.ci===2&&P.some(p=>p.t==="b"&&p.normal&&p.o===e))return;
  if(e.ci===12){if(bbTinkBusy(e))return;e.c1=1;shot(e,e.a,{t:'s',vis:'spanner',glow:0xffb347,s:460,d:hasUp(e,12,0)?25:20,kb:30,life:.65});Snd.play('shoot');return;}
  if(e.ci===10){e.c1=HEROES[10].cd;shot(e,e.a+(Math.random()-.5)*.05,{t:'s',s:640,d:(e.blazeT>0?6.5:5),kb:0,life:.3125,falloff:true});Snd.play('shoot');return;}
@@ -7030,7 +7030,7 @@ function executeBasicAttack(e) {
     if(hasAutoHead)damage=Math.max(damage,30);
     if(hasUp(e,7,0)&&e.jackpotAllInT<=0)e.c1=.6;
     if(hasUp(e,7,4)&&e.jackpotAllInT<=0){e.aceCount=(e.aceCount||0)+1;if(e.aceCount>=5){e.aceCount=0;damage=30;spawnSparks(e.x,e.z,0xf2c14e,4);}}
-    shot(e,e.a,{t:"jackpot_bullet",s:660,d:damage,kb:35,life:0.78,unreflectable:e.jackpotAllInT>0});
+    shot(e,e.a,{t:"jackpot_bullet",s:660,d:damage,kb:35,life:0.682,unreflectable:e.jackpotAllInT>0});
     return;
   }
   if(e.ci === 6) {
@@ -7441,7 +7441,7 @@ function updateChain(e, dt) {
       c.len = nl; c.tx = nx; c.tz = nz;
       for(const t of E) {
         const targetPos = getCombatPosition(t, e);
-        if(t !== e && !t.dead && areEnemies(e, t) && Math.hypot(targetPos.x - nx, targetPos.z - nz) < t.r + 7) {
+        if(t !== e && !t.dead && areEnemies(e, t) && Math.hypot(targetPos.x - nx, targetPos.z - nz) < t.r + 5) {
           c.phase = "pullEnemy"; c.target = t; c.t = 0; // hit a player: pull them in
           Snd.play("bounce");
           break;
@@ -7475,7 +7475,7 @@ function updateChain(e, dt) {
       }
       if(arrived || c.t > 0.7) {
         if(arrived&&hasUp(e,1,2))e.oinkRoastUntil=matchTime+3;
-        if(auth) t.stun = Math.max(t.stun, 0.8); // arrival of stun once they land
+        if(auth) t.stun = Math.max(t.stun, 0.6); // arrival of stun once they land
         done = true;
       }
     }
@@ -9492,7 +9492,7 @@ function breakArmor(t, a) {
   t.form=1;t.hp=hasUp(t,6,2)?80:60;t.mhp=t.hp;applyChampionBodySize(t);
   t.guard = 0; t.guardBoost=0; t.grace = BALANCE_PATCH.dentley.squireGrace; t.c3=BALANCE_PATCH.dentley.recallDelay; t.huskRecallUsed=false; t.c1 = 0.5; t.c2 = 0; t.chan = 0; t.combo = 0;
   t.kx = Math.cos(a) * 590; t.kz = Math.sin(a) * 590; // send the Squire farther from the armor husk
-  const h = { id: "hk_" + Math.random().toString(36).slice(2, 8), x: t.x, z: t.z, hp: 100, life: BALANCE_PATCH.dentley.huskLife, owner: t, mesh: makeHuskMesh() };
+  const h = { id: "hk_" + Math.random().toString(36).slice(2, 8), x: t.x, z: t.z, hp: 110, life: BALANCE_PATCH.dentley.huskLife, owner: t, mesh: makeHuskMesh() };
   h.mesh.position.set(t.x, 0, t.z);
   scene.add(h.mesh);
   Husks.push(h); t.husk = h;
@@ -11374,7 +11374,7 @@ function bbKamoDetails(grp,headGrp){
 }
 
 // ======================= GRUFF: Stone Talons, Swoop and Slam, Wing Gust =======================
-const GRUFF={arcDeg:90,range:100,dmg:13,cd:.6,rise:.35,hover:3,lift:130,slamR:70,slamKb:200,slamStun:1.5,slamStunMin:.5,slamDR:1,slamMin:10,slamMax:30,minAir:.4,swoopCd:15,gustCd:9,gustR:150,gustKb:440,gustSlow:1.6,gustReflect:.7,gustReflectBonus:1.25};
+const GRUFF={arcDeg:90,range:90,dmg:13,cd:.7,rise:.35,hover:3,lift:130,slamR:70,slamKb:200,slamStun:1.5,slamStunMin:.5,slamDR:1,slamMin:10,slamMax:30,minAir:.4,swoopCd:15,gustCd:9,gustR:150,gustKb:440,gustSlow:1.6,gustReflect:.7,gustReflectBonus:1.25};
 function bbGruffMaxAir(e){return GRUFF.rise+GRUFF.hover+(hasUp(e,14,1)?1:0);}
 function bbGruffAttack(e){
  if(e.gruffAir)return;
@@ -11476,7 +11476,7 @@ function bbGruffPlumMesh(e,on){
  s1.position.y=18;s2.position.y=18;g.add(s1,s2);g.userData={m1,m2,s2};g.userData.kamoKeep=true;e.mesh.add(g);e.plumMesh=g;
 }
 function bbGruffPlumRelease(e){
- if(!(e.plumT>0))return;
+ if(!(e.plumT>0)&&!(e.plumHP>0)&&!e.plumMesh&&!(e.plumStored>0))return;
  const stored=e.plumStored||0;e.plumT=0;e.plumHP=0;e.plumStored=0;
  bbGruffPlumMesh(e,false);
  try{spawn3DRing(e.x,e.z,48,0xffe9a8);spawnSparks(e.x,e.z,0xfff0c0,16);Snd.play('bounce');}catch(_){}
@@ -12242,14 +12242,52 @@ const VERSION_UPDATES = {
   "champions": [
     {
       "type": "nerf",
-      "text": "Captain Oink: 210 HP (was 205). Scrap Cannon fires every 1.1s (was 1s) and reaches about 130 units (was 140). Chain Hook's recovery after a miss is 1.15s (was 1.05s). Cannonball travels at 450 units per second (was 470), about 360 units of range."
+      "date": "Dec 15, 2026",
+      "text": "Captain Oink: Chain Hook is a thinner target (hit radius 5, was 7) and its arrival stun is 0.6s (was 0.8s), so hook combos are shorter and aim matters more. Scrap Cannon pellets spread a little wider (0.19, was 0.17), so he is less reliable at range."
+    },
+    {
+      "type": "nerf",
+      "date": "Dec 15, 2026",
+      "text": "Gruff: Stone Talons hit every 0.7s (was 0.6s) and reach 90 units (was 100). Fixed a bug where the Plumage shield stayed on screen after its 5 seconds ended: it now ends, fires its feathers and starts its cooldown on time."
     },
     {
       "type": "buff",
+      "date": "Dec 15, 2026",
+      "text": "Sir Dentley: the dropped armor husk has 110 HP (was 100)."
+    },
+    {
+      "type": "buff",
+      "date": "Dec 15, 2026",
+      "text": "Mica: Skitter has 130 HP (was 125), so her card shows 130/240. Prism Cannon fires every 1.2s (was 1.25s) and its shots reach about 350 units (was 330)."
+    },
+    {
+      "type": "nerf",
+      "date": "Dec 15, 2026",
+      "text": "Jackpot: Lucky Revolver bullets reach about 450 units (was 515)."
+    },
+    {
+      "type": "buff",
+      "date": "Dec 15, 2026",
+      "text": "Quackbot: the Plasma Blaster (no longer called Cybernetic) reaches about 275 units (was 260)."
+    },
+    {
+      "type": "buff",
+      "date": "Dec 15, 2026",
+      "text": "Tinker: 200 HP (was 195)."
+    },
+    {
+      "type": "nerf",
+      "date": "Dec 14, 2026",
+      "text": "Captain Oink: 210 HP (was 205). Scrap Cannon fires every 1.1s (was 1s) and reaches about 130 units (was 140). Chain Hook's recovery after a miss is 1.15s (was 1.05s). Cannonball travels at 450 units per second (was 470), about 360 units of range."
+    },
+    {
+      "type": "rework",
+      "date": "Dec 14, 2026",
       "text": "Mica: Metamorphosis is now called Shapeshift, and you move at 30% speed while changing form (was 25%). Changing form always makes Ability 2 ready, even if it was on cooldown in the other form. Focused Prism has a slightly bigger hitbox, and Bastion takes 40% less damage while charging it (was 30%). Her card shows both forms: 125/240 HP and 180/125 speed."
     },
     {
       "type": "buff",
+      "date": "Dec 14, 2026",
       "text": "Patch: Stim gives 40% movement speed (was 35%). Field Blaster deals 13 damage (was 12), and 16 with Stim Rounds while Stim is active."
     },
     {
@@ -12258,7 +12296,7 @@ const VERSION_UPDATES = {
     },
     {
       "type": "rework",
-      "text": "Gruff (new champion, 1,000 Shinies, melee diver): 180 HP, speed 150. Stone Talons rake a small 90-degree arc about 100 units out (farther than Bruno) for 13 damage every 0.6s (about 22 DPS). Skyfall (Q, 15s): rise over 0.35s and hover up to 3s, steering at 110% speed with no attacks. While airborne he cannot be hit by melee, ground zones, area blasts or ground-rolling shots, and only shots aimed up high enough reach him; he also cannot be tethered. If he is already tethered when he presses it, he is pulled to the ground and Skyfall is wasted. The camera rises high with him and a shadow ring shows everyone where he will land. Pressing Skyfall or Plumage again cancels and drops him, as does the timer: radius 70, knockback 200 and 40% less damage taken for 1s. Damage and stun grow with air time, from 10 damage and a 0.5s stun at 0.4s to 30 damage and a 1.5s stun for a full hover. The cooldown starts when he lands. Plumage (E, 11s): a 50 HP golden feather shield for up to 5s. Damage it absorbs is stored; pressing again, or when the shield breaks or expires, fires 5 feathers forward for 5 to 12 damage each depending on the stored amount. Round upgrades: Hollow Bones (13s cooldown), Thermals, Granite Claws (16 damage), Thick Down (60 HP shield) and Meteor Drop (85 radius).",
+      "text": "Gruff (new champion, 1,000 Shinies, melee diver): 180 HP, speed 150. Stone Talons rake a small 90-degree arc about 90 units out (farther than Bruno) for 13 damage every 0.7s (about 19 DPS). Skyfall (Q, 15s): rise over 0.35s and hover up to 3s, steering at 110% speed with no attacks. While airborne he cannot be hit by melee, ground zones, area blasts or ground-rolling shots, and only shots aimed up high enough reach him; he also cannot be tethered. If he is already tethered when he presses it, he is pulled to the ground and Skyfall is wasted. The camera rises high with him and a shadow ring shows everyone where he will land. Pressing Skyfall or Plumage again cancels and drops him, as does the timer: radius 70, knockback 200 and 40% less damage taken for 1s. Damage and stun grow with air time, from 10 damage and a 0.5s stun at 0.4s to 30 damage and a 1.5s stun for a full hover. The cooldown starts when he lands. Plumage (E, 11s): a 50 HP golden feather shield for up to 5s. Damage it absorbs is stored; pressing again, or when the shield breaks or expires, fires 5 feathers forward for 5 to 12 damage each depending on the stored amount. Round upgrades: Hollow Bones (13s cooldown), Thermals, Granite Claws (16 damage), Thick Down (60 HP shield) and Meteor Drop (85 radius).",
       "text": "Kamo: going invisible with Camouflage now frees him from Tether's Snare and stops it from tethering him while he is camouflaged."
     },
     {
@@ -12303,7 +12341,7 @@ const VERSION_UPDATES = {
     },
     {
       "type": "nerf",
-      "text": "Quackbot: The Cybernetic Plasma Blaster now overheats. Every shot adds 6 heat, and at 100 heat the blaster jams for 2s. Heat starts to drain 0.5s after you stop firing and drains 25 per second. Blink vents 25 heat and Barrage adds none. A heat bar shows above the ability bars."
+      "text": "Quackbot: The Plasma Blaster now overheats. Every shot adds 6 heat, and at 100 heat the blaster jams for 2s. Heat starts to drain 0.5s after you stop firing and drains 25 per second. Blink vents 25 heat and Barrage adds none. A heat bar shows above the ability bars."
     },
     {
       "type": "buff",
@@ -12450,7 +12488,7 @@ const VERSION_UPDATES = {
           label.className = "change-label";
           label.textContent = type.toUpperCase();
 
-          item.appendChild(label);
+          item.appendChild(label); if (note.date) { const dt = document.createElement("span"); dt.className = "change-date"; dt.textContent = String(note.date); dt.style.cssText = "font-size:10px;font-weight:800;opacity:.7;margin-right:6px;white-space:nowrap"; item.appendChild(dt); }
           item.appendChild(
             document.createTextNode(" " + String(note.text||"").replace(/\s*\(already implemented\)/gi,""))
           );
