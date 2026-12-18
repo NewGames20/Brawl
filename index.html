@@ -13152,13 +13152,38 @@ function maybeDaily0(){
 // ---------- SEASON FINALE: end-of-season prize screen (edit BB_SEASON to add winners) ----------
 const BB_SEASON_NAME='BETA SEASON';
 const BB_SEASON={
- // lowercase username : prizes. Leave "stats" out to show the player's real Quick Match stats.
- 'brawltester2':{id:'fin1',rank:1,place:'1st Place \u00b7 Quick Match',stats:{m:42,w:30,k:150,d:40},shinies:1000,crates:2,tag:'design-midas',aura:true}
+ // Manual overrides only (used to test). Real winners are found automatically from the leaderboards at login.
+ 'brawltester2':{id:'fin2',rank:1,place:'1st Place \u00b7 Quick Match',stats:{m:42,w:30,k:150,d:40},shinies:1000,crates:2,tag:'design-midas',aura:true}
  // 'secondplayer':{id:'fin1',rank:2,place:'2nd Place \u00b7 Quick Match',shinies:500,crates:1,tag:'design-silver'},
  // 'thirdplayer':{id:'fin1',rank:3,place:'3rd Place \u00b7 Quick Match',crates:1,tag:'design-bronze'},
  // 'brunowinner':{id:'fin1',rank:1,place:'Best Bruno',skin:'season-champ-0'},
 };
-function bbSE(p){return p?BB_SEASON[String(p.username||'').toLowerCase()]:null;}
+const BB_SEASON_ID='fin1';const bbSeasonCache={},bbSeasonChecked={};let bbSeasonLooking=false;
+function bbSE(p){const k=String(p&&p.username||'').toLowerCase();return p?(BB_SEASON[k]||bbSeasonCache[k]||null):null;}
+async function bbSeasonLookup(p,key){
+ let entry=null,ok=true;
+ try{
+  const qm=await sbc.rpc('get_leaderboard',{p_limit:50});
+  if(qm.error)throw qm.error;
+  const me=bbLbClean(qm.data).find(r=>String(r.username||'').toLowerCase()===key);
+  const rank=me&&me.pos>=1&&me.pos<=3?me.pos:0;
+  const hs=await Promise.all(HEROES.map((h,i)=>sbc.rpc('get_hero_leaderboard',{p_hero:i,p_limit:1}).then(r=>({i,r}),()=>({i,r:{error:1}}))));
+  const wins=[];
+  hs.forEach(x=>{if(x.r.error){ok=false;return;}const t=bbLbClean(x.r.data)[0];if(t&&String(t.username||'').toLowerCase()===key)wins.push(x.i);});
+  if(rank||wins.length){
+   const ord=['','1st','2nd','3rd'];
+   const R=[{},{shinies:1000,crates:2,tag:'design-midas',aura:true},{shinies:500,crates:1,tag:'design-silver'},{crates:1,tag:'design-bronze'}][rank];
+   entry=Object.assign({id:BB_SEASON_ID,rank:rank},R);
+   entry.skins=wins.map(i=>'season-champ-'+i);
+   const names=wins.map(i=>HEROES[i].n).join(', ');
+   entry.place=rank?(ord[rank]+' Place \u00b7 Quick Match'+(wins.length?' + #1 '+names:'')):('#1 '+names+' \u00b7 Champion Rankings');
+  }
+ }catch(x){console.warn('season lookup',x);ok=false;}
+ if(entry)bbSeasonCache[key]=entry;
+ else{bbSeasonChecked[key]=true;if(ok){bbSMark(p,{id:BB_SEASON_ID},'checked');saveAccountBook();}}
+ bbSeasonLooking=false;
+ setTimeout(maybeDaily,100);
+}
 function bbSDone(p,e,k){return Array.isArray(p.giftsApplied)&&p.giftsApplied.indexOf(e.id+':'+k)>=0;}
 function bbSMark(p,e,k){if(!Array.isArray(p.giftsApplied))p.giftsApplied=[];if(p.giftsApplied.indexOf(e.id+':'+k)<0)p.giftsApplied.push(e.id+':'+k);}
 function bbSCratesLeft(p,e){let n=0;for(let i=1;i<=(e.crates|0);i++)if(!bbSDone(p,e,'crate'+i))n++;return n;}
@@ -13182,23 +13207,29 @@ function bbSeasonCrates(){
   if(!p||!e){clearInterval(bbSeasonTimer);bbSeasonTimer=0;return;}
   if(activeCrateSpin||gate.classList.contains('show')||$('bb-crate-page')||$('bb-crate-intro'))return;
   for(let i=1;i<=(e.crates|0);i++){if(!bbSDone(p,e,'crate'+i)){bbSMark(p,e,'crate'+i);saveAccountBook();bbSeasonCrate();return;}}
-  clearInterval(bbSeasonTimer);bbSeasonTimer=0;setTimeout(maybeDaily,400);
+  clearInterval(bbSeasonTimer);bbSeasonTimer=0;bbSMark(p,{id:BB_SEASON_ID},'checked');saveAccountBook();setTimeout(maybeDaily,400);
  }catch(x){console.warn(x);clearInterval(bbSeasonTimer);bbSeasonTimer=0;}},1500);
 }
 function maybeSeason(){
  let p=null;try{p=activeProfile();}catch(x){}
- const e=bbSE(p);
- if(!p||!user||!e||gate.classList.contains('show'))return false;
- if(bbSDone(p,e,'screen')){if(bbSCratesLeft(p,e)){bbSeasonCrates();return true;}return false;}
+ if(!p||!user||gate.classList.contains('show'))return false;
+ const key=String(p.username||'').toLowerCase();
+ let e=bbSE(p);
+ if(!e){
+  if(bbSeasonChecked[key]||bbSDone(p,{id:BB_SEASON_ID},'checked'))return false;
+  if(!bbSeasonLooking){bbSeasonLooking=true;bbSeasonLookup(p,key);}
+  return true;
+ }
+ if(bbSDone(p,e,'screen')){if(bbSCratesLeft(p,e)){bbSeasonCrates();return true;}bbSMark(p,{id:BB_SEASON_ID},'checked');saveAccountBook();return false;}
  bbSMark(p,e,'screen');
  const nameOf=(cat,id)=>{const c=SHOP_CATEGORIES.find(x=>x.key===cat),it=c&&c.items.find(i=>i.id===id);return it?it.name:id;};
  const add=(cat,id)=>{p.owned[cat]=p.owned[cat]||[];if(p.owned[cat].indexOf(id)<0)p.owned[cat].push(id);};
- const prizes=[];
+ const prizes=[],skinIds=(e.skins||[]).concat(e.skin?[e.skin]:[]);
  if(!bbSDone(p,e,'items')){
   bbSMark(p,e,'items');
   if(e.shinies)p.shinies+=e.shinies;
   if(e.tag)add('backgrounds',e.tag);
-  if(e.skin)add('championSkins',e.skin);
+  skinIds.forEach(id=>add('championSkins',id));
   if(e.aura){
    const pool=SHOP_CATEGORIES.find(c=>c.key==='auras').items.filter(i=>i.rarity==='Legendary'&&!i.eventOnly&&p.owned.auras.indexOf(i.id)<0);
    if(pool.length){const a=pool[Math.floor(Math.random()*pool.length)];add('auras',a.id);prizes.push('\ud83c\udf1f Legendary aura: '+a.name);}
@@ -13207,7 +13238,7 @@ function maybeSeason(){
  }
  if(e.shinies)prizes.unshift('\u2728 '+e.shinies.toLocaleString()+' Shinies');
  if(e.tag)prizes.push('\ud83c\udfc5 Nametag design: '+nameOf('backgrounds',e.tag));
- if(e.skin)prizes.push('\ud83c\udfc6 Limited skin: '+nameOf('championSkins',e.skin));
+ skinIds.forEach(id=>prizes.push('\ud83c\udfc6 Limited skin: '+nameOf('championSkins',id)));
  if(e.crates)prizes.push('\ud83c\udf81 '+e.crates+' free random crate'+(e.crates>1?'s':'')+' (opening next)');
  const q=e.stats||readQM(),kd=(q.k/Math.max(1,q.d)).toFixed(2);
  const medal=e.rank===1?'\ud83e\udd47':e.rank===2?'\ud83e\udd48':e.rank===3?'\ud83e\udd49':'\ud83c\udfc6';
