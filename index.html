@@ -1898,6 +1898,8 @@ NAMEPLATE_CATEGORIES.find(c=>c.key==="eliminationBursts").items.push({id:"burst-
   }
  }
 })();
+// Season finale limited champion skins (one per champion)
+HEROES.forEach((h,i)=>{SKIN_CATEGORIES.find(c=>c.key==="championSkins").items.push({id:"season-champ-"+i,hero:i,name:"Season Champion "+h.n,rarity:"Legendary",base:"#1d1530",accent:"#ffd54a",glow:"#ffb02e",masteryOnly:true,eventOnly:true});});
 const SHOP_CATEGORIES = [...NAMEPLATE_CATEGORIES, ...SKIN_CATEGORIES];
 SHOP_CATEGORIES.sort((a,b)=>a.cratePrice-b.cratePrice);
 const USERNAME_FILTER_TERMS = ["fuck","shit","bitch","bastard","asshole","cunt","whore","slut","faggot","nigger","nigga","nazi","retard","kike","chink","tranny","pussy","penis","vagina","hitler","cocksucker","motherfucker","bullshit","porn","pedo","molest","dickhead","wanker","jerkoff","blowjob","handjob","cumshot","dildo","rapist","nigg","fagg","fuk","shiit"];
@@ -1994,6 +1996,7 @@ function normalizeStoredProfile(profile) {
     snowflakes: Math.max(0,Math.floor(Number(profile&&profile.snowflakes)||0)),
     eventEarned: Math.max(0,Math.floor(Number(profile&&profile.eventEarned)||0)),
     shinyPrize: Math.max(0,Math.floor(Number(profile&&profile.shinyPrize)||0)),
+    giftsApplied: Array.isArray(profile&&profile.giftsApplied)?profile.giftsApplied.filter(x=>typeof x==='string').slice(0,40):[],
     updateSeen: typeof (profile&&profile.updateSeen)==='string' ? profile.updateSeen.slice(0,40) : '',
     auraColors: (()=>{const o={},src=profile&&profile.auraColors;if(src&&typeof src==='object')for(const k of Object.keys(src)){if(!owned.auras.includes(k)||!Array.isArray(src[k]))continue;const ids=[...new Set(src[k].filter(id=>BB_AURA_COLORS.some(c=>c.id===id)))];if(ids.length)o[k]=ids;}return o;})(),
     auraTint: (()=>{const o={},src=profile&&profile.auraTint,cols=profile&&profile.auraColors;if(src&&typeof src==='object')for(const k of Object.keys(src)){const id=src[k];if(owned.auras.includes(k)&&cols&&Array.isArray(cols[k])&&cols[k].includes(id)&&BB_AURA_COLORS.some(c=>c.id===id))o[k]=id;}return o;})(),
@@ -13145,7 +13148,79 @@ function maybeDaily0(){
  const plan=dailyPlan();if(!plan)return false;
  showDailyReward(plan);return true;
 }
-function maybeDaily(){if(maybeDaily0())return true;return maybeWhatsNew();}
+
+// ---------- SEASON FINALE: end-of-season prize screen (edit BB_SEASON to add winners) ----------
+const BB_SEASON_NAME='BETA SEASON';
+const BB_SEASON={
+ // lowercase username : prizes. Leave "stats" out to show the player's real Quick Match stats.
+ 'brawltester2':{id:'fin1',rank:1,place:'1st Place \u00b7 Quick Match',stats:{m:42,w:30,k:150,d:40},shinies:1000,crates:2,tag:'design-midas',aura:true}
+ // 'secondplayer':{id:'fin1',rank:2,place:'2nd Place \u00b7 Quick Match',shinies:500,crates:1,tag:'design-silver'},
+ // 'thirdplayer':{id:'fin1',rank:3,place:'3rd Place \u00b7 Quick Match',crates:1,tag:'design-bronze'},
+ // 'brunowinner':{id:'fin1',rank:1,place:'Best Bruno',skin:'season-champ-0'},
+};
+function bbSE(p){return p?BB_SEASON[String(p.username||'').toLowerCase()]:null;}
+function bbSDone(p,e,k){return Array.isArray(p.giftsApplied)&&p.giftsApplied.indexOf(e.id+':'+k)>=0;}
+function bbSMark(p,e,k){if(!Array.isArray(p.giftsApplied))p.giftsApplied=[];if(p.giftsApplied.indexOf(e.id+':'+k)<0)p.giftsApplied.push(e.id+':'+k);}
+function bbSCratesLeft(p,e){let n=0;for(let i=1;i<=(e.crates|0);i++)if(!bbSDone(p,e,'crate'+i))n++;return n;}
+function bbSeasonCrate(){
+ try{
+  const p=activeProfile();const cats=SHOP_CATEGORIES.filter(c=>c.cratePrice>0);
+  if(!p||!cats.length)return;
+  const cat=cats[Math.floor(Math.random()*cats.length)];
+  p.shinies+=cat.cratePrice;const before=p.shinies;saveAccountBook();
+  economyModalView='shop';shopCategoryKey=cat.key;renderEconomyModal();
+  openCosmeticCrate(cat.key);
+  if(!p.pendingCrate&&p.shinies>=before){p.shinies-=cat.cratePrice;saveAccountBook();updateEconomyDisplays();}
+  showEconomyToast('Season prize crate!');
+ }catch(e){console.warn(e);}
+}
+let bbSeasonTimer=0;
+function bbSeasonCrates(){
+ if(bbSeasonTimer)return;
+ bbSeasonTimer=setInterval(()=>{try{
+  const p=activeProfile(),e=bbSE(p);
+  if(!p||!e){clearInterval(bbSeasonTimer);bbSeasonTimer=0;return;}
+  if(activeCrateSpin||gate.classList.contains('show')||$('bb-crate-page')||$('bb-crate-intro'))return;
+  for(let i=1;i<=(e.crates|0);i++){if(!bbSDone(p,e,'crate'+i)){bbSMark(p,e,'crate'+i);saveAccountBook();bbSeasonCrate();return;}}
+  clearInterval(bbSeasonTimer);bbSeasonTimer=0;setTimeout(maybeDaily,400);
+ }catch(x){console.warn(x);clearInterval(bbSeasonTimer);bbSeasonTimer=0;}},1500);
+}
+function maybeSeason(){
+ let p=null;try{p=activeProfile();}catch(x){}
+ const e=bbSE(p);
+ if(!p||!user||!e||gate.classList.contains('show'))return false;
+ if(bbSDone(p,e,'screen')){if(bbSCratesLeft(p,e)){bbSeasonCrates();return true;}return false;}
+ bbSMark(p,e,'screen');
+ const nameOf=(cat,id)=>{const c=SHOP_CATEGORIES.find(x=>x.key===cat),it=c&&c.items.find(i=>i.id===id);return it?it.name:id;};
+ const add=(cat,id)=>{p.owned[cat]=p.owned[cat]||[];if(p.owned[cat].indexOf(id)<0)p.owned[cat].push(id);};
+ const prizes=[];
+ if(!bbSDone(p,e,'items')){
+  bbSMark(p,e,'items');
+  if(e.shinies)p.shinies+=e.shinies;
+  if(e.tag)add('backgrounds',e.tag);
+  if(e.skin)add('championSkins',e.skin);
+  if(e.aura){
+   const pool=SHOP_CATEGORIES.find(c=>c.key==='auras').items.filter(i=>i.rarity==='Legendary'&&!i.eventOnly&&p.owned.auras.indexOf(i.id)<0);
+   if(pool.length){const a=pool[Math.floor(Math.random()*pool.length)];add('auras',a.id);prizes.push('\ud83c\udf1f Legendary aura: '+a.name);}
+  }
+  saveAccountBook();updateEconomyDisplays();
+ }
+ if(e.shinies)prizes.unshift('\u2728 '+e.shinies.toLocaleString()+' Shinies');
+ if(e.tag)prizes.push('\ud83c\udfc5 Nametag design: '+nameOf('backgrounds',e.tag));
+ if(e.skin)prizes.push('\ud83c\udfc6 Limited skin: '+nameOf('championSkins',e.skin));
+ if(e.crates)prizes.push('\ud83c\udf81 '+e.crates+' free random crate'+(e.crates>1?'s':'')+' (opening next)');
+ const q=e.stats||readQM(),kd=(q.k/Math.max(1,q.d)).toFixed(2);
+ const medal=e.rank===1?'\ud83e\udd47':e.rank===2?'\ud83e\udd48':e.rank===3?'\ud83e\udd49':'\ud83c\udfc6';
+ panel(logo+'<h3>'+medal+' '+BB_SEASON_NAME+' COMPLETE</h3><div class="sub" style="font-size:16px;color:#ffd54a;font-weight:900">'+esc(e.place)+'</div>'
+  +'<div class="sub">Congratulations, '+esc(p.username)+'! Thank you for brawling with us.</div>'
+  +'<div class="stat"><div><b>'+q.m+'</b><span>Matches</span></div><div><b>'+q.w+'</b><span>Wins</span></div><div><b>'+q.k+'</b><span>Kills</span></div><div><b>'+kd+'</b><span>KD</span></div></div>'
+  +'<div class="sub" style="margin-top:12px;letter-spacing:2px;font-weight:900">YOUR PRIZES</div>'
+  +'<div style="text-align:left;background:#120f27;border:3px solid #0b0816;border-radius:12px;padding:10px 14px;font-weight:800;line-height:1.9;margin:6px 0">'+prizes.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>'
+  +'<button class="big" id="bb-sn-go">CONTINUE</button><div class="hint">Everything is already in your account. A fresh leaderboard starts now!</div>');
+ $('bb-sn-go').onclick=()=>{hide();if(bbSCratesLeft(p,e))bbSeasonCrates();else setTimeout(maybeDaily,300);};
+ return true;
+}
+function maybeDaily(){if(maybeSeason())return true;if(maybeDaily0())return true;return maybeWhatsNew();}
 function bbFreeCrate(){
  try{
   const p=activeProfile();const cats=SHOP_CATEGORIES.filter(c=>c.cratePrice>0);
