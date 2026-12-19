@@ -1024,6 +1024,17 @@ body.bb-econ-open #bb-btns{display:none!important}
 body.bb-qm-wait #bb-btns{display:none!important}
 .bb-auto-lab{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font:800 12px Outfit,sans-serif;color:#ffe3a0;cursor:pointer}
 </style>
+<style id="bb-season1b-style">
+#economy-modal.bb-inv-view .economy-title::after{content:"Press Space to close";margin-left:14px;font:700 11px Outfit,system-ui,sans-serif;color:#9d99ad;letter-spacing:.3px;vertical-align:middle}
+.lobby-btn.bb-2v2{border:2px solid #ffd54a!important;border-style:solid!important;box-shadow:0 0 16px rgba(255,213,74,.6),inset 0 0 10px rgba(255,213,74,.18)!important}
+#bb-solo-map{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;background:rgba(4,3,8,.86);backdrop-filter:blur(8px);padding:18px}
+#bb-solo-map .bsm-card{width:min(560px,100%);padding:20px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:linear-gradient(155deg,#1f2c3a,#0b1622);box-shadow:0 24px 72px rgba(0,0,0,.8);text-align:center;color:#fff;font-family:Outfit,system-ui,sans-serif}
+#bb-solo-map h3{font:900 22px 'Space Grotesk',sans-serif;margin-bottom:14px}
+#bb-solo-map .bsm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bb-solo-map button{padding:14px 10px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#1b2a38;color:#fff;font:800 15px Outfit,sans-serif;cursor:pointer}
+#bb-solo-map button:hover{background:#293e4e;border-color:#ffd166}
+#bb-solo-map .bsm-cancel{margin-top:12px;background:transparent;color:#9d99ad;padding:8px 18px;font-size:13px}
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -1153,7 +1164,7 @@ const HEROES = [
  {
    n:"Bruno", e:"\ud83d\udc3b", w:"\ud83d\udd28", wn:"Grand Sledgehammer",
    role: "Tank", roleCol: "#8c5835",
-   hp: 290, sp: 110, col: 0x5e381b, cd: 1.2,
+   hp:300, sp:100, col: 0x5e381b, cd: 1.2,
    a1n:"Slam", a1cd: 11.0, a1d:"Strike the arena in a 115-unit radius. Enemies in line of sight take 15 damage, heavy knockback, and a 1.1-second stun.",
    a2n:"Charge", a2cd: 14.0,
    ad:"A 270-degree, 80-unit hammer sweep deals 25 damage and strong knockback. Its follow-through slows struck enemies and can reflect Captain Oink\u2019s scrap bullets, Sizzle\u2019s meatballs, Quackbot\u2019s, Patch\u2019s and Phoenix\u2019s bullets, and Jackpot\u2019s bullets unless fired during ALL IN. Captain Oink\u2019s Cannonball, boomerangs, bananas, grenades, and magical shots cannot be reflected.", a2d:"Charge straight ahead for 135 units in 0.4 seconds. Bruno can bowl through enemies along the way, dealing 10 damage, heavy knockback, and a 0.8-second stun to each.",
@@ -1162,7 +1173,7 @@ const HEROES = [
  {
    n:"Captain Oink", e:"\ud83d\udc37", w:"\u2693", wn:"Scrap Cannon",
    role: "Bruiser", roleCol: "#d66b96",
-   hp: 210, sp: 140, col: 0xdf84a5, cd: 1.1,
+   hp:215, sp:135, col: 0xdf84a5, cd: 1.1,
    a1n:"Chain Hook", a1cd: 13, a1d:"Launch a hook up to 200 units ahead. Hitting an enemy pulls them toward Captain Oink and stuns them when they arrive; striking a wall pulls him to it. He is protected while the hook flies or reels in a target, but a miss leaves him rooted and vulnerable while the chain reels back in over 1.15 seconds.",
    a2n:"Cannonball", a2cd: 10,
    ad:"Fire five scrap pellets in a wider spread, each dealing 9 damage. It rewards close aim, where more pellets can connect.", a2d:"Fire a fast heavy cannonball (450 units per second, about 360 units of range) for 25 direct damage and a blast that can hit enemies within 90 units for 15 damage, knockback, and a half-second stun.",
@@ -1171,7 +1182,7 @@ const HEROES = [
  {
    n:"Mango the Monkey", e:"\ud83d\udc35", w:"\ud83c\udf4c", wn:"Banana Boomerang",
    role: "Skirmisher", roleCol: "#d6a71e",
-   hp: 145, sp: 180, col: 0xa87132, cd: 0.85,
+   hp:145, sp:190, col: 0xa87132, cd: 0.85,
    a1n:"Cluster Bomb", a1cd: BALANCE_PATCH.mango.bombCooldown, a1d:"Lob a fruit bomb ahead. When it bursts, six returning banana boomerangs fan out from the blast point, each dealing 9 damage and knockback on a hit.",
    a2n:"Peel Trap", a2cd: BALANCE_PATCH.mango.peelCooldown,
    ad:"Throw a Banana Boomerang for 15 damage. Cannot be reflected: they are bananas, not bullets! It travels forward, then curves back toward Mango. It passes through supply crates and can damage the same crate once outbound and once returning. Only walls stop it: it flies through Tinker's Turret and Med Station, Tether's Snare, Sir Dentley's shield and armor husk, and still hits whoever is behind them.", a2d:"Drop a peel 40 units ahead. It waits for up to 5 seconds; the first enemy who steps within range takes 5 damage, is launched, and is stunned for 1.7 seconds.",
@@ -1180,7 +1191,7 @@ const HEROES = [
  {
    n:"Chef Sizzle", e:"\ud83e\uddd1\u200d\ud83c\udf73", w:"\ud83c\udf5d", wn:"Culinary Sniper Rifle",
    role: "Sniper", roleCol: "#d44722",
-   hp: 135, sp: 155, col: 0xededed, cd: 1.15,
+   hp:135, sp:155, col: 0xededed, cd: 1.15,
    a1n:"Marinara", a1cd: 7.5, a1d:"Place a 60-unit sauce pool 80 units ahead for 3 seconds. Enemies standing in it are slowed by 40% and take 10 damage per second.",
    a2n:"Backdraft", a2cd: 9,
    ad:"Fire a long-range meatball projectile for 35 damage and knockback. Its travel time rewards aiming where an opponent is moving.", a2d:"Burst backward to make space and leave five patches of flame along the retreat path. Each patch burns and slows enemies who cross it for a short time.",
@@ -1189,7 +1200,7 @@ const HEROES = [
  {
    n:"Quackbot", e:"\ud83e\udd16", w:"\ud83e\udd86", wn:"Plasma Blaster",
    role: "Assassin", roleCol: "#2b9bc4",
-   hp: 105, sp: 190, col: 0x309bb0, cd: 0.25,
+   hp:100, sp:200, col: 0x309bb0, cd: 0.25,
    a1n:"Blink", a1cd: 6.0, a1d:"Dashes instantly forward in up to fifteen short steps, with no wind-up and no pause afterward. Walls stop the movement, so Blink can slip around cover but cannot pass through it.",
    a2n:"Barrage", a2cd: BALANCE_PATCH.quackbot.barrageCooldown,
    ad:"Fire quick plasma darts for 7 damage each with a tight, simple firing spread. Every shot adds 6 heat. At 100 heat the blaster overheats and cannot fire for 2 seconds. It starts cooling 0.5 seconds after you stop firing and sheds 25 heat per second, so short bursts and pauses keep it cool. Blink vents 25 heat and Barrage adds none.", a2d:"Instantly queue seven plasma darts in a rapid burst, one every 0.05 seconds (the whole burst takes 0.3 seconds), with no wind-up. Each dart deals 7.5 damage, letting the full stream punish a target who stays in the firing lane.",
@@ -1198,7 +1209,7 @@ const HEROES = [
  {
    n:"Mycelis", e:"\ud83c\udf44", w:"\ud83e\ude84", wn:"Chitinous Spore Staff",
    role: "Tactician", roleCol: "#7d5ba6",
-   hp: 175, sp: 150, col: 0x472f59, cd: 0.95,
+   hp:170, sp:150, col: 0x472f59, cd: 0.95,
    a1n:"Spore Pod", a1cd: BALANCE_PATCH.mycelis.podCooldown, a1d:"Plant a hidden pod 50 units ahead. It waits for up to 6 seconds. Triggering it releases a cloud that poisons affected enemies for 20 total damage over 5 seconds (4 per second) and slows movement by 50% for 3 seconds. Poison continues for the full 5 seconds. The 7-second cooldown begins when the pod triggers or expires.",
    a2n:"Root Entangle", a2cd: 9.0,
    ad:"Cannot be reflected: these are shots of magical powers beyond reflection. Fire a spore bolt for 20 damage and knockback. Spore Pod poison deals 20 total damage over 5 seconds and slows movement by 50% for 3 seconds; Root Entangle uses a separate damage-over-time effect.", a2d:"Launch an overgrowth projectile for 10 direct damage. On impact, a burst in a 55-unit radius roots affected enemies for 1.8 seconds and deals 10 damage over 3 seconds, with no instant burst damage. A direct hit plus the full damage-over-time effect deals 20 total damage before damage reduction; enemies hit only by the burst take 10 over time.",
@@ -1207,7 +1218,7 @@ const HEROES = [
  {
    n:"Sir Dentley", e:"\ud83d\udee1\ufe0f", w:"\u2694\ufe0f", wn:"Longsword",
    role: "Duelist", roleCol: "#9fb4d6",
-   hp: 230, sp: 130, col: 0x8d97a8, cd: 0.5,
+   hp:240, sp:120, col: 0x8d97a8, cd: 0.5,
 
    a1n:"Shield Guard",
    a1cd: BALANCE_PATCH.dentley.guardCooldown,
@@ -1233,7 +1244,7 @@ const HEROES = [
 ];
 
 
-HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",role:"Gambler",roleCol:"#f2c14e",hp:155,sp:165,col:0x8c3d39,cd:0.7,
+HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",role:"Gambler",roleCol:"#f2c14e",hp:155,sp:170,col:0x8c3d39,cd:0.7,
  a1n:"Roll the Dice",a1cd:9,a2n:"All In",a2cd:16,a3cd:1,melee:false,atkRange:450,
  ad:"Fire every 0.7 seconds. Each bullet rolls its own damage: 10 is the most common roll (about 25%), then 15, 5, 20, 25 and 30 (about 9%).",
  a1d:"Roll a visible die: 1 takes 15 damage; 2 slows you by 40% for 2 seconds; 3 heals 25; 4 grants 35% speed for 3 seconds; 5 absorbs 40 damage; 6 heals 40, boosts your speed, and makes your next 3 bullets each deal 30 damage.",
@@ -1242,13 +1253,13 @@ HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",r
 });
 
 
-HEROES.push({n:"Patch",e:"◈",w:"⌖",wn:"FIELD BLASTER",role:"Survivalist",roleCol:"#7cdbb0",hp:185,sp:175,col:0x527560,cd:.6,melee:false,atkRange:480,a1n:"Medkit",a1cd:13,a2n:"Stim",a2cd:11,a3n:"Cooked Grenade",a3cd:12,ad:"Accurate projectile: 13 damage every 0.6 seconds.",a1d:"Restore 30 HP over 4 seconds. Enemy damage interrupts healing. Cannot exceed maximum HP. Unavailable while cooking.",a2d:"Gain 40% movement speed for 3 seconds. Does not remove stuns or pass through obstacles.",a3d:"Hold F (or .) to cook; release to throw. The 3-second fuse never resets. 30 damage at the center, falling to 25 at the very edge of the 95-unit blast, modest knockback, and Patch takes only half damage from his own grenade; terrain bounces and cover blocking. Can kill Patch. Death drops the live grenade.",d:"A reliable survivalist. Find cover to heal, use Stim to reposition, and time a live grenade carefully. No passive or special resource."});
+HEROES.push({n:"Patch",e:"◈",w:"⌖",wn:"FIELD BLASTER",role:"Survivalist",roleCol:"#7cdbb0",hp:185,sp:180,col:0x527560,cd:.6,melee:false,atkRange:480,a1n:"Medkit",a1cd:13,a2n:"Stim",a2cd:11,a3n:"Cooked Grenade",a3cd:12,ad:"Accurate projectile: 13 damage every 0.6 seconds.",a1d:"Restore 30 HP over 4 seconds. Enemy damage interrupts healing. Cannot exceed maximum HP. Unavailable while cooking.",a2d:"Gain 40% movement speed for 3 seconds. Does not remove stuns or pass through obstacles.",a3d:"Hold F (or .) to cook; release to throw. The 3-second fuse never resets. 30 damage at the center, falling to 25 at the very edge of the 95-unit blast, modest knockback, and Patch takes only half damage from his own grenade; terrain bounces and cover blocking. Can kill Patch. Death drops the live grenade.",d:"A reliable survivalist. Find cover to heal, use Stim to reposition, and time a live grenade carefully. No passive or special resource."});
 
 HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role:"Controler",roleCol:"#e6a963",hp:165,sp:155,col:0xc47845,cd:1.15,melee:false,atkRange:235,ab1Range:170,ab2Range:130,
  ad:"Throw one yo-yo up to 225 units. While outbound, touching its head OR attached string deals 5 damage every 0.3s, sharing one timer per enemy. It snaps back at 1600 speed (outbound: 235), dealing 15 damage and a 0.7s stun once per enemy touched by the returning head. The returning string deals no damage. Cover does not cut the damaging string, but anything the string or head reaches through cover takes half the damage and half the stun.",
  a1n:"Bungee Snare",a1cd:13,a1d:"Plant a visible, 45 HP anchor up to 140 units ahead. It takes 0.7s to finish placing, and during that time it cannot snare anyone (it shows a red PLACING countdown and a growing circle, then turns gold when ready). Waits 6s. Any enemy stepping into its visible 70-unit circle takes 10 damage and is tethered for 4s. Each enemy has their own tether timer. They can move within 70 units; crossing that boundary yanks them toward the center for 10 damage and a 0.8s stun. Each tether yanks at most 3 times, at least 1.2s apart, and tethered enemies move 15% slower while the tether holds, and an enemy that was stunned by any Tether effect cannot be stunned by Tether again for 1s afterward. Enemies can destroy the anchor, which ends the tether immediately; its owner cannot damage it. One anchor per Tether. Solid cover blocks placement and pulls.",
  a2n:"Yo-Yo Whirl",a2cd:10,a2d:"Spin the yo-yo around you for 2 seconds. A glowing string ring 75 units wide hits every enemy touching it for 4 damage every 0.2 seconds, slows them 25% for 0.6 seconds (slows do not stack) and nudges them only slightly. Enemy bullets, meatballs and similar shots that touch the ring or are already inside it are destroyed (nothing is reflected); cannonballs, boomerangs, bananas, grenades and magic shots pass through. While spinning you move 25% faster and take 30% less damage. A banner and your ability bar show when it is active and how many times it has hit.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and a spinning string ring that keeps divers off him. Free for every player."});
-HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:110,sp:185,col:0xe8552a,cd:.2,melee:false,atkRange:200,ab1Range:0,ab2Range:400,isNew:false,
+HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"Striker",roleCol:"#ff7a2e",hp:105,sp:195,col:0xe8552a,cd:.2,melee:false,atkRange:200,ab1Range:0,ab2Range:400,isNew:false,
  ad:"Fires fast, short-range bullets for 5 damage every 0.2 seconds. Damage starts to drop smoothly after 100 units, in steps of 0.1, down to 3 at the end of its range, and bullets reach 200 units.",
  a1n:"Rising Blaze",a1cd:13,a1d:"For 3 seconds you take 35% less damage and your Ember SMG deals 30% more damage. Every SMG hit adds 0.15s to the duration, up to 1.5s extra, so it can last as long as 4.5s. Each SMG hit also heals you 1 HP, up to 15 HP per use.",
  a2n:"Flare Streak",a2cd:10,a2d:"Fires a fast shot up to 400 units. An enemy it hits is ignited for 14 damage over 3 seconds. The shot leaves a trail along its whole path that lasts 4 seconds, and enemies standing in the trail burn for 6 damage per second. Burn from the shot and the trail does not stack: the stronger one applies, and a new source only refreshes it.",
@@ -1256,18 +1267,18 @@ HEROES.push({n:"Phoenix",e:"\ud83d\udd25",w:"\ud83d\udd2b",wn:"Ember SMG",role:"
  d:""});
 
 
-HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:130,sp:180,hpText:"130/240",spText:"180/125",col:0x44d1e0,cd:.4,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:false,
- ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.4 seconds. Bastion fires a Prism Cannon for 30 damage every 1.2 seconds. Darts reach about 275 units and Prism Cannon shots about 350 units. Skitter has 130 HP and speed 180; Bastion has 240 HP and speed 125.",
- a1n:"Shapeshift",a1cd:6,a1d:"Change form over 2.2 seconds: Skitter has 130 HP and speed 180, Bastion has 240 HP and speed 125. You can still move at 70% less speed, but cannot attack or use Ability 2. You are fully vulnerable and damage does not interrupt it. Press again to cancel (you are slowed 50% for 1 second). Your health percentage carries over to the new form, so changing form never restores health. The 6-second cooldown starts when the change finishes.",
+HEROES.push({n:"Mica",e:"\ud83d\udd2e",w:"\ud83d\udc8e",wn:"Chromadarts / Prism Cannon",role:"Shapeshifter",roleCol:"#44d1e0",hp:130,sp:190,hpText:"130/240",spText:"190/120",col:0x44d1e0,cd:.4,melee:false,atkRange:300,ab1Range:260,ab2Range:380,isNew:false,
+ ad:"Two forms, two weapons. Skitter fires Chromadarts for 8 damage every 0.4 seconds. Bastion fires a Prism Cannon for 30 damage every 1.2 seconds. Darts reach about 275 units and Prism Cannon shots about 350 units. Skitter has 130 HP and speed 190; Bastion has 240 HP and speed 120.",
+ a1n:"Shapeshift",a1cd:6,a1d:"Change form over 2.2 seconds: Skitter has 130 HP and speed 190, Bastion has 240 HP and speed 120. You can still move at 70% less speed, but cannot attack or use Ability 2. You are fully vulnerable and damage does not interrupt it. Press again to cancel (you are slowed 50% for 1 second). Your health percentage carries over to the new form, so changing form never restores health. The 6-second cooldown starts when the change finishes.",
  a2n:"Prismatic Glare / Focused Prism",a2cd:9,a2cdAlt:11,a2d:"Skitter, Prismatic Glare (9s): after a short 0.4-second warning (a ring and a FLASH! marker show everyone it is coming), a 360-degree flash goes off in a 140-unit radius. Enemies looking at Mica get a full white flash and are slowed by 75% for 1.6 seconds, then both fade out over 0.9 seconds (2.5 seconds total). Enemies in range who look away are slowed 50% for the same 2.5 seconds. Enemies behind cover are slowed 20%. Mica also gains +25% movement speed for 2 seconds. Bastion, Focused Prism (11s): after a clear 1.2-second wind-up with an aim line (you move and turn 50% slower), fire a long, narrow beam for 50 damage. Bastion takes 40% less damage while charging, and the beam's hitbox is a little wider. Changing form always makes Ability 2 ready.",
  d:"A crystal shapeshifter: a fast skirmisher one moment, a slow heavy cannon the next. Pick your form before the fight, because changing in the middle of one leaves you slow and exposed."});
-HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:200,sp:145,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:false,
+HEROES.push({n:"Tinker",e:"\ud83d\udee0\ufe0f",w:"\ud83d\udd27",wn:"Spanner Toss",role:"Builder",roleCol:"#e0a040",hp:200,sp:140,col:0xd69a3c,cd:1,melee:false,atkRange:300,ab1Range:200,ab2Range:260,isNew:false,
  ad:"Hurl a heavy wrench for 20 damage every 1 second. Your wrench can hit your own buildings: it does no damage to them and repairs them for 50% of its damage (10 HP).",
  a1n:"Med Station",a1cd:13,a1d:"Place a 50 HP healing station about 40 units ahead. It takes 1 second to build: you cannot move, attack or use abilities while building (a stun or being knocked more than 85 units away cancels it). A light red ring shows where another building cannot be placed. Buildings cannot be placed within 70 units of another building. It lasts 8 seconds and heals everyone within 80 units in quick pulses: Tinker and allies get 1.5 HP every 0.3 seconds (about 5 HP per second), enemies a quarter as much (about 1.3 HP per second). Enemies can destroy it. One at a time. Press the ability again to remove it early (this does not change the cooldown).",
  a2n:"Tinker's Turret",a2cd:16,a2d:"Place a 60 HP turret that lasts 8 seconds. It takes 1.5 seconds to build under the same rules as the Med Station (you cannot move, attack or use abilities; a stun or a big knockback cancels it), and it cannot be placed within 70 units of another building. It targets the closest enemy within 220 units in line of sight, needs 0.5 seconds to lock on every time it picks a new target, and fires every 0.25 seconds for 3 damage (shots travel about 285 units). It overheats after 12 shots and jams for 1.5 seconds, smoking with a red glow so enemies know it is safe to rush (about 8 damage per second overall). Each hit slows the target by 40% for 0.6 seconds (does not stack). It turns at about 160 degrees per second, so fast movement beats it. One at a time. The cooldown starts when it is placed.",
  d:"A sturdy builder who holds ground with a healing station and a stubborn little turret. Keep your buildings alive with your own wrench and fight around them."});
 
-HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"Ambusher",roleCol:"#7ee05a",hp:130,sp:175,col:0x6fbf4a,cd:.5,melee:false,atkRange:300,ab1Range:270,ab2Range:0,isNew:true,
+HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"Ambusher",roleCol:"#7ee05a",hp:125,sp:180,col:0x6fbf4a,cd:.5,melee:false,atkRange:300,ab1Range:270,ab2Range:0,isNew:true,
  ad:"Spits fast, sticky globs for 10 damage every 0.5 seconds (20 damage per second). Globs travel at 450 units per second and reach about 300 units. Each hit paints the target for 3 seconds: only Kamo sees a glowing outline of painted enemies, even through walls.",
  a1n:"Tongue Snatch",a1cd:12,a1d:"Flick a fast tongue up to 270 units (speed 1300). The tongue is wide (about 22 units across). A hit deals 10 damage, disarms the target (no basic attacks, abilities still work, and their weapon disappears from their model) for 2.5 seconds if they are ranged or 3 seconds if they are melee, slows them 30% for 2 seconds and drags them 65 units toward you. If the tongue misses, 3 seconds of the cooldown are refunded. The 12-second cooldown starts when the tongue is back in.",
  a2n:"Camouflage",a2cd:14,a2d:"Turn fully invisible for 6 seconds (not invulnerable) and move 30% faster. You break free of any trap (Tether's Snare, Oink's hook and similar) and cannot be slowed while invisible. Enemies and bots cannot see or target you, and you have no nameplate. Attacks and Tongue Snatch from hiding deal 50% more damage, but expose you for 1 second before you vanish again. Taking damage also reveals you for 1 second (marked REVEALED). Neither ends the effect. The 14-second cooldown starts when Camouflage ends.",
@@ -1357,7 +1368,7 @@ function renderInventory(){
  const side = SHOP_CATEGORIES.map(c => { const [a, b] = countOf(c); return `<button type="button" class="inv-cat ${c.key === category.key ? "sel" : ""}" data-inv-category="${c.key}"><span class="ico">${c.crateIcon || "\u2726"}</span><span>${c.label}</span><em>${a}/${b}</em></button>`; }).join("");
  const cards = items.map(item => {
   const eq = cosmeticIsEquipped(p, category, item), col = (typeof BB_RARITY_COL !== "undefined" && BB_RARITY_COL[item.rarity]) || "#fff";
-  return `<article class="loot-card inv-card unlocked ${eq ? "equipped" : ""}" style="--rc:${col}"><div class="inv-ribbon">${item.rarity.toUpperCase()}</div>${eq ? '<div class="inv-eq">\u2714 EQUIPPED</div>' : ""}<div class="inv-prev mkt-prev">${bbRevealPreview(category, item, p)}</div><div class="inv-name">${escapeHtml(item.name)}</div><div class="inv-meta">${item.eventOnly ? "EXCLUSIVE REWARD" : item.masteryOnly ? "CHAMPION MASTERY REWARD" : escapeHtml(cratePreviewText(category, item))}</div><div class="inv-actions"><button class="economy-action ${eq ? "" : "primary"}" data-equip-category="${category.key}" data-equip-item="${item.id}" ${eq ? "disabled" : ""}>${eq ? "EQUIPPED" : "EQUIP"}</button></div></article>`;
+  return `<article class="loot-card inv-card unlocked ${eq ? "equipped" : ""}" style="--rc:${col}"><div class="inv-ribbon">${item.rarity.toUpperCase()}</div>${eq ? '<div class="inv-eq">\u2714 EQUIPPED</div>' : ""}<div class="inv-prev mkt-prev">${bbRevealPreview(category, item, p)}</div><div class="inv-name">${escapeHtml(item.name)}</div><div class="inv-meta">${item.eventOnly ? "EXCLUSIVE REWARD" : item.retired ? "RETIRED SKIN" : item.masteryOnly ? "CHAMPION MASTERY REWARD" : escapeHtml(cratePreviewText(category, item))}</div><div class="inv-actions"><button class="economy-action ${eq ? "" : "primary"}" data-equip-category="${category.key}" data-equip-item="${item.id}" ${eq ? "disabled" : ""}>${eq ? "EQUIPPED" : "EQUIP"}</button></div></article>`;
  }).join("") || `<div class="inv-empty">Nothing here yet. Open crates, check the Daily Market or finish champion challenges.</div>`;
  body.innerHTML = `<div class="inv-wrap"><aside class="inv-side"><div class="inv-sum">COLLECTION<b>${got} / ${total}</b><div class="inv-bar"><i style="width:${total ? Math.round(got / total * 100) : 0}%"></i></div></div>${side}</aside><section class="inv-main"><div class="inv-top"><h3>${category.label}</h3>${hasHero ? `<label style="font:800 12px Outfit,sans-serif;color:#d9ceff">Champion <select id="bb-inv-hero" class="economy-action"><option value="all">All</option>${HEROES.map((c, i) => `<option value="${i}" ${String(i) === inventoryHero ? "selected" : ""}>${escapeHtml(c.n)}</option>`).join("")}</select></label>` : ""}<div class="inv-chips">${["all", ...rars].map(r => `<button type="button" class="inv-chip ${inventoryRarity === r ? "sel" : ""}" data-inv-rar="${r}">${r === "all" ? "All" : r}</button>`).join("")}</div><label class="inv-toggle"><input type="checkbox" id="bb-inv-eqonly" ${inventoryEqOnly ? "checked" : ""}> Equipped only</label><button class="economy-action" id="bb-inv-reset">Reset equips</button></div><div class="inv-grid">${cards}</div></section></div>`;
  body.querySelectorAll("[data-inv-category]").forEach(b => b.onclick = () => { inventoryCategory = b.dataset.invCategory; renderInventory(); });
@@ -1376,7 +1387,7 @@ function masteryTasks(hero){return [
  {key:'kills',target:10,title:'Arena veteran',text:'Earn 10 FFA Quick Match eliminations',shinies:175},
  {key:'matches',target:8,title:'Champion mastery',text:'Finish 8 FFA Quick Matches',shinies:250,category:'championSkins'}
  ];}
-function masteryData(p,hero){if(!p.mastery||p.mastery[hero]?.version!==2)p.mastery=normalizeMastery(p.mastery);return p.mastery[hero];}
+function masteryData(p,hero){if(!p.mastery||p.mastery[hero]?.version!==2)p.mastery=normalizeMastery(p.mastery);const d=p.mastery[hero];/* TEMP TEST ACCOUNT: remove before release */if(String(p.username||"").toLowerCase()==="brawltester2"&&d.stage<7){d.stage=7;d.progress=0;}return d;}
 function bbMasteryDone(i){try{const p=activeProfile();return !!p&&masteryData(p,i).stage>=7;}catch(e){return false;}} function masteryFraction(p,hero){const d=masteryData(p,hero);return d.stage>=7?1:(d.stage+Math.min(1,d.progress/masteryTasks(hero)[d.stage].target))/7;}
 function completeMasteryMatch(stats,isVictory){
  const p=activeProfile();if(!p||!pl||pl.netId!==myNetId||demoActive||!matchIsQuickMatch)return null;
@@ -1682,7 +1693,7 @@ for(let hero=0;hero<HEROES.length;hero++){
  const colors=[['#30221a','#ffe08a','#ff9d38'],['#122c48','#99edff','#46bfff'],['#3d2037','#ffdc7a','#ff963a'],['#291838','#e8baff','#bd78ff'],['#122c36','#8effdf','#30eacd'],['#291b40','#e9aaff','#b47aff'],['#273248','#fff0ba','#ffd16b'],['#35172e','#ffe09b','#ff68b5'],['#183d30','#b8ffcf','#51e7b2'],['#413049','#ffd19a','#f5a35b'],['#4a1a0c','#ffd27a','#ff6a1f'],['#10343c','#b8fff6','#44f0e0'],['#3a2410','#ffd9a0','#ffa63a'],['#1f3a22','#b8ff7a','#6fe04a'],['#2a2218','#e8d0a0','#c9a36b']][hero];
  for(const [key,index] of [['weaponSkins',0],['championSkins',1]])SKIN_CATEGORIES.find(c=>c.key===key).items.push({id:`mastery-${key}-${hero}`,hero,name:MASTERY_NAMES[hero][index],rarity:'Legendary',base:colors[0],accent:colors[1],glow:colors[2],masteryOnly:true});
 }
-SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').items.push({id:'gruff-basalt',hero:14,name:'Basalt Talons',rarity:'Uncommon',base:'#4a3d2f',accent:'#e8d0a0',glow:'#c9a36b'}); SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push({id:'gruff-stormwing',hero:14,name:'Stormwing Gruff',rarity:'Rare',base:'#26405e',accent:'#9fe3ff',glow:'#4ab0ff'}); SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').cratePrice=500;
+for(const rid of ['mica-nova','mica-solar','tinker-forge','tinker-neon','kamo-toxic','kamo-frost','kamo-neon']){for(const cat of SKIN_CATEGORIES){const it=cat.items.find(x=>x.id===rid);if(it){it.masteryOnly=true;it.retired=true;}}} SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').items.push({id:'gruff-basalt',hero:14,name:'Basalt Talons',rarity:'Uncommon',base:'#4a3d2f',accent:'#e8d0a0',glow:'#c9a36b'}); SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push({id:'gruff-stormwing',hero:14,name:'Stormwing Gruff',rarity:'Rare',base:'#26405e',accent:'#9fe3ff',glow:'#4ab0ff'}); SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').cratePrice=500;
 SKIN_CATEGORIES.find(c=>c.key==='championSkins').cratePrice=600;
 // Aura colours: each owned aura can be re-coloured (bought per aura with Shinies, under Inspect)
 const BB_AURA_COLORS=[{id:'crimson',name:'Crimson',hex:'#ff3b4e'},{id:'ember',name:'Ember',hex:'#ff8a2b'},{id:'gold',name:'Gold',hex:'#ffd23a'},{id:'lime',name:'Lime',hex:'#9cff3a'},{id:'emerald',name:'Emerald',hex:'#2fe07a'},{id:'teal',name:'Teal',hex:'#22e0d0'},{id:'sky',name:'Sky',hex:'#46b8ff'},{id:'royal',name:'Royal',hex:'#4f6bff'},{id:'violet',name:'Violet',hex:'#a35cff'},{id:'magenta',name:'Magenta',hex:'#ff4fd8'},{id:'rose',name:'Rose',hex:'#ff7aa8'},{id:'snow',name:'Snow',hex:'#f2f7ff'}];
@@ -2695,7 +2706,7 @@ function bbVisMesh(kind) {
   }
   return null;
 }
-function bbBaseSp(e) { return e.ci === 11 ? (e.form === 1 ? 125 : 180) : HEROES[e.ci].sp; }
+function bbBaseSp(e) { return e.ci === 11 ? (e.form === 1 ? 120 : 190) : HEROES[e.ci].sp; }
 function bbMoveMul(e) {
   let m = 1;
   if((e.qbRootT || 0) > 0) return 0;
@@ -7578,7 +7589,22 @@ function tickRoundVote(){
  renderRoundVote();broadcastRoundVote();
 }
 setInterval(tickRoundVote,250);
-window.startLobbyMatch=function(){if(!isLobbyLeader)return;if(roster.length<2){showEconomyToast("Need at least two players to start.");return;}beginInitialMapVote();};window.launchSoloMatch=function(){if(!requireLocalAccount())return;launchSoloChosen();};window.requestRematch=requestRematch;
+window.startLobbyMatch=function(){if(!isLobbyLeader)return;if(roster.length<2){showEconomyToast("Need at least two players to start.");return;}beginInitialMapVote();};window.bbPickSoloMap=function(onPick){
+  const old=document.getElementById("bb-solo-map"); if(old) old.remove();
+  const ov=document.createElement("div"); ov.id="bb-solo-map";
+  ov.innerHTML='<div class="bsm-card" role="dialog" aria-label="Choose your map"><h3>Choose your map</h3><div class="bsm-grid">'+MAPS.map((m,i)=>'<button type="button" data-i="'+i+'">'+escapeHtml(m.name)+'</button>').join("")+'<button type="button" data-i="-1">\ud83c\udfb2 Random</button></div><button type="button" class="bsm-cancel">Cancel</button></div>';
+  const close=()=>{ document.removeEventListener("keydown",onKey,true); ov.remove(); };
+  const onKey=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(); } };
+  document.addEventListener("keydown",onKey,true);
+  ov.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{ const i=Number(b.dataset.i); close(); onPick(i); });
+  ov.querySelector(".bsm-cancel").onclick=close;
+  document.body.appendChild(ov);
+};
+window.launchSoloMatch=function(skipPick){
+  if(!requireLocalAccount())return;
+  if(skipPick===true){launchSoloChosen();return;}
+  bbPickSoloMap(i=>{ selectedMapIndex = i>=0 && MAPS[i] ? i : Math.floor(Math.random()*MAPS.length); launchSoloChosen(); });
+};window.requestRematch=requestRematch;
 
 // NETWORKING LOGIC
 function gen4LetterCode() {
@@ -9075,8 +9101,8 @@ function champDetailHTML(ci) {
     </div>
     <div class="cd-weapon">\u2753 <b>Who will you be?</b> \u2014 You won't find out until the match begins. Every match rolls a new champion!</div>`;
   const c = HEROES[ci];
-  const hpPct = Math.min(100, Math.round(c.hp / 285 * 100));
-  const spPct = Math.min(100, Math.round(c.sp / 190 * 100));
+  const hpPct = Math.min(100, Math.round(c.hp / 300 * 100));
+  const spPct = Math.min(100, Math.round(c.sp / 200 * 100));
   return `
     <div class="cd-hero">
       <span class="cd-emoji">${ci===8?patchEmblem():c.e}</span>
@@ -9135,7 +9161,7 @@ function menu(msg) {
       ${!isMultiplayer ? `
         <button class="lobby-btn action-primary" onclick="launchSoloMatch()">\u2694\ufe0f Play Solo <small>vs AI bots \u2014 earn up to 150 \u2728 a day</small></button>
         <button class="lobby-btn action-accent" onclick="quickMatch()">\u26a1 FFA Quick Match <small>join a live lobby (up to 6)</small></button>
-         <button class="lobby-btn bb-future" onclick="bbFutureHint()">\ud83d\udd2e Coming Soon <small>good things come with others\u2026</small></button>
+         <button class="lobby-btn bb-future bb-2v2" onclick="bbFutureHint()">\u2694\ufe0f 2v2 Quick Match <small>join a live lobby (up to 4)</small></button>
         <button class="lobby-btn" onclick="hostMultiplayerLobby()">\ud83d\udc51 Host Lobby <small>share your room code</small></button>
         <div style="display:flex; gap:6px; align-items:center;">
           <input type="text" id="lobby-code-in" class="lobby-input" placeholder="CODE" maxlength="4">
@@ -11604,25 +11630,72 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "SEASON 1",
   "game": [
-    "SEASON 1 UPDATE",
+    "2v2 Quick Match preview: a gold-bordered button on the main menu shows what is coming (join a live lobby of up to 4).",
+    "Play Solo: you can now choose the map before the first round, or pick Random.",
+    "Inventory: a small reminder next to the title says you can press Space to close it.",
+    "Crates: Mica, Tinker and Kamo now have one weapon skin and one champion skin each. Skins you already own stay in your Inventory.",
     "Controls menu: it now shows the correct Ability 1 and Ability 2 keys for your selected champion (Q is Ability 1 for most champions).",
     "Gruff now has a weapon skin (Basalt Talons) and a champion skin (Stormwing Gruff) in the crates.",
     "Inventory: press the space bar to close it.",
     "Health bars now sit a little higher above every champion.",
     "Bot matches now earn more Shinies: +3 per elimination and +15 per win, up to 150 a day.",
     "Champion Challenges button turns gold once all of that champion's challenges are finished.",
-    "While waiting in FFA Quick Match you can now play vs bots, visit the Shinies Shop, open your Inventory and view the leaderboards. The top-right leaderboard button is hidden while you wait.",
+    "While waiting in FFA Quick Match you can now play vs bots, visit the Shinies Shop, open your Inventory and view the leaderboards.",
     "Crates: new Auto Open option opens crate after crate until you stop it or run out of Shinies.",
     "You can only play champions you have unlocked, and Random only picks from your unlocked champions."
 ],
   "champions": [
     {
+        "type": "rework",
+        "text": "Bruno: health 290 \u2192 300, speed 110 \u2192 100."
+    },
+    {
+        "type": "rework",
+        "text": "Sir Dentley: health 230 \u2192 240, speed 130 \u2192 120."
+    },
+    {
+        "type": "rework",
+        "text": "Captain Oink: health 210 \u2192 215, speed 140 \u2192 135."
+    },
+    {
         "type": "nerf",
-        "text": "Captain Oink - Reel and Roast: your next shotgun blast after a hook now deals 25% more damage instead of 50%."
+        "text": "Tinker: speed 145 \u2192 140."
+    },
+    {
+        "type": "buff",
+        "text": "Patch: speed 175 \u2192 180."
+    },
+    {
+        "type": "nerf",
+        "text": "Mycelis: health 175 \u2192 170."
+    },
+    {
+        "type": "buff",
+        "text": "Jackpot: speed 165 \u2192 170."
+    },
+    {
+        "type": "buff",
+        "text": "Mango the Monkey: speed 180 \u2192 190."
+    },
+    {
+        "type": "rework",
+        "text": "Kamo: health 130 \u2192 125, speed 175 \u2192 180."
+    },
+    {
+        "type": "rework",
+        "text": "Mica: Skitter speed 180 \u2192 190, Bastion speed 125 \u2192 120."
+    },
+    {
+        "type": "rework",
+        "text": "Phoenix: health 110 \u2192 105, speed 185 \u2192 195."
+    },
+    {
+        "type": "rework",
+        "text": "Quackbot: health 105 \u2192 100, speed 190 \u2192 200."
     }
 ],
-  "freshChampions": 1,
-  "freshGame": 10
+  "freshChampions": 12,
+  "freshGame": 13
 };
 
 // =================== END EDIT SECTION ===================
@@ -12645,7 +12718,7 @@ function showDailyReward(plan){
 }
 window.bbFutureHint=function(){
  if(document.pointerLockElement)document.exitPointerLock();
- panel('<div class="tut-ico" style="font-size:72px">\ud83d\udd2e</div><h3 class="jr-title">COMING SOON</h3><div class="sub tut-txt" style="min-height:0">A brand-new way to brawl is on the way. Good things come with others. Keep climbing the Leaderboard and save up your Shinies. Something big is brewing...</div><div class="bb-teaser"><i></i></div><button class="big" id="fu-x">CAN\'T WAIT!</button>',true);
+ panel('<div class="tut-ico" style="font-size:72px">\ud83d\udd2e</div><h3 class="jr-title">2V2 QUICK MATCH</h3><div class="sub tut-txt" style="min-height:0">Team up with a partner in a live lobby of up to 4 players. Best of three rounds. It is almost ready, so keep climbing the Leaderboard and save up your Shinies.</div><div class="bb-teaser"><i></i></div><button class="big" id="fu-x">CAN\'T WAIT!</button>',true);
  $('fu-x').onclick=hide;
 };
 
@@ -12685,7 +12758,7 @@ const TUT=[
 ];
 function showTutorial(fromAccount){
  let i=0;const forced=!fromAccount;
- const startPractice=()=>{LS.set('bb_tutorial_prac','1');hide();if(typeof launchSoloMatch==='function')setTimeout(()=>launchSoloMatch(),150);};
+ const startPractice=()=>{LS.set('bb_tutorial_prac','1');hide();if(typeof launchSoloMatch==='function')setTimeout(()=>launchSoloMatch(true),150);};
  const draw=()=>{
   const s=TUT[i],last=i===TUT.length-1;
   panel('<div class="tut-ico">'+s[0]+'</div><h3>'+s[1]+'</h3><div class="sub tut-txt">'+s[2]+'</div>'+
