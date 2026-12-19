@@ -162,7 +162,7 @@ html, body {
 
 
 .gfx-selector .tab-btn { padding: 4px 10px; font-size: 11px; }
-.map-selector, .control-selector, .gfx-selector {
+.control-selector, .gfx-selector{
   display: flex; flex-wrap: wrap; background: rgba(10,9,15,0.72);
   border: 1px solid var(--border); border-radius: 12px;
   padding: 4px; gap: 6px;
@@ -576,9 +576,6 @@ html, body {
 .crate-odds,.loot-card-top span,.crate-reveal span { padding: 3px 6px; border-radius: 999px; background: rgba(0,0,0,0.28); font-size: 9px; font-weight: 900; white-space: nowrap; }
 .crate-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .crate-open { min-width: 118px; min-height: 42px; }
-.crate-reel-marker::after { bottom: 0; border-bottom: 9px solid #ffe58a; }
-.crate-reel-card.rarity-uncommon { border-color: rgba(112,239,170,0.48); box-shadow: inset 0 0 12px rgba(112,239,170,0.08); }
-.crate-reel-card.rarity-epic { border-color: rgba(213,155,255,0.64); box-shadow: inset 0 0 15px rgba(213,155,255,0.15); }
 .loot-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(168px,1fr)); gap: 9px; }
 .loot-card { display: flex; flex-direction: column; gap: 7px; padding: 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; background: linear-gradient(155deg,rgba(255,255,255,0.055),rgba(8,9,15,0.46)); }
 .loot-card.locked { filter: saturate(0.68); opacity: 0.72; }.loot-card.unlocked { border-color: rgba(130,224,255,0.24); }
@@ -688,17 +685,16 @@ html, body {
 <style id="bb-mastery-inventory-style">
 .bb-card-challenges{position:relative;z-index:2;width:100%;margin:7px 0 3px;border:1px solid #ffd16666;border-radius:7px;background:#ffd16612;color:#ffe3a0;font:800 10px Outfit,system-ui;padding:6px 3px;cursor:pointer}.bb-card-challenges:hover{background:#ffd16630;border-color:#ffd166}.bb-card-challenges:focus-visible{outline:2px solid white;outline-offset:2px}
 .bb-progress{height:10px;background:#ffffff12;border:1px solid #ffffff20;border-radius:20px;overflow:hidden;margin:10px 0}.bb-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#3db8f5,#8d7eff,#ffd166);transition:width .5s ease}.bb-mastery-head{padding:16px;border:1px solid #b398ff44;background:linear-gradient(135deg,#30244377,#12253288);border-radius:14px;margin:10px 0 16px;text-align:left}.bb-mastery-head h2{font:900 24px Outfit,system-ui;margin-bottom:8px}.bb-mastery-head p,.loot-card p{font-size:12px;line-height:1.6}.bb-challenge-list{display:grid;gap:12px}.bb-active-challenge{border-color:#ffd16699;background:linear-gradient(130deg,#ffd16612,#8d7eff12)}.bb-secret{display:flex;gap:14px;align-items:center;padding:18px;border:1px dashed #ffffff20;border-radius:12px;background:#ffffff03;color:#88869b}.bb-secret-number{display:grid;place-items:center;border:1px solid #ffffff20;border-radius:50%;width:36px;height:36px;font:900 16px Outfit,system-ui}.bb-secret b{font-size:11px;letter-spacing:1px}.bb-secret p{font-size:11px;margin-top:5px}.bb-reward{color:#ffe19b;font-size:12px;font-weight:800}
-.bb-aura-preview{height:95px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#29304477,#080a12);border-radius:12px;overflow:hidden}.bb-aura-preview span{font-size:30px;z-index:1}.bb-aura-ring{position:absolute;width:74px;height:30px;border:2px solid var(--aura);border-radius:50%;bottom:12px;box-shadow:0 0 18px var(--aura),inset 0 0 12px var(--aura);animation:bb-aura-breathe 2s ease-in-out infinite alternate}.bb-aura-preview.full:before{content:'';position:absolute;width:62px;height:75px;border:1px solid var(--aura);border-radius:45%;box-shadow:0 0 16px var(--aura),inset 0 0 16px var(--aura);opacity:.25;animation:bb-aura-breathe 2s infinite alternate}.bb-aura-preview.legendary:before{opacity:.65;width:76px;box-shadow:0 0 24px var(--aura),inset 0 0 22px var(--aura)}
-.crate-reel-card{height:98px;background:radial-gradient(ellipse at top,#ffffff16,transparent 65%),#131321}.crate-reel-card.rarity-legendary{background:radial-gradient(ellipse at top,#b8862855,transparent 80%),#221a16}.crate-reel-card.rarity-epic{background:radial-gradient(ellipse at top,#8b4bb055,transparent 80%),#1e1629}.crate-reel-shell{box-shadow:0 0 35px #7967e522,inset 0 0 30px #7967e511}.crate-reel-marker.bb-tick{animation:bb-marker-tick .13s ease-out}.crate-reveal{min-height:100px;animation:bb-reward-arrive .55s ease-out}.bb-reveal-legendary{border-color:#ffe28c;box-shadow:0 0 42px #ffd16644,inset 0 0 30px #ffd16614}.bb-reveal-epic{box-shadow:0 0 30px #bc7fff33}
-@keyframes bb-aura-breathe{to{transform:scale(1.08);filter:brightness(1.15)}}.ba-snowflake{position:absolute;top:-8%;font-style:normal;font-size:11px;color:var(--aura);text-shadow:0 0 6px var(--aura2,var(--aura));animation:bb-snowfall 3s linear infinite;z-index:2;pointer-events:none}@keyframes bb-snowfall{from{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(105px) rotate(220deg);opacity:0}}.ba-sunring{position:absolute;left:50%;top:14%;width:56px;height:56px;margin-left:-28px;border:2px solid var(--aura);border-radius:50%;box-shadow:0 0 14px var(--aura),inset 0 0 10px var(--aura);animation:bb-sunspin 3.2s linear infinite;pointer-events:none}@keyframes bb-sunspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}@keyframes bb-marker-tick{from{filter:brightness(2.3);transform:translateX(-50%) scaleX(2)}to{filter:brightness(1);transform:translateX(-50%) scaleX(1)}}@keyframes bb-reward-arrive{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.bb-aura-ring,.bb-aura-preview:before,.crate-reveal,.crate-reel-marker.bb-tick{animation:none!important}.bb-progress i,.crate-reel-track{transition:none!important}}
+.bb-aura-preview{height:95px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#29304477,#080a12);border-radius:12px;overflow:hidden}.bb-aura-preview span{font-size:30px;z-index:1}.bb-aura-preview.full:before{content:'';position:absolute;width:62px;height:75px;border:1px solid var(--aura);border-radius:45%;box-shadow:0 0 16px var(--aura),inset 0 0 16px var(--aura);opacity:.25;animation:bb-aura-breathe 2s infinite alternate}.bb-aura-preview.legendary:before{opacity:.65;width:76px;box-shadow:0 0 24px var(--aura),inset 0 0 22px var(--aura)}.crate-reveal{min-height:100px;animation:bb-reward-arrive .55s ease-out}.bb-reveal-legendary{border-color:#ffe28c;box-shadow:0 0 42px #ffd16644,inset 0 0 30px #ffd16614}.bb-reveal-epic{box-shadow:0 0 30px #bc7fff33}
+@keyframes bb-aura-breathe{to{transform:scale(1.08);filter:brightness(1.15)}}.ba-snowflake{position:absolute;top:-8%;font-style:normal;font-size:11px;color:var(--aura);text-shadow:0 0 6px var(--aura2,var(--aura));animation:bb-snowfall 3s linear infinite;z-index:2;pointer-events:none}@keyframes bb-snowfall{from{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(105px) rotate(220deg);opacity:0}}.ba-sunring{position:absolute;left:50%;top:14%;width:56px;height:56px;margin-left:-28px;border:2px solid var(--aura);border-radius:50%;box-shadow:0 0 14px var(--aura),inset 0 0 10px var(--aura);animation:bb-sunspin 3.2s linear infinite;pointer-events:none}@keyframes bb-sunspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}@keyframes bb-reward-arrive{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bb-aura-preview:before,.crate-reveal{animation:none!important}.bb-progress i{transition:none!important}}
 </style>
 <style id="survivalist-design-system">
 :root{--bg-core:#080d13;--panel-bg:#101b25f5;--panel-solid:#111c27f5;--primary:#e5b477;--accent:#96dfd0;--good:#96dfb0;--text-muted:#96a9ba;--border:#b8d0df1f;--border-highlight:#b8d0df44}
 #ov{background:linear-gradient(110deg,#07101bf5 0%,#091320e8 54%,#07101ba8);padding:28px max(24px,calc((100vw - 1240px)/2));gap:18px;align-items:stretch;text-align:left}
 #ov>*{width:100%;max-width:1240px;margin-left:auto;margin-right:auto}.menu-head{align-items:flex-start;border-bottom:1px solid var(--border);padding:8px 0 22px;position:relative}.brand-title{font-size:clamp(36px,5vw,64px);letter-spacing:-2px;background:none;-webkit-text-fill-color:#edf3f5;filter:none;animation:none;font-weight:800}.tagline{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#95acba;text-shadow:none;margin-top:12px}.menu-announcement{background:#96dfd009;border:1px solid #96dfd030;color:#b9e9db;padding:11px 16px;border-radius:6px;max-width:none}
 .lobby-panel{justify-content:flex-start;background:#12202bbb;border-radius:8px;padding:12px;gap:10px}.lobby-btn{border-radius:5px;background:#1b2a38;box-shadow:none;min-height:48px;padding:10px 22px;align-items:flex-start;transition:background .18s}.lobby-btn:hover{transform:none;background:#293e4e;box-shadow:none}.lobby-btn.action-primary{background:#d9af78;color:#15212a;border-color:#f3d6ae;box-shadow:none}.lobby-btn.action-primary small{color:#344451}.lobby-btn.action-accent{background:#21534f;border-color:#68b9aa;box-shadow:none}.account-toolbar{justify-content:flex-start;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:0 0 16px;color:#b4c8d5}.account-toolbar button{border-radius:5px}.menu-cols{gap:24px;max-width:1240px}.detail-col{flex-basis:350px;width:350px}.roster-col{gap:14px}.hero-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.section-label{letter-spacing:3px;color:#9ab0bf;margin:4px 0}
-.hero-card{border-radius:7px;padding:20px 10px 15px;background:linear-gradient(155deg,#1b2c39ee,#101b25f5);gap:7px;min-height:170px;border-color:#91b1c222}.hero-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0004}.hero-card.chosen{border-color:#a2e4d2!important;box-shadow:inset 0 -3px #a2e4d2}.hc-name{font-size:14px;letter-spacing:.2px}.hc-role{font-size:9px;letter-spacing:1.3px}.hc-emoji{font-size:34px}.hc-stats{background:#050e1744;padding:5px 10px;color:#b6cad7}.hc-check{box-shadow:none;border-radius:3px}.bb-card-challenges{background:#ffffff05;border-color:#ffffff15;color:#a8bac8;border-radius:4px;font-size:9px}.champ-detail{background:linear-gradient(150deg,#223441f5,#101c28fa);border-radius:8px;padding:22px;border-color:#b8d0df33;box-shadow:0 20px 48px #0003;gap:15px}.cd-name{font-size:24px}.cd-role{letter-spacing:1.8px;margin-top:6px}.cd-tag{border-radius:3px;font-size:8px}.cd-weapon,.cd-ability{background:#06101b55;border:1px solid #b8d0df12;border-radius:5px;padding:12px}.cd-ab-body{font-size:11px;line-height:1.6}.cd-summary{font-size:11px;line-height:1.6;background:none}.settings-panel,.footer-bar{border-radius:6px;background:#0d1a26c9;justify-content:flex-start;padding:13px 16px}.tab-btn.selected{background:#2c494f;box-shadow:none;color:#c5f3e8}.map-selector,.control-selector,.gfx-selector{border-radius:6px}.tab-btn{border-radius:4px}.menu-updates{position:static;width:100%;max-width:none;border-radius:6px;background:#101e2b}.menu-updates ul{font-size:11px;line-height:1.6}
+.hero-card{border-radius:7px;padding:20px 10px 15px;background:linear-gradient(155deg,#1b2c39ee,#101b25f5);gap:7px;min-height:170px;border-color:#91b1c222}.hero-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0004}.hero-card.chosen{border-color:#a2e4d2!important;box-shadow:inset 0 -3px #a2e4d2}.hc-name{font-size:14px;letter-spacing:.2px}.hc-role{font-size:9px;letter-spacing:1.3px}.hc-emoji{font-size:34px}.hc-stats{background:#050e1744;padding:5px 10px;color:#b6cad7}.hc-check{box-shadow:none;border-radius:3px}.bb-card-challenges{background:#ffffff05;border-color:#ffffff15;color:#a8bac8;border-radius:4px;font-size:9px}.champ-detail{background:linear-gradient(150deg,#223441f5,#101c28fa);border-radius:8px;padding:22px;border-color:#b8d0df33;box-shadow:0 20px 48px #0003;gap:15px}.cd-name{font-size:24px}.cd-role{letter-spacing:1.8px;margin-top:6px}.cd-tag{border-radius:3px;font-size:8px}.cd-weapon,.cd-ability{background:#06101b55;border:1px solid #b8d0df12;border-radius:5px;padding:12px}.cd-ab-body{font-size:11px;line-height:1.6}.cd-summary{font-size:11px;line-height:1.6;background:none}.settings-panel,.footer-bar{border-radius:6px;background:#0d1a26c9;justify-content:flex-start;padding:13px 16px}.tab-btn.selected{background:#2c494f;box-shadow:none;color:#c5f3e8}.control-selector,.gfx-selector{border-radius:6px}.tab-btn{border-radius:4px}.menu-updates{position:static;width:100%;max-width:none;border-radius:6px;background:#101e2b}.menu-updates ul{font-size:11px;line-height:1.6}
 #hud-player,#compass{border-radius:6px;background:#0b1721ed;box-shadow:0 8px 25px #0004;border-color:#b8d0df33}#hud-player{padding:15px 18px}#hud-hp-bar{height:8px;border-radius:2px}#hud-hp-fill{background:#91d9b1;box-shadow:none}#hud-cooldowns{left:50%;transform:translateX(-50%);flex-direction:row;bottom:24px}.cd-bar{height:50px;width:158px;border-radius:5px;background:#091620ed;border-color:#b8d0df33;font-size:11px}.cd-fill{background:linear-gradient(0deg,#70baa44d,#70baa418);border-bottom:3px solid #95e3c6}.result-card,.economy-card{border-radius:10px;background:linear-gradient(145deg,#20313f,#0b1622);border-color:#c1d5df33;box-shadow:0 24px 80px #0008}.result-btn{border-radius:5px;background:#d9af78;color:#14212a;box-shadow:none}.economy-action,.economy-tab,.shop-item,.loot-card{border-radius:5px}.round-map-card{border-radius:8px;box-shadow:none}#aim-mode{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);padding:7px 13px;border:1px solid #b8d0df33;background:#0b1721e8;color:#9db3c4;border-radius:4px;font:700 10px system-ui;letter-spacing:1.6px}#aim-mode[data-vertical=true]{color:#b0f6df;border-color:#96dfd0}
 #upgrade-draft{position:absolute;inset:0;z-index:85;background:radial-gradient(ellipse at 80% 20%,#254c4b66,transparent 55%),#09131ffb;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;overflow:auto}.draft-eyebrow{font:700 11px system-ui;letter-spacing:3px;color:#9ce0cf}#upgrade-draft h1{font-size:clamp(30px,4vw,54px);letter-spacing:-1.4px}#upgrade-draft>p{font-size:13px;color:#97acbc;text-align:center}.draft-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:min(100%,1050px);margin:15px 0}.draft-cards button{font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:22px;min-height:290px;padding:28px;background:linear-gradient(145deg,#233948,#13212f);border:1px solid #b7d3e033;border-radius:8px;color:#edf5f5;cursor:pointer;transition:.2s}.draft-cards button:hover,.draft-cards button.chosen{border-color:#9ce0cf;transform:translateY(-4px);background:linear-gradient(145deg,#2c514f,#142b32)}.draft-cards button span{font-size:9px;letter-spacing:2px;color:#91b0bd}.draft-cards h2{font-size:24px;line-height:1.2}.draft-cards p{font-size:13px;color:#b2c4d0;line-height:1.7}.draft-cards small{margin-top:auto;color:#b4ebd9;font-size:10px;letter-spacing:1px}.draft-cards button:disabled{cursor:default}.draft-cards button:disabled:not(.chosen){opacity:.45}#draft-clock{font-size:11px;letter-spacing:2px;color:#d9b98a}button:focus-visible{outline:2px solid #d7f8ee;outline-offset:4px}
 @media(max-width:860px){.detail-col{width:100%}.draft-cards{gap:10px}.draft-cards button{padding:18px;min-height:240px}}@media(max-width:600px){#ov{padding:18px 14px}.hero-grid{grid-template-columns:repeat(2,1fr)}.draft-cards{grid-template-columns:1fr}.draft-cards button{min-height:170px;gap:12px}#upgrade-draft{justify-content:flex-start;padding:28px 18px}.cd-bar{width:105px;font-size:9px}#hud-player{left:12px;top:12px;min-width:190px}#compass{right:12px;top:105px;font-size:10px}#bb-up-chip{right:12px!important;top:150px!important}.lobby-btn{flex:1 1 130px}}
@@ -932,9 +928,6 @@ body #round-panel{background:radial-gradient(ellipse at 50% -10%,#5b2a86 0,#2b18
 .inv-cat{font-size:16px!important;padding:12px 14px!important}.inv-top h3{font-size:32px!important}
 .inv-chip{font-size:14px!important;padding:7px 14px!important}
 
-#bb-recap li.wr-nerf{border-left-color:#ff5a5a}#bb-recap li.wr-rework{border-left-color:#ffd24a}
-#bb-recap .wr-nerf .wr-tag{background:#ff5a5a;color:#3a0606}
-
 body.bb-econ-open #bb-btns{display:none!important}
 
 .bb-aura2 .ba-pillar{position:absolute;left:50%;bottom:30px;width:80px;height:135%;margin-left:-40px;background:linear-gradient(to top,color-mix(in srgb,var(--aura) 60%,transparent),transparent 88%);filter:blur(2px);opacity:.6;animation:baBeam 2.4s ease-in-out infinite alternate;z-index:0}
@@ -1115,7 +1108,7 @@ const BALANCE_PATCH = {
  mycelis:{
   // Damage totals are per application, NOT damage per second.
   podDistance:50, podCooldown:7, podWait:6,
-  podPoisonDamage:20, podPoisonDuration:5, podSlow:0.50, podSlowDuration:3,
+  podPoisonDamage:20, podPoisonDuration:5, podSlow:0.50,
   rootRadius:55, rootDirectDamage:10,
   rootDotDamage:10, rootDotDuration:3, rootDuration:1.8
  }
@@ -3887,8 +3880,7 @@ const MAPS=[
 ];
 MAPS.push({id:"toybox",name:"Toybox Trouble",floorCol:0xb79468,wallCol:0x4f7a9a,accent:0xffce73,
  outline:[[14,14],[W-14,14],[W-14,H-14],[14,H-14]],voids:[],belts:[],vents:[],
- cover:[[W*.23,H*.24,72,60],[W*.67,H*.24,72,60],[W*.23,H*.68,72,60],[W*.67,H*.68,72,60],[W*.43,H*.23,100,38],[W*.43,H*.71,100,38],[W*.30,H*.46,48,85],[W*.65,H*.46,48,85]],
- toyPads:[[W*.5,H*.50],[W*.17,H*.50],[W*.83,H*.50]]});
+ cover:[[W*.23,H*.24,72,60],[W*.67,H*.24,72,60],[W*.23,H*.68,72,60],[W*.67,H*.68,72,60],[W*.43,H*.23,100,38],[W*.43,H*.71,100,38],[W*.30,H*.46,48,85],[W*.65,H*.46,48,85]]});
 for(const def of MAPS){if(def.id==="clockwork")def.cover=[...def.clockStatic,...def.clockSetA];}
 for(const def of MAPS)def.rects=[...def.cover,...def.voids];
 
@@ -7662,7 +7654,6 @@ function leaveLobby(msg) {
   quickMatchAutoStart = null;
   qmClientCountdown = null;
   qmRendezvousStarted = false;
-  qmQuerying = false;
   qmActiveConn = null;
   qmGen++; // invalidate all in-flight search callbacks (claims, probes, joins)
   disarmQmWatchdog(); // search cancelled \u2014 disarm the watchdog
@@ -7993,11 +7984,6 @@ function handleIncomingData(conn, data) {
     }
     if(state === "menu") refreshLobbyMenu();
   }
-  else if(data.type === "LEADER_ELECTED") {
-    leaderId = data.leaderId;
-    isLobbyLeader = (myNetId === leaderId);
-    if(state === "menu") refreshLobbyMenu();
-  }
   else if(data.type === "QM_COUNTDOWN") {
     if(conn.peer !== leaderId) return;
     qmClientCountdown = data.remaining;
@@ -8039,6 +8025,7 @@ function handleIncomingData(conn, data) {
   }
   else if(data.type === "SNAPSHOT") {
     if(isLobbyLeader) return;
+    { const nowT = performance.now(); if(bbNet.lastRx) { const g = nowT - bbNet.lastRx; if(g > bbNet.rxGap) bbNet.rxGap = g; } bbNet.lastRx = nowT; bbNet.rx++; }
     if(Number.isFinite(data.arenaTime))matchTime=data.arenaTime;
     if(state !== "play" && state !== "countdown" && state !== "intro") return;
     for(const item of data.entities) {
@@ -8079,7 +8066,9 @@ function handleIncomingData(conn, data) {
       }
       if(ent) {
         if(item.un !== undefined || item.tc !== undefined) setEntityIdentity(ent, item.un, item.tc);
-        if(item.cs !== undefined || item.ws !== undefined || item.au !== undefined) {
+        const bbSk = (item.cs !== undefined || item.ws !== undefined || item.au !== undefined) ? (item.ci + "|" + item.cs + "|" + item.ws + "|" + item.au) : null;
+        if(bbSk !== null && ent._bbSkinKey !== bbSk) {
+          ent._bbSkinKey = bbSk;
           const skinUpdate = sanitizeSkinSelection(ent.skins);
           if(item.au !== undefined) skinUpdate.auras[item.ci] = item.au;
           if(item.cs !== undefined) skinUpdate.championSkins[item.ci] = item.cs;
@@ -8186,6 +8175,21 @@ function handleIncomingData(conn, data) {
   }
 }
 
+// Network health counters (shown with F3) and snapshot flow control.
+const bbNet = { lastState: null, serial: 0, show: false, size: 0, skips: 0, maxBuf: 0, sent: 0, rx: 0, rxGap: 0, lastRx: 0, rate: 0, skipRate: 0, bufNow: 0, gapNow: 0, _t: 0, _rx0: 0, _tx0: 0, _sk0: 0 };
+const BB_SNAP_MAX_BUFFER = 65536; // bytes waiting in a peer's send queue before we skip a snapshot for them
+function broadcastSnapshotToPeers(obj) {
+  peerConnections.forEach(conn => {
+    if(!conn || !conn.open) return;
+    const dc = conn.dataChannel;
+    const buffered = dc && typeof dc.bufferedAmount === "number" ? dc.bufferedAmount : 0;
+    if(buffered > bbNet.maxBuf) bbNet.maxBuf = buffered;
+    if(buffered > BB_SNAP_MAX_BUFFER || (conn.bufferSize || 0) > 2) { bbNet.skips++; return; }
+    conn.send(obj);
+    bbNet.sent++;
+  });
+}
+
 function broadcastToPeers(obj) {
   peerConnections.forEach(conn => {
     if(conn && conn.open) conn.send(obj);
@@ -8196,37 +8200,57 @@ function broadcastToPeers(obj) {
 setInterval(() => {
   if(isMultiplayer && isLobbyLeader && (state === "play" || state === "countdown" || state === "intro")) {
     outgoingSeq++;
-    const snapEntities = E.map(e => ({
-      id: e.netId,
-      ci: e.ci,
-      x: e.x,
-      z: e.z,
-      a: e.a,
-      p: e.pitch,
-      hp: e.hp,
-      dead: e.dead,
-      st: e.stun > 0 ? e.stun : 0,
-      sl: e.slow > 0 ? e.slow : 0,
-      po: e.sporePoison > 0 ? e.sporePoison : 0,
-      psl: e.sporeSlowT > 0 ? e.sporeSlowT : 0,
-      sb: e.speedBoost > 0 ? e.speedBoost : 0,ts:Math.max(0,(e.springUntil||0)-matchTime),tps:e.tetherPullSeq||0,tpx:e.tpLast?e.tpLast.x:0,tpz:e.tpLast?e.tpLast.z:0,tpd:e.tpLast?e.tpLast.dur:0,rbt:Math.max(0,e.rbT||0),bz:Math.max(0,e.blazeT||0),rbs:e.rbSeq||0,rbc:e.rbCount||0,rbu:!!e.rbUsed,rbd:e.rbDRT||0,bn:(e.phxBurn&&e.phxBurn.until>matchTime)?1:0,tss:e.tetherSpringSeq||0,tsp:tetherSpringSnapshot(e),
-      kx: Math.round(e.kx),
-      kz: Math.round(e.kz),
-      kl: e.killedBy,
-      fm: e.form, mh: e.mhp, tsl: e.tinkSlowT>0?e.tinkSlowT:0, wh: e.whirlT>0?e.whirlT:0, whh: e.whirlHits||0, gd: e.guard > 0 ? e.guard : 0, rp: e.riposte, gb:e.guardBoost||0, dc3:e.c3, hr:!!e.huskRecallUsed,
-      c2: e.c2, c3: e.c3, c4:e.c4, ru:e.roundUpgrade, ub:e.upBoostAmount||0, ut:Math.max(0,(e.upBoostUntil||0)-matchTime), us:(e.upShields||[]).filter(q=>q.until>matchTime).map(q=>({amount:q.amount,remaining:q.until-matchTime})),
-      jft:e.jackpotFlipT||0,jrt:e.jackpotCoinRevealT||0,jfp:!!e.jackpotFlipPending,jhl:e.jackpotLoaded||null,jhb:!!e.jackpotPendingHeads,
-      jph:!!e.jackpotPityHead,jct:e.jackpotCoinT||0,jah:e.jackpotAutoHeads||0,
-      jat:e.jackpotAllInT||0,jw:e.jackpotWager||0,jap:!!e.jackpotAllInPaid,
-      jsh:e.jackpotShield||0,jd:e.jackpotDice||0,jdt:e.jackpotDiceT||0,jdr:e.jackpotDiceRollT||0,
-      jdp:!!e.jackpotDicePending,jst:e.jackpotSlowT||0,jex:e.jackpotEffectX,jez:e.jackpotEffectZ,jea:e.jackpotEffectA,
-      snl:Math.max(0,(e.snareSlowUntil||0)-matchTime),gfa:e.gruffAir?e.gruffT:-1,gfp:e.plumT>0?e.plumT:0,gfh:e.plumHP>0?e.plumHP:0,gfq:e.plumStored||0,gfu:e.gustT>0?e.gustT:0,gfs:e.gruffSlowT>0?e.gruffSlowT:0,gfd:e.gruffDR>0?e.gruffDR:0,
-      dm:e.disarmT>0?e.disarmT:0,kc:e.kamoCamoT>0?e.kamoCamoT:0,kr:e.kamoRevealT>0?e.kamoRevealT:0,ks:e.kamoSlowT>0?e.kamoSlowT:0,pt:e.paintT>0?e.paintT:0,pb:(e.paintT>0&&e.paintedBy)?e.paintedBy.netId:null,
-      un: e.username, tc: e.tagCosmetics,
-      cs: e.skins && e.skins.championSkins ? e.skins.championSkins[e.ci] : "default",
-      au: e.skins?.auras?.[e.ci] || "default",
-      ws: e.skins && e.skins.weaponSkins ? e.skins.weaponSkins[e.ci] : "default"    }));
-    broadcastToPeers({
+    if(state !== bbNet.lastState) { bbNet.lastState = state; bbNet.serial = 0; }
+    const sendId = bbNet.serial <= 20 || bbNet.serial % 30 === 0;
+    bbNet.serial++;
+    const snapEntities = E.map(e => {
+      const o = {
+        id: e.netId,
+        ci: e.ci,
+        x: e.x,
+        z: e.z,
+        a: e.a,
+        p: e.pitch,
+        hp: e.hp,
+        dead: e.dead,
+        st: e.stun > 0 ? e.stun : 0,
+        sl: e.slow > 0 ? e.slow : 0,
+        po: e.sporePoison > 0 ? e.sporePoison : 0,
+        psl: e.sporeSlowT > 0 ? e.sporeSlowT : 0,
+        sb: e.speedBoost > 0 ? e.speedBoost : 0,ts:Math.max(0,(e.springUntil||0)-matchTime),tps:e.tetherPullSeq||0,tpx:e.tpLast?e.tpLast.x:0,tpz:e.tpLast?e.tpLast.z:0,tpd:e.tpLast?e.tpLast.dur:0,
+        bn:(e.phxBurn&&e.phxBurn.until>matchTime)?1:0,
+        kx: Math.round(e.kx),
+        kz: Math.round(e.kz),
+        kl: e.killedBy,
+        fm: e.form, mh: e.mhp, tsl: e.tinkSlowT>0?e.tinkSlowT:0, wh: e.whirlT>0?e.whirlT:0, whh: e.whirlHits||0, gd: e.guard > 0 ? e.guard : 0, rp: e.riposte, gb:e.guardBoost||0,
+        c2: e.c2, c3: e.c3, c4:e.c4, ru:e.roundUpgrade, ub:e.upBoostAmount||0, ut:Math.max(0,(e.upBoostUntil||0)-matchTime), us:(e.upShields||[]).filter(q=>q.until>matchTime).map(q=>({amount:q.amount,remaining:q.until-matchTime})),
+        jst:e.jackpotSlowT||0,
+        snl:Math.max(0,(e.snareSlowUntil||0)-matchTime),gfu:e.gustT>0?e.gustT:0,gfs:e.gruffSlowT>0?e.gruffSlowT:0,gfd:e.gruffDR>0?e.gruffDR:0,
+        dm:e.disarmT>0?e.disarmT:0,kr:e.kamoRevealT>0?e.kamoRevealT:0,ks:e.kamoSlowT>0?e.kamoSlowT:0,pt:e.paintT>0?e.paintT:0,pb:(e.paintT>0&&e.paintedBy)?e.paintedBy.netId:null
+      };
+      // Champion-only fields: only the champion that uses them sends them.
+      if(e.ci === 10) { o.rbt=Math.max(0,e.rbT||0); o.bz=Math.max(0,e.blazeT||0); o.rbs=e.rbSeq||0; o.rbc=e.rbCount||0; o.rbu=!!e.rbUsed; o.rbd=e.rbDRT||0; }
+      else if(e.ci === 9) { o.tss=e.tetherSpringSeq||0; o.tsp=tetherSpringSnapshot(e); }
+      else if(e.ci === 6) { o.dc3=e.c3; o.hr=!!e.huskRecallUsed; }
+      else if(e.ci === JACKPOT.hero) {
+        o.jft=e.jackpotFlipT||0;o.jrt=e.jackpotCoinRevealT||0;o.jfp=!!e.jackpotFlipPending;o.jhl=e.jackpotLoaded||null;o.jhb=!!e.jackpotPendingHeads;
+        o.jph=!!e.jackpotPityHead;o.jct=e.jackpotCoinT||0;o.jah=e.jackpotAutoHeads||0;
+        o.jat=e.jackpotAllInT||0;o.jw=e.jackpotWager||0;o.jap=!!e.jackpotAllInPaid;
+        o.jsh=e.jackpotShield||0;o.jd=e.jackpotDice||0;o.jdt=e.jackpotDiceT||0;o.jdr=e.jackpotDiceRollT||0;
+        o.jdp=!!e.jackpotDicePending;o.jex=e.jackpotEffectX;o.jez=e.jackpotEffectZ;o.jea=e.jackpotEffectA;
+      }
+      else if(e.ci === 14) { o.gfa=e.gruffAir?e.gruffT:-1; o.gfp=e.plumT>0?e.plumT:0; o.gfh=e.plumHP>0?e.plumHP:0; o.gfq=e.plumStored||0; }
+      else if(e.ci === 13) { o.kc=e.kamoCamoT>0?e.kamoCamoT:0; }
+      // Names and skins rarely change: send them in bursts instead of every snapshot.
+      if(sendId) {
+        o.un = e.username; o.tc = e.tagCosmetics;
+        o.cs = e.skins && e.skins.championSkins ? e.skins.championSkins[e.ci] : "default";
+        o.au = e.skins?.auras?.[e.ci] || "default";
+        o.ws = e.skins && e.skins.weaponSkins ? e.skins.weaponSkins[e.ci] : "default";
+      }
+      return o;
+    });
+    const bbSnapObj = {
       type: "SNAPSHOT",
       seq: outgoingSeq,
       entities: snapEntities,
@@ -8237,9 +8261,63 @@ setInterval(() => {
       crate: worldCrate ? { id:worldCrate.id, x:worldCrate.x, z:worldCrate.z, y:worldCrate.y||0, hp:worldCrate.hp, bombT:worldCrate.bombT, exploded:!!worldCrate.exploded } : null,
       arenaTime:matchTime,
       storm: Math.round(stormRadius)
-    });
+    };
+    if(bbNet.show && bbNet.serial % 30 === 0) { try { bbNet.size = JSON.stringify(bbSnapObj).length; } catch(_) {} }
+    broadcastSnapshotToPeers(bbSnapObj);
   }
 }, 33);
+
+// F3 toggles a small network readout (ping, snapshot rate, size, backlog) for lag testing.
+(function(){
+  let box=null;
+  function ensure(){
+    if(box) return box;
+    box=document.createElement("div");
+    box.id="bb-net-debug";
+    box.style.cssText="position:fixed;left:8px;top:8px;z-index:99999;background:rgba(0,0,0,.72);color:#9fffb0;font:12px/1.35 monospace;padding:6px 9px;border-radius:6px;pointer-events:none;white-space:pre;display:none";
+    document.body.appendChild(box);
+    return box;
+  }
+  function toggle(on) {
+    bbNet.show = typeof on === "boolean" ? on : !bbNet.show;
+    ensure().style.display = bbNet.show ? "block" : "none";
+  }
+  // F3, the ` (backtick) key, or Ctrl+Shift+N toggle it; adding ?net=1 to the page address turns it on at load.
+  window.addEventListener("keydown", ev => {
+    const t = ev.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+    const hit = ev.key === "F3" || (!typing && (ev.code === "Backquote" || ev.key === "`")) || (ev.ctrlKey && ev.shiftKey && (ev.key === "N" || ev.key === "n"));
+    if(!hit) return;
+    ev.preventDefault();
+    toggle();
+  });
+  try { if(/[?&]net=1(&|$)/.test(location.search)) { const iv = setInterval(() => { if(document.body) { clearInterval(iv); toggle(true); } }, 200); } } catch(_) {}
+  setInterval(() => {
+    const now = performance.now(), dt = bbNet._t ? (now - bbNet._t) / 1000 : 0;
+    bbNet._t = now;
+    if(dt > 0) {
+      bbNet.rate = (bbNet.rx - bbNet._rx0) / dt; bbNet._rx0 = bbNet.rx;
+      bbNet.skipRate = (bbNet.skips - bbNet._sk0) / dt; bbNet._sk0 = bbNet.skips;
+      bbNet.gapNow = bbNet.rxGap; bbNet.rxGap = 0;
+      bbNet.bufNow = bbNet.maxBuf; bbNet.maxBuf = 0;
+    }
+    if(!bbNet.show) return;
+    let rtt = "-";
+    if(isMultiplayer) {
+      if(isLobbyLeader) { let m = 0; peerConnections.forEach(c => { if(c && Number.isFinite(c.rttMs) && c.rttMs > m) m = c.rttMs; }); rtt = m ? Math.round(m) + " ms (worst peer)" : "-"; }
+      else { const c = peerConnections.get(leaderId); if(c && Number.isFinite(c.rttMs)) rtt = Math.round(c.rttMs) + " ms"; }
+    }
+    const lines = ["NET " + (isMultiplayer ? (isLobbyLeader ? "HOST" : "CLIENT") : "offline"), "ping: " + rtt];
+    if(isMultiplayer && isLobbyLeader) {
+      lines.push("snapshot size: ~" + (bbNet.size / 1024).toFixed(1) + " KB (JSON)");
+      lines.push("send backlog max: " + (bbNet.bufNow / 1024).toFixed(1) + " KB");
+      lines.push("skipped/sec: " + bbNet.skipRate.toFixed(1));
+    } else if(isMultiplayer) {
+      lines.push("snapshots/sec: " + bbNet.rate.toFixed(1));
+      lines.push("longest gap: " + Math.round(bbNet.gapNow) + " ms");
+    }
+    ensure().textContent = lines.join("\n");
+  }, 500);
+})();
 
 // Client movement uploads at 60 Hz so the host has a fresh movement and aim sample.
 setInterval(() => {
@@ -8320,23 +8398,6 @@ function wireHostPeer() {
   });
 
   peer.on("connection", conn => {
-    // FFA Quick Match population probe: answer with lobby status, never touch the roster
-    if(conn.metadata && conn.metadata.qmQuery) {
-      conn.on("open", () => {
-        try {
-          conn.send({
-            type: "ROOM_INFO",
-            players: roster.length,
-            capacity: 6,
-            quickMatch: !!(quickMatchHosted || lobbyIsQuickMatch),
-            phase: (state === "play" || state === "countdown" || state === "intro") ? "live" : "waiting"
-          });
-        } catch(e) {}
-        setTimeout(() => { try { conn.close(); } catch(e) {} }, 300);
-      });
-      setTimeout(() => { try { conn.close(); } catch(e) {} }, 5000);
-      return;
-    }
     if(bbQmBots) bbQmEndBots(true);
     if(roster.length >= 6) {
       // Wait for the connection to open before sending the rejection
@@ -8428,8 +8489,6 @@ window.joinMultiplayerLobby = function() {
 };
 
 // FFA QUICK MATCH: join the open lobby with the most players (max 6), or host one if none exist
-const QM_CODES = ["QM01", "QM02", "QM03", "QM04", "QM05", "QM06"];
-let qmQuerying = false; // true while probing room populations (suppresses join-attempt error handling)
 let qmActiveConn = null;  // the connection driving the current quick-match join attempt
 let qmWatchdog = null;   // safety net: if a search is still running after 20s, recover instead of hanging
 let qmRescued = false;   // first watchdog deadline already fired (recovery in progress)?
@@ -8479,7 +8538,7 @@ function fireQmWatchdog() {
     peer = null;
     console.warn("FFA Quick Match search stalled \u2014 retrying with a room-code claim");
     armQmWatchdog(15000);       // hard deadline for the recovery itself
-    quickMatchRendezvous(QM_CODES.slice());
+    bbQmFind();
   } else {
     // Recovery also failed \u2014 after ~35s the matchmaking service is most likely
     // unreachable (or every claim stalled). Don't strand the player in a lobby
@@ -8498,7 +8557,7 @@ function handleQuickMatchPeerError(err) {
   // A search is active from the first FFA Quick Match click until we land (join/host)
   // or cancel \u2014 room-level errors during a search must never kill it
   const searching = !quickMatchHosted && !isLobbyLeader && isMultiplayer &&
-                    (qmQuerying || quickMatchRooms || qmRendezvousStarted || qmWatchdog !== null);
+                    (quickMatchRooms || qmRendezvousStarted || qmWatchdog !== null);
   // "peer-unavailable" just means a target room vanished (dead host, stale broker
   // registration, or a probe straggler arriving late) \u2014 never fatal, and it never
   // advances the search: the error can't be reliably tied to the current connection,
@@ -8663,51 +8722,10 @@ window.quickMatch = function() {
 
 function startQuickMatchRendezvous(){if(qmRendezvousStarted)return;qmRendezvousStarted=true;bbQmFind();}
 
-// 2) Rendezvous: try to CLAIM a quick-match room code. A taken code means a host is
-//    already waiting there \u2014 join them. If we claim it, we become the host.
-function quickMatchRendezvous(codes){bbQmFind();}
-
-function joinQuickRoom(roomId, remainingCodes) {
-  const gen = qmGen; // this join attempt belongs to the current search generation
-  leaderId = roomId;
-  currentLobbyCode = roomId.replace("brawlbound-room-", "");
-  quickMatchRooms = remainingCodes.map(c => "brawlbound-room-" + c);
-  ensureLivePeer(() => {
-    if(gen !== qmGen || !quickMatchRooms) return; // search was invalidated while waiting for a peer
-    const conn = peer.connect(roomId, { reliable: true });
-    if(!conn) { tryNextQuickMatchRoom(); return; } // fail safe: dead peer
-    qmActiveConn = conn; // this connection now drives the search
-    setupConnectionEvents(conn);
-    menu(`\u26A1 FFA Quick Match: joining lobby [ ${currentLobbyCode} ]...`);
-
-    const attempt = ++qmSeq;
-    // Armed until actual admission: a successful join clears quickMatchRooms
-    // (ROSTER_SYNC / SPECTATE_MODE), which neutralizes this safety timer
-    let roomTimeout = setTimeout(() => {
-      if(gen !== qmGen || attempt !== qmSeq || !quickMatchRooms) return;
-      qmSeq++;
-      try { conn.close(); } catch(e) {}
-      tryNextQuickMatchRoom();
-    }, 4500);
-    conn.on("open", () => {
-      if(gen !== qmGen || attempt !== qmSeq) return;
-      // Connected \u2014 now we wait for admission (ROSTER_SYNC / SPECTATE_MODE)
-      clearTimeout(roomTimeout);
-      roomTimeout = setTimeout(() => {
-        if(gen !== qmGen || attempt !== qmSeq || !quickMatchRooms) return;
-        qmSeq++;
-        try { conn.close(); } catch(e) {}
-        tryNextQuickMatchRoom();
-      }, 4500);
-    });
-    // Joined! ROSTER_SYNC will clear quickMatchRooms and show the lobby
-  });
-}
-
 function tryNextQuickMatchRoom() {
   if(!quickMatchRooms) return;
   if(quickMatchRooms.length === 0) {
-    quickMatchRendezvous(QM_CODES.filter(code => !qmTriedRooms.has("brawlbound-room-" + code)));
+    bbQmFind();
     return;
   }
   const roomId = quickMatchRooms.shift();
@@ -9217,7 +9235,6 @@ window.cancelLobby = function() {
   quickMatchAutoStart = null;
   qmClientCountdown = null;
   qmRendezvousStarted = false;
-  qmQuerying = false;
   qmActiveConn = null;
   menu("Select a champion to battle in the arena!");
 };
@@ -11048,7 +11065,7 @@ function tickPhoenixTrails(dt){
    if(s.mats)for(const m of s.mats)m.opacity=.9*fade;
    for(const f of s.flames){const q=f.userData;f.scale.set(q.r*(.9+.2*Math.sin(matchTime*9+q.ph)),q.h*(.65+.7*Math.abs(Math.sin(matchTime*12+q.ph))),q.r);}
   }
-  if(!auth||!tr.owner||tr.owner.dead&&false)continue;
+  if(!auth||!tr.owner)continue;
   for(const t of E){
    if(t===tr.owner){continue;}
    if(t.dead||!areEnemies(tr.owner,t)){tr.state.delete(t);continue;}
@@ -11392,7 +11409,7 @@ function buildArenaDetails(def){
   else{arenaBox(x,25,-23,48,50,22,wood);for(const y of [8,25,42]){arenaBox(x,y,-23,46,2,24,wood);for(let k=0;k<3;k++){const m=new THREE.MeshStandardMaterial({color:[0x7da798,0xd48b6b,0xe0c26c][(i+k)%3],roughness:.7});arenaBox(x-14+k*14,y+6,-22,10,10,10,m);}}}
  }
  if(def.id==='bbq')for(let i=0;i<14;i++){const bulb=new THREE.Mesh(new THREE.SphereGeometry(2.2,8,6),new THREE.MeshBasicMaterial({color:0xffd493}));bulb.position.set(45+i*(W-90)/13,88-Math.sin(i/13*Math.PI)*12,H+8);mapGroup.add(bulb);}
- if(false&&def.id==='toybox')for(const [x,z] of def.toyPads){const mat=new THREE.MeshStandardMaterial({color:0x9671ad,metalness:.2,roughness:.5});arenaBox(x,1,z,24,2,24,mat);const lid=new THREE.Mesh(new THREE.BoxGeometry(24,1.5,24),new THREE.MeshStandardMaterial({color:0xebbf61}));lid.position.set(x,2.5,z);mapGroup.add(lid);const ring=new THREE.Mesh(new THREE.RingGeometry(93,95,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffdb7e,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));ring.position.set(x,1.3,z);mapGroup.add(ring);const label=makeTextSprite('POP! MOVE AWAY','#ffda90',25);label.material.depthTest=true;label.position.set(x,25,z);label.visible=false;mapGroup.add(label);toyEventVisuals.push({ring,lid,label});}
+ 
 }
 
 setArenaLayout(Math.floor(Math.random()*4294967295));
@@ -12022,9 +12039,9 @@ function bbConfirm(message){return new Promise(resolve=>{
 
 <style id="aura-and-shop-refresh">
 .patch-direct-shop{margin:0 0 22px;padding:18px;border:1px solid #a4c3a63d;border-radius:10px;background:linear-gradient(125deg,#263528aa,#111a17dd)}.patch-shop-header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}.patch-shop-header span{font:800 9px system-ui;letter-spacing:2px;color:#b8cba5}.patch-shop-header h3{font-size:21px;margin-top:5px;color:#f1ecda}.patch-shop-header small{font-size:10px;color:#9eb1a0;max-width:170px;line-height:1.6}.patch-direct-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.patch-direct-item{background:#0a120e7a;border-color:#ccdfb530;gap:11px;padding:15px}.patch-direct-item>small{font-size:9px;color:#a5b69b;letter-spacing:1px}.patch-direct-item .shop-item-price{font-size:11px;color:#e5c892}.patch-direct-item button{min-height:38px;margin-top:auto}.patch-direct-item button:disabled{opacity:.5}
-.bb-aura-preview{height:115px;background:radial-gradient(ellipse at 50% 70%,#29332b66,#080d0a 74%)}.bb-aura-preview .bb-aura-ring{border-width:1px;box-shadow:0 0 8px var(--aura);opacity:.55}.bb-aura-preview>small{position:absolute;bottom:3px;left:8px;font:800 7px system-ui;letter-spacing:1.2px;min-height:0;color:#b2c3b5}.aura-uncommon .bb-aura-ring{border-width:2px;opacity:.75;box-shadow:0 0 13px var(--aura),inset 0 0 8px var(--aura)}.bb-aura-ring-2{width:88px!important;height:36px!important;bottom:9px!important;transform:rotate(-12deg);opacity:.35!important;animation-delay:-1s!important}.aura-rare .bb-aura-ring,.aura-epic .bb-aura-ring,.aura-legendary .bb-aura-ring{border-width:2px;opacity:.9;box-shadow:0 0 20px var(--aura),inset 0 0 12px var(--aura)}.bb-aura-orbit{position:absolute;width:76px;height:85px;border:1px solid var(--aura);border-left-color:transparent;border-radius:50%;transform:rotate(35deg);opacity:.65;box-shadow:0 0 12px color-mix(in srgb,var(--aura),transparent 50%);animation:aura-preview-orbit 5s ease-in-out infinite alternate}.bb-aura-diamonds{position:absolute;top:50%;width:112px;display:flex;justify-content:center;font:900 15px system-ui;color:var(--aura);letter-spacing:5px;text-shadow:0 0 9px var(--aura);transform:rotate(-12deg)}.bb-aura-orbit-2{transform:rotate(-38deg);width:90px;height:92px;animation-delay:-2.5s}.bb-aura-halo{position:absolute;top:11px;width:36px;height:11px;border:2px solid var(--aura);border-radius:50%;box-shadow:0 0 12px var(--aura)}.aura-epic:before{opacity:.38!important;box-shadow:0 0 21px var(--aura),inset 0 0 15px var(--aura)!important}.aura-legendary{background:radial-gradient(ellipse at center,#fff2be16,#0c0e09 76%)}.aura-legendary .bb-aura-ring{box-shadow:0 0 28px var(--aura),inset 0 0 18px var(--aura)}.aura-legendary .bb-aura-orbit{border-width:2px;opacity:.85}.bb-aura-crown{position:absolute;top:4px;color:#fff6ca;font:900 14px system-ui;letter-spacing:4px;text-shadow:0 0 10px var(--aura)}.aura-legendary .bb-aura-halo{top:18px;width:52px;height:14px}
-@keyframes aura-preview-orbit{to{transform:rotate(-25deg) scale(.95)}}@media(max-width:550px){.patch-direct-grid{grid-template-columns:1fr}.patch-shop-header{align-items:flex-start;flex-direction:column}.patch-shop-header small{max-width:none}}
-@media(prefers-reduced-motion:reduce){.bb-aura-orbit{animation:none!important}}
+.bb-aura-preview{height:115px;background:radial-gradient(ellipse at 50% 70%,#29332b66,#080d0a 74%)}.bb-aura-preview>small{position:absolute;bottom:3px;left:8px;font:800 7px system-ui;letter-spacing:1.2px;min-height:0;color:#b2c3b5}.aura-epic:before{opacity:.38!important;box-shadow:0 0 21px var(--aura),inset 0 0 15px var(--aura)!important}.aura-legendary{background:radial-gradient(ellipse at center,#fff2be16,#0c0e09 76%)}
+@media(max-width:550px){.patch-direct-grid{grid-template-columns:1fr}.patch-shop-header{align-items:flex-start;flex-direction:column}.patch-shop-header small{max-width:none}}
+@media(prefers-reduced-motion:reduce){}
 </style>
 
 
@@ -12768,7 +12785,7 @@ setInterval(()=>{
 sbc.auth.onAuthStateChange((ev,session)=>{
  const was=user;user=session?session.user:null;
  if(ev==='PASSWORD_RECOVERY'){recovering=true;setTimeout(showNewPassword,0);return;}
- if(!user){if(ev!=='INITIAL_SESSION'||true)showAuth();return;}
+ if(!user){showAuth();return;}
  if(!was||was.id!==user.id)setTimeout(afterLogin,0);
 });
 sbc.auth.getSession().then(({data})=>{if(!data.session&&!user)showAuth();});
@@ -12783,11 +12800,11 @@ window.addEventListener('beforeunload',()=>{if(user&&!handling)upload(false);});
 :root{--bb-ink:#140a24;--bb-card:#2b2352;--bb-card2:#3a2f6e;--bb-gold:#ffd54a;--bb-orange:#ff9a1f;--bb-blue:#3db8f5;--bb-green:#45d988;--bb-font:'Lilita One','Outfit',system-ui,sans-serif}
 #ov{background:radial-gradient(ellipse at 50% 0%,rgba(18,22,30,.28) 0%,rgba(10,12,18,.5) 65%,rgba(6,8,12,.72) 100%)!important}
 .brand-title{font-family:var(--bb-font)!important;font-size:clamp(36px,5vw,56px)!important;letter-spacing:3px!important;background:none!important;color:#ffd93a!important;-webkit-text-fill-color:#ffd93a!important;-webkit-text-stroke:2.5px var(--bb-ink);paint-order:stroke fill;text-shadow:0 4px 0 #d9780a,0 8px 0 var(--bb-ink),0 0 26px rgba(255,214,60,.65)!important;filter:none!important;transform:skew(-4deg);animation:none!important}
-@keyframes bbtitle{0%,100%{transform:skew(-4deg) scale(1)}50%{transform:skew(-4deg) scale(1.035)}}
+
 .tagline{color:#e9e1ff!important;font-weight:600!important;font-family:'Outfit',sans-serif!important;font-size:13px!important;text-shadow:0 2px 0 var(--bb-ink)!important}
 .menu-announcement,.menu-updates{border:3px solid var(--bb-ink)!important;border-radius:14px!important;background:linear-gradient(#3a2f6e,#2b2352)!important;box-shadow:0 5px 0 var(--bb-ink)!important;color:#ffe9a8!important}
 .subtitle{color:var(--bb-blue)!important;font-size:13px!important;font-family:'Outfit',sans-serif!important;font-weight:700!important}
-.map-selector,.control-selector,.gfx-selector,.lobby-panel,.account-toolbar{background:linear-gradient(#2b2352,#231c46)!important;border:3px solid var(--bb-ink)!important;border-radius:16px!important;box-shadow:0 5px 0 var(--bb-ink)!important;backdrop-filter:none!important}
+.control-selector,.gfx-selector,.lobby-panel,.account-toolbar{background:linear-gradient(#2b2352,#231c46)!important;border:3px solid var(--bb-ink)!important;border-radius:16px!important;box-shadow:0 5px 0 var(--bb-ink)!important;backdrop-filter:none!important}
 .tab-btn{font-family:var(--bb-font)!important;font-weight:400!important;font-size:12px!important;color:#cdc4ee!important;border:3px solid transparent!important;border-radius:11px!important;background:#352c63!important;box-shadow:0 3px 0 var(--bb-ink)}
 .tab-btn:hover{background:#4a3d86!important;transform:translateY(-1px)}
 .tab-btn.selected{background:linear-gradient(#5fd0ff,#2b9bd6)!important;color:#06223a!important;border-color:var(--bb-ink)!important;box-shadow:0 3px 0 var(--bb-ink)!important}
@@ -12889,7 +12906,6 @@ window.addEventListener('beforeunload',()=>{if(user&&!handling)upload(false);});
 @keyframes bbbTitle{0%{transform:translate(-50%,0) scale(0)}18%{transform:translate(-50%,0) scale(1.25)}30%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-30px) scale(1);opacity:0}}
 .bbc-shake{animation:bbcCardShake .5s}
 @keyframes bbcCardShake{0%,100%{transform:none}20%{transform:translate(-8px,3px)}40%{transform:translate(8px,-3px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
-.crate-reel-card.rarity-rare{background:linear-gradient(#3a8fe0,#2467b3)!important}.crate-reel-card.rarity-epic{background:linear-gradient(#a24fe0,#7633b3)!important}.crate-reel-card.rarity-legendary{background:linear-gradient(#ffc83a,#e08a00)!important}.crate-reel-card.rarity-legendary b{color:#3a2000!important;text-shadow:0 1px 0 rgba(255,255,255,.5)}.crate-reel-card.rarity-common{background:linear-gradient(#7d86a0,#5a6380)!important}
 
 /* Map vote + round upgrade (cartoon) */
 #round-panel{background:radial-gradient(ellipse at 50% 0%,rgba(20,26,36,.82),rgba(8,10,16,.94))!important;font-family:'Lilita One','Outfit',sans-serif!important}
@@ -13015,7 +13031,6 @@ window.addEventListener('beforeunload',()=>{if(user&&!handling)upload(false);});
 #bbg .bb-teaser{height:14px;margin:10px auto 6px;width:80%;border:3px solid #140a24;border-radius:10px;background:#241c48;overflow:hidden}
 #bbg .bb-teaser i{display:block;height:100%;width:88%;background:repeating-linear-gradient(45deg,#ffd54a 0 10px,#ff9a1f 10px 20px);animation:wnStripe 1s linear infinite}
 @keyframes wnStripe{to{background-position:28px 0}}
-#bbg .wn-item b{display:block;font:400 16px 'Lilita One',sans-serif;color:#ffe27a}#bbg .wn-item small{display:block;font:600 12px 'Outfit',sans-serif;color:#cdc4ee}
 #bbg .lb-tabs{display:flex;gap:8px;margin:2px 0 8px}
 #bbg .lb-tabs button{flex:1;padding:9px;border-radius:12px;border:3px solid #140a24;border-bottom-width:5px;background:#352c63;color:#cdc4ee;font:400 15px 'Lilita One',sans-serif;cursor:pointer}
 #bbg .lb-tabs button.on{background:linear-gradient(#ffe27a,#ffb42a);color:#3a1c00}
