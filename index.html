@@ -1018,6 +1018,12 @@ body.bb-econ-open #bb-btns{display:none!important}
 .result-card{border:3px solid #140a24!important;border-radius:26px!important}
 #bb-confetti{position:fixed;inset:0;z-index:300;pointer-events:none}
 </style>
+<style id="bb-season1-style">
+.bb-card-challenges.gold{background:linear-gradient(180deg,#ffe27a,#f5b52e)!important;border-color:#fff1a8!important;color:#3a2600!important;box-shadow:0 0 10px rgba(255,205,70,.55)}
+.hero-card.mastered{border-color:#ffd24a!important;box-shadow:0 0 0 1px #ffd24a,0 0 18px rgba(255,205,70,.35)}
+body.bb-qm-wait #bb-btns{display:none!important}
+.bb-auto-lab{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font:800 12px Outfit,sans-serif;color:#ffe3a0;cursor:pointer}
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -1371,7 +1377,7 @@ function masteryTasks(hero){return [
  {key:'matches',target:8,title:'Champion mastery',text:'Finish 8 FFA Quick Matches',shinies:250,category:'championSkins'}
  ];}
 function masteryData(p,hero){if(!p.mastery||p.mastery[hero]?.version!==2)p.mastery=normalizeMastery(p.mastery);return p.mastery[hero];}
-function masteryFraction(p,hero){const d=masteryData(p,hero);return d.stage>=7?1:(d.stage+Math.min(1,d.progress/masteryTasks(hero)[d.stage].target))/7;}
+function bbMasteryDone(i){try{const p=activeProfile();return !!p&&masteryData(p,i).stage>=7;}catch(e){return false;}} function masteryFraction(p,hero){const d=masteryData(p,hero);return d.stage>=7?1:(d.stage+Math.min(1,d.progress/masteryTasks(hero)[d.stage].target))/7;}
 function completeMasteryMatch(stats,isVictory){
  const p=activeProfile();if(!p||!pl||pl.netId!==myNetId||demoActive||!matchIsQuickMatch)return null;
  const st=stats.find(x=>x.id===myNetId);if(!st)return null;
@@ -1531,7 +1537,7 @@ const announcer = document.getElementById("announcer");
 
 let p1HeroChoice = 0;
 const RANDOM_HERO = -1; // "Random" pick: resolved only when the match starts
-function resolveHero(c){if(c!==RANDOM_HERO)return c;const pool=HEROES.map((_,i)=>i).filter(i=>ownsChampion(i));return pool[Math.floor(Math.random()*pool.length)];}
+function resolveHero(c){if(c!==RANDOM_HERO&&ownsChampion(c))return c;const pool=HEROES.map((_,i)=>i).filter(i=>ownsChampion(i));return pool[Math.floor(Math.random()*pool.length)];}
 let controlScheme = "wasd"; // 'wasd' or 'arrows'
 let screenShake = 0;
 let damageVignetteT = 0;
@@ -1676,7 +1682,7 @@ for(let hero=0;hero<HEROES.length;hero++){
  const colors=[['#30221a','#ffe08a','#ff9d38'],['#122c48','#99edff','#46bfff'],['#3d2037','#ffdc7a','#ff963a'],['#291838','#e8baff','#bd78ff'],['#122c36','#8effdf','#30eacd'],['#291b40','#e9aaff','#b47aff'],['#273248','#fff0ba','#ffd16b'],['#35172e','#ffe09b','#ff68b5'],['#183d30','#b8ffcf','#51e7b2'],['#413049','#ffd19a','#f5a35b'],['#4a1a0c','#ffd27a','#ff6a1f'],['#10343c','#b8fff6','#44f0e0'],['#3a2410','#ffd9a0','#ffa63a'],['#1f3a22','#b8ff7a','#6fe04a'],['#2a2218','#e8d0a0','#c9a36b']][hero];
  for(const [key,index] of [['weaponSkins',0],['championSkins',1]])SKIN_CATEGORIES.find(c=>c.key===key).items.push({id:`mastery-${key}-${hero}`,hero,name:MASTERY_NAMES[hero][index],rarity:'Legendary',base:colors[0],accent:colors[1],glow:colors[2],masteryOnly:true});
 }
-SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').cratePrice=500;
+SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').items.push({id:'gruff-basalt',hero:14,name:'Basalt Talons',rarity:'Uncommon',base:'#4a3d2f',accent:'#e8d0a0',glow:'#c9a36b'}); SKIN_CATEGORIES.find(c=>c.key==='championSkins').items.push({id:'gruff-stormwing',hero:14,name:'Stormwing Gruff',rarity:'Rare',base:'#26405e',accent:'#9fe3ff',glow:'#4ab0ff'}); SKIN_CATEGORIES.find(c=>c.key==='weaponSkins').cratePrice=500;
 SKIN_CATEGORIES.find(c=>c.key==='championSkins').cratePrice=600;
 // Aura colours: each owned aura can be re-coloured (bought per aura with Shinies, under Inspect)
 const BB_AURA_COLORS=[{id:'crimson',name:'Crimson',hex:'#ff3b4e'},{id:'ember',name:'Ember',hex:'#ff8a2b'},{id:'gold',name:'Gold',hex:'#ffd23a'},{id:'lime',name:'Lime',hex:'#9cff3a'},{id:'emerald',name:'Emerald',hex:'#2fe07a'},{id:'teal',name:'Teal',hex:'#22e0d0'},{id:'sky',name:'Sky',hex:'#46b8ff'},{id:'royal',name:'Royal',hex:'#4f6bff'},{id:'violet',name:'Violet',hex:'#a35cff'},{id:'magenta',name:'Magenta',hex:'#ff4fd8'},{id:'rose',name:'Rose',hex:'#ff7aa8'},{id:'snow',name:'Snow',hex:'#f2f7ff'}];
@@ -2032,7 +2038,7 @@ function bbBotShinies(kind){
     const profile=activeProfile();if(!profile||demoActive||isMultiplayer||matchIsQuickMatch)return;
     const day=localDayKey();let s={};try{s=JSON.parse(Store.get("bb_botearn","{}"))||{};}catch(e){}
     if(s.day!==day)s={day,amt:0};
-    const want=kind==="win"?10:2,give=Math.max(0,Math.min(want,100-s.amt));
+    const want=kind==="win"?15:3,give=Math.max(0,Math.min(want,150-s.amt));
     if(!give)return;
     s.amt+=give;Store.set("bb_botearn",JSON.stringify(s));
     awardShinies(give,kind==="win"?"Bot match win":"Bot elimination",false);
@@ -2273,7 +2279,7 @@ function renderShopModal() {
     <section class="crate-panel">
       <div class="crate-art">${bbCrateHTML(category.crateIcon)}<i>\u2726</i><b>\u2727</b></div>
       <div class="crate-copy"><div class="shop-item-name">${escapeHtml(category.crateName)}</div><div class="economy-note">One ${category.label.toLowerCase()} reward. Duplicates are possible. A duplicate refunds 50% of the Shinies spent after the reveal.</div><div class="crate-odds-row">${oddsHtml || "All rewards collected"}</div></div>
-      <div class="crate-actions"><button class="economy-action primary crate-open" data-open-crate="${category.key}" ${spinning || empty || profile.shinies < category.cratePrice ? "disabled" : ""}>${spinning ? "SPINNING\u2026" : empty ? "COLLECTED" : `OPEN \u00b7 ${category.cratePrice} \u2728`}</button></div>
+      <div class="crate-actions"><button class="economy-action primary crate-open" data-open-crate="${category.key}" ${spinning || empty || profile.shinies < category.cratePrice ? "disabled" : ""}>${spinning ? "SPINNING\u2026" : empty ? "COLLECTED" : `OPEN \u00b7 ${category.cratePrice} \u2728`}</button><label class="bb-auto-lab"><input type="checkbox" ${bbAutoCrate ? "checked" : ""} onchange="bbSetAuto(this.checked)"> Auto open</label></div>
     </section>
     ${reel}
     ${reveal}
@@ -2281,7 +2287,7 @@ function renderShopModal() {
     ${lastCrateReveal&&lastCrateReveal.categoryKey===category.key&&lastCrateReveal.duplicate?`<div class="economy-note" role="status">DUPLICATE \u00b7 +${lastCrateReveal.refund} Shinies refunded (50% of this opening). Your equipped cosmetic has not changed.</div>`:""}
     <div class="economy-note">${spinning ? "This reward was rolled before the animation began; the odds above are the odds used for this opening." : "All items remain in the pool, including owned items. Duplicate drops refund 50% of the opening price. Crates use earned Shinies only."}</div>
     ${spinning?'<div class="economy-note">Opening your crate... your reward will be added to Inventory.</div>':`<div class="loot-grid">${loot}</div>`}
-    <div class="economy-note">Earn Shinies: daily login +${SHINY_REWARDS.daily} \u00b7 FFA Quick Match elimination +${SHINY_REWARDS.kill} \u00b7 FFA Quick Match win +${SHINY_REWARDS.win} \u00b7 vs bots: +2 per elimination, +10 per win (up to 100 a day)</div>
+    <div class="economy-note">Earn Shinies: daily login +${SHINY_REWARDS.daily} \u00b7 FFA Quick Match elimination +${SHINY_REWARDS.kill} \u00b7 FFA Quick Match win +${SHINY_REWARDS.win} \u00b7 vs bots: +3 per elimination, +15 per win (up to 150 a day)</div>
   `;
   body.querySelectorAll("[data-direct-item]").forEach(button=>button.onclick=()=>buyDirectCosmetic(button.dataset.directCategory,button.dataset.directItem));
   body.querySelectorAll("[data-shop-category]").forEach(button => button.onclick = () => {
@@ -2545,6 +2551,8 @@ function bbRevealPreview(cat, it, prof) {
   if(cat.key === "auras") return `<div class="bcp-auraprev">${auraPreviewHTML(it)}</div>`;
   return `<div class="bcp-zoomprev">${inventoryPreview(cat, it, prof)}</div>`;
 }
+let bbAutoCrate = false, bbAutoTimer = 0;
+window.bbSetAuto = function(v) { bbAutoCrate = !!v; };
 function bbCratePageOpen(spin) {
   bbCrateIntro(spin).then(() => {
     if(activeCrateSpin !== spin) return;
@@ -2564,10 +2572,22 @@ function bbCratePageOpen(spin) {
       const cat = shopCategory(rv.categoryKey), it = rv.item, price = cat.cratePrice, afford = prof.shinies >= price;
       page.classList.add("revealed", "bcp-r-" + it.rarity.toLowerCase());
       const box = page.querySelector("#bcp-reveal");
-      box.innerHTML = `<div class="bcp-rv-card" style="--rc:${BB_RARITY_COL[it.rarity] || "#fff"}"><div class="bcp-rv-tag">${rv.duplicate ? "DUPLICATE" : "NEW UNLOCK!"}</div><div class="bcp-rv-rar rarity-${it.rarity.toLowerCase()}">${it.rarity.toUpperCase()}</div><div class="bcp-rv-name">${escapeHtml(it.name)}</div><div class="bcp-rv-prev">${bbRevealPreview(cat, it, prof)}</div><div class="bcp-rv-note">${rv.duplicate ? "+" + rv.refund + " Shinies refunded (50%)" : "Added to your Inventory"}</div><div class="bcp-rv-btns"><button type="button" class="bcp-btn primary" id="bcp-again" ${afford ? "" : "disabled"}>${afford ? "OPEN ANOTHER \u00b7 " + price + " \u2728" : "NEED " + (price - prof.shinies) + " MORE \u2728"}</button><button type="button" class="bcp-btn" id="bcp-inv">INVENTORY</button><button type="button" class="bcp-btn" id="bcp-back">BACK TO SHOP</button></div></div>`;
-      box.querySelector("#bcp-again").onclick = () => { close(); setTimeout(() => openCosmeticCrate(cat.key), 60); };
-      box.querySelector("#bcp-inv").onclick = () => { close(); openInventory(); };
-      box.querySelector("#bcp-back").onclick = close;
+      box.innerHTML = `<div class="bcp-rv-card" style="--rc:${BB_RARITY_COL[it.rarity] || "#fff"}"><div class="bcp-rv-tag">${rv.duplicate ? "DUPLICATE" : "NEW UNLOCK!"}</div><div class="bcp-rv-rar rarity-${it.rarity.toLowerCase()}">${it.rarity.toUpperCase()}</div><div class="bcp-rv-name">${escapeHtml(it.name)}</div><div class="bcp-rv-prev">${bbRevealPreview(cat, it, prof)}</div><div class="bcp-rv-note">${rv.duplicate ? "+" + rv.refund + " Shinies refunded (50%)" : "Added to your Inventory"}</div><div class="bcp-rv-btns"><button type="button" class="bcp-btn primary" id="bcp-again" ${afford ? "" : "disabled"}>${afford ? "OPEN ANOTHER \u00b7 " + price + " \u2728" : "NEED " + (price - prof.shinies) + " MORE \u2728"}</button><button type="button" class="bcp-btn" id="bcp-auto">AUTO OPEN: ${bbAutoCrate ? "ON (tap to stop)" : "OFF"}</button><button type="button" class="bcp-btn" id="bcp-inv">INVENTORY</button><button type="button" class="bcp-btn" id="bcp-back">BACK TO SHOP</button></div></div>`;
+      clearTimeout(bbAutoTimer);
+      const autoBtn = box.querySelector("#bcp-auto");
+      const scheduleAuto = () => {
+        clearTimeout(bbAutoTimer);
+        if(!bbAutoCrate) return;
+        const cur = activeProfile();
+        if(!cur || cur.shinies < price) { bbAutoCrate = false; autoBtn.textContent = "AUTO OPEN: OFF"; try { showEconomyToast("Auto open stopped: not enough Shinies"); } catch(e) {} return; }
+        const wait = (it.rarity === "Epic" || it.rarity === "Legendary") ? 3600 : 1900;
+        bbAutoTimer = setTimeout(() => { if(!bbAutoCrate || !document.body.contains(page)) return; close(); setTimeout(() => openCosmeticCrate(cat.key), 60); }, wait);
+      };
+      autoBtn.onclick = () => { bbAutoCrate = !bbAutoCrate; autoBtn.textContent = "AUTO OPEN: " + (bbAutoCrate ? "ON (tap to stop)" : "OFF"); if(bbAutoCrate) scheduleAuto(); else clearTimeout(bbAutoTimer); };
+      box.querySelector("#bcp-again").onclick = () => { clearTimeout(bbAutoTimer); close(); setTimeout(() => openCosmeticCrate(cat.key), 60); };
+      box.querySelector("#bcp-inv").onclick = () => { bbAutoCrate = false; clearTimeout(bbAutoTimer); close(); openInventory(); };
+      box.querySelector("#bcp-back").onclick = () => { bbAutoCrate = false; clearTimeout(bbAutoTimer); close(); };
+      scheduleAuto();
     };
     page.querySelector("#bcp-skip").onclick = reveal;
     if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { reveal(); return; }
@@ -3470,7 +3490,10 @@ setInterval(() => {
 // FFA QUICK MATCH PAGE
 let bbQmBots = false, bbQmStart = 0, bbQmActive = false, bbQmResultT = 0, bbQmKey = "";
 function bbQmFmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+let bbBotNoticeShown = false;
+function bbBotShinyNotice() { try { if(bbBotNoticeShown) return; bbBotNoticeShown = true; showEconomyToast("Bot matches earn Shinies: +3 per elimination, +15 per win (up to 150 a day)"); } catch(e) {} }
 function bbQmLaunchBots() {
+  bbBotShinyNotice();
   isMultiplayer = false; isLobbyLeader = false; matchIsQuickMatch = false;
   document.getElementById("room-badge").innerText = "ARENA ZONE";
   clearSceneEntities(); teamMode = false;
@@ -3527,6 +3550,7 @@ function bbQmTick() {
   else if(bar) bar.style.display = "none";
   if(bbQmBots && state === "result") { bbQmResultT += 0.25; if(bbQmResultT >= 5) { bbQmResultT = 0; bbQmLaunchBots(); } } else bbQmResultT = 0;
   const show = bbQmActive && isMultiplayer && state === "menu" && !roundVote;
+  document.body.classList.toggle("bb-qm-wait", !!(bbQmActive && (bbQmBots || show)));
   const pg = document.getElementById("bb-qm-page");
   if(!show) { if(pg) pg.style.display = "none"; return; }
   const p = bbQmEnsurePage(); p.style.display = "flex";
@@ -3544,7 +3568,7 @@ function bbQmTick() {
   if(key !== bbQmKey) {
     bbQmKey = key;
     p.querySelector("#qm-players").innerHTML = searching ? "" : `<div class="qm-count">${roster.length} / 6 in lobby</div><div class="qm-tags">${roster.map(r => entityUsernameTag(r)).join("")}</div>`;
-    p.querySelector("#qm-actions").innerHTML = (alone && !searching ? `<button type="button" class="qm-btn primary" onclick="bbQmStartBots()">\u2694\ufe0f Play vs bots while you wait</button>` : "") + `<button type="button" class="qm-btn" onclick="openShop()">\ud83d\udecd Shinies Shop</button><button type="button" class="qm-btn" onclick="document.getElementById('bb-lb-btn')&&document.getElementById('bb-lb-btn').click()">\ud83c\udfc6 Leaderboard</button>`;
+    p.querySelector("#qm-actions").innerHTML = (alone && !searching ? `<button type="button" class="qm-btn primary" onclick="bbQmStartBots()">\u2694\ufe0f Play vs bots while you wait (earn \u2728)</button>` : "") + `<button type="button" class="qm-btn" onclick="openShop()">\ud83d\udecd Shinies Shop</button><button type="button" class="qm-btn" onclick="openInventory()">\ud83c\udf92 Inventory</button><button type="button" class="qm-btn" onclick="document.getElementById('bb-lb-btn')&&document.getElementById('bb-lb-btn').click()">\ud83c\udfc6 Leaderboard</button>`;
     p.querySelector("#qm-hero").innerHTML = HEROES.map((c, i) => `<button type="button" class="qm-h ${i === p1HeroChoice ? "on" : ""}" onclick="bbQmPick(${i})" title="${escapeHtml(c.n)}">${c.e}${ownsChampion(i) ? "" : "<i>\ud83d\udd12</i>"}</button>`).join("");
   }
 }
@@ -5302,9 +5326,9 @@ function createDetailedHeroModel(heroIndex, isPlayer, isShowcase = false, player
 
   if(!isShowcase) {
     const hpBg = new THREE.Mesh(new THREE.PlaneGeometry(28, 3.5), new THREE.MeshBasicMaterial({color: 0x111111, side: THREE.DoubleSide}));
-    hpBg.position.y = 44;
+    hpBg.position.y = 50;
     const hpBar = new THREE.Mesh(new THREE.PlaneGeometry(26, 2.5), new THREE.MeshBasicMaterial({color: 0x45d988, side: THREE.DoubleSide}));
-    hpBar.position.set(0, 44, 0.1);
+    hpBar.position.set(0, 50, 0.1);
     const hpGrp = new THREE.Group();
     hpGrp.add(hpBg, hpBar);
     grp.add(hpGrp);
@@ -6538,7 +6562,7 @@ function executeBasicAttack(e) {
     const pellets = hasUp(e,1,3) ? 6 : 5;
     for(let k = 0; k < pellets; k++) {
       const i = k - (pellets - 1) / 2;
-      shot(e, e.a + i*ATTACK_TUNING.oink.spread, {t:"s", s:ATTACK_TUNING.oink.speed, d:ATTACK_TUNING.oink.damage*(roast?1.5:1), kb:ATTACK_TUNING.oink.knockback, life:ATTACK_TUNING.oink.life});
+      shot(e, e.a + i*ATTACK_TUNING.oink.spread, {t:"s", s:ATTACK_TUNING.oink.speed, d:ATTACK_TUNING.oink.damage*(roast?1.25:1), kb:ATTACK_TUNING.oink.knockback, life:ATTACK_TUNING.oink.life});
     }
   } else if(e.ci === 2) {
     shot(e, e.a, {t:"b", s:ATTACK_TUNING.mango.speed, d:ATTACK_TUNING.mango.damage, kb:ATTACK_TUNING.mango.knockback, life:ATTACK_TUNING.mango.life});
@@ -8267,6 +8291,25 @@ setInterval(() => {
   }
 }, 33);
 
+
+// Space closes the Inventory window.
+addEventListener("keydown", ev => {
+  if(ev.code !== "Space" || ev.repeat) return;
+  const m = document.getElementById("economy-modal");
+  if(!m || !m.classList.contains("show") || economyModalView !== "inventory" || activeCrateSpin) return;
+  const t = ev.target;
+  if(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  const insp = document.getElementById("bb-inspector");
+  if(insp && insp.classList.contains("open")) return;
+  ev.preventDefault(); ev.stopPropagation();
+  closeEconomyModal();
+}, true);
+addEventListener("keyup", ev => {
+  if(ev.code !== "Space") return;
+  const m = document.getElementById("economy-modal");
+  if(m && !m.classList.contains("show") && ev.target && ev.target.tagName === "BUTTON") ev.preventDefault();
+}, true);
+
 // F3 toggles a small network readout (ping, snapshot rate, size, backlog) for lag testing.
 (function(){
   let box=null;
@@ -9000,10 +9043,12 @@ function makeMysterySprite() {
 function controlsHTML() {
   const k = t => '<span class="key-badge">' + t + '</span>';
   const keys = controlScheme === "wasd" ? ["WASD", "E", "Q"] : ["ARROWS", "R-SHIFT", "/"];
+  const qFirst = (p1HeroChoice >= 0 && typeof bbQa1 === "function") ? bbQa1(p1HeroChoice) : true;
+  const ab1Key = qFirst ? keys[2] : keys[1], ab2Key = qFirst ? keys[1] : keys[2];
   const parts = [
     "<span>" + k("MOUSE") + " Look</span>", "<span>" + k(keys[0]) + " Move</span>",
-    "<span>" + k("L-CLICK") + " Attack</span>", "<span>" + k(keys[1]) + " Ability 1</span>",
-    "<span>" + k(keys[2]) + " Ability 2</span>"
+    "<span>" + k("L-CLICK") + " Attack</span>", "<span>" + k(ab1Key) + " Ability 1</span>",
+    "<span>" + k(ab2Key) + " Ability 2</span>"
   ];
   if(p1HeroChoice>=0&&HEROES[p1HeroChoice]&&HEROES[p1HeroChoice].a3n)parts.push("<span>"+k(controlScheme==="wasd"?"F":".")+" "+HEROES[p1HeroChoice].a3n+"</span>");
   return parts.join(" \u00b7 ");
@@ -9088,7 +9133,7 @@ function menu(msg) {
 
     <div class="lobby-panel">
       ${!isMultiplayer ? `
-        <button class="lobby-btn action-primary" onclick="launchSoloMatch()">\u2694\ufe0f Play Solo <small>vs AI bots \u2014 instant brawl</small></button>
+        <button class="lobby-btn action-primary" onclick="launchSoloMatch()">\u2694\ufe0f Play Solo <small>vs AI bots \u2014 earn up to 150 \u2728 a day</small></button>
         <button class="lobby-btn action-accent" onclick="quickMatch()">\u26a1 FFA Quick Match <small>join a live lobby (up to 6)</small></button>
          <button class="lobby-btn bb-future" onclick="bbFutureHint()">\ud83d\udd2e Coming Soon <small>good things come with others\u2026</small></button>
         <button class="lobby-btn" onclick="hostMultiplayerLobby()">\ud83d\udc51 Host Lobby <small>share your room code</small></button>
@@ -9116,11 +9161,11 @@ function menu(msg) {
         <div class="section-label">CHOOSE YOUR CHAMPION</div>
         <div class="hero-grid">
           ${HEROES.map((c, i) => `
-            <div class="hero-card ${i === p1HeroChoice ? 'chosen' : ''}" data-i="${i}" data-rarity="${c.rarity||''}" data-new="${c.isNew?'true':'false'}" style="--rc:${c.roleCol};">
+            <div class="hero-card ${i === p1HeroChoice ? 'chosen' : ''} ${bbMasteryDone(i) ? 'mastered' : ''}" data-i="${i}" data-rarity="${c.rarity||''}" data-new="${c.isNew?'true':'false'}" style="--rc:${c.roleCol};">
               <div class="hc-check">${i === p1HeroChoice ? '\u2713' : ''}</div>
               <div class="hc-emoji">${i===8?patchEmblem():c.e}</div>
               <div class="hc-name">${c.n}</div>
-              <button type="button" class="bb-card-challenges" onclick="event.preventDefault();event.stopPropagation();openMastery(${i})">Champion Challenges</button>
+              <button type="button" class="bb-card-challenges ${bbMasteryDone(i) ? 'gold' : ''}" onclick="event.preventDefault();event.stopPropagation();openMastery(${i})">${bbMasteryDone(i) ? '\u2605 Challenges Complete' : 'Champion Challenges'}</button>
               ${championBadgeHTML(c)}
               ${i===7&&!ownsChampion(7)?`<div class="jackpot-unlock-price" style="color:${(activeProfile()?.shinies||0)>=500?'#45d988':'#ff6262'}">LOCKED - 500 Shinies</div>`:""}
               ${i===10&&!ownsChampion(10)?`<div class="patch-unlock-price">LOCKED · 750 SHINIES</div>`:""}
@@ -9350,6 +9395,7 @@ function rebuildShowcase() {
 function launchSoloChosen() {
   if(bbQmBots) { bbQmLaunchBots(); return; }
   if(!requireLocalAccount()) return;
+  bbBotShinyNotice();
   stopDemo();
   if(peer) {
     peer.destroy();
@@ -9699,7 +9745,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){patchGrena
 window.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)||state!=='play')return;if(ev.code==='KeyC'&&!ev.repeat){verticalAim=!verticalAim;if(pl)pl.verticalAim=verticalAim;sendPatchInput(false,false);}});
 
 const UPGRADE_NAMES=[["Shockwave Hammer", "Freight Train", "Double Slam", "Return to Sender", "Moving Mountain"], ["Boarding Hook", "Heavy Cannonball", "Scrap Shield", "Quick Reload", "Blast Jump"], ["Fresh Peel", "Long Return", "Slipstream", "Sharp Peel", "Delayed Harvest"], ["Extra Sauce", "Meatball Skewer", "Backdraft Express", "Takeout Order", "Boiling Point"], ["Quick Blink", "Afterimage", "Extended Barrage", "Emergency Thrusters", "Target Lock"], ["Quick Cultivation", "Overgrowth", "Potent Spores", "Spreading Spores", "Forest Footwork"], ["Walking Fortress", "Longer Lunge", "Second Wind", "Quick Repairs", "Heavy Bash"], ["Quick Draw", "Safe Bet", "Lucky Streak", "Extended Credit", "Pocket Aces"], ["Field Dressing", "Extended Stim", "Blast Radius", "Field Tuning", "Long Throw"]];
-const UPGRADE_DESCRIPTIONS=[["A missed swing sends a 10-damage wave 40 units beyond hammer reach. No knockback, no wall penetration, and no repeat hits on hammer targets.", "Charge travels 20% farther (about 162 units). Cooldown, damage and stun unchanged.", "Slam deals 12 damage. A warned second blast after 0.7s covers half the radius for 6 damage, with no stun or knockback.", "Reflecting an enemy projectile heals 12 HP. Once per 5s. No overheal.", "Incoming knockback reduced by 40%. Damage, stuns, roots, hooks and other forced movement unchanged."], ["Completing a wall hook grants +25% movement speed for 2s. Enemy hooks do not activate it.", "Cannonball explosion radius +20%. Damage unchanged.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.", "After Cannonball, fire a normal attack within 3s for 20% less recovery. Existing attack cooldown is not reset.", "Your Cannonball explosion pushes you away by up to 35 units without self-damage. Walls stop movement. Cannonball cooldown: 11s."], ["Peel cooldown: 10s. Trap lifetime: 4s. Only one active peel.", "Normal bananas travel 15% farther before returning. Damage unchanged.", "An enemy triggering your peel grants +25% movement speed for 2s.", "Peel Trap deals 12 damage instead of 5. Stun and knockback unchanged.", "Cluster Bomb releases four bananas immediately, then two warned bananas after 0.7s. Delayed bananas deal 11 damage each."], ["Marinara lasts 4s, but deals 20% less damage per second (8 DPS). Slow unchanged.", "Normal meatballs deal 32 damage to the first enemy and pierce once for 10 damage to another. Walls stop them.", "Backdraft travels 15% farther and spreads its five flame patches along the longer route. Cooldown: 9.5s instead of 9s.", "A normal meatball hitting an enemy grants +15% movement speed for 1.5s. Once per 3s.", "Marinara ends with a warned 6-damage burst in its existing area. Cooldown: 8.5s. No added stun or knockback."], ["Blink cooldown: 5.5s. Travel distance reduced by 15%. Still one charge.", "Blink leaves a stationary decoy for 1.2s. It flickers after 0.3s and has no collision, attack absorption or health bar.", "Barrage fires eight darts for 7 damage each. The extra dart extends the sequence at the same firing rate.", "Enemy damage leaving you alive below 30% HP grants +15% movement speed for 1.5s. Once per 15s.", "Four consecutive normal darts hitting the same enemy reduce remaining Blink cooldown by 0.5s. Misses or another target reset progress. Once per 6s."], ["Spore Pod cooldown: 6s, starting on trigger or expiry. Untriggered lifetime: 4s. One active pod.", "Root Entangle burst radius +15%. Cooldown: 10s. Damage and root duration unchanged.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "A triggered pod leaves a visible cloud for 1.5s. Previously missed enemies receive 10 poison damage over 5s and a 30% slow for 3s. Once per enemy per pod; cannot stack with its original poison.", "A direct Root Entangle hit grants +15% movement speed for 1.5s. Burst-only hits do not count."], ["Shield Guard slows movement by 15% instead of 25%. Attacks and other abilities remain blocked.", "Counter Lunge travels 15% farther. Cooldown: 9.5s. Damage, charge spending and stun unchanged.", "Armor break starts Squire at 70 HP instead of 60. Armor HP and rearming health unchanged.", "Rearming takes 1s instead of 1.5s. Taking damage still interrupts it.", "Shield Bash deals 15 damage instead of 10. Stun and knockback unchanged."], ["Attack interval is 0.6s instead of 0.7s. Damage rolls unchanged. Not active during All In.", "Rolling a 1 heals you for 10 HP instead of hurting you. Other results unchanged.", "Bullets never roll 5 damage; they roll 10 to 30 instead.", "Initial All In duration: 9.5s instead of 8s. Eliminations reset it to the normal 8s.", "A 30-damage bullet heals you for 5 HP. Once per 3s."], ["Medkit heals 40 HP over 3s. Cooldown: 14s. Enemy damage interrupts remaining healing.", "Stim lasts 3.5s. Cooldown: 12s. Movement speed remains +40%.", "Grenade blast radius +20%. Maximum damage unchanged. Falloff uses the larger radius, including self-damage.", "Blaster projectile speed +25%; lifetime reduced to preserve maximum range. Damage and attack interval unchanged.", "Grenade throw speed +35%. Damage, fuse and explosion radius unchanged."]];
+const UPGRADE_DESCRIPTIONS=[["A missed swing sends a 10-damage wave 40 units beyond hammer reach. No knockback, no wall penetration, and no repeat hits on hammer targets.", "Charge travels 20% farther (about 162 units). Cooldown, damage and stun unchanged.", "Slam deals 12 damage. A warned second blast after 0.7s covers half the radius for 6 damage, with no stun or knockback.", "Reflecting an enemy projectile heals 12 HP. Once per 5s. No overheal.", "Incoming knockback reduced by 40%. Damage, stuns, roots, hooks and other forced movement unchanged."], ["Completing a wall hook grants +25% movement speed for 2s. Enemy hooks do not activate it.", "Cannonball explosion radius +20%. Damage unchanged.", "After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s.", "After Cannonball, fire a normal attack within 3s for 20% less recovery. Existing attack cooldown is not reset.", "Your Cannonball explosion pushes you away by up to 35 units without self-damage. Walls stop movement. Cannonball cooldown: 11s."], ["Peel cooldown: 10s. Trap lifetime: 4s. Only one active peel.", "Normal bananas travel 15% farther before returning. Damage unchanged.", "An enemy triggering your peel grants +25% movement speed for 2s.", "Peel Trap deals 12 damage instead of 5. Stun and knockback unchanged.", "Cluster Bomb releases four bananas immediately, then two warned bananas after 0.7s. Delayed bananas deal 11 damage each."], ["Marinara lasts 4s, but deals 20% less damage per second (8 DPS). Slow unchanged.", "Normal meatballs deal 32 damage to the first enemy and pierce once for 10 damage to another. Walls stop them.", "Backdraft travels 15% farther and spreads its five flame patches along the longer route. Cooldown: 9.5s instead of 9s.", "A normal meatball hitting an enemy grants +15% movement speed for 1.5s. Once per 3s.", "Marinara ends with a warned 6-damage burst in its existing area. Cooldown: 8.5s. No added stun or knockback."], ["Blink cooldown: 5.5s. Travel distance reduced by 15%. Still one charge.", "Blink leaves a stationary decoy for 1.2s. It flickers after 0.3s and has no collision, attack absorption or health bar.", "Barrage fires eight darts for 7 damage each. The extra dart extends the sequence at the same firing rate.", "Enemy damage leaving you alive below 30% HP grants +15% movement speed for 1.5s. Once per 15s.", "Four consecutive normal darts hitting the same enemy reduce remaining Blink cooldown by 0.5s. Misses or another target reset progress. Once per 6s."], ["Spore Pod cooldown: 6s, starting on trigger or expiry. Untriggered lifetime: 4s. One active pod.", "Root Entangle burst radius +15%. Cooldown: 10s. Damage and root duration unchanged.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "A triggered pod leaves a visible cloud for 1.5s. Previously missed enemies receive 10 poison damage over 5s and a 30% slow for 3s. Once per enemy per pod; cannot stack with its original poison.", "A direct Root Entangle hit grants +15% movement speed for 1.5s. Burst-only hits do not count."], ["Shield Guard slows movement by 15% instead of 25%. Attacks and other abilities remain blocked.", "Counter Lunge travels 15% farther. Cooldown: 9.5s. Damage, charge spending and stun unchanged.", "Armor break starts Squire at 70 HP instead of 60. Armor HP and rearming health unchanged.", "Rearming takes 1s instead of 1.5s. Taking damage still interrupts it.", "Shield Bash deals 15 damage instead of 10. Stun and knockback unchanged."], ["Attack interval is 0.6s instead of 0.7s. Damage rolls unchanged. Not active during All In.", "Rolling a 1 heals you for 10 HP instead of hurting you. Other results unchanged.", "Bullets never roll 5 damage; they roll 10 to 30 instead.", "Initial All In duration: 9.5s instead of 8s. Eliminations reset it to the normal 8s.", "A 30-damage bullet heals you for 5 HP. Once per 3s."], ["Medkit heals 40 HP over 3s. Cooldown: 14s. Enemy damage interrupts remaining healing.", "Stim lasts 3.5s. Cooldown: 12s. Movement speed remains +40%.", "Grenade blast radius +20%. Maximum damage unchanged. Falloff uses the larger radius, including self-damage.", "Blaster projectile speed +25%; lifetime reduced to preserve maximum range. Damage and attack interval unchanged.", "Grenade throw speed +35%. Damage, fuse and explosion radius unchanged."]];
 UPGRADE_NAMES.push(['Long String','Reinforced Anchor','Wide Whirl','Long Whirl','Quick Spool']);
 UPGRADE_NAMES.push(['Hot Rounds','Wide Embers','Quick Flare','Second Spark','Cinder Armor']);
 UPGRADE_DESCRIPTIONS.push(['Yo-yo range: 250 instead of 225. Damage and stun unchanged.','Anchors have 65 HP instead of 50. No extra yanks or duration.','Yo-Yo Whirl ring is 75 units wide instead of 60.','Yo-Yo Whirl lasts 3s instead of 2s.','Yo-yo attack interval is 0.9s instead of 1.15s. Damage and stun unchanged.']);
@@ -9709,9 +9755,9 @@ UPGRADE_DESCRIPTIONS.push(['Skitter Chromadarts deal 9 damage instead of 8. Bast
 UPGRADE_NAMES.push(['Heavy Spanner','Reinforced Station','Overclock','Quick Build','Spare Parts']);
 UPGRADE_DESCRIPTIONS.push(['Spanner Toss deals 23 damage instead of 20, and repairs 50% of that.','Med Station has 70 HP instead of 50.','Turret fires every 0.22 seconds instead of 0.28.','Med Station cooldown is 11 seconds instead of 13.','Turret lasts 12 seconds instead of 10.']);
 UPGRADE_NAMES.splice(0,UPGRADE_NAMES.length,...JSON.parse('[["Shockwave Hammer", "Freight Train", "Double Slam", "Return to Sender", "Moving Mountain"], ["Long Chain", "Heavy Cannonball", "Reel and Roast", "Extra Shell", "Quick Cannon"], ["Fresh Peel", "Long Return", "Slipstream", "Sticky Peel", "Delayed Harvest"], ["Thick Sauce", "Quick Prep", "Backdraft Express", "Takeout Order", "Wide Pot"], ["Quick Blink", "Heat Sink", "Extended Barrage", "Emergency Thrusters", "Target Lock"], ["Quick Cultivation", "Overgrowth", "Potent Spores", "Wide Pod", "Forest Footwork"], ["Walking Fortress", "Longer Lunge", "Second Wind", "Quick Repairs", "Heavy Bash"], ["Quick Draw", "Safe Bet", "Lucky Streak", "Extended Credit", "Marked Deck"], ["Field Dressing", "Stim Rounds", "Blast Radius", "Field Tuning", "Long Throw"], ["Long String", "Reinforced Anchor", "Wide Whirl", "Long Whirl", "Quick Spool"], ["Hot Rounds", "Wide Embers", "Quick Flare", "Second Spark", "Cinder Armor"], ["Sharp Prisms", "Quick Shift", "Wide Flash", "Focused Lens", "Hard Shell"], ["Heavy Spanner", "Reinforced Station", "Overclock", "Quick Build", "Spare Parts"], ["Quick Tongue", "Long Tongue", "Sticky Gloop", "Second Skin", "Fast Fade"], ["Hollow Bones", "Thermals", "Granite Claws", "Thick Down", "Meteor Drop"]]'));
-UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 20% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 20% farther.", "Cannonball deals 35 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 8.5s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "Peel Trap deals 12 damage instead of 5.", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Shield Bash deals 15 damage instead of 10."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "Yo-Yo Whirl ring is 75 units wide instead of 60.", "Yo-Yo Whirl lasts 3s instead of 2s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Streak trail is 45 units wide instead of 30.", "Flare Streak cooldown is 8.5s instead of 10s.", "Ashen Return invulnerability is 0.5s longer.", "Ashen Return revives you at 65% HP instead of 50%."], ["Chromadarts deal 9 damage instead of 8.", "Shapeshift takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 170 units instead of 140.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 70 HP instead of 50.", "Turret fires every 0.22s instead of 0.28s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
+UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer.", "Charge goes 20% farther.", "Slam deals 12 damage, then a smaller blast 0.7s later deals 6 more.", "Reflecting a projectile heals you 12 HP (once every 5s).", "Take 40% less knockback."], ["Chain Hook reaches 20% farther.", "Cannonball deals 35 damage instead of 25.", "After a hook pulls an enemy in, your next shotgun blast deals 25% more damage (within 3s).", "Shotgun fires 6 pellets instead of 5.", "Cannonball cooldown is 8.5s instead of 10s."], ["Peel Trap cooldown is 10s instead of 12s.", "Bananas fly 15% farther.", "An enemy stepping on your peel gives you +25% speed for 2s.", "Peel Trap deals 12 damage instead of 5.", "Cluster Bomb drops 4 bananas at once, then 2 more after 0.7s for 11 damage each."], ["Marinara lasts 4s instead of 3s.", "Meatballs deal 32 damage and pierce, hitting a second enemy for 10.", "Backdraft travels 15% farther.", "A meatball hit gives you +15% speed for 1.5s (once every 3s).", "Marinara ends with a 6-damage burst and recharges in 8.5s."], ["Blink recharges in 5.5s.", "Blink leaves a decoy behind for 1.2s.", "Barrage fires 8 darts instead of 7.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s (once every 15s).", "Hitting the same enemy with 4 normal darts in a row cuts your Blink cooldown by 0.5s (once every 6s)."], ["Spore Pod recharges in 6s, but unused pods last 4s.", "Root Entangle has a 15% bigger burst and recharges in 10s.", "Spore Pod poison deals 28 total damage instead of 20 over the same 5s.", "Triggered pods leave a cloud for 1.5s that poisons (10 damage over 5s) and slows by 30% for 3s anyone who missed the pod.", "A direct Root Entangle hit gives you +15% speed for 1.5s."], ["Shield Guard slows you by 15% instead of 25%.", "Counter Lunge goes 15% farther.", "The Squire starts with 70 HP instead of 60.", "Rearming takes 1s instead of 1.5s.", "Shield Bash deals 15 damage instead of 10."], ["Attack interval is 0.6s instead of 0.7s (not during All In).", "Rolling a 1 heals you for 10 HP instead of hurting you.", "Bullets never roll 5 damage.", "Your first All In lasts 9.5s instead of 8s.", "A 30-damage bullet heals you for 5 HP (once every 3s)."], ["Medkit heals 40 HP over 3s instead of 30 over 4s, but recharges in 14s.", "Stim lasts 3.5s and recharges in 12s.", "Grenade blast radius is 20% bigger.", "Blaster bullets fly 25% faster.", "Grenades are thrown 35% faster."], ["Yo-yo reaches 250 units instead of 225.", "Anchors have 65 HP instead of 50.", "Yo-Yo Whirl ring is 75 units wide instead of 60.", "Yo-Yo Whirl lasts 3s instead of 2s.", "Yo-yo attacks every 1.0s instead of 1.15s."], ["Ember SMG damage falls off 30% later.", "Flare Streak trail is 45 units wide instead of 30.", "Flare Streak cooldown is 8.5s instead of 10s.", "Ashen Return invulnerability is 0.5s longer.", "Ashen Return revives you at 65% HP instead of 50%."], ["Chromadarts deal 9 damage instead of 8.", "Shapeshift takes 1.8s instead of 2.2s.", "Prismatic Glare radius is 170 units instead of 140.", "Focused Prism wind-up is 1s instead of 1.2s.", "Bastion has 255 max HP instead of 235."], ["Spanner Toss deals 23 damage instead of 20.", "Med Station has 70 HP instead of 50.", "Turret fires every 0.22s instead of 0.28s.", "Med Station cooldown is 11s instead of 13s.", "Turret lasts 12s instead of 10s."]]'));
 // Every upgrade states what it was before (X \u2192 Y). ALWAYS write future upgrades the same way.
-UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer. (Before: a miss does nothing.)", "Charge distance: 135 \\u2192 162 units (20% farther).", "Slam damage: 15 \\u2192 12, but a smaller blast 0.7s later (half the radius) deals 6 more, 18 in total.", "Reflecting a projectile heals you 12 HP, once every 5s. (Before: reflecting heals nothing.)", "Knockback you take: 100% \\u2192 60%."], ["Chain Hook reach: 200 \\u2192 240 units.", "Cannonball damage: 25 \\u2192 35.", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s. (Before: no bonus, 8 \\u2192 12 per pellet.)", "Shotgun pellets: 5 \\u2192 6.", "Cannonball cooldown: 10s \\u2192 8.5s."], ["Peel Trap cooldown: 12s \\u2192 10s.", "Banana Boomerang distance: about 147 \\u2192 about 169 units.", "When an enemy steps on your peel you gain +25% speed for 2s. (Before: no speed gain.)", "Peel Trap stun: 1.7s \\u2192 2.1s.", "Cluster Bomb: 6 bananas at once \\u2192 4 at once, then 4 more 0.7s later that fill the gap, for 11 damage each (8 in total)."], ["Marinara duration: 3s \\u2192 4s.", "Meatball attack interval: 1.15s \\u2192 1.05s.", "Backdraft distance: 15% farther than before.", "A meatball hit gives you +15% speed for 1.5s, once every 3s. (Before: no speed gain.)", "Marinara pool radius: 60 \\u2192 75 units."], ["Blink cooldown: 6s \\u2192 5.5s.", "Blaster cooling starts 0.3s after you stop firing (instead of 0.5s) and sheds 30 heat per second (instead of 25).", "Barrage darts: 7 \\u2192 8.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s, once every 10s. (Before: no speed gain.)", "Hitting the same enemy with 3 normal darts in a row cuts your Blink cooldown by 1s and vents 10 heat, once every 5s. (Before: 4 darts, 0.5s, once every 6s.)"], ["Spore Pod cooldown: 7s \\u2192 6.5s.", "Root Entangle hitbox is a little bigger (hit radius 9 \\u2192 13), so it is more likely to hit.", "Spore Pod poison: 20 \\u2192 28 total damage over the same 5s.", "Spore Pod burst radius: 55 \\u2192 65 units.", "A direct Root Entangle hit gives you +15% speed for 2s. (Before: no speed gain.)"], ["Shield Guard slow: 25% \\u2192 15%.", "Counter Lunge distance: 15% farther than before.", "Squire starting HP: 60 \\u2192 80.", "Rearming time: 1.5s \\u2192 1s.", "Shield Bash damage: 10 \\u2192 17."], ["Attack interval: 0.7s \\u2192 0.6s (not during All In).", "Rolling a 1 now heals you 10 HP. (Before: it dealt 15 damage to you.)", "Bullets can never roll 5 damage. (Before: 5 was about 18% of rolls.)", "Your first All In lasts 9s. (Before: 8s.)", "Every 5th bullet is a guaranteed 30-damage bullet (not during All In). (Before: bullets only rolled.)"], ["Medkit: 30 HP over 4s with a 13s cooldown \\u2192 40 HP over 3s with a 14s cooldown.", "While Stim is active, your blaster deals 25% more damage (13 \\u2192 16).", "Grenade blast radius: 95 \\u2192 114 units (20% bigger).", "Blaster bullet speed: 550 \\u2192 688 (25% faster, same range).", "Grenade throw speed: 35% faster than before."], ["Yo-yo range: 225 \\u2192 250 units.", "Bungee Snare HP: 45 \\u2192 60.", "Yo-Yo Whirl ring: 75 \\u2192 90 units wide.", "Yo-Yo Whirl duration: 2s \\u2192 3s.", "Yo-yo attack interval: 1.15s \\u2192 1.0s."], ["Ember SMG damage falloff starts later: 100 \\u2192 130 units.", "Flare Streak trail width: 30 \\u2192 45 units.", "Flare Streak cooldown: 10s \\u2192 8.5s.", "Ashen Return invulnerability: 2s \\u2192 2.5s.", "Ashen Return revive HP: 50% \\u2192 65%."], ["Chromadart damage: 8 \\u2192 9.", "Shapeshift time: 2.2s \\u2192 1.8s.", "Prismatic Glare radius: 140 \\u2192 170 units.", "Focused Prism wind-up: 1.2s \\u2192 1.0s.", "Bastion max HP: 240 \\u2192 260."], ["Spanner Toss damage: 20 \\u2192 25.", "Med Station HP: 50 \\u2192 70.", "Turret fire interval: 0.25s \\u2192 0.2s.", "Med Station cooldown: 13s \\u2192 11s.", "Turret lifetime: 8s \\u2192 9.5s."], ["Tongue Snatch cooldown: 12s \\u2192 10.5s.", "Tongue Snatch reach: 270 \\u2192 320 units.", "Tag Spitter damage: 10 \\u2192 12 per glob.", "Camouflage duration: 6s \\u2192 7s.", "Camouflage cooldown: 14s \\u2192 13s."], ["Skyfall cooldown: 15s \\u2192 13s.", "Skyfall hover lasts 1s longer (4s instead of 3s).", "Stone Talons deal 16 damage instead of 13.", "Plumage shield has 60 HP instead of 50.", "Skyfall landing radius: 70 \\u2192 85 units."]]'));
+UPGRADE_DESCRIPTIONS.splice(0,UPGRADE_DESCRIPTIONS.length,...JSON.parse('[["Missed swings send out a 10-damage wave 40 units past your hammer. (Before: a miss does nothing.)", "Charge distance: 135 \\u2192 162 units (20% farther).", "Slam damage: 15 \\u2192 12, but a smaller blast 0.7s later (half the radius) deals 6 more, 18 in total.", "Reflecting a projectile heals you 12 HP, once every 5s. (Before: reflecting heals nothing.)", "Knockback you take: 100% \\u2192 60%."], ["Chain Hook reach: 200 \\u2192 240 units.", "Cannonball damage: 25 \\u2192 35.", "After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s. (Before: no bonus, 8 \\u2192 10 per pellet.)", "Shotgun pellets: 5 \\u2192 6.", "Cannonball cooldown: 10s \\u2192 8.5s."], ["Peel Trap cooldown: 12s \\u2192 10s.", "Banana Boomerang distance: about 147 \\u2192 about 169 units.", "When an enemy steps on your peel you gain +25% speed for 2s. (Before: no speed gain.)", "Peel Trap stun: 1.7s \\u2192 2.1s.", "Cluster Bomb: 6 bananas at once \\u2192 4 at once, then 4 more 0.7s later that fill the gap, for 11 damage each (8 in total)."], ["Marinara duration: 3s \\u2192 4s.", "Meatball attack interval: 1.15s \\u2192 1.05s.", "Backdraft distance: 15% farther than before.", "A meatball hit gives you +15% speed for 1.5s, once every 3s. (Before: no speed gain.)", "Marinara pool radius: 60 \\u2192 75 units."], ["Blink cooldown: 6s \\u2192 5.5s.", "Blaster cooling starts 0.3s after you stop firing (instead of 0.5s) and sheds 30 heat per second (instead of 25).", "Barrage darts: 7 \\u2192 8.", "Dropping below 30% HP from enemy damage gives +15% speed for 1.5s, once every 10s. (Before: no speed gain.)", "Hitting the same enemy with 3 normal darts in a row cuts your Blink cooldown by 1s and vents 10 heat, once every 5s. (Before: 4 darts, 0.5s, once every 6s.)"], ["Spore Pod cooldown: 7s \\u2192 6.5s.", "Root Entangle hitbox is a little bigger (hit radius 9 \\u2192 13), so it is more likely to hit.", "Spore Pod poison: 20 \\u2192 28 total damage over the same 5s.", "Spore Pod burst radius: 55 \\u2192 65 units.", "A direct Root Entangle hit gives you +15% speed for 2s. (Before: no speed gain.)"], ["Shield Guard slow: 25% \\u2192 15%.", "Counter Lunge distance: 15% farther than before.", "Squire starting HP: 60 \\u2192 80.", "Rearming time: 1.5s \\u2192 1s.", "Shield Bash damage: 10 \\u2192 17."], ["Attack interval: 0.7s \\u2192 0.6s (not during All In).", "Rolling a 1 now heals you 10 HP. (Before: it dealt 15 damage to you.)", "Bullets can never roll 5 damage. (Before: 5 was about 18% of rolls.)", "Your first All In lasts 9s. (Before: 8s.)", "Every 5th bullet is a guaranteed 30-damage bullet (not during All In). (Before: bullets only rolled.)"], ["Medkit: 30 HP over 4s with a 13s cooldown \\u2192 40 HP over 3s with a 14s cooldown.", "While Stim is active, your blaster deals 25% more damage (13 \\u2192 16).", "Grenade blast radius: 95 \\u2192 114 units (20% bigger).", "Blaster bullet speed: 550 \\u2192 688 (25% faster, same range).", "Grenade throw speed: 35% faster than before."], ["Yo-yo range: 225 \\u2192 250 units.", "Bungee Snare HP: 45 \\u2192 60.", "Yo-Yo Whirl ring: 75 \\u2192 90 units wide.", "Yo-Yo Whirl duration: 2s \\u2192 3s.", "Yo-yo attack interval: 1.15s \\u2192 1.0s."], ["Ember SMG damage falloff starts later: 100 \\u2192 130 units.", "Flare Streak trail width: 30 \\u2192 45 units.", "Flare Streak cooldown: 10s \\u2192 8.5s.", "Ashen Return invulnerability: 2s \\u2192 2.5s.", "Ashen Return revive HP: 50% \\u2192 65%."], ["Chromadart damage: 8 \\u2192 9.", "Shapeshift time: 2.2s \\u2192 1.8s.", "Prismatic Glare radius: 140 \\u2192 170 units.", "Focused Prism wind-up: 1.2s \\u2192 1.0s.", "Bastion max HP: 240 \\u2192 260."], ["Spanner Toss damage: 20 \\u2192 25.", "Med Station HP: 50 \\u2192 70.", "Turret fire interval: 0.25s \\u2192 0.2s.", "Med Station cooldown: 13s \\u2192 11s.", "Turret lifetime: 8s \\u2192 9.5s."], ["Tongue Snatch cooldown: 12s \\u2192 10.5s.", "Tongue Snatch reach: 270 \\u2192 320 units.", "Tag Spitter damage: 10 \\u2192 12 per glob.", "Camouflage duration: 6s \\u2192 7s.", "Camouflage cooldown: 14s \\u2192 13s."], ["Skyfall cooldown: 15s \\u2192 13s.", "Skyfall hover lasts 1s longer (4s instead of 3s).", "Stone Talons deal 16 damage instead of 13.", "Plumage shield has 60 HP instead of 50.", "Skyfall landing radius: 70 \\u2192 85 units."]]'));
 
 function upgradeOffer(e){
  if(Array.isArray(e.roundUpgradeOffers)&&e.roundUpgradeOfferSeed===arenaLayoutSeed)return e.roundUpgradeOffers.slice();
@@ -11556,11 +11602,27 @@ requestAnimationFrame(loop);
 // and raise freshChampions / freshGame so the newest entries show a yellow NEW tag. Players should see right away what is different.
 // (Both stay 0 while a list has no new entries.)
 const VERSION_UPDATES = {
-  "version": "BRAWLBOUND",
-  "game": [],
-  "champions": [],
-  "freshChampions": 0,
-  "freshGame": 0
+  "version": "SEASON 1",
+  "game": [
+    "SEASON 1 UPDATE",
+    "Controls menu: it now shows the correct Ability 1 and Ability 2 keys for your selected champion (Q is Ability 1 for most champions).",
+    "Gruff now has a weapon skin (Basalt Talons) and a champion skin (Stormwing Gruff) in the crates.",
+    "Inventory: press the space bar to close it.",
+    "Health bars now sit a little higher above every champion.",
+    "Bot matches now earn more Shinies: +3 per elimination and +15 per win, up to 150 a day.",
+    "Champion Challenges button turns gold once all of that champion's challenges are finished.",
+    "While waiting in FFA Quick Match you can now play vs bots, visit the Shinies Shop, open your Inventory and view the leaderboards. The top-right leaderboard button is hidden while you wait.",
+    "Crates: new Auto Open option opens crate after crate until you stop it or run out of Shinies.",
+    "You can only play champions you have unlocked, and Random only picks from your unlocked champions."
+],
+  "champions": [
+    {
+        "type": "nerf",
+        "text": "Captain Oink - Reel and Roast: your next shotgun blast after a hook now deals 25% more damage instead of 50%."
+    }
+],
+  "freshChampions": 1,
+  "freshGame": 10
 };
 
 // =================== END EDIT SECTION ===================
@@ -11718,7 +11780,7 @@ const VERSION_UPDATES = {
     const list = panel.querySelector("#updates-upgrades-list");
     if (!list || typeof HEROES === "undefined") return;
     // Only champions whose upgrades changed are listed, and only the upgrades that changed: [name, before, now].
-    const CHANGES = {};
+    const CHANGES = {1:[["Reel and Roast","After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.","After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s."]]};
     Object.keys(CHANGES).forEach(k => {
       const hero = HEROES[k]; if (!hero) return;
       const li = document.createElement("li");
