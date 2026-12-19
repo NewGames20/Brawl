@@ -1574,9 +1574,9 @@ let introElapsed = 0;
 let announcerTimer = 0;
 const initialStormRadius = 460;
 let stormRadius = initialStormRadius;
-const minStormRadius = 60;
+let minStormRadius = 60;
 // Storm damage ramps up as the storm closes in: 3 per second at the start, 12 per second at its smallest.
-function stormDps() { const p = Math.max(0, Math.min(1, (initialStormRadius - stormRadius) / (initialStormRadius - minStormRadius))); return 3 + 9 * p; }
+function stormDps() { const p = Math.max(0, Math.min(1, (initialStormRadius - stormRadius) / (initialStormRadius - minStormRadius))); return Math.round((3 + 9 * p) * 10) / 10; }
 let matchTime = 0;
 let teamMode = false;      // kept for internal guards; always free-for-all now
 
@@ -3500,14 +3500,44 @@ setInterval(() => { const m = document.getElementById("economy-modal"); document
 
 // GRAPHICS 2.0 (sky, vignette, hit marker, confetti, HUD state)
 function bbHitMarker() { const c = document.getElementById("crosshair"); if(!c) return; c.classList.add("hit"); clearTimeout(c._bbT); c._bbT = setTimeout(() => c.classList.remove("hit"), 150); }
-function bbConfetti() {
-  const cv = document.createElement("canvas"); cv.id = "bb-confetti"; cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
-  const ctx = cv.getContext("2d"), cols = ["#ff5a7a", "#ffd54a", "#5affb0", "#5ac8ff", "#c47aff", "#ffffff"];
-  const ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.5, vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 5, s: 6 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[Math.floor(Math.random() * cols.length)] }));
-  let t = 0, last = performance.now();
-  const f = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt; ctx.clearRect(0, 0, cv.width, cv.height);
-    for(const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
-    if(t < 4.5) requestAnimationFrame(f); else cv.remove(); };
+function bbCelebrate(winnerId, isVictory, short) {
+  const old = document.getElementById("bb-celebrate"); if(old) old.remove();
+  const w = winnerId ? E.find(e => e.netId === winnerId) : null;
+  if(!w && !isVictory) return;
+  const name = w ? String(w.username || HEROES[w.ci].n) : "";
+  const dur = short ? 1.8 : 4;
+  const wrap = document.createElement("div"); wrap.id = "bb-celebrate";
+  wrap.style.cssText = "position:fixed;inset:0;z-index:99990;pointer-events:none;overflow:hidden";
+  const cv = document.createElement("canvas"); cv.width = innerWidth; cv.height = innerHeight; cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
+  const banner = document.createElement("div");
+  banner.style.cssText = "position:absolute;top:9%;left:50%;transform:translateX(-50%) scale(.6);opacity:0;text-align:center;font:900 clamp(30px,6vw,64px) 'Space Grotesk',sans-serif;letter-spacing:3px;color:" + (isVictory ? "#ffe27a" : "#bfe6ff") + ";text-shadow:0 4px 0 #140a24,0 0 30px " + (isVictory ? "#ffb42a" : "#3db8f5") + ";transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .35s";
+  banner.textContent = isVictory ? "VICTORY!" : (name.toUpperCase() + " WINS!");
+  wrap.append(cv, banner); document.body.appendChild(wrap);
+  requestAnimationFrame(() => { banner.style.opacity = "1"; banner.style.transform = "translateX(-50%) scale(1)"; });
+  const ctx = cv.getContext("2d"), cols = isVictory ? ["#ffd54a", "#ffe27a", "#ff9a3a", "#ffffff", "#5affb0", "#ff5a7a"] : ["#5ac8ff", "#9fe0ff", "#c47aff", "#ffffff"];
+  const ps = [];
+  for(let i = 0; i < (short ? 70 : 150); i++) ps.push({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .4, vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 5, s: 6 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length], star: false });
+  for(let i = 0; i < 50; i++) { const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9; ps.push({ x: cv.width / 2, y: cv.height * .3, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, s: 5 + Math.random() * 6, r: 0, vr: .2, c: cols[i % cols.length], star: true }); }
+  let t = 0, last = performance.now(), done = false;
+  const end = () => {
+    if(done) return; done = true;
+    window.removeEventListener("pointerdown", end, true); window.removeEventListener("keydown", end, true);
+    banner.style.opacity = "0"; cv.style.transition = "opacity .25s"; cv.style.opacity = "0";
+    setTimeout(() => wrap.remove(), 300);
+  };
+  window.addEventListener("pointerdown", end, true); window.addEventListener("keydown", end, true);
+  const f = now => {
+    if(done) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for(const p of ps) {
+      p.x += p.vx; p.y += p.vy; p.vy += .06; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if(p.star) { ctx.globalAlpha = Math.max(0, 1 - t / (dur * .6)); ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); } else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    }
+    if(t < dur) requestAnimationFrame(f); else end();
+  };
   requestAnimationFrame(f);
 }
 function bbSkyTick() {
@@ -3602,7 +3632,7 @@ function bbQmTick() {
   if(key !== bbQmKey) {
     bbQmKey = key;
     p.querySelector("#qm-players").innerHTML = searching ? "" : `<div class="qm-count">${roster.length} / 6 in lobby</div><div class="qm-tags">${roster.map(r => entityUsernameTag(r)).join("")}</div>`;
-    p.querySelector("#qm-actions").innerHTML = (alone && !searching ? `<button type="button" class="qm-btn primary" onclick="bbQmStartBots()">\u2694\ufe0f Play vs bots while you wait (earn \u2728)</button>` : "") + `<button type="button" class="qm-btn" onclick="openShop()">\ud83d\udecd Shinies Shop</button><button type="button" class="qm-btn" onclick="openInventory()">\ud83c\udf92 Inventory</button><button type="button" class="qm-btn" onclick="document.getElementById('bb-lb-btn')&&document.getElementById('bb-lb-btn').click()">\ud83c\udfc6 Leaderboard</button>`;
+    p.querySelector("#qm-actions").innerHTML = (searching ? `<button type="button" class="qm-btn" onclick="bbQmRefresh()">\ud83d\udd04 Search again</button>` : "") + (alone && !searching ? `<button type="button" class="qm-btn" onclick="bbQmRefresh()">\ud83d\udd04 Refresh lobbies</button><button type="button" class="qm-btn primary" onclick="bbQmStartBots()">\u2694\ufe0f Play vs bots while you wait (earn \u2728)</button>` : "") + `<button type="button" class="qm-btn" onclick="openShop()">\ud83d\udecd Shinies Shop</button><button type="button" class="qm-btn" onclick="openInventory()">\ud83c\udf92 Inventory</button><button type="button" class="qm-btn" onclick="document.getElementById('bb-lb-btn')&&document.getElementById('bb-lb-btn').click()">\ud83c\udfc6 Leaderboard</button>`;
     p.querySelector("#qm-hero").innerHTML = HEROES.map((c, i) => `<button type="button" class="qm-h ${i === p1HeroChoice ? "on" : ""}" onclick="bbQmPick(${i})" title="${escapeHtml(c.n)}">${c.e}${ownsChampion(i) ? "" : "<i>\ud83d\udd12</i>"}</button>`).join("");
   }
 }
@@ -4644,13 +4674,17 @@ function ventPhase(index,time=matchTime){return ((time+index*.85+(arenaLayoutSee
 // 3s red warning, 8s orange (damaging), 2s blue cool-down (still damaging), then the next zone, never the same one twice in a row.
 // Everything comes from matchTime and the shared layout seed, so all players see and take the same heat.
 const BB_HEAT={start:2,warn:3,orange:8,blue:2,dps:8};BB_HEAT.cycle=BB_HEAT.warn+BB_HEAT.orange+BB_HEAT.blue;
-let bbHeatPolys=null,bbHeatSeq={seed:-1,list:[],state:1},arenaHeat=[];
-function bbHeatBuild(){
-  if(bbHeatPolys)return bbHeatPolys;
-  const defs=[[165,150,66,50,.2],[W-165,150,66,50,.9],[165,H-150,66,50,1.5],[W-165,H-150,66,50,2.2],[W/2,H/2,40,40,.5]];
-  let s=12345;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
-  bbHeatPolys=defs.map(([cx,cz,rx,rz,rot])=>{const n=16,pts=[];for(let i=0;i<n;i++){const a=rot+i/n*Math.PI*2,k=(i%2?.68:1.08)*(.9+rnd()*.3);pts.push([cx+Math.cos(a)*rx*k+(rnd()-.5)*8,cz+Math.sin(a)*rz*k+(rnd()-.5)*8]);}return pts;});
-  return bbHeatPolys;
+let bbHeatCache=null,bbHeatSeq={seed:-1,list:[],state:1},arenaHeat=[];
+function bbHeatGeom(){
+  if(bbHeatCache)return bbHeatCache;
+  let s=424242;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
+  const vz=[],hx=[];for(let z=0;z<=H+72;z+=36)vz.push((rnd()-.5)*56);for(let x=0;x<=W+72;x+=36)hx.push((rnd()-.5)*46);
+  const interp=(arr,t)=>{const u=Math.max(0,t)/36,i=Math.min(arr.length-2,Math.floor(u)),f=u-i;return arr[i]*(1-f)+arr[i+1]*f;};
+  const cx=W/2,cz=H/2,n=20,cp=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.12,k=(i%2?.74:1.1)*(.92+rnd()*.2);cp.push([cx+Math.cos(a)*165*k,cz+Math.sin(a)*118*k]);}
+  // Zones 0-3 are the corners (top-left, top-right, bottom-left, bottom-right), zone 4 is the whole centre. Every point of the floor belongs to exactly one zone.
+  const zoneAt=(x,z)=>{if(bbPointInPoly(x,z,cp))return 4;return (z>cz+interp(hx,x)?2:0)+(x>cx+interp(vz,z)?1:0);};
+  bbHeatCache={cp,vz,hx,zoneAt,interp,cx,cz};return bbHeatCache;
 }
 function bbHeatSeqAt(k){
   if(bbHeatSeq.seed!==arenaLayoutSeed)bbHeatSeq={seed:arenaLayoutSeed,list:[],state:((arenaLayoutSeed^0x51ed270b)>>>0)||1};
@@ -4666,28 +4700,36 @@ function bbHeatState(t){
   return {phase:"cool",zone};
 }
 function bbPointInPoly(x,z,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const xi=p[i][0],zi=p[i][1],xj=p[j][0],zj=p[j][1];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c;}return c;}
-function bbHeatMeshes(){
-  arenaHeat=[];
-  for(const p of bbHeatBuild()){
-    const shape=new THREE.Shape();p.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
-    const geo=new THREE.ShapeGeometry(shape);geo.rotateX(-Math.PI/2);
-    const fill=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));fill.position.y=.7;fill.userData.bbNoOutline=true;mapGroup.add(fill);
-    const pts=p.map(([x,z])=>new THREE.Vector3(x,.9,z));pts.push(pts[0].clone());
-    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2a140c,transparent:true,opacity:.55}));line.userData.bbNoOutline=true;mapGroup.add(line);
-    arenaHeat.push({fill,line});
+function bbHeatMeshes(def){
+  arenaHeat=[];const g=bbHeatGeom(),cell=5,buf=[[],[],[],[],[]];
+  for(let x=0;x<W;x+=cell)for(let z=0;z<H;z+=cell){
+    const mx=x+cell/2,mz=z+cell/2;if(!bbPointInPoly(mx,mz,def.outline))continue;
+    buf[g.zoneAt(mx,mz)].push(x,0,z,x,0,z+cell,x+cell,0,z,x+cell,0,z,x,0,z+cell,x+cell,0,z+cell);
   }
+  for(let i=0;i<5;i++){
+    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(new Float32Array(buf[i]),3));
+    const fill=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+    fill.position.y=.7;mapGroup.add(fill);arenaHeat.push({fill});
+  }
+  // Earthquake cracks along the zone borders
+  const pts=[],add=(x1,z1,x2,z2)=>{const mx=(x1+x2)/2,mz=(z1+z2)/2;if(bbPointInPoly(mx,mz,g.cp)||!bbPointInPoly(mx,mz,def.outline))return;pts.push(new THREE.Vector3(x1,.95,z1),new THREE.Vector3(x2,.95,z2));};
+  for(let z=0;z<H;z+=10)add(g.cx+g.interp(g.vz,z),z,g.cx+g.interp(g.vz,z+10),z+10);
+  for(let x=0;x<W;x+=10)add(x,g.cz+g.interp(g.hx,x),x+10,g.cz+g.interp(g.hx,x+10));
+  for(let i=0;i<g.cp.length;i++){const a=g.cp[i],b=g.cp[(i+1)%g.cp.length];pts.push(new THREE.Vector3(a[0],.95,a[1]),new THREE.Vector3(b[0],.95,b[1]));}
+  const cracks=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2a140c,transparent:true,opacity:.6}));
+  mapGroup.add(cracks);
 }
 function bbHeatVisuals(){
   if(!arenaHeat.length)return;
   const st=(state==="play"&&!demoActive)?bbHeatState(matchTime):{phase:"idle",zone:-1},now=performance.now();
   arenaHeat.forEach((h,i)=>{
-    let col=0xff2a1a,op=0,lc=0x2a140c,lo=.5;
+    let col=0xff2a1a,op=0;
     if(i===st.zone){
-      if(st.phase==="warn"){op=.1+.22*(.5+.5*Math.sin(now/110));lc=0xff4a3a;lo=.9;}
-      else if(st.phase==="hot"){col=0xff8a1f;op=.55+.08*Math.sin(now/180);lc=0xffc15a;lo=1;}
-      else{col=0x4aa8ff;op=.14+.26*(.5+.5*Math.sin(now/110));lc=0x9fd8ff;lo=.9;}
+      if(st.phase==="warn"){op=.1+.22*(.5+.5*Math.sin(now/110));}
+      else if(st.phase==="hot"){col=0xff8a1f;op=.5+.08*Math.sin(now/180);}
+      else{col=0x4aa8ff;op=.14+.26*(.5+.5*Math.sin(now/110));}
     }
-    h.fill.material.color.setHex(col);h.fill.material.opacity=op;h.line.material.color.setHex(lc);h.line.material.opacity=lo;
+    h.fill.material.color.setHex(col);h.fill.material.opacity=op;
   });
 }
 
@@ -4822,7 +4864,7 @@ function updateArenaMechanics(dt){
  try{updateClockwork();}catch(e){}
  if(state!=="play"||demoActive)return;const def=MAPS[selectedMapIndex],auth=!isMultiplayer||isLobbyLeader;
  for(const e of E){if(e.dead)continue;
- if(auth&&def.id==="bbq"){const hs=bbHeatState(matchTime);if((hs.phase==="hot"||hs.phase==="cool")&&hs.zone>=0&&!e.gruffAir&&bbPointInPoly(e.x,e.z,bbHeatBuild()[hs.zone]))hurt(e,BB_HEAT.dps*dt,0,0,null,"heat");}
+ if(auth&&def.id==="bbq"){const hs=bbHeatState(matchTime);if((hs.phase==="hot"||hs.phase==="cool")&&hs.zone>=0&&!e.gruffAir&&!((e.y||0)>2)&&bbHeatGeom().zoneAt(e.x,e.z)===hs.zone)hurt(e,BB_HEAT.dps*dt,0,0,null,"heat");}
  if(auth)for(let i=0;i<def.vents.length;i++){const [x,z,w,d]=def.vents[i];if(ventPhase(i)>=10&&e.x>x-e.r*.3&&e.x<x+w+e.r*.3&&e.z>z-e.r*.3&&e.z<z+d+e.r*.3)hurt(e,17*dt,0,0,null);}
  if(e===pl||(!isMultiplayer&&e.ai))for(const b of def.belts)if(e.x>b[0]&&e.x<b[0]+b[2]&&e.z>b[1]&&e.z<b[1]+b[3]){const nx=e.x+b[4]*42*dt,nz=e.z+b[5]*42*dt;if(!blocked(nx,e.z,e.r))e.x=nx;if(!blocked(e.x,nz,e.r))e.z=nz;}
  }
@@ -4847,7 +4889,8 @@ function build3DMap(def){
  arenaVents.push({top,fire,warning,label});for(let k=0;k<8;k++)arenaBox(x+5+k*(w-10)/7,2.5,z+d/2,2,2,d,wallMat);}
  for(const b of def.belts){arenaBox(b[0]+b[2]/2,1,b[1]+b[3]/2,b[2],2,b[3],new THREE.MeshStandardMaterial({color:0x132d35,roughness:.65,metalness:.45}));for(const side of [-1,1])arenaBox(b[0]+b[2]/2,2,b[1]+b[3]/2+side*b[3]/2,b[2],2,2,trimMat);
  for(let j=0;j<12;j++){const arrow=new THREE.Group();for(const side of [-1,1]){const line=new THREE.Mesh(new THREE.BoxGeometry(12,.7,2),trimMat);line.position.z=side*4;line.rotation.y=side*(b[4]>0?Math.PI/4:-Math.PI/4);arrow.add(line);}arrow.position.set(b[0]+10+j*(b[2]-20)/12,2.6,b[1]+b[3]/2);arrow.userData={belt:b,offset:j*(b[2]-20)/12};mapGroup.add(arrow);arenaBeltArrows.push(arrow);}}
- arenaHeat=[];if(def.id==="bbq")bbHeatMeshes();
+ arenaHeat=[];if(def.id==="bbq")bbHeatMeshes(def);
+ minStormRadius=def.id==="clockwork"?80:60;
  skyDome.material.map=skyTexture(def.id==="bbq"?"forge":"ruins");skyDome.material.needsUpdate=true;rimLight.color.setHex(def.accent);hemiLight.color.setHex(def.id==="bbq"?0xffd2a8:0xcdf3ff);dustMat.color.setHex(def.accent);scene.fog.color.setHex(def.id==="bbq"?0xc9b896:0xb4cdd6);scene.background.setHex(def.id==="bbq"?0x7fb4de:0x7bb6dc);scene.fog.density=.0007;cacheTerrain(def);kitchenSign(def.name.toUpperCase(),def.id==="bbq"?"#ffb567":def.id==="toybox"?"#ffe1a0":"#6ef5eb",def.id);
 }
 
@@ -7447,7 +7490,7 @@ function syncHUD() {
     document.getElementById("jackpot-allin-fill").style.width=`${Math.max(0,Math.min(100,targetEnt.jackpotAllInT/JACKPOT.allInDuration*100))}%`;
   }
 
-  stormTimerDisp.innerText = `STORM: ${Math.round(stormRadius)}m`;
+  stormTimerDisp.innerText = `STORM: ${Math.round(stormRadius)}m \u00b7 ${stormDps().toFixed(1)} dmg/s`;
 }
 
 function showResultScreen(isVictory, winnerId = null, stats = []) {
@@ -7475,7 +7518,7 @@ function showResultScreen(isVictory, winnerId = null, stats = []) {
   lockPrompt.style.display = "none";
   damageOverlay.style.opacity = 0;
   Snd.play(isVictory ? "win" : "lose");
-  try { if(isVictory) bbConfetti(); } catch(e) {}
+  try { bbCelebrate(winnerId, isVictory, false); } catch(e) {}
 
   const w=winnerId?E.find(e=>e.netId===winnerId):null;
  let winnerTag=document.getElementById("bb-result-winner");
@@ -8818,6 +8861,7 @@ function bbQmOpenHost(roomId,gen){
  });
 }
 function bbQmBeat(){
+ try{if(isMultiplayer&&isLobbyLeader&&lobbyIsQuickMatch&&peer&&!peer.destroyed&&peer.disconnected){peer.reconnect();return;}}catch(e){}
  if(bbQmBots&&window.bbSb&&myNetId){window.bbSb.rpc('qm_heartbeat',{p_peer:myNetId,p_players:1,p_phase:'waiting'}).then(()=>{},()=>{});return;}
  if(!window.bbSb||!isMultiplayer||!isLobbyLeader||!lobbyIsQuickMatch||!myNetId)return;
  const phase=(state==='menu'&&!roundVote)?'waiting':'playing';
@@ -8827,6 +8871,40 @@ function bbQmLeave(){
  try{if(window.bbSb&&isMultiplayer&&isLobbyLeader&&lobbyIsQuickMatch&&myNetId)window.bbSb.rpc('qm_leave',{p_peer:myNetId}).then(()=>{},()=>{});}catch(e){}
 }
 setInterval(bbQmBeat,4000);
+let bbQmRefreshing = false;
+// Refresh: look for another open lobby while you are waiting alone (or restart a stuck search).
+window.bbQmRefresh = async function() {
+  if(bbQmRefreshing) return;
+  const sb = window.bbSb;
+  const searching = isMultiplayer && !isLobbyLeader && !(roster && roster.length);
+  if(searching) { quickMatch(); showEconomyToast("Searching again..."); return; }
+  if(!sb || !(lobbyIsQuickMatch && isLobbyLeader && roster.length < 2)) return;
+  bbQmRefreshing = true;
+  const old = myNetId, probe = "brawlbound-room-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  showEconomyToast("Looking for other lobbies...");
+  try {
+    const { data, error } = await sb.rpc("qm_find", { p_peer: probe, p_skip: [old] });
+    if(!error && data && data.role === "join" && data.host && data.host !== old && isLobbyLeader && roster.length < 2) {
+      bbQmLeave(); quickMatch(); qmTriedRooms.add(old);
+    } else {
+      try { sb.rpc("qm_leave", { p_peer: probe }).then(() => {}, () => {}); } catch(e) {}
+      showEconomyToast("No other open lobbies right now. You are still waiting.");
+    }
+  } catch(e) {
+    try { sb.rpc("qm_leave", { p_peer: probe }).then(() => {}, () => {}); } catch(_) {}
+    showEconomyToast("Could not check lobbies. Try again in a moment.");
+  }
+  bbQmRefreshing = false;
+};
+// Remove a hosted quick-match lobby from the list right away when the tab closes or reloads
+window.addEventListener("pagehide", () => {
+  try {
+    if(window.bbSb && isMultiplayer && isLobbyLeader && lobbyIsQuickMatch && myNetId) {
+      const c = window.bbSb;
+      fetch(c.supabaseUrl + "/rest/v1/rpc/qm_leave", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: c.supabaseKey, Authorization: "Bearer " + c.supabaseKey }, body: JSON.stringify({ p_peer: myNetId }) }).catch(() => {});
+    }
+  } catch(e) {}
+});
 window.quickMatch = function() {
   if(!requireLocalAccount()) return;
   bbQmTries=0;bbQmActive=true;bbQmBots=false;bbQmStart=Date.now();
@@ -11719,12 +11797,15 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "SEASON 1",
   "game": [
-    "Storm damage now ramps up: 3 per second when the storm starts, rising to 12 per second as it closes in.",
+    "Storm damage now ramps up in 0.1 steps: 3.0 per second when the storm starts, rising to 12.0 per second as it closes in. The current damage shows next to the storm size at the top right.",
+    "Clockwork Workshop: the storm now stops at a slightly bigger circle in the middle.",
+    "Victory celebration: confetti and a banner play for about 4 seconds on the result screen. Click or press any key to skip it.",
+    "Quick Match: new Refresh lobbies button while you wait alone (and Search again while searching), lobbies are removed right away when a host closes the tab, and a host who loses connection reconnects instead of staying listed.",
     "Clockwork Workshop: the gap between the middle walls in the first wall shift is wider, so every champion (Gruff, Bruno, Oink and Mica's Bastion included) can fit through.",
     "Shinies Shop is now its own full page, like Inventory, with a sidebar for the crates and the Daily Market.",
     "Tether now has a weapon skin (Candy Spool) and a champion skin (Carnival Tether) in the crates.",
     "Play Solo now uses the normal map vote screen before the first round.",
-    "BBQ Bay: the old fire vents are gone. Heat Rotation: five cracked patches of floor (four in the corners, one small one in the middle) take turns heating up, one at a time, never the same one twice in a row.",
+    "BBQ Bay: the old fire vents are gone. Heat Rotation: the whole floor is split into five cracked zones (four corners and a big centre) that take turns heating up, one at a time, never the same one twice in a row. Gruff is not hurt by it while he is flying.",
     "How it works: a zone blinks red for 3s as a warning, burns orange for 8s, then blinks blue for 2s before it cools. Standing on a heated zone deals damage over time.",
     "2v2 Quick Match preview: a gold-bordered button on the main menu shows what is coming (join a live lobby of up to 4).",
     "Inventory: a small reminder next to the title says you can press Space to close it.",
@@ -11777,7 +11858,7 @@ const VERSION_UPDATES = {
     }
 ],
   "freshChampions": 9,
-  "freshGame": 17
+  "freshGame": 20
 };
 
 // =================== END EDIT SECTION ===================
