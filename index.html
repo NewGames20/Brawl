@@ -1019,8 +1019,8 @@ body.bb-econ-open #bb-btns{display:none!important}
 #bb-confetti{position:fixed;inset:0;z-index:300;pointer-events:none}
 </style>
 <style id="bb-season1-style">
-.bb-card-challenges.gold{background:linear-gradient(180deg,#e9d49a 0%,#cfae5e 52%,#a98334 100%)!important;border-color:#f1e2b4!important;color:#2e2007!important;text-shadow:0 1px 0 rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(90,60,5,.35),0 0 8px rgba(214,178,92,.3)}
-.hero-card.mastered{border-color:#cfae5e!important;box-shadow:0 0 0 1px #cfae5e,0 0 12px rgba(214,178,92,.2),inset 0 1px 0 rgba(255,255,255,.12)}
+.bb-card-challenges.gold{background:linear-gradient(180deg,#ffe27a,#f5b52e)!important;border-color:#fff1a8!important;color:#3a2600!important;box-shadow:0 0 10px rgba(255,205,70,.55)}
+.hero-card.mastered{border-color:#ffd24a!important;box-shadow:0 0 0 1px #ffd24a,0 0 18px rgba(255,205,70,.35)}
 body.bb-qm-wait #bb-btns{display:none!important}
 .bb-auto-lab{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font:800 12px Outfit,sans-serif;color:#ffe3a0;cursor:pointer}
 </style>
@@ -1051,6 +1051,11 @@ body.bb-qm-wait #bb-btns{display:none!important}
 .shop-wrap .loot-card{padding:14px;border-radius:18px;gap:9px;border-width:2px}
 .shop-wrap .loot-card-top{font-size:15px}
 @media(max-width:860px){.shop-wrap .inv-side{position:static}}
+</style>
+<style id="bb-season1e-style">
+#bb-roll-notice{position:fixed;left:50%;top:34%;transform:translate(-50%,0);z-index:60;pointer-events:none;font:900 clamp(22px,3.6vw,40px) "Space Grotesk",sans-serif;letter-spacing:3px;opacity:0;text-shadow:0 3px 0 #140a24,0 0 22px currentColor}
+#bb-roll-notice.crit{color:#ffd54a}#bb-roll-notice.weak{color:#9aa8c4}
+@keyframes bbRollPop{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}70%{opacity:1;transform:translate(-50%,-6px) scale(1)}100%{opacity:0;transform:translate(-50%,-22px) scale(1)}}
 </style>
 </head>
 <body>
@@ -1301,7 +1306,7 @@ HEROES.push({n:"Kamo",e:"\ud83e\udd8e",w:"\ud83d\udd2b",wn:"Tag Spitter",role:"A
  a1n:"Tongue Snatch",a1cd:12,a1d:"Flick a fast tongue up to 270 units (speed 1300). The tongue is wide (about 22 units across). It can also snatch the weapon of Tinker's Turret, jamming it for 2.5 seconds. A hit deals 10 damage, disarms the target (no basic attacks, abilities still work, and their weapon disappears from their model) for 2.5 seconds if they are ranged or 3 seconds if they are melee, slows them 30% for 2 seconds and drags them 65 units toward you. If the tongue misses, 3 seconds of the cooldown are refunded. The 12-second cooldown starts when the tongue is back in.",
  a2n:"Camouflage",a2cd:14,a2d:"Turn fully invisible for 6 seconds (not invulnerable) and move 30% faster. You break free of any trap (Tether's Snare, Oink's hook and similar) and cannot be slowed while invisible. Enemies and bots cannot see or target you, and you have no nameplate. Attacks and Tongue Snatch from hiding deal 50% more damage, but expose you for 1 second before you vanish again. Taking damage also reveals you for 1 second (marked REVEALED). Neither ends the effect. The 14-second cooldown starts when Camouflage ends.",
  d:""});
-HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:"Diver",roleCol:"#c9a36b",hp:180,sp:150,col:0x8f6a42,cd:.7,melee:true,atkRange:90,ab1Range:300,ab2Range:260,isNew:true,
+HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:"Diver",roleCol:"#c9a36b",hp:180,sp:145,col:0x8f6a42,cd:.7,melee:true,atkRange:90,ab1Range:300,ab2Range:260,isNew:true,
  ad:"Rake enemies with fast Stone Talons for 13 damage every 0.7 seconds (about 19 damage per second). The talons hit in a small 90-degree arc and reach about 90 units, farther than Bruno's hammer.",
  a1n:"Skyfall",a1cd:15,a1d:"Rise high into the air over 0.35 seconds and hover for up to 3 seconds, steering at 110% speed (no attacks). While airborne you cannot be hit by melee attacks, ground zones, area blasts or ground-rolling shots, and only shots aimed up high enough to reach you can still hit you (normal ground-level shots pass underneath). If you are already tethered when you press it, you are pulled to the ground and Skyfall is wasted; if you are already airborne, you cannot be tethered. The camera rises with you and a shadow ring on the floor shows everyone where you will land. Press Skyfall or Plumage again to cancel and drop at any time, or let the timer run out: radius 70, knockback 200, and you take 40% less damage for 1 second. Damage and stun grow with air time: dropping at 0.4 seconds deals 10 damage and a 0.5 second stun, a full hover deals 30 damage and a 1.5 second stun. The 15-second cooldown starts when you land.",
  a2n:"Plumage",a2cd:11,a2d:"Fluff up a golden feather shield with 50 HP for up to 5 seconds. Every point of damage it absorbs is stored as feather charge. Press again, or let the shield break or expire, to fire a fan of 5 feathers forward (about 230 units); each feather deals more damage the more the shield absorbed (5 to 12 each). Only works on the ground. The 11-second cooldown starts when the shield ends.",
@@ -1335,6 +1340,14 @@ HEROES[6].a1d=HEROES[6].a1d.replace(/\d+\u00b0 front arc/,`${COMBAT_SETTINGS.den
 HEROES[6].ad=HEROES[6].ad.replace('Longsword: ',`Longsword: Attacks cover a ${COMBAT_SETTINGS.dentleyAttackDegrees}-degree arc in front of Dentley. `).replace('Dagger: ',`Dagger: Attacks cover a ${COMBAT_SETTINGS.squireAttackDegrees}-degree arc. `);
 
 const JACKPOT={hero:7,baseDamage:13,allInDamage:17,flipDuration:1,allInDuration:8,wagerFraction:0.20,allInSpeedBonus:0.25,luckTime:10,badLuckTime:6,headsStart:0.55};
+function bbRollNotice(k){
+  if(!(k>0))return;
+  let el=document.getElementById("bb-roll-notice");
+  if(!el){el=document.createElement("div");el.id="bb-roll-notice";document.body.appendChild(el);}
+  el.textContent=k===2?"CRIT! x2 DAMAGE":"WEAK x0.5 DAMAGE";
+  el.className=k===2?"crit":"weak";
+  el.style.animation="none";void el.offsetWidth;el.style.animation="bbRollPop .9s ease-out forwards";
+}
 function jackpotHeadsBase(e){return hasUp(e,7,2)?0.6:JACKPOT.headsStart;}
 function jackpotSpeedMul(e){return e.ci===JACKPOT.hero?1+0.05*(e.luck||0)+(e.jackpotAllInT>0?JACKPOT.allInSpeedBonus:0):1;}
 
@@ -1581,7 +1594,10 @@ let minStormRadius = 60;
 // Storm damage ramps up as the storm closes in: 3 per second at the start, 12 per second at its smallest.
 function stormDps() { const p = Math.max(0, Math.min(1, (initialStormRadius - stormRadius) / (initialStormRadius - minStormRadius))); return Math.round((3 + 9 * p) * 10) / 10; }
 let matchTime = 0;
-let teamMode = false;      // kept for internal guards; always free-for-all now
+let teamMode = false;      // true only in 2v2 Quick Match
+let bb2v2 = false;         // current lobby/match is 2v2 Quick Match
+const bbTv = { teams: null, ids: "", score: [0, 0], keep: false, round: 1, done: false };
+const BB_TV_NAMES = ["BLUE", "RED"];
 
 // FFA QUICK MATCH STATE
 let quickMatchRooms = null;    // room IDs left to try while joining (null = not in quick match)
@@ -3668,14 +3684,15 @@ function bbQmTick() {
   else if(roster.length < 2) status = "You are the only one here. Waiting for opponents\u2026";
   else if(qmClientCountdown !== null && qmClientCountdown > 0) status = "Opponent found! Match starts in " + qmClientCountdown + "s";
   else status = "Opponent found! Getting ready\u2026";
-  p.querySelector("#qm-status").textContent = status;
+  p.querySelector("#qm-status").textContent = status + (bb2v2 && !searching && roster.length >= 2 && roster.length < 4 ? " \u00b7 empty spots will be filled with bots" : "");
+  p.querySelector(".qm-title").textContent = bb2v2 ? "\u2694\ufe0f 2V2 QUICK MATCH" : "\u26a1 FFA QUICK MATCH";
   p.querySelector("#qm-timer").textContent = elapsed;
   const n = window.bbOnlineCount || 0;
   p.querySelector("#qm-online").textContent = n > 1 ? n + " players online" : (n === 1 ? "you are the only one online right now" : "");
   const key = JSON.stringify([searching, alone, (roster || []).map(r => [r.id, r.hero, r.username]), p1HeroChoice, HEROES.map((_, i) => ownsChampion(i))]);
   if(key !== bbQmKey) {
     bbQmKey = key;
-    p.querySelector("#qm-players").innerHTML = searching ? "" : `<div class="qm-count">${roster.length} / 6 in lobby</div><div class="qm-tags">${roster.map(r => entityUsernameTag(r)).join("")}</div>`;
+    p.querySelector("#qm-players").innerHTML = searching ? "" : `<div class="qm-count">${roster.length} / ${bb2v2 ? 4 : 6} in lobby</div><div class="qm-tags">${roster.map(r => entityUsernameTag(r)).join("")}</div>`;
     p.querySelector("#qm-actions").innerHTML = (searching ? `<button type="button" class="qm-btn" onclick="bbQmRefresh()">\ud83d\udd04 Search again</button>` : "") + (alone && !searching ? `<button type="button" class="qm-btn" onclick="bbQmRefresh()">\ud83d\udd04 Refresh lobbies</button><button type="button" class="qm-btn primary" onclick="bbQmStartBots()">\u2694\ufe0f Play vs bots while you wait (earn \u2728)</button>` : "") + `<button type="button" class="qm-btn" onclick="openShop()">\ud83d\udecd Shinies Shop</button><button type="button" class="qm-btn" onclick="openInventory()">\ud83c\udf92 Inventory</button><button type="button" class="qm-btn" onclick="document.getElementById('bb-lb-btn')&&document.getElementById('bb-lb-btn').click()">\ud83c\udfc6 Leaderboard</button>`;
     p.querySelector("#qm-hero").innerHTML = HEROES.map((c, i) => `<button type="button" class="qm-h ${i === p1HeroChoice ? "on" : ""}" onclick="bbQmPick(${i})" title="${escapeHtml(c.n)}">${c.e}${ownsChampion(i) ? "" : "<i>\ud83d\udd12</i>"}</button>`).join("");
   }
@@ -4756,13 +4773,22 @@ function bbHeatMeshes(def){
     const fill=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
     fill.position.y=.7;mapGroup.add(fill);arenaHeat.push({fill});
   }
-  // Earthquake cracks along the zone borders
-  const pts=[],add=(x1,z1,x2,z2)=>{const mx=(x1+x2)/2,mz=(z1+z2)/2;if(bbPointInPoly(mx,mz,g.cp)||!bbPointInPoly(mx,mz,def.outline))return;pts.push(new THREE.Vector3(x1,.95,z1),new THREE.Vector3(x2,.95,z2));};
-  for(let z=0;z<H;z+=10)add(g.cx+g.interp(g.vz,z),z,g.cx+g.interp(g.vz,z+10),z+10);
-  for(let x=0;x<W;x+=10)add(x,g.cz+g.interp(g.hx,x),x+10,g.cz+g.interp(g.hx,x+10));
-  for(let i=0;i<g.cp.length;i++){const a=g.cp[i],b=g.cp[(i+1)%g.cp.length];pts.push(new THREE.Vector3(a[0],.95,a[1]),new THREE.Vector3(b[0],.95,b[1]));}
-  const cracks=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2a140c,transparent:true,opacity:.6}));
-  mapGroup.add(cracks);
+  // Earthquake cracks along the zone borders: thick jagged fissures with a glowing lava seam
+  const hn=(x,z)=>{const s=Math.sin(x*12.9898+z*78.233)*43758.5453;return s-Math.floor(s);};
+  const jit=(x,z)=>[x+(hn(x,z)-.5)*5,z+(hn(z,x+7)-.5)*5];
+  const segs=[],okMid=(x,z)=>!bbPointInPoly(x,z,g.cp)&&bbPointInPoly(x,z,def.outline);
+  const addSeg=(x1,z1,x2,z2)=>{if(!okMid((x1+x2)/2,(z1+z2)/2))return;const a=jit(x1,z1),b=jit(x2,z2);segs.push([a[0],a[1],b[0],b[1]]);};
+  const branches=[];
+  for(let z=0;z<H;z+=6){const x1=g.cx+g.interp(g.vz,z),x2=g.cx+g.interp(g.vz,z+6);addSeg(x1,z,x2,z+6);if(hn(x1,z)>.86&&okMid(x1,z))branches.push([x1,z,hn(z,x1)>.5?1:-1,0]);}
+  for(let x=0;x<W;x+=6){const z1=g.cz+g.interp(g.hx,x),z2=g.cz+g.interp(g.hx,x+6);addSeg(x,z1,x+6,z2);if(hn(x,z1)>.86&&okMid(x,z1))branches.push([x,z1,hn(z1,x)>.5?1:-1,1]);}
+  for(let i=0;i<g.cp.length;i++){const a=g.cp[i],b=g.cp[(i+1)%g.cp.length],n=4;for(let k=0;k<n;k++){const t1=k/n,t2=(k+1)/n;const x1=a[0]+(b[0]-a[0])*t1,z1=a[1]+(b[1]-a[1])*t1,x2=a[0]+(b[0]-a[0])*t2,z2=a[1]+(b[1]-a[1])*t2;const p=jit(x1,z1),q=jit(x2,z2);segs.push([p[0],p[1],q[0],q[1]]);}}
+  const fine=[];
+  for(const [bx,bz,sgn,ax] of branches){let x=bx,z=bz,ang=(ax?Math.PI/2:0)+sgn*(.9+hn(bx,bz)*.7);const len=3+Math.floor(hn(bz,bx)*3);for(let k=0;k<len;k++){const nx=x+Math.cos(ang)*7,nz=z+Math.sin(ang)*7;if(okMid(nx,nz))fine.push([x,z,nx,nz]);x=nx;z=nz;ang+=(hn(x,z)-.5)*1.1;}}
+  const ribbon=(list,width,color,opacity,y)=>{const pos=[];for(const [x1,z1,x2,z2] of list){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz)||1,nx=-dz/len,nz=dx/len,w1=width*(.55+.9*hn(x1,z1))/2,w2=width*(.55+.9*hn(x2,z2))/2;pos.push(x1+nx*w1,0,z1+nz*w1,x1-nx*w1,0,z1-nz*w1,x2+nx*w2,0,z2+nz*w2,x2+nx*w2,0,z2+nz*w2,x1-nx*w1,0,z1-nz*w1,x2-nx*w2,0,z2-nz*w2);}const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(new Float32Array(pos),3));const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false,side:THREE.DoubleSide}));m.position.y=y;mapGroup.add(m);return m;};
+  const all=segs.concat(fine);
+  ribbon(all,11,0x2a0f04,.38,.82);
+  ribbon(all,6,0x0d0603,.95,.9);
+  ribbon(all,2.4,0xff7a22,.75,.98);
 }
 function bbHeatVisuals(){
   if(!arenaHeat.length)return;
@@ -5974,7 +6000,7 @@ function applyAbilitySnapshotState(entity, item) {
   entity.jackpotEffectX=Number.isFinite(item.jex)?item.jex:entity.x;
   entity.jackpotEffectZ=Number.isFinite(item.jez)?item.jez:entity.z;
   entity.jackpotEffectA=Number.isFinite(item.jea)?item.jea:entity.a;
-  entity.jackpotSlowT=Math.max(0,Number(item.jst)||0);entity.luck=item.jlk|0;entity.luckT=Math.max(0,Number(item.jlt)||0);entity.badLuck=item.jbl|0;entity.badLuckT=Math.max(0,Number(item.jbt)||0);entity.jackpotHeadsP=Number(item.jhp)||0.55;entity.osPending=(Number(item.jos)||0)>0;entity.osT=Number(item.jos)||0;entity.osLockT=Math.max(0,Number(item.jol)||0);
+  entity.jackpotSlowT=Math.max(0,Number(item.jst)||0);if((item.jrs|0)>(entity.jRollSeq||0)){entity.jRollSeq=item.jrs|0;if(entity===pl&&(item.jrk|0)>0)bbRollNotice(item.jrk|0);}entity.luck=item.jlk|0;entity.luckT=Math.max(0,Number(item.jlt)||0);entity.badLuck=item.jbl|0;entity.badLuckT=Math.max(0,Number(item.jbt)||0);entity.jackpotHeadsP=Number(item.jhp)||0.55;entity.osPending=(Number(item.jos)||0)>0;entity.osT=Number(item.jos)||0;entity.osLockT=Math.max(0,Number(item.jol)||0);
 }
 
 const BOT_PERSONALITIES = [
@@ -5991,7 +6017,7 @@ function mk(ci, x, z, playerNum, netId = null, team = null, username = null, tag
   const selectedTagCosmetics = tagCosmetics ? sanitizeCosmeticSelection(tagCosmetics) : (isLocalP1 ? getNameplateCosmeticIds() : { ...DEFAULT_COSMETIC_SELECTION });
   const selectedSkins = skins ? sanitizeSkinSelection(skins) : (isLocalP1 ? getSkinSelection() : sanitizeSkinSelection(null));
   const personality = BOT_PERSONALITIES[Math.floor(Math.random() * BOT_PERSONALITIES.length)];
-  const ai = (isLocalP1 || isMultiplayer || (netId && !netId.startsWith("bot_"))) ? null : {
+  const ai = (isLocalP1 || (isMultiplayer && !(isLobbyLeader && netId && netId.startsWith("bot_"))) || (netId && !netId.startsWith("bot_"))) ? null : {
     difficulty:aiDifficulty,
     personality: personality.id,
     risk: personality.risk, rangeBias: personality.range, pickupBias: personality.pickup,
@@ -6736,8 +6762,9 @@ function executeBasicAttack(e) {
     const roll=Math.random(),mult=roll<0.1?2:(roll<0.2?0.5:1);
     const damage=Math.round(base*mult*10)/10;
     if(hasUp(e,7,0)&&!allIn)e.c1=.6;
-    if(mult!==1&&e===pl)spawnDamageNumber(e.x,e.z,mult===2?"CRIT":"WEAK",mult===2?"#ffd166":"#9aa3b8");
-    shot(e,e.a,{t:"jackpot_bullet",s:660,d:damage,kb:35,life:0.606,unreflectable:allIn});
+    e.jRollSeq=(e.jRollSeq||0)+1;e.jRoll=mult===2?2:(mult===0.5?1:0);
+    if(e===pl)bbRollNotice(e.jRoll);
+    shot(e,e.a,{t:"jackpot_bullet",s:660,d:damage,kb:35,life:0.579,unreflectable:allIn});
     return;
   }
   if(e.ci === 6) {
@@ -6772,7 +6799,7 @@ function attack(e) {
   if(e.ci === 11 && bbMicaBusy(e)) return;
   // Send the intent BEFORE executing locally so movement abilities (Blink, Backdraft)
   // aren't applied twice on remote machines from the post-move position.
-  if(isMultiplayer) sendActionIntent("ATTACK", e.a, e.x, e.z);
+  if(isMultiplayer) sendActionIntent("ATTACK", e.a, e.x, e.z, e);
   executeAttack(e);
 }
 
@@ -6916,7 +6943,7 @@ function ability1(e) {
   if(e.ci === 4 && e.c2 > 0) return;
   if(e.ci === 13 && (e.c2 > 0 || e.kamoTongue)) return;
   if(e.ci === 14 && !e.gruffAir && e.c2 > 0) return;
-  if(isMultiplayer) sendActionIntent("AB1", e.a, e.x, e.z);
+  if(isMultiplayer) sendActionIntent("AB1", e.a, e.x, e.z, e);
   executeAbility1(e);
 }
 
@@ -7067,16 +7094,16 @@ function ability2(e) {
   if(e.ci === 4 && e.c3 > 0) return;
   if(e.ci === 13 && (e.c3 > 0 || (e.kamoCamoT || 0) > 0)) return;
   if(e.ci === 14 && !e.gruffAir && !(e.plumT > 0) && e.c3 > 0) return;
-  if(isMultiplayer) sendActionIntent("AB2", e.a, e.x, e.z);
+  if(isMultiplayer) sendActionIntent("AB2", e.a, e.x, e.z, e);
   executeAbility2(e);
 }
 
 function ability3(e) {
  if(e.ci===8){if(isMultiplayer)sendActionIntent("AB3",e.a,e.x,e.z);executeAbility3(e);return;}
 
-  if(true||e.ci!==JACKPOT.hero)return;
+  if(e.ci!==JACKPOT.hero)return;
   if(hostVisibilityPaused && isMultiplayer)return;
-  if(isMultiplayer)sendActionIntent("AB3",e.a,e.x,e.z);
+  if(isMultiplayer)sendActionIntent("AB3",e.a,e.x,e.z,e);
   executeAbility3(e);
 }
 
@@ -7626,14 +7653,22 @@ function endMatch(winnerId, winnerTeam = null) {
     id: e.netId, ci: e.ci, username: e.username, tagCosmetics: sanitizeCosmeticSelection(e.tagCosmetics), k: e.kills, d: Math.round(e.dmg),
     t: Math.round(e.dead ? (e.deathTime || 0) : matchTime), dead: e.dead
   }));
+  let tv = null;
+  if(bb2v2 && teamMode) {
+    if(winnerTeam === 0 || winnerTeam === 1) bbTv.score[winnerTeam]++;
+    const done = bbTv.score[0] >= 2 || bbTv.score[1] >= 2;
+    bbTv.keep = !done; bbTv.done = done;
+    tv = { score: bbTv.score.slice(), done };
+  }
   if(isMultiplayer && isLobbyLeader) {
     outgoingSeq++;
-    broadcastToPeers({ type: "MATCH_END", winnerId, winnerTeam, stats, seq: outgoingSeq });
+    broadcastToPeers({ type: "MATCH_END", winnerId, winnerTeam, stats, tv, seq: outgoingSeq });
   }
   const iWon = teamMode
     ? (winnerTeam !== null && winnerTeam !== undefined && pl && pl.team === winnerTeam)
     : (winnerId !== null && winnerId !== undefined && winnerId === myNetId);
   showResultScreen(iWon,winnerId,stats);
+  if(tv) bbTvResultText(winnerTeam, tv);
   beginRematchCountdown();
 }
 
@@ -7791,11 +7826,11 @@ function gen4LetterCode() {
   return res;
 }
 
-function sendActionIntent(act, a, x, z) {
+function sendActionIntent(act, a, x, z, ent) {
   if(hostVisibilityPaused && isMultiplayer) return;
   outgoingSeq++;
   sendPatchInput(false,false);
-  const packet = { type: "ACTION_INTENT", id: myNetId, act, a, x, z, seq: outgoingSeq };
+  const packet = { type: "ACTION_INTENT", id: (ent && ent !== pl && ent.netId) ? ent.netId : myNetId, act, a, x, z, seq: outgoingSeq };
   if(isLobbyLeader) {
     broadcastToPeers(packet);
   } else if(leaderId && peerConnections.has(leaderId)) {
@@ -7859,6 +7894,7 @@ const HOST_DISCONNECT_MESSAGE = "Sorry, the host disconnected or was removed fro
 
 function leaveLobby(msg) {
  bbQmLeave();
+ bb2v2 = false; teamMode = false; bbTv.keep = false; bbTv.teams = null;
  draftActive=false;document.getElementById("upgrade-draft")?.style.setProperty("display","none");
   clearRoundVote();
   msg = String(msg || "").replace(/[<>]/g, "");
@@ -7926,7 +7962,7 @@ function setupConnectionEvents(conn) {
       outgoingSeq++;
       broadcastToPeers({ type: "ROSTER_SYNC", roster, leaderId, quickMatch: !!(quickMatchHosted || lobbyIsQuickMatch || matchIsQuickMatch), seq: outgoingSeq });
       if(roundVote)broadcastRoundVote();
-      if(wasLobbyMember&&roster.length<=1){leaveLobby("The lobby emptied out! You were alone, and lobbies don't grow on trees. Time to find some players.");return;}
+      if(wasLobbyMember&&roster.length<=1){if(bbHostKeepLobby())return;leaveLobby("The lobby emptied out! You were alone, and lobbies don't grow on trees. Time to find some players.");return;}
     }
 
     // A failed FFA Quick Match join attempt (room gone or rejected) \u2014 try the next room.
@@ -7960,7 +7996,7 @@ function setupConnectionEvents(conn) {
       outgoingSeq++;
       broadcastToPeers({type:"ROSTER_SYNC",roster,leaderId,quickMatch:!!(quickMatchHosted||lobbyIsQuickMatch||matchIsQuickMatch),seq:outgoingSeq});
       if(roundVote)broadcastRoundVote();
-      if(roster.length<=1){leaveLobby("The lobby emptied out! You were alone, and lobbies don't grow on trees. Time to find some players.");return;}
+      if(roster.length<=1){if(bbHostKeepLobby())return;leaveLobby("The lobby emptied out! You were alone, and lobbies don't grow on trees. Time to find some players.");return;}
     }
     if(conn.peer === leaderId && isMultiplayer && !isLobbyLeader) {
       if(bbHostLost(conn.peer))return;
@@ -8067,7 +8103,8 @@ function startReceivedRound(data) {
     data.spawns&&typeof data.spawns==="object"?data.spawns:{},
     data.heroes&&typeof data.heroes==="object"?data.heroes:{},
     data.identities&&typeof data.identities==="object"?data.identities:{},
-    !!data.quickMatch
+    !!data.quickMatch,
+    data.twoV&&typeof data.twoV==="object"&&data.twoV.teams?data.twoV:null
   );
 }
 
@@ -8158,7 +8195,7 @@ function handleIncomingData(conn, data) {
     const skins = sanitizeSkinSelection(data.skins || (r && r.skins));
     if(!r) {
       // Seat check happens again here so two simultaneous joiners can't overfill the lobby
-      if(roster.length >= 6) {
+      if(roster.length >= (bb2v2 ? 4 : 6)) {
         try { conn.send({ type: "REJECT", reason: "Lobby full" }); } catch(e) {}
         setTimeout(() => { try { conn.close(); } catch(e) {} }, 200);
         return;
@@ -8358,6 +8395,7 @@ function handleIncomingData(conn, data) {
     const iWon = data.winnerId === myNetId ||
       (data.winnerTeam != null && data.winnerTeam !== undefined && pl && pl.team === data.winnerTeam);
     showResultScreen(iWon, data.winnerId, data.stats || []);
+    if(data.tv) bbTvResultText(data.winnerTeam, data.tv);
   }
   else if(data.type === "ACTION_INTENT") {
     if(hostVisibilityPaused || state !== "play") return;
@@ -8465,7 +8503,7 @@ setInterval(() => {
         o.jph=!!e.jackpotPityHead;o.jct=e.jackpotCoinT||0;o.jah=e.jackpotAutoHeads||0;
         o.jat=e.jackpotAllInT||0;o.jw=e.jackpotWager||0;o.jap=!!e.jackpotAllInPaid;
         o.jsh=e.jackpotShield||0;o.jd=e.jackpotDice||0;o.jdt=e.jackpotDiceT||0;o.jdr=e.jackpotDiceRollT||0;
-        o.jdp=!!e.jackpotDicePending;o.jex=e.jackpotEffectX;o.jez=e.jackpotEffectZ;o.jea=e.jackpotEffectA;o.jlk=e.luck||0;o.jlt=e.luckT||0;o.jbl=e.badLuck||0;o.jbt=e.badLuckT||0;o.jhp=e.jackpotHeadsP||0.55;o.jos=e.osPending?e.osT:0;o.jol=e.osLockT||0;
+        o.jdp=!!e.jackpotDicePending;o.jex=e.jackpotEffectX;o.jez=e.jackpotEffectZ;o.jea=e.jackpotEffectA;o.jrs=e.jRollSeq|0;o.jrk=e.jRoll|0;o.jlk=e.luck||0;o.jlt=e.luckT||0;o.jbl=e.badLuck||0;o.jbt=e.badLuckT||0;o.jhp=e.jackpotHeadsP||0.55;o.jos=e.osPending?e.osT:0;o.jol=e.osLockT||0;
       }
       else if(e.ci === 14) { o.gfa=e.gruffAir?e.gruffT:-1; o.gfp=e.plumT>0?e.plumT:0; o.gfh=e.plumHP>0?e.plumHP:0; o.gfq=e.plumStored||0; }
       else if(e.ci === 13) { o.kc=e.kamoCamoT>0?e.kamoCamoT:0; }
@@ -8646,7 +8684,7 @@ function wireHostPeer() {
 
   peer.on("connection", conn => {
     if(bbQmBots) bbQmEndBots(true);
-    if(roster.length >= 6) {
+    if(roster.length >= (bb2v2 ? 4 : 6)) {
       // Wait for the connection to open before sending the rejection
       conn.on("open", () => {
         try { conn.send({ type: "REJECT", reason: "Lobby full" }); } catch(e) {}
@@ -8674,6 +8712,7 @@ function wireHostPeer() {
 }
 
 window.hostMultiplayerLobby = function() {
+  bb2v2 = false; teamMode = false;
   if(!requireLocalAccount()) return;
   stopDemo();
   matchIsQuickMatch = false;
@@ -8699,6 +8738,7 @@ window.hostMultiplayerLobby = function() {
 };
 
 window.joinMultiplayerLobby = function() {
+  bb2v2 = false; teamMode = false;
   if(!requireLocalAccount()) return;
   stopDemo();
   const codeIn = document.getElementById("lobby-code-in");
@@ -8885,17 +8925,27 @@ function ensureLivePeer(then) {
 // FFA Quick Match v2: backend matchmaking (no manual hosting / no Start button)
 const QM_START_DELAY=10,QM_FULL_DELAY=3;
 let bbQmTries=0;
+function bbQmRoomId(is2v2){
+ const rc=()=>Math.random().toString(36).slice(2,3).toUpperCase()||"A";
+ let first=is2v2?"V":rc(); if(!is2v2&&first==="V")first="W";
+ return "brawlbound-room-"+first+Math.random().toString(36).slice(2,5).toUpperCase();
+}
 async function bbQmFind(){
  const gen=qmGen,sb=window.bbSb;
  if(!sb){leaveLobby('Sign in to play FFA Quick Match.');return;}
- if(++bbQmTries>12){leaveLobby('FFA Quick Match could not find a lobby. Please try again.');return;}
- const hostId='brawlbound-room-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ if(++bbQmTries>24){leaveLobby((bb2v2?'2v2':'FFA')+' Quick Match could not find a lobby. Please try again.');return;}
+ const hostId=bbQmRoomId(bb2v2);
  try{
   const {data,error}=await sb.rpc('qm_find',{p_peer:hostId,p_skip:[...qmTriedRooms]});
   if(gen!==qmGen)return;
   if(error||!data){console.warn('qm_find',error);leaveLobby('\u26A1 FFA Quick Match is unavailable right now. Try again in a moment!');return;}
   menu('\u26A1 FFA Quick Match: '+(data.role==='join'?'joining the fullest lobby...':'opening a new lobby...'));
-  if(data.role==='join'){quickMatchRooms=[data.host];tryNextQuickMatchRoom();return;}
+  if(data.role==='join'){
+   // FFA and 2v2 share one lobby list: 2v2 hosts have ids starting with V, FFA hosts never do
+   const hostIs2v2=String(data.host).startsWith('brawlbound-room-V');
+   if(hostIs2v2!==bb2v2){qmTriedRooms.add(data.host);bbQmFind();return;}
+   quickMatchRooms=[data.host];tryNextQuickMatchRoom();return;
+  }
   bbQmOpenHost(hostId,gen);
  }catch(err){if(gen===qmGen){console.warn(err);leaveLobby('\u26A1 FFA Quick Match is unavailable right now. Try again in a moment!');}}
 }
@@ -8960,8 +9010,9 @@ window.addEventListener("pagehide", () => {
     }
   } catch(e) {}
 });
-window.quickMatch = function() {
+window.bbQuickMatchStart = function(is2v2) {
   if(!requireLocalAccount()) return;
+  bb2v2 = !!is2v2; teamMode = false; bbTv.keep = false; bbTv.teams = null;
   bbQmTries=0;bbQmActive=true;bbQmBots=false;bbQmStart=Date.now();
   stopDemo();
   matchIsQuickMatch = false;
@@ -8987,7 +9038,7 @@ window.quickMatch = function() {
 
   myNetId = "brawlbound-client-" + Math.random().toString(36).substring(2, 8);
   peer = new Peer(myNetId);
-  menu("\u26A1 FFA Quick Match: searching for open lobbies...");
+  menu((bb2v2 ? "\u2694\uFE0F 2v2 Quick Match" : "\u26A1 FFA Quick Match") + ": searching for open lobbies...");
 
   qmGen++;          // new search \u2014 invalidate all callbacks from previous searches
   qmRescued = false;
@@ -9001,6 +9052,8 @@ window.quickMatch = function() {
 
   peer.on("open",()=>{if(searchGen!==qmGen||peer!==searchPeer)return;startQuickMatchRendezvous();});
 };
+window.quickMatch = function() { window.bbQuickMatchStart(false); };
+window.quickMatch2v2 = function() { window.bbQuickMatchStart(true); };
 
 function startQuickMatchRendezvous(){if(qmRendezvousStarted)return;qmRendezvousStarted=true;bbQmFind();}
 
@@ -9052,7 +9105,7 @@ let qmLastShown = -1;
 setInterval(() => {
   if(quickMatchHosted&&isMultiplayer&&isLobbyLeader&&state==="menu"&&!roundVote&&roster.length>=2) {
     if(!quickMatchAutoStart) quickMatchAutoStart = Date.now() + QM_START_DELAY*1000;
-    if(roster.length>=6&&quickMatchAutoStart-Date.now()>QM_FULL_DELAY*1000) quickMatchAutoStart = Date.now() + QM_FULL_DELAY*1000;
+    if(roster.length>=(bb2v2?4:6)&&quickMatchAutoStart-Date.now()>QM_FULL_DELAY*1000) quickMatchAutoStart = Date.now() + QM_FULL_DELAY*1000;
     const remaining = Math.max(0, Math.ceil((quickMatchAutoStart - Date.now()) / 1000));
     if(remaining <= 0) {
       quickMatchAutoStart = null;
@@ -9073,11 +9126,19 @@ setInterval(() => {
   }
 }, 1000);
 
+// A host whose only guest leaves before the match starts simply keeps the lobby open and waits.
+function bbHostKeepLobby() {
+  if(!isLobbyLeader || state !== "menu") return false;
+  if(roundVote) clearRoundVote();
+  quickMatchAutoStart = null; qmClientCountdown = null;
+  try { refreshLobbyMenu(); } catch(e) {}
+  return true;
+}
 function refreshLobbyMenu() {
   const qmLine = qmClientCountdown !== null
     ? ` <span id="qm-live-countdown" style="color:#ffd000;">Match starts in ${qmClientCountdown}s</span>`
     : "";
-  menu(`Lobby [ <span style="color:#ff5533; font-weight:900;">${currentLobbyCode || "..."}</span> ] - (${roster.length}/6 Players) ${isLobbyLeader&&!lobbyIsQuickMatch ? '\ud83d\udc51 (Host)' : ''}${qmLine}${(lobbyIsQuickMatch&&roster.length<2)?' <span style="color:#ffd93a">Waiting for opponents... <span id="qm-online-line"></span></span> <button class="lobby-btn" style="display:inline-flex;padding:4px 12px;min-height:0;margin-left:6px" onclick="bbPlayBotsNow()">\u2694\ufe0f Play vs bots while you wait</button>':''}`);
+  menu(`Lobby [ <span style="color:#ff5533; font-weight:900;">${currentLobbyCode || "..."}</span> ] - (${roster.length}/${bb2v2 ? 4 : 6} Players) ${isLobbyLeader&&!lobbyIsQuickMatch ? '\ud83d\udc51 (Host)' : ''}${qmLine}${(lobbyIsQuickMatch&&roster.length<2)?' <span style="color:#ffd93a">Waiting for opponents... <span id="qm-online-line"></span></span> <button class="lobby-btn" style="display:inline-flex;padding:4px 12px;min-height:0;margin-left:6px" onclick="bbPlayBotsNow()">\u2694\ufe0f Play vs bots while you wait</button>':''}`);
 }
 window.bbPlayBotsNow=function(){bbQmStartBots();};
 
@@ -9374,22 +9435,22 @@ function menu(msg) {
       ${!isMultiplayer ? `
         <button class="lobby-btn action-primary" onclick="launchSoloMatch()">\u2694\ufe0f Play Solo <small>vs AI bots \u2014 earn up to 150 \u2728 a day</small></button>
         <button class="lobby-btn action-accent" onclick="quickMatch()">\u26a1 FFA Quick Match <small>join a live lobby (up to 6)</small></button>
-         <button class="lobby-btn bb-future bb-2v2" onclick="bbFutureHint()">\u2694\ufe0f 2v2 Quick Match <small>join a live lobby (up to 4)</small></button>
+         <button class="lobby-btn bb-future bb-2v2" onclick="quickMatch2v2()">\u2694\ufe0f 2v2 Quick Match <small>join a live lobby (up to 4)</small></button>
         <button class="lobby-btn" onclick="hostMultiplayerLobby()">\ud83d\udc51 Host Lobby <small>share your room code</small></button>
         <div style="display:flex; gap:6px; align-items:center;">
           <input type="text" id="lobby-code-in" class="lobby-input" placeholder="CODE" maxlength="4">
           <button class="lobby-btn" onclick="joinMultiplayerLobby()">Join</button>
         </div>
       ` : (lobbyIsQuickMatch ? `
-        <span style="font-size:14px; font-weight:800; color:#ffd54a;">\u26a1 FFA QUICK MATCH \u00b7 ${roster.length}/6 players</span>
+        <span style="font-size:14px; font-weight:800; color:#ffd54a;">\u26a1 FFA QUICK MATCH \u00b7 ${roster.length}/${bb2v2 ? 4 : 6} players</span>
         <span id="qm-live-line" style="font-size:12px; color:#cfe8ff;">${qmClientCountdown!==null?`Match starts in ${qmClientCountdown}s`:(roster.length>=2?"Starting soon...":"Waiting for another player...")}</span>
         <button class="lobby-btn" onclick="cancelLobby()">Leave</button>
       ` : isLobbyLeader ? `
-        <span style="font-size:13px; font-weight:800; color:#45d988;">ROOM CODE: ${currentLobbyCode} (${roster.length}/6)</span>
+        <span style="font-size:13px; font-weight:800; color:#45d988;">ROOM CODE: ${currentLobbyCode} (${roster.length}/${bb2v2 ? 4 : 6})</span>
         <button class="lobby-btn action-primary" onclick="startLobbyMatch()">\ud83d\ude80 Start Match</button>
         <button class="lobby-btn" onclick="cancelLobby()">Cancel</button>
       ` : `
-        <span style="font-size:13px; font-weight:800; color:#3db8f5;">LOBBY: ${currentLobbyCode} (${roster.length}/6)</span>
+        <span style="font-size:13px; font-weight:800; color:#3db8f5;">LOBBY: ${currentLobbyCode} (${roster.length}/${bb2v2 ? 4 : 6})</span>
         <span style="font-size:12px; color:var(--text-muted);">Waiting for leader to launch...</span>
         <button class="lobby-btn" onclick="cancelLobby()">Leave</button>
       `)}
@@ -9698,7 +9759,9 @@ function launchVotedMatch(roundId) {
     };
   });
 
-  launchMeshMatch(spawnMap, heroMap, identityMap, !!(quickMatchHosted || lobbyIsQuickMatch));
+  const twoV = bb2v2 ? bbTvSetup(spawnMap, heroMap) : null;
+  const ffaQm = !!(quickMatchHosted || lobbyIsQuickMatch) && !twoV;
+  launchMeshMatch(spawnMap, heroMap, identityMap, ffaQm, twoV);
 
   outgoingSeq++;
   lastRoundStartPacket={
@@ -9710,7 +9773,8 @@ function launchVotedMatch(roundId) {
     spawns: spawnMap,
     heroes: heroMap,
     identities: identityMap,
-    quickMatch: !!(quickMatchHosted || lobbyIsQuickMatch),
+    quickMatch: ffaQm,
+    twoV: twoV,
     seq: outgoingSeq
   };
   lastStartedRoundId=roundId;
@@ -9718,11 +9782,71 @@ function launchVotedMatch(roundId) {
 
 };
 
-function launchMeshMatch(spawnMap, heroMap = {}, identityMap = {}, quickMatch = false) {
+// ===== 2v2 QUICK MATCH (basic): random teams and spawn positions, empty seats filled with bots, no friendly fire =====
+function bbTvRing(e) {
+  try {
+    if(!e || !e.mesh || !pl) return;
+    const ally = e.team === pl.team;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(e.r + 3, e.r + 6.5, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: ally ? 0x45d988 : 0xff5a4a, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }));
+    ring.position.y = 0.6; ring.userData.bbNoOutline = true; e.mesh.add(ring);
+  } catch(err) {}
+}
+function bbTvHud() {
+  let el = document.getElementById("bb-tv-hud");
+  if(!bb2v2 || !teamMode) { if(el) el.style.display = "none"; return; }
+  if(!el) {
+    el = document.createElement("div"); el.id = "bb-tv-hud";
+    el.style.cssText = "position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;padding:6px 16px;border:2px solid #140a24;border-radius:999px;background:linear-gradient(#2b2352,#1a1338);color:#fff;font:800 13px Outfit,system-ui,sans-serif;letter-spacing:1px;white-space:nowrap";
+    document.body.appendChild(el);
+  }
+  const me = pl ? pl.team : 0;
+  el.innerHTML = "2v2 \u00b7 ROUND " + bbTv.round + " \u00b7 <span style=\"color:#45d988\">YOUR TEAM " + bbTv.score[me] + "</span> \u2013 " + bbTv.score[1 - me] + " <span style=\"color:#ff7a6a\">ENEMY</span> \u00b7 first to 2";
+  el.style.display = state === "menu" || state === "result" ? "none" : "block";
+}
+setInterval(() => { try { bbTvHud(); } catch(e) {} }, 700);
+function bbTvShuffle(a) { const r = a.slice(); for(let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+// Host: builds the teams, bots and spawn positions for one round of 2v2 (mutates spawnMap and heroMap)
+function bbTvSetup(spawnMap, heroMap) {
+  const humans = roster.map(r => r.id);
+  const needBots = Math.max(0, 4 - humans.length);
+  const sig = humans.slice().sort().join(",") + "|" + needBots;
+  if(!(bbTv.keep && bbTv.teams && bbTv.ids === sig)) {
+    const bots = [];
+    for(let i = 1; i <= needBots; i++) bots.push({ id: "bot_tv" + i, hero: Math.floor(Math.random() * HEROES.length), username: "Bot " + i });
+    const people = bbTvShuffle([...humans, ...bots.map(b => b.id)]);
+    const teams = {};
+    people.forEach((id, idx) => { teams[id] = idx < 2 ? 0 : 1; });
+    bbTv.teams = teams; bbTv.bots = bots; bbTv.ids = sig; bbTv.score = [0, 0]; bbTv.round = 1; bbTv.done = false;
+  } else { bbTv.round += 1; }
+  bbTv.keep = false;
+  const all = arenaSpawnPoints().slice().sort((a, b) => a[0] - b[0]);
+  const half = Math.floor(all.length / 2);
+  const left = bbTvShuffle(all.slice(0, half)), right = bbTvShuffle(all.slice(half));
+  const t0Left = Math.random() < 0.5, used = { 0: 0, 1: 0 };
+  const members = [...humans, ...bbTv.bots.map(b => b.id)];
+  for(const id of members) {
+    const t = bbTv.teams[id] | 0, onLeft = (t === 0) === t0Left, pool = onLeft ? left : right;
+    spawnMap[id] = pool[used[t]++ % pool.length];
+  }
+  for(const b of bbTv.bots) heroMap[b.id] = b.hero;
+  return { teams: bbTv.teams, bots: bbTv.bots, score: bbTv.score.slice(), round: bbTv.round };
+}
+function bbTvResultText(winnerTeam, tv) {
+  try {
+    if(tv && Array.isArray(tv.score)) bbTv.score = tv.score.slice(0, 2);
+    const me = pl ? pl.team : 0, done = tv ? !!tv.done : false;
+    const line = "Round " + bbTv.round + " \u00b7 Your team " + bbTv.score[me] + " \u2013 " + bbTv.score[1 - me] + " Enemy team";
+    const won = winnerTeam != null && winnerTeam === me;
+    resultTitle.innerText = done ? (won ? "MATCH WON!" : "MATCH LOST") : (won ? "ROUND WON!" : "ROUND LOST");
+    resultDesc.innerText = line + (done ? ". The match is over \u2014 a new match with new teams starts next." : ". Next round starts soon.");
+  } catch(e) {}
+}
+function launchMeshMatch(spawnMap, heroMap = {}, identityMap = {}, quickMatch = false, twoV = null) {
   matchIsQuickMatch = !!quickMatch;
-  lobbyIsQuickMatch = !!quickMatch;
+  lobbyIsQuickMatch = !!quickMatch || !!twoV;
   clearSceneEntities();
-  teamMode = false;
+  teamMode = !!twoV; bb2v2 = !!twoV;
+  if(twoV) { bbTv.score = Array.isArray(twoV.score) ? twoV.score.slice(0, 2) : [0, 0]; bbTv.round = twoV.round | 0 || 1; }
   if(!isMultiplayer)setArenaLayout(Math.floor(Math.random()*4294967295));
   const chosenMap = MAPS[selectedMapIndex];
   currentRects = chosenMap.rects;
@@ -9736,14 +9860,21 @@ function launchMeshMatch(spawnMap, heroMap = {}, identityMap = {}, quickMatch = 
     const isMe = (r.id === myNetId);
     const hv = Number.isInteger(heroMap[r.id]) && HEROES[heroMap[r.id]] ? heroMap[r.id] : resolveHero(r.hero);
     const identity = identityMap[r.id] || r;
-    const ent = mk(hv, sp[0], sp[1], isMe ? 1 : 2, r.id, null, identity.username, identity.tagCosmetics, identity.skins);
+    const ent = mk(hv, sp[0], sp[1], isMe ? 1 : 2, r.id, twoV ? (twoV.teams[r.id] | 0) : null, identity.username, identity.tagCosmetics, identity.skins);
     E.push(ent);
     if(isMe) {
       pl = ent;
       setupViewmodel(hv);
     }
   });
-
+  if(twoV) {
+    for(const b of (twoV.bots || [])) {
+      const sp = spawnMap[b.id] || [W/2, H/2];
+      E.push(mk(b.hero, sp[0], sp[1], null, b.id, twoV.teams[b.id] | 0, b.username, null, null));
+    }
+    for(const e of E) bbTvRing(e);
+  }
+  bbTvHud();
   initMatchView();
 }
 
@@ -11852,6 +11983,11 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "SEASON 1",
   "game": [
+    "2v2 Quick Match is open for early testing: join a live lobby of up to 4. Teams and starting positions are random, there is no friendly fire, and once two players are in, empty spots are filled with bots. First team to win 2 rounds wins the match. Banning, picking and leaderboards come later.",
+    "BBQ Bay: the cracks between heat zones are now thick, glowing fissures that are much easier to see.",
+    "Jackpot: Coin Flip (F) works again, and you now get a CRIT or WEAK message in the middle of the screen when a bullet rolls one. His bullets travel 400 units.",
+    "Quick Match: if a guest leaves your lobby before the match starts, you now stay in your lobby and keep it open instead of being kicked out.",
+    "Leaderboards are frozen until further notice.",
     "Completed Champion Challenges now use a softer, richer gold.",
     "Leaderboards: the Shinies leaderboard is gone and the Leaderboard now has FFA Quick Match, 2v2 Quick Match and Champions tabs. The old Final Standings message was removed.",
     "Jackpot has been reworked into a coin-flip gambler: Luck and Bad Luck from Coin Flip (F), a risky One Shot (Q), a new All In (E), weighted bullets and a 400 range. See Balance Changes for every number.",
@@ -11867,7 +12003,6 @@ const VERSION_UPDATES = {
     "Play Solo now uses the normal map vote screen before the first round.",
     "BBQ Bay: the old fire vents are gone. Heat Rotation: the whole floor is split into five cracked zones (four corners and a big centre) that take turns heating up, one at a time, never the same one twice in a row. Gruff is not hurt by it while he is flying.",
     "How it works: a zone blinks red for 3s as a warning, burns orange for 8s, then blinks blue for 2s before it cools. Standing on a heated zone deals damage over time.",
-    "2v2 Quick Match preview: a gold-bordered button on the main menu shows what is coming (join a live lobby of up to 4).",
     "Inventory: a small reminder next to the title says you can press Space to close it.",
     "Crates: Mica, Tinker and Kamo now have one weapon skin and one champion skin each. The extra skins were removed from the game.",
     "Controls menu: it now shows the correct Ability 1 and Ability 2 keys for your selected champion (Q is Ability 1 for most champions).",
@@ -11886,7 +12021,7 @@ const VERSION_UPDATES = {
     },
     {
         "type": "rework",
-        "text": "SPEED CHANGES\nBruno: 110 \u2192 100\nSir Dentley: 130 \u2192 120\nCaptain Oink: 140 \u2192 130\nMango: 180 \u2192 185\nChef Sizzle: 155 \u2192 160\nQuackbot: 190 \u2192 200\nMycelis: 150 (no change)\nJackpot: 165 (no change)\nPatch: 175 \u2192 180\nTether: 155 (no change)\nPhoenix: 185 \u2192 190\nMica: 180 / 125 \u2192 190 / 120\nTinker: 145 \u2192 140\nKamo: 175 \u2192 180\nGruff: 150 (no change)\n(Mica: Skitter / Bastion)"
+        "text": "SPEED CHANGES\nBruno: 110 \u2192 100\nSir Dentley: 130 \u2192 120\nCaptain Oink: 140 \u2192 130\nMango: 180 \u2192 185\nChef Sizzle: 155 \u2192 160\nQuackbot: 190 \u2192 200\nMycelis: 150 (no change)\nJackpot: 165 (no change)\nPatch: 175 \u2192 180\nTether: 155 (no change)\nPhoenix: 185 \u2192 190\nMica: 180 / 125 \u2192 190 / 120\nTinker: 145 \u2192 140\nKamo: 175 \u2192 180\nGruff: 150 \u2192 145\n(Mica: Skitter / Bastion)"
     },
     {
         "type": "rework",
@@ -11926,7 +12061,7 @@ const VERSION_UPDATES = {
     }
 ],
   "freshChampions": 11,
-  "freshGame": 8
+  "freshGame": 6
 };
 
 // =================== END EDIT SECTION ===================
@@ -12084,7 +12219,14 @@ const VERSION_UPDATES = {
     const list = panel.querySelector("#updates-upgrades-list");
     if (!list || typeof HEROES === "undefined") return;
     // Only champions whose upgrades changed are listed, and only the upgrades that changed: [name, before, now].
-    const CHANGES = {1:[["Reel and Roast","After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.","After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s."]]};
+    const CHANGES = {1:[["Reel and Roast","After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.","After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s."]],
+      5:[["Quick Cultivation","Spore Pod cooldown: 7s \u2192 6.5s.","Spore Pod cooldown: 7.5s \u2192 6.5s."]],
+      7:[["Safe Bet (changed)","Rolling a 1 on the dice healed you 10 HP instead of dealing 15 damage to you.","Backfire deals 10 damage instead of 20, and One Shot is locked for 3s instead of 6s."],
+         ["Lucky Streak (changed)","Bullets could never roll 5 damage.","Coin Flip starts at 60% heads instead of 55%."],
+         ["Extended Credit (changed)","Your first All In lasted 9s instead of 8s.","All In lasts 1s longer."],
+         ["Four-Leaf Clover (replaces Pocket Aces)","Every 5th bullet was a guaranteed 30-damage bullet.","Luck lasts 14s instead of 10s."]],
+      10:[["Quick Flare","Flare Streak cooldown: 10s \u2192 8.5s.","Flare Streak cooldown: 11s \u2192 8.5s."],["Second Spark","Ashen Return invulnerability: 2s \u2192 2.5s.","Ashen Return invulnerability: 1.5s \u2192 2s."]],
+      12:[["Extended Canister (replaces Reinforced Station)","Med Station had 70 HP instead of 50.","Med Canister lasts 5s instead of 4s."],["Quick Restock (replaces Quick Build)","Med Station cooldown: 13s \u2192 11s.","Med Canister cooldown: 11s \u2192 9s."]]};
     Object.keys(CHANGES).forEach(k => {
       const hero = HEROES[k]; if (!hero) return;
       const li = document.createElement("li");
@@ -12950,11 +13092,6 @@ function showDailyReward(plan){
   },750);
  };
 }
-window.bbFutureHint=function(){
- if(document.pointerLockElement)document.exitPointerLock();
- panel('<div class="tut-ico" style="font-size:72px">\ud83d\udd2e</div><h3 class="jr-title">2V2 QUICK MATCH</h3><div class="sub tut-txt" style="min-height:0">Team up with a partner in a live lobby of up to 4 players. Best of three rounds. It is almost ready, so keep climbing the Leaderboard and save up your Shinies.</div><div class="bb-teaser"><i></i></div><button class="big" id="fu-x">CAN\'T WAIT!</button>',true);
- $('fu-x').onclick=hide;
-};
 
 /* account panel */
 function maskEmail(e){
@@ -13083,7 +13220,7 @@ async function bbShinyClaim(){
 }
 
 /* FFA Quick Match result tracking */
-const BB_LB_FROZEN=false; // FFA Quick Match + champion leaderboards are frozen: results are no longer sent to the server
+const BB_LB_FROZEN=true; // FFA Quick Match + champion leaderboards are frozen: results are no longer sent to the server
 function queueResult(kills,died,won,hero){
  hero=hero|0;let q=[];try{q=JSON.parse(LS.get(PEND)||'[]');}catch(e){}
  if(!BB_LB_FROZEN){q.push({k:kills,d:died?1:0,w:won?1:0,h:hero});LS.set(PEND,JSON.stringify(q.slice(-50)));}
