@@ -1089,6 +1089,52 @@ body.bb-qm-wait #bb-btns{display:none!important}
 #bb-tm-hud .tm-bar{height:8px;margin-top:6px;border-radius:4px;background:#000a;overflow:hidden}#bb-tm-hud .tm-bar i{display:block;height:100%;background:linear-gradient(90deg,#2fae6d,#45d988)}
 #bb-tm-hud .tm-hp{margin-top:3px;font-size:11px;color:#c9d8ea}#bb-tm-hud .tm-up{margin-top:3px;font-size:11px;color:#b9c8e6}#bb-tm-hud .tm-up b{color:#ffe27a}
 </style>
+<style id="bb-mapvote-style">
+body #round-panel.mv-on{background:radial-gradient(ellipse at 50% -20%,#1d2a3a 0,#0d141d 55%,#05080d 100%)!important;justify-content:flex-start!important;align-items:stretch!important;gap:clamp(10px,2vh,18px)!important;padding:clamp(16px,3.4vh,34px) clamp(14px,4vw,64px)!important;text-align:left!important;z-index:200!important}
+body #round-panel.mv-on:before{background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 22px)!important}
+.mv-on .mv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;width:min(1320px,100%);margin:0 auto;padding-bottom:10px;border-bottom:1px solid #ffffff22}
+.mv-on .mv-eyebrow{font:800 12px Outfit,system-ui,sans-serif;letter-spacing:5px;color:#ffb23e}
+.mv-on .mv-title{font:900 clamp(30px,4.8vw,64px) 'Space Grotesk',Outfit,sans-serif;letter-spacing:2px;line-height:1;color:#fff;margin-top:4px;text-transform:uppercase}
+.mv-on .mv-sub{margin-top:8px;color:#8fa3b8;font:600 13px Outfit,system-ui,sans-serif;letter-spacing:.4px}
+.mv-on .mv-clock{display:flex;flex-direction:column;align-items:flex-end}
+.mv-on .mv-clock span{font:900 clamp(40px,5vw,72px) 'Space Grotesk',sans-serif;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.mv-on .mv-clock small{font:800 10px Outfit,sans-serif;letter-spacing:3px;color:#8fa3b8}
+.mv-on .mv-timebar{height:4px;width:min(1320px,100%);margin:-8px auto 0;background:#ffffff14;overflow:hidden}.mv-on .mv-timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb23e,#ffe08a);transition:width .25s linear}
+.mv-on .mv-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);width:min(1320px,100%);margin:0 auto;flex:1 1 auto;min-height:0}
+.mv-on .mv-card{--ac:#ffb23e;position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:#0f1822;color:#fff;font-family:Outfit,system-ui,sans-serif;cursor:pointer;overflow:hidden;min-height:clamp(300px,52vh,560px);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));box-shadow:inset 0 0 0 2px #ffffff1c;transition:transform .18s,box-shadow .18s,filter .18s}
+.mv-on .mv-c0{--ac:#ffb23e}.mv-on .mv-c1{--ac:#48e4e3}.mv-on .mv-c2{--ac:#b598ff}.mv-on .mv-c3{--ac:#ff6f91}
+.mv-on .mv-card:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 2px var(--ac);filter:brightness(1.08)}
+.mv-on .mv-card.selected{box-shadow:inset 0 0 0 4px var(--ac),inset 0 0 60px color-mix(in srgb,var(--ac) 30%,transparent);background:linear-gradient(#162433,#0d1620)}
+.mv-on .mv-art{position:relative;flex:1 1 auto;min-height:150px;overflow:hidden;background:#05090e}
+.mv-on .mv-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0f1822f2 100%);pointer-events:none}
+.mv-on .mv-svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}.mv-on .mv-card:hover .mv-svg{transform:scale(1.07)}
+.mv-on .mv-random{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 40%,#3a2466,#0e0a1c)}.mv-on .mv-random svg{width:46%;max-width:150px}.mv-on .mv-random span{font:800 11px Outfit,sans-serif;letter-spacing:4px;color:#cab8ff}
+.mv-on .mv-num{position:absolute;top:10px;left:14px;z-index:2;font:900 38px 'Space Grotesk',sans-serif;color:#fff;opacity:.85;text-shadow:0 2px 10px #000}
+.mv-on .mv-flag{position:absolute;top:14px;right:36px;z-index:2;padding:4px 10px;font:900 10px Outfit,sans-serif;letter-spacing:2px;background:#000a;color:#c7d3df}
+.mv-on .selected .mv-flag{background:var(--ac);color:#0b0f14}
+.mv-on .mv-info{padding:6px 18px 0}.mv-on .mv-info em{font:800 10px Outfit,sans-serif;letter-spacing:4px;color:var(--ac);font-style:normal}
+.mv-on .mv-info strong{display:block;margin-top:2px;font:900 clamp(20px,2.3vw,32px) 'Space Grotesk',sans-serif;text-transform:uppercase;line-height:1.05}
+.mv-on .mv-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.mv-on .mv-tags i{font:800 9px Outfit,sans-serif;font-style:normal;letter-spacing:1.4px;padding:3px 7px;border:1px solid #ffffff2e;color:#b6c5d4}
+.mv-on .mv-voters{display:flex;flex-wrap:wrap;gap:5px;padding:10px 18px 0;min-height:36px}.mv-on .mv-voters span{padding:3px 9px;background:color-mix(in srgb,var(--ac) 22%,#0000);border-left:3px solid var(--ac);font:800 11px Outfit,sans-serif;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mv-on .mv-voters .none{border-left-color:#ffffff22;background:none;color:#5f7184;font-weight:600}
+.mv-on .mv-meter{height:4px;margin:10px 18px 0;background:#ffffff14}.mv-on .mv-meter i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.mv-on .mv-count{padding:6px 18px 16px;font:700 12px Outfit,sans-serif;color:#8fa3b8}.mv-on .mv-count b{color:#fff;font-size:15px}
+.mv-on .round-status{display:flex;flex-wrap:wrap;gap:8px;width:min(1320px,100%)!important;margin:0 auto;padding:8px 0!important;background:none!important;border:0!important;font:700 12px Outfit,sans-serif;color:#8fa3b8}.mv-on .round-status span{margin:0;padding:4px 10px;background:#ffffff0d}
+@media(max-width:1000px){.mv-on .mv-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-on .mv-card{min-height:240px}}
+@media(max-width:560px){.mv-on .mv-options{grid-template-columns:1fr}.mv-on .mv-head{flex-direction:column;align-items:flex-start}.mv-on .mv-clock{align-items:flex-start}}
+/* 2v2 pre-game pages: every step has its own colour so ban and pick never look alike */
+#bb-tv-page .tv-eyebrow{font:800 12px Outfit,sans-serif;letter-spacing:5px;color:#ffffffaa;text-align:center}
+#bb-tv-page .tv-bar{width:min(520px,80%);height:5px;background:#ffffff1c;border-radius:5px;overflow:hidden}#bb-tv-page .tv-bar i{display:block;height:100%;width:100%;background:#fff;transition:width .25s linear}
+#bb-tv-page.tv-teams{background:radial-gradient(ellipse at 50% -10%,#3a3a8a 0,#1b1d4a 42%,#080a1a 90%)}
+#bb-tv-page.tv-ban{background:radial-gradient(ellipse at 50% -10%,#8a2038 0,#451226 42%,#14060c 90%)}
+#bb-tv-page.tv-ban .tv-title{color:#ff9a86}#bb-tv-page.tv-ban .tv-bar i{background:#ff5a4a}
+#bb-tv-page.tv-ban .tv-h{background:linear-gradient(#5a1a2b,#2e0d17)}#bb-tv-page.tv-ban .tv-h:hover:not(.off){border-color:#ff7a6a}
+#bb-tv-page.tv-ban .tv-h.sel{border-color:#ff5a4a;box-shadow:0 0 22px #ff5a4aaa}#bb-tv-page.tv-ban .tv-h.tm{border-color:#ffb23e}
+#bb-tv-page.tv-reveal{background:repeating-linear-gradient(135deg,#1a070d 0 18px,#230a12 18px 36px)}#bb-tv-page.tv-reveal .tv-title{color:#ff7a6a}#bb-tv-page.tv-reveal .tv-bar i{background:#ff5a4a}
+#bb-tv-page.tv-pick{background:radial-gradient(ellipse at 50% -10%,#1f7a9a 0,#123d66 42%,#05121d 90%)}
+#bb-tv-page.tv-pick .tv-title{color:#9af4ff}#bb-tv-page.tv-pick .tv-bar i{background:#3db8f5}
+#bb-tv-page.tv-pick .tv-h{background:linear-gradient(#1f4d73,#102943)}#bb-tv-page.tv-pick .tv-h.sel{border-color:#7af0a8;box-shadow:0 0 22px #7af0a8aa}
+#bb-tv-page .tv-team h3 small{display:block;font:800 10px Outfit,sans-serif;letter-spacing:3px;opacity:.75;margin-top:2px}
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -2534,7 +2580,7 @@ function syncProfileIdentity() {
   if(demoActive) rebuildShowcase();
   if(isMultiplayer) {
     outgoingSeq++;
-    const packet = { type: "HELLO", arenaVersion:ARENA_PROTOCOL_VERSION, id: myNetId, hero: p1HeroChoice, username: profile.username, tagCosmetics, skins, seq: outgoingSeq };
+    const packet = { type: "HELLO", arenaVersion:ARENA_PROTOCOL_VERSION, mode2v2: !!bb2v2, id: myNetId, hero: p1HeroChoice, username: profile.username, tagCosmetics, skins, seq: outgoingSeq };
     if(isLobbyLeader) broadcastToPeers(packet);
     else if(leaderId && peerConnections.has(leaderId)) {
       const conn = peerConnections.get(leaderId);
@@ -3685,7 +3731,7 @@ function bbQmPick(i) { const card = document.querySelector('#ov .hero-card[data-
 function bbQmEnsurePage() {
   let pg = document.getElementById("bb-qm-page"); if(pg) return pg;
   pg = document.createElement("div"); pg.id = "bb-qm-page";
-  pg.innerHTML = `<div class="qm-card"><div class="qm-title">\u26a1 FFA QUICK MATCH</div><div class="qm-status" id="qm-status"></div><div class="qm-timer"><span>WAITING</span><b id="qm-timer">0:00</b><small id="qm-online"></small></div><div class="qm-players" id="qm-players"></div><div class="qm-actions" id="qm-actions"></div><div class="qm-pick-label">YOUR CHAMPION</div><div class="qm-hero" id="qm-hero"></div><button type="button" class="qm-quit" id="qm-quit">\u2716 Quit matchmaking</button></div>`;
+  pg.innerHTML = `<div class="qm-card"><div class="qm-title">${bb2v2 ? "\u2694\ufe0f 2V2 QUICK MATCH" : "\u26a1 FFA QUICK MATCH"}</div><div class="qm-status" id="qm-status"></div><div class="qm-timer"><span>WAITING</span><b id="qm-timer">0:00</b><small id="qm-online"></small></div><div class="qm-players" id="qm-players"></div><div class="qm-actions" id="qm-actions"></div><div class="qm-pick-label">YOUR CHAMPION</div><div class="qm-hero" id="qm-hero"></div><button type="button" class="qm-quit" id="qm-quit">\u2716 Quit matchmaking</button></div>`;
   document.body.appendChild(pg); pg.querySelector("#qm-quit").onclick = bbQmQuit; return pg;
 }
 function bbQmEnsureBar() {
@@ -7792,15 +7838,19 @@ function requestRematch(){
 }
 
 function arenaVoteArt(index){
- if(index>=MAPS.length)return `<div class="vote-random-art">?<span>LET FATE DECIDE</span></div>`;
- const def=MAPS[index],col=index===0?"#ffa34e":"#48e4e3";
- return `<svg class="vote-arena-art" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polygon points="${def.outline.map(p=>p.join(",")).join(" ")}" fill="${index===0?"#392923":"#162f3b"}" stroke="${col}" stroke-width="8"/>${def.cover.map(([x,z,w,h])=>`<rect x="${x}" y="${z}" width="${w}" height="${h}" rx="5" fill="${col}" opacity=".7"/>`).join("")}${def.belts.map(([x,z,w,h])=>`<rect x="${x}" y="${z}" width="${w}" height="${h}" fill="#37b1bc" opacity=".35"/>`).join("")}${def.vents.map(([x,z,w,h])=>`<rect x="${x}" y="${z}" width="${w}" height="${h}" fill="#ff5d32"/>`).join("")}</svg>`;
+ if(index>=MAPS.length)return `<div class="mv-random"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="22" width="76" height="76" rx="16" fill="#1d1534" stroke="#b598ff" stroke-width="5"/><circle cx="46" cy="46" r="7" fill="#b598ff"/><circle cx="74" cy="46" r="7" fill="#b598ff"/><circle cx="60" cy="60" r="7" fill="#b598ff"/><circle cx="46" cy="74" r="7" fill="#b598ff"/><circle cx="74" cy="74" r="7" fill="#b598ff"/></svg><span>LET FATE DECIDE</span></div>`;
+ const def=MAPS[index],cols=[["#ffb23e","#3b2418","#1a0d08"],["#48e4e3","#12303a","#071419"],["#b598ff","#2a2046","#0e0a1c"]][index%3],col=cols[0];
+ const rects=(def.cover||[]).concat(def.clockStatic||[],def.clockSetA||[]);
+ return `<svg class="mv-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="mvg${index}" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${cols[1]}"/><stop offset="1" stop-color="${cols[2]}"/></radialGradient><pattern id="mvp${index}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="${col}" stroke-opacity=".10" stroke-width="1"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#mvg${index})"/><rect width="${W}" height="${H}" fill="url(#mvp${index})"/><polygon points="${def.outline.map(p=>p.join(",")).join(" ")}" fill="${col}" fill-opacity=".10" stroke="${col}" stroke-width="7" stroke-linejoin="round"/>${rects.map(([x,z,w,h])=>`<rect x="${x}" y="${z}" width="${w}" height="${h}" rx="4" fill="${col}" fill-opacity=".82" stroke="#000" stroke-opacity=".45" stroke-width="3"/>`).join("")}${(def.belts||[]).map(([x,z,w,h])=>`<rect x="${x}" y="${z}" width="${w}" height="${h}" fill="#37b1bc" opacity=".35"/>`).join("")}${(def.vents||[]).map(([x,z,w,h])=>`<rect x="${x}" y="${z}" width="${w}" height="${h}" fill="#ff5d32"/>`).join("")}</svg>`;
 }
+function bbMvModeLabel(){return bb2v2?"2V2 QUICK MATCH":(isMultiplayer?((quickMatchHosted||lobbyIsQuickMatch)?"FFA QUICK MATCH":"PRIVATE LOBBY"):"PRACTICE MATCH");}
 function voteCard(index,voted,counts,total){
- const selected=voted===index,name=index===MAPS.length?"Random Arena":MAPS[index].name;
+ const selected=voted===index,isRandom=index===MAPS.length,name=isRandom?"Random Arena":MAPS[index].name;
  const count=counts[index],share=total?Math.round(count/total*100):0;
- const tips=["Rotating heat zones \u2022 3s warning \u2022 Tight cover","Gear shifts every 20-25s \u2022 Walls rearrange \u2022 Short lanes","Falling toy blocks \u2022 Open arena \u2022 Toy cover","A surprise arena for the next round"];
- return `<button class="round-map-card ${selected?"selected":""}" data-vote="${index}" aria-pressed="${selected}"><div class="vote-card-top"><span>0${index+1} / ARENA</span><span>${selected?"YOUR VOTE":"SELECT"}</span></div>${arenaVoteArt(index)}<strong>${escapeHtml(name)}</strong><small>${tips[index]}</small><div class="vote-meter"><i style="width:${share}%"></i></div><span class="round-map-count">${count} ${count===1?"vote":"votes"}<em>${share}%</em></span></button>`;
+ const tips=[["HEAT ZONES","3s WARNING","TIGHT COVER"],["SHIFTING WALLS","SHORT LANES","EVERY 20-25s"],["FALLING BLOCKS","OPEN ARENA","TOY COVER"],["SURPRISE ARENA","ANY MAP","FATE DECIDES"]][index]||[];
+ const members=window.bbMvMembers||[],votes=window.bbMvVotes||{};
+ const voters=members.filter(r=>votes[r.id]===index).map(r=>`<span>${escapeHtml(r.username||"Player")}</span>`).join("");
+ return `<button class="mv-card mv-c${index%4}${selected?" selected":""}" data-vote="${index}" aria-pressed="${selected}"><div class="mv-art">${arenaVoteArt(index)}<span class="mv-num">0${index+1}</span><span class="mv-flag">${selected?"\u2713 YOUR VOTE":"CLICK TO VOTE"}</span></div><div class="mv-info"><em>${isRandom?"WILDCARD":"ARENA"}</em><strong>${escapeHtml(name)}</strong><div class="mv-tags">${tips.map(t=>`<i>${t}</i>`).join("")}</div></div><div class="mv-voters">${voters||"<span class=\"none\">No votes yet</span>"}</div><div class="mv-meter"><i style="width:${share}%"></i></div><div class="mv-count"><b>${count}</b> ${count===1?"vote":"votes"}</div></button>`;
 }
 
 function roundChampionChoicesHTML(selected){
@@ -7821,14 +7871,14 @@ function renderRoundVote(){
   resultDesc.textContent=`Next round begins in ${remaining}s \u00b7 ${readyCount}/${members.length} ready. Click Rematch now, or the vote starts automatically when time runs out.`;
   const el=document.getElementById("round-panel");if(el)el.remove();document.body.classList.remove("round-open");return;
  }
- document.body.classList.add("round-open");let panel=document.getElementById("round-panel");if(!panel){panel=document.createElement("section");panel.id="round-panel";panel.setAttribute("aria-label","Next round map vote");document.body.appendChild(panel);}
- const members=roundMembers(),key=JSON.stringify([roundVote.id,roundVote.votes,roundVote.heroes,members.map(r=>[r.id,r.username]),HEROES.map((_,i)=>ownsChampion(i))]),counts=Array.from({length:MAPS.length+1},(_,i)=>members.reduce((total,r)=>total+(roundVote.votes[r.id]===i?1:0),0));
+ document.body.classList.add("round-open");let panel=document.getElementById("round-panel");if(!panel){panel=document.createElement("section");panel.id="round-panel";panel.className="mv-on";panel.setAttribute("aria-label","Next round map vote");document.body.appendChild(panel);}
+ const members=roundMembers();window.bbMvMembers=members;window.bbMvVotes=roundVote.votes;const key=JSON.stringify([roundVote.id,roundVote.votes,roundVote.heroes,members.map(r=>[r.id,r.username]),HEROES.map((_,i)=>ownsChampion(i))]),counts=Array.from({length:MAPS.length+1},(_,i)=>members.reduce((total,r)=>total+(roundVote.votes[r.id]===i?1:0),0));
  if(panel.dataset.key!==key){const focused=document.activeElement?.dataset?.vote;panel.dataset.key=key;const voted=roundVote.votes[myNetId],hero=roundVote.heroes[myNetId]??p1HeroChoice;
- panel.innerHTML=`<div class="round-title">NEXT STOP: THE ARENA <span id="round-clock"></span></div><div class="round-subtitle">Every player gets one vote. Highest votes wins; ties and no votes are random.</div><div class="round-options">${Array.from({length:MAPS.length+1},(_,i)=>voteCard(i,voted,counts,counts.reduce((a,b)=>a+b,0))).join("")}</div>${bb2v2?"":`<div class="round-champion"><span>Choose champion</span><div id="round-champion-options" class="round-champion-options" role="group" aria-label="Choose champion">${roundChampionChoicesHTML(hero)}</div></div>`}<div class="round-status">${members.map(r=>{const vote=roundVote.votes[r.id],voteLabel=Number.isInteger(vote)?(vote===MAPS.length?"\ud83c\udfb2 Random":MAPS[vote]?.name||"hasn't voted yet"):"hasn't voted yet";return `<span>${escapeHtml(r.username||"Player")}: ${escapeHtml(voteLabel)}</span>`;}).join(" \u00b7 ")}</div>`;
+ panel.innerHTML=`<div class="mv-head"><div class="mv-ttl"><div class="mv-eyebrow">${bbMvModeLabel()}</div><div class="mv-title">SELECT YOUR ARENA</div><div class="mv-sub">One vote each. Most votes wins \u2014 ties and no votes are random.</div></div><div class="mv-clock"><span id="round-clock"></span><small>VOTING ENDS</small></div></div><div class="mv-timebar"><i id="mv-bar"></i></div><div class="mv-options">${Array.from({length:MAPS.length+1},(_,i)=>voteCard(i,voted,counts,counts.reduce((a,b)=>a+b,0))).join("")}</div>${bb2v2?"":`<div class="round-champion"><span>Choose champion</span><div id="round-champion-options" class="round-champion-options" role="group" aria-label="Choose champion">${roundChampionChoicesHTML(hero)}</div></div>`}<div class="round-status">${members.map(r=>{const vote=roundVote.votes[r.id],voteLabel=Number.isInteger(vote)?(vote===MAPS.length?"\ud83c\udfb2 Random":MAPS[vote]?.name||"hasn't voted yet"):"hasn't voted yet";return `<span>${escapeHtml(r.username||"Player")}: ${escapeHtml(voteLabel)}</span>`;}).join(" \u00b7 ")}</div>`;
  if(focused!==undefined)panel.querySelector(`[data-vote="${focused}"]`)?.focus();
  panel.querySelectorAll("[data-vote]").forEach(b=>b.onclick=()=>sendRoundChoice("vote",Number(b.dataset.vote)));panel.querySelectorAll("[data-round-hero]").forEach(b=>b.onclick=()=>chooseRoundChampion(b.dataset.roundHero));
  }
- const clock=panel.querySelector("#round-clock");if(clock)clock.textContent=`${remaining}s`;panel.querySelectorAll("[data-vote]").forEach(b=>b.disabled=remaining===0);
+ const clock=panel.querySelector("#round-clock");if(clock)clock.textContent=`${remaining}s`;const mvb=panel.querySelector("#mv-bar");if(mvb)mvb.style.width=Math.max(0,Math.min(100,(roundVote.endsAt-Date.now())/MAP_VOTE_DURATION_MS*100))+"%";panel.querySelectorAll("[data-vote]").forEach(b=>b.disabled=remaining===0);
 }
 function tickRoundVote(){
  if(!roundVote)return;if(isMultiplayer&&!isLobbyLeader){renderRoundVote();return;}
@@ -7976,7 +8026,7 @@ function setupConnectionEvents(conn) {
     peerConnections.set(conn.peer, conn);
     lastSeenByPeer.set(conn.peer, Date.now());
     outgoingSeq++;
-    conn.send({ type: "HELLO", arenaVersion:ARENA_PROTOCOL_VERSION, id: myNetId, hero: p1HeroChoice, username: activeUsername(), tagCosmetics: getNameplateCosmeticIds(), skins: getSkinSelection(), seq: outgoingSeq });
+    conn.send({ type: "HELLO", arenaVersion:ARENA_PROTOCOL_VERSION, mode2v2: !!bb2v2, id: myNetId, hero: p1HeroChoice, username: activeUsername(), tagCosmetics: getNameplateCosmeticIds(), skins: getSkinSelection(), seq: outgoingSeq });
   });
 
   conn.on("data", data => {
@@ -8217,6 +8267,8 @@ function handleIncomingData(conn, data) {
   if(data.type === "HELLO") {
  if(isLobbyLeader&&data.id!==conn.peer)return;
  if(!isLobbyLeader&&conn.peer===leaderId&&data.id===leaderId&&data.arenaVersion!==ARENA_PROTOCOL_VERSION){if(quickMatchRooms){try{conn.close();}catch(e){}return;}leaveLobby("Everyone must update to the latest game version.");return;}
+ if(!isLobbyLeader&&conn.peer===leaderId&&data.id===leaderId&&quickMatchRooms&&!!data.mode2v2!==!!bb2v2){try{conn.close();}catch(e){}return;}
+ if(isLobbyLeader&&!!data.mode2v2!==!!bb2v2){try{conn.send({type:"REJECT",reason:"This lobby is a different game mode."});}catch(e){}setTimeout(()=>{try{conn.close();}catch(e){}},300);return;}
  if(isLobbyLeader&&data.arenaVersion!==ARENA_PROTOCOL_VERSION){try{conn.send({type:"REJECT",reason:"Please update to the latest game version to join this lobby."});}catch(e){}setTimeout(()=>{try{conn.close();}catch(e){}},300);return;}
     const hero = Number.isInteger(data.hero) && data.hero >= RANDOM_HERO && data.hero < HEROES.length ? data.hero : 0;
     let r = roster.find(x => x.id === data.id);
@@ -8966,16 +9018,17 @@ function bbQmRoomId(is2v2){
  let first=is2v2?"V":rc(); if(!is2v2&&first==="V")first="W";
  return "brawlbound-room-"+first+Math.random().toString(36).slice(2,5).toUpperCase();
 }
+function bbQmName(){return bb2v2?"\u2694\uFE0F 2v2 Quick Match":"\u26A1 FFA Quick Match";}
 async function bbQmFind(){
  const gen=qmGen,sb=window.bbSb;
- if(!sb){leaveLobby('Sign in to play FFA Quick Match.');return;}
+ if(!sb){leaveLobby('Sign in to play '+bbQmName()+'.');return;}
  if(++bbQmTries>24){leaveLobby((bb2v2?'2v2':'FFA')+' Quick Match could not find a lobby. Please try again.');return;}
  const hostId=bbQmRoomId(bb2v2);
  try{
   const {data,error}=await sb.rpc('qm_find',{p_peer:hostId,p_skip:[...qmTriedRooms]});
   if(gen!==qmGen)return;
-  if(error||!data){console.warn('qm_find',error);leaveLobby('\u26A1 FFA Quick Match is unavailable right now. Try again in a moment!');return;}
-  menu('\u26A1 FFA Quick Match: '+(data.role==='join'?'joining the fullest lobby...':'opening a new lobby...'));
+  if(error||!data){console.warn('qm_find',error);leaveLobby(bbQmName()+' is unavailable right now. Try again in a moment!');return;}
+  menu(bbQmName()+': '+(data.role==='join'?'joining the fullest lobby...':'opening a new lobby...'));
   if(data.role==='join'){
    // FFA and 2v2 share one lobby list: 2v2 hosts have ids starting with V, FFA hosts never do
    const hostIs2v2=String(data.host).startsWith('brawlbound-room-V');
@@ -8983,7 +9036,7 @@ async function bbQmFind(){
    quickMatchRooms=[data.host];tryNextQuickMatchRoom();return;
   }
   bbQmOpenHost(hostId,gen);
- }catch(err){if(gen===qmGen){console.warn(err);leaveLobby('\u26A1 FFA Quick Match is unavailable right now. Try again in a moment!');}}
+ }catch(err){if(gen===qmGen){console.warn(err);leaveLobby(bbQmName()+' is unavailable right now. Try again in a moment!');}}
 }
 function bbQmOpenHost(roomId,gen){
  const claim=new Peer(roomId);let settled=false;
@@ -9018,15 +9071,23 @@ window.bbQmRefresh = async function() {
   if(bbQmRefreshing) return;
   const sb = window.bbSb;
   const searching = isMultiplayer && !isLobbyLeader && !(roster && roster.length);
-  if(searching) { quickMatch(); showEconomyToast("Searching again..."); return; }
+  const mode = bb2v2;
+  if(searching) { window.bbQuickMatchStart(mode); showEconomyToast("Searching again..."); return; }
   if(!sb || !(lobbyIsQuickMatch && isLobbyLeader && roster.length < 2)) return;
   bbQmRefreshing = true;
-  const old = myNetId, probe = "brawlbound-room-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-  showEconomyToast("Looking for other lobbies...");
+  const old = myNetId, probe = bbQmRoomId(mode), skip = [old];
+  showEconomyToast("Looking for other " + (mode ? "2v2" : "FFA") + " lobbies...");
   try {
-    const { data, error } = await sb.rpc("qm_find", { p_peer: probe, p_skip: [old] });
-    if(!error && data && data.role === "join" && data.host && data.host !== old && isLobbyLeader && roster.length < 2) {
-      bbQmLeave(); quickMatch(); qmTriedRooms.add(old);
+    let found = false;
+    for(let i = 0; i < 6 && !found; i++) {
+      const { data, error } = await sb.rpc("qm_find", { p_peer: probe, p_skip: skip });
+      if(error || !data || data.role !== "join" || !data.host) break;
+      if(String(data.host).startsWith("brawlbound-room-V") !== mode) { skip.push(data.host); continue; }
+      found = data.host !== old;
+      break;
+    }
+    if(found && isLobbyLeader && roster.length < 2) {
+      bbQmLeave(); window.bbQuickMatchStart(mode); qmTriedRooms.add(old);
     } else {
       try { sb.rpc("qm_leave", { p_peer: probe }).then(() => {}, () => {}); } catch(e) {}
       showEconomyToast("No other open lobbies right now. You are still waiting.");
@@ -9107,7 +9168,7 @@ function tryNextQuickMatchRoom() {
     if(gen !== qmGen || !quickMatchRooms) return; // joined/ended while waiting for a live peer
     leaderId = roomId;
     currentLobbyCode = roomId.replace("brawlbound-room-", "");
-    menu(`\u26A1 FFA Quick Match: joining lobby [ ${currentLobbyCode} ]...`);
+    menu(`${bbQmName()}: joining lobby [ ${currentLobbyCode} ]...`);
 
     const conn = peer.connect(roomId, { reliable: true });
     if(!conn) { tryNextQuickMatchRoom(); return; } // fail safe: dead peer
@@ -9478,7 +9539,7 @@ function menu(msg) {
           <button class="lobby-btn" onclick="joinMultiplayerLobby()">Join</button>
         </div>
       ` : (lobbyIsQuickMatch ? `
-        <span style="font-size:14px; font-weight:800; color:#ffd54a;">\u26a1 FFA QUICK MATCH \u00b7 ${roster.length}/${bb2v2 ? 4 : 6} players</span>
+        <span style="font-size:14px; font-weight:800; color:#ffd54a;">${bb2v2 ? "\u2694\ufe0f 2V2 QUICK MATCH" : "\u26a1 FFA QUICK MATCH"} \u00b7 ${roster.length}/${bb2v2 ? 4 : 6} players</span>
         <span id="qm-live-line" style="font-size:12px; color:#cfe8ff;">${qmClientCountdown!==null?`Match starts in ${qmClientCountdown}s`:(roster.length>=2?"Starting soon...":"Waiting for another player...")}</span>
         <button class="lobby-btn" onclick="cancelLobby()">Leave</button>
       ` : isLobbyLeader ? `
@@ -9574,7 +9635,7 @@ function menu(msg) {
         const me = roster.find(x => x.id === myNetId);
         if(me) { me.hero = p1HeroChoice; me.tagCosmetics = getNameplateCosmeticIds(); me.skins = getSkinSelection(); }
         outgoingSeq++;
-        broadcastToPeers({ type: "HELLO", arenaVersion:ARENA_PROTOCOL_VERSION, id: myNetId, hero: p1HeroChoice, username: activeUsername(), tagCosmetics: getNameplateCosmeticIds(), skins: getSkinSelection(), seq: outgoingSeq });
+        broadcastToPeers({ type: "HELLO", arenaVersion:ARENA_PROTOCOL_VERSION, mode2v2: !!bb2v2, id: myNetId, hero: p1HeroChoice, username: activeUsername(), tagCosmetics: getNameplateCosmeticIds(), skins: getSkinSelection(), seq: outgoingSeq });
       }
     };
   });
@@ -9838,7 +9899,7 @@ function bbTvHud() {
     document.body.appendChild(el);
   }
   const me = pl ? pl.team : 0;
-  el.innerHTML = "2v2 \u00b7 ROUND " + bbTv.round + " \u00b7 <span style=\"color:#45d988\">YOUR TEAM " + bbTv.score[me] + "</span> \u2013 " + bbTv.score[1 - me] + " <span style=\"color:#ff7a6a\">ENEMY</span> \u00b7 first to 2";
+  el.innerHTML = "ROUND " + bbTv.round + " \u00b7 <span style=\"color:" + (me === 0 ? "#7af0a8" : "#fff") + "\">TEAM 1 " + bbTv.score[0] + "</span> \u2013 <span style=\"color:" + (me === 1 ? "#7af0a8" : "#fff") + "\">" + bbTv.score[1] + " TEAM 2</span> \u00b7 YOU: TEAM " + (me + 1) + " \u00b7 first to 2";
   el.style.display = state === "menu" || state === "result" ? "none" : "block";
 }
 setInterval(() => { try { bbTvHud(); } catch(e) {} }, 700);
@@ -9846,7 +9907,7 @@ setInterval(() => { try { bbTvHud(); } catch(e) {} }, 700);
 // ===== 2v2 PRE-GAME FLOW: teams page -> map vote -> bans -> banned reveal -> picks -> (round upgrades in game) =====
 let bbTvF = null;   // host: authoritative flow state
 let bbTvV = null;   // every client: what this player is shown
-const BB_TV_TEAMS_MS = 5000, BB_TV_BAN_MS = 15000, BB_TV_REVEAL_MS = 4500, BB_TV_PICK_MS = 25000;
+const BB_TV_TEAMS_MS = 5000, BB_TV_BAN_MS = 15000, BB_TV_REVEAL_MS = 4500, BB_TV_PICK_MS = 10000;
 function bbTvMembers() {
   const list = [];
   for(const r of roster) list.push({ id: r.id, name: r.id === myNetId ? activeUsername() : safeNetworkUsername(r.username, r.id), team: (bbTv.teams && bbTv.teams[r.id]) | 0, bot: false });
@@ -9938,7 +9999,7 @@ function bbTvTick() {
     if(bbTvF.roundId) bbTvStartBan();
     else { bbTvF = null; bbTvClosePhase(); beginInitialMapVote(); }
   } else if(bbTvF.phase === "ban") {
-    if(now < bbTvF.endsAt && !humans.every(m => bbTvF.bans[m.id] !== undefined)) return;
+    if(now < bbTvF.endsAt) return;
     for(const m of mem) if(bbTvF.bans[m.id] === undefined) bbTvF.bans[m.id] = (m.bot && Math.random() < 0.6) ? Math.floor(Math.random() * HEROES.length) : -1;
     bbTvF.banned = [...new Set(Object.values(bbTvF.bans).filter(v => v >= 0))];
     bbTvF.phase = "reveal"; bbTvF.endsAt = now + BB_TV_REVEAL_MS; bbTvBroadcast();
@@ -9948,7 +10009,7 @@ function bbTvTick() {
     for(const m of mem) if(m.bot) bbTvPickFor(m.id);
     bbTvBroadcast();
   } else if(bbTvF.phase === "pick") {
-    if(now < bbTvF.endsAt && !humans.every(m => bbTvF.picks[m.id] !== undefined)) return;
+    if(now < bbTvF.endsAt) return;
     for(const m of humans) if(bbTvF.picks[m.id] === undefined) {
       const r = roster.find(x => x.id === m.id);
       if(r && Number.isInteger(r.hero) && bbTvAvail(m.id, r.hero)) bbTvF.picks[m.id] = r.hero; else bbTvPickFor(m.id);
@@ -9966,6 +10027,8 @@ setInterval(() => { try { bbTvTick(); if(bbTvV) { bbTvClock(); if(roundVote) cle
 function bbTvClock() {
   const el = document.getElementById("tv-clock");
   if(el && bbTvV) el.textContent = Math.max(0, Math.ceil((bbTvV.endsAt - Date.now()) / 1000)) + "s";
+  const bar = document.getElementById("tv-bar");
+  if(bar && bbTvV) { const total = { teams: BB_TV_TEAMS_MS, ban: BB_TV_BAN_MS, reveal: BB_TV_REVEAL_MS, pick: BB_TV_PICK_MS }[bbTvV.phase] || 1; bar.style.width = Math.max(0, Math.min(100, (bbTvV.endsAt - Date.now()) / total * 100)) + "%"; }
 }
 function bbTvRender() {
   const v = bbTvV; if(!v) return;
@@ -9974,14 +10037,16 @@ function bbTvRender() {
   const key = JSON.stringify([v.phase, v.members, v.bans, v.picks, v.banned]);
   if(pg.dataset.key === key) { bbTvClock(); return; }
   pg.dataset.key = key;
+  pg.className = "tv-" + v.phase;
   const mem = v.members, mine = mem.filter(m => m.team === v.myTeam), foes = mem.filter(m => m.team !== v.myTeam);
   const tm = mine.find(m => m.id !== myNetId);
   const hn = ci => (ci === -1 ? "No ban" : (HEROES[ci] ? HEROES[ci].e + " " + HEROES[ci].n : "?"));
   const person = m => `<div class="tv-p${m.id === myNetId ? " me" : ""}"><span>${m.bot ? "\ud83e\udd16" : "\ud83d\udc64"}</span><b>${escapeHtml(m.name)}</b>${m.id === myNetId ? "<i>YOU</i>" : ""}${m.bot ? "<i>BOT</i>" : ""}</div>`;
-  const head = (t, s) => `<div class="tv-title">${t} <span id="tv-clock"></span></div><div class="tv-sub">${s}</div>`;
+  const eyebrow = { teams: "STEP 1 \u00b7 TEAMS", ban: "STEP 2 \u00b7 BAN PHASE", reveal: "STEP 3 \u00b7 BANS REVEALED", pick: "STEP 4 \u00b7 CHAMPION SELECT" }[v.phase] || "";
+  const head = (t, s) => `<div class="tv-eyebrow">${eyebrow}</div><div class="tv-title">${t} <span id="tv-clock"></span></div><div class="tv-bar"><i id="tv-bar"></i></div><div class="tv-sub">${s}</div>`;
   let html = "";
   if(v.phase === "teams") {
-    html = head("THE TEAMS", "Two teams of two. Win two rounds to win the match.") + `<div class="tv-teams"><div class="tv-team mine"><h3>YOUR TEAM</h3>${mine.map(person).join("")}</div><div class="tv-vs">VS</div><div class="tv-team foe"><h3>ENEMY TEAM</h3>${foes.map(person).join("")}</div></div>`;
+    html = head("THE TEAMS", "Two teams of two. Win two rounds to win the match.") + `<div class="tv-teams"><div class="tv-team mine"><h3>TEAM ${v.myTeam + 1} <small>YOUR TEAM</small></h3>${mine.map(person).join("")}</div><div class="tv-vs">VS</div><div class="tv-team foe"><h3>TEAM ${2 - v.myTeam} <small>ENEMY TEAM</small></h3>${foes.map(person).join("")}</div></div>`;
   } else if(v.phase === "ban") {
     const myB = v.bans[myNetId], tmB = tm ? v.bans[tm.id] : undefined;
     html = head("BAN A CHAMPION", "Banned champions can't be picked by anyone this match.") +
@@ -9993,7 +10058,7 @@ function bbTvRender() {
       `<div class="tv-grid ban-list">${v.banned.length ? v.banned.map(i => `<div class="tv-h banned"><em>${HEROES[i].e}</em><b>${escapeHtml(HEROES[i].n)}</b><small>BANNED</small></div>`).join("") : `<div class="tv-empty">No bans this match</div>`}</div>`;
   } else if(v.phase === "pick") {
     const myP = v.picks[myNetId], tmP = tm ? v.picks[tm.id] : undefined;
-    html = head("PICK YOUR CHAMPION", "You can only see your own and your teammate's picks.") +
+    html = head("PICK YOUR CHAMPION", "Locks in when the timer hits 0. You only see your own and your teammate's picks.") +
       `<div class="tv-status"><span>You: <b>${myP === undefined ? "choosing\u2026" : hn(myP)}</b></span><span>${tm ? escapeHtml(tm.name) : "Teammate"}: <b>${tmP === undefined ? "choosing\u2026" : hn(tmP)}</b></span></div>` +
       `<div class="tv-grid">${HEROES.map((c, i) => {
         const banned = v.banned.includes(i), taken = tmP === i, locked = !ownsChampion(i), sel = myP === i;
@@ -10068,11 +10133,12 @@ function bbTvSetup(spawnMap, heroMap) {
 function bbTvResultText(winnerTeam, tv) {
   try {
     if(tv && Array.isArray(tv.score)) bbTv.score = tv.score.slice(0, 2);
-    const me = pl ? pl.team : 0, done = tv ? !!tv.done : false;
-    const line = "Round " + bbTv.round + " \u00b7 Your team " + bbTv.score[me] + " \u2013 " + bbTv.score[1 - me] + " Enemy team";
-    const won = winnerTeam != null && winnerTeam === me;
+    const me = pl ? pl.team : 0, done = tv ? !!tv.done : false, won = winnerTeam != null && winnerTeam === me;
+    const names = winnerTeam == null ? [] : E.filter(e => e.team === winnerTeam).map(e => escapeHtml(e.username || "Bot"));
     resultTitle.innerText = done ? (won ? "MATCH WON!" : "MATCH LOST") : (won ? "ROUND WON!" : "ROUND LOST");
-    resultDesc.innerText = line + (done ? ". The match is over \u2014 a new match with new teams starts next." : ". Next round starts soon.");
+    resultDesc.innerText = "Round " + bbTv.round + " \u00b7 Team 1 " + bbTv.score[0] + " \u2013 " + bbTv.score[1] + " Team 2" + (done ? ". The match is over." : ". Next round starts soon.");
+    const w = document.getElementById("bb-result-winner");
+    if(w) w.innerHTML = winnerTeam == null ? "<b>DRAW</b>" : "<div style=\"font:900 24px 'Space Grotesk',sans-serif;color:#ffe27a\">TEAM " + (winnerTeam + 1) + " WON</div><div style=\"margin-top:4px;color:#c9d8ea;font-weight:700\">" + names.join(" &amp; ") + "</div>";
   } catch(e) {}
 }
 function launchMeshMatch(spawnMap, heroMap = {}, identityMap = {}, quickMatch = false, twoV = null) {
@@ -12218,10 +12284,12 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "SEASON 1",
   "game": [
-    "2v2 Quick Match now has its own flow: no champion choice while waiting, then a Teams page, map vote, ban page (you see your ban and your teammate's), a banned-champions reveal, and a pick page where your teammate's pick is grayed out for you. Round upgrades are chosen at the start of the round. In the match your teammate has a blue outline you can see through walls, plus a HUD card with their HP, champion and upgrade. Teams and spawns are random, there is no friendly fire, and empty spots are filled with bots (testing only). First team to 2 rounds wins.",
+    "2v2 Quick Match has its own flow: no champion choice while waiting, then a Teams page, map vote, ban page (red), banned-champions reveal, and a pick page (blue) where your teammate's pick is grayed out. Bans last 15s and picks 10s, and the timer only ends at 0. Teams are called Team 1 and Team 2, and the result screen says which team won. In the match your teammate has a blue outline you can see through walls, plus a HUD card with their HP, champion and upgrade.",
     "BBQ Bay: the cracks between heat zones are now thick, glowing fissures that are much easier to see.",
     "Jackpot: Coin Flip (F) works again, and you now get a CRIT or WEAK message in the middle of the screen when a bullet rolls one. His bullets travel 400 units.",
     "Quick Match: if a guest leaves your lobby before the match starts, you now stay in your lobby and keep it open instead of being kicked out.",
+    "Map voting got a full redesign for every mode: big arena cards with map art, tags, who voted for what, and a clear countdown bar.",
+    "Fixed: refreshing a 2v2 search no longer switches you to FFA, and FFA and 2v2 players can no longer land in each other's lobbies.",
     "Leaderboards are frozen until further notice.",
     "Completed Champion Challenges now use a softer, richer gold.",
     "Leaderboards: the Shinies leaderboard is gone and the Leaderboard now has FFA Quick Match, 2v2 Quick Match and Champions tabs. The old Final Standings message was removed.",
@@ -12296,7 +12364,7 @@ const VERSION_UPDATES = {
     }
 ],
   "freshChampions": 11,
-  "freshGame": 6
+  "freshGame": 7
 };
 
 // =================== END EDIT SECTION ===================
