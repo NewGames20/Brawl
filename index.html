@@ -25,7 +25,7 @@ function combatHalfAngle(degrees) { return degrees*Math.PI/360; }
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BRAWLBOUND</title>
+<title>BRAWLBOUND · SEASON 1</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Oswald:wght@700&family=Cinzel:wght@700&family=Cinzel+Decorative:wght@700;900&family=Space+Grotesk:wght@600;700;900&display=swap');
 
@@ -1181,6 +1181,27 @@ body #round-panel.mv-on:before{background:repeating-linear-gradient(115deg,rgba(
 #bb-tv-page .tv-team h3 small{display:block;font:800 10px Outfit,sans-serif;letter-spacing:3px;opacity:.75;margin-top:2px}
 </style>
 <style id="bb-mapvote-fit">.mv-on .mv-art{min-height:190px}.mv-on .mv-svg{padding:12px;box-sizing:border-box;height:100%;width:100%}.mv-on .mv-card:hover .mv-svg{transform:scale(1.03)}</style>
+<style id="bb-hud-polish">
+#riposte-meter{position:fixed!important;left:50%!important;bottom:112px!important;transform:translateX(-50%);width:310px!important;padding:8px 14px 10px!important;border:1px solid #9fc5ff88!important;border-radius:10px!important;background:linear-gradient(160deg,#17283f,#0a1320)!important;box-shadow:0 6px 22px #000b,inset 0 1px #ffffff22,0 0 18px #4b8fe844!important;z-index:6}
+#riposte-meter-label{text-align:center;font:900 11px 'Space Grotesk',sans-serif!important;letter-spacing:1.6px;color:#e3efff;margin-bottom:6px!important}
+#riposte-meter-label:before{content:"\2694\fe0f  ";letter-spacing:0}
+#riposte-track{height:12px!important;border-radius:7px!important;background:#02060d!important;border:1px solid #9fc5ff44}
+#riposte-fill{border-radius:7px!important;background:linear-gradient(90deg,#3f7fe0,#8cc3ff 70%,#e6f3ff)!important;box-shadow:0 0 12px #8cc3ffaa!important}
+#riposte-track .rk{background:#ffffffaa!important;width:2px;margin-left:-1px}
+#bb-moon-hud{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);display:none;min-width:250px;padding:7px 14px 8px;border:1px solid #9fb8ff88;border-radius:10px;background:linear-gradient(160deg,#1c2350,#0b0f26);box-shadow:0 6px 22px #000b,inset 0 1px #ffffff22,0 0 18px #7f8fd655;color:#e3eaff;font:900 11px 'Space Grotesk',sans-serif;letter-spacing:1.6px;text-align:center;z-index:6;pointer-events:none}
+#bb-moon-hud .mh-pips{display:flex;justify-content:center;gap:10px;margin-top:6px}
+#bb-moon-hud .mh-pips i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid #9fb8ff66;background:#0008}
+#bb-moon-hud .mh-pips i.on{background:radial-gradient(circle at 35% 30%,#fff,#bfd0ff 55%,#7f8fd6);border-color:#e8efff;box-shadow:0 0 12px #bfd0ffcc}
+#bb-moon-hud .mh-pips i.away{background:radial-gradient(circle at 35% 30%,#556,#334);opacity:.7}
+#bb-up-chip{right:24px!important;top:72px!important;max-width:270px!important;padding:9px 14px 10px!important;border:1px solid #ffd16688!important;border-left:4px solid #ffd166!important;border-radius:10px!important;background:linear-gradient(150deg,#26324aee,#0d1522f2)!important;box-shadow:0 8px 24px #000a,0 0 14px #ffd16622!important;text-align:left!important}
+#bb-up-chip b{font-size:13px;letter-spacing:.3px}
+#bb-up-chip span{display:block;margin-bottom:2px}
+</style>
+<style id="bb-season1">
+.s1-badge{display:inline-block;vertical-align:middle;margin-left:14px;padding:5px 13px;border:2px solid #ffe27a;border-radius:6px;background:linear-gradient(135deg,#ffcf3a,#ff8a1f);color:#3a1c00;-webkit-text-fill-color:#3a1c00;font:900 clamp(11px,1.6vw,18px) 'Space Grotesk',sans-serif;letter-spacing:3px;letter-spacing:3px;box-shadow:0 0 18px #ffcf3a88;animation:s1glow 2s ease-in-out infinite alternate}
+@keyframes s1glow{from{box-shadow:0 0 10px #ffcf3a66}to{box-shadow:0 0 28px #ffcf3acc;filter:brightness(1.12)}}
+.menu-announcement{border-color:#ffe27a99!important;background:linear-gradient(100deg,#3b2a0a,#12202b 50%,#3b2a0a)!important;color:#ffe9a8!important;font-size:13px!important;font-weight:900!important;letter-spacing:.6px;text-align:center}
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -1208,7 +1229,7 @@ body #round-panel.mv-on:before{background:repeating-linear-gradient(115deg,rgba(
     </div>
     <div id="killfeed"></div>
     <div id="announcer" aria-live="polite"></div>
-    <div id="match-intro"><div id="intro-eyebrow">CHAMPION SPOTLIGHT</div><div id="intro-name"></div><div id="intro-meta"></div></div>
+    <div id="match-intro"><div id="intro-eyebrow">SEASON 1 · CHAMPION SPOTLIGHT</div><div id="intro-name"></div><div id="intro-meta"></div></div>
     <div id="hud-cooldowns">
       <div class="cd-bar"><div id="cd1-fill" class="cd-fill"></div><span id="cd1-label" class="cd-text">[Q] A1</span></div>
       <div class="cd-bar"><div id="cd2-fill" class="cd-fill"></div><span id="cd2-label" class="cd-text">[E] A2</span></div>
@@ -1402,7 +1423,7 @@ HEROES.push({n:"Jackpot",e:"\ud83c\udfb0",w:"\ud83e\ude99",wn:"Lucky Revolver",r
 
 HEROES.push({n:"Patch",e:"◈",w:"⌖",wn:"FIELD BLASTER",role:"Survivalist",roleCol:"#7cdbb0",hp:185,sp:180,col:0x527560,cd:.6,melee:false,atkRange:480,a1n:"Medkit",a1cd:13,a2n:"Stim",a2cd:11,a3n:"Cooked Grenade",a3cd:12,ad:"Accurate projectile: 13 damage every 0.6 seconds.",a1d:"Restore 30 HP over 4 seconds. Enemy damage pauses the healing for 1 second, then it resumes where it left off (the full 30 HP still arrives). Cannot exceed maximum HP. Unavailable while cooking.",a2d:"Gain 40% movement speed for 3 seconds. Does not remove stuns or pass through obstacles.",a3d:"Hold F (or .) to cook; release to throw. The 3-second fuse never resets. 30 damage at the center, falling to 25 at the very edge of the 95-unit blast, modest knockback, and Patch takes only half damage from his own grenade; terrain bounces and cover blocking. Can kill Patch. Death drops the live grenade.",d:"A reliable survivalist. Find cover to heal, use Stim to reposition, and time a live grenade carefully. No passive or special resource."});
 
-HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role:"Controler",roleCol:"#e6a963",hp:165,sp:155,col:0xc47845,cd:1.15,melee:false,atkRange:235,ab1Range:170,ab2Range:130,
+HEROES.push({n:"Tether",e:"\ud83e\ude80",w:"\ud83e\ude80",wn:"Yo-Yo Strike",role:"Controller",roleCol:"#e6a963",hp:165,sp:155,col:0xc47845,cd:1.15,melee:false,atkRange:235,ab1Range:170,ab2Range:130,
  ad:"Throw one yo-yo up to 225 units. While outbound, touching its head OR attached string deals 5 damage every 0.3s, sharing one timer per enemy. It snaps back at 1600 speed (outbound: 235), dealing 15 damage and a 0.7s stun once per enemy touched by the returning head. The returning string deals no damage. Cover does not cut the damaging string, but anything the string or head reaches through cover takes half the damage and half the stun.",
  a1n:"Bungee Snare",a1cd:13,a1d:"Plant a visible, 45 HP anchor up to 140 units ahead. It takes 0.7s to finish placing, and during that time it cannot snare anyone (it shows a red PLACING countdown and a growing circle, then turns gold when ready). Waits 6s. Any enemy stepping into its visible 70-unit circle takes 10 damage and is tethered for 4s. Each enemy has their own tether timer. They can move within 70 units; crossing that boundary yanks them toward the center for 10 damage and a 0.8s stun. Each tether yanks at most 3 times, at least 1.2s apart, and tethered enemies move 15% slower while the tether holds, and an enemy that was stunned by any Tether effect cannot be stunned by Tether again for 1s afterward. Enemies can destroy the anchor, which ends the tether immediately; its owner cannot damage it. One anchor per Tether. Solid cover blocks placement and pulls.",
  a2n:"Yo-Yo Whirl",a2cd:11,a2d:"Spin the yo-yo around you for 2 seconds. A glowing string ring 75 units wide hits every enemy touching it for 4 damage every 0.25 seconds, slows them 15% for 0.6 seconds (slows do not stack) and nudges them only slightly. Enemy bullets, meatballs and similar shots that touch the ring or are already inside it are destroyed (nothing is reflected); cannonballs, boomerangs, bananas, grenades and magic shots pass through. While spinning you move 20% faster and take 25% less damage. A banner and your ability bar show when it is active and how many times it has hit.",d:"A nimble toy-maker who controls approach routes with a destructible bungee anchor, returning yo-yo and a spinning string ring that keeps divers off him. Free for every player."});
@@ -1439,7 +1460,7 @@ HEROES.push({n:"Gruff",e:"\ud83e\udd85",w:"\ud83e\udea8",wn:"Stone Talons",role:
 HEROES.push({n:"Cosmo",e:"\ud83c\udf19",w:"\ud83c\udf11",wn:"Moon Launcher",role:"Moonweaver",roleCol:"#9fb8ff",hp:180,sp:145,hpText:"180",spText:"145",col:0x7f8fd6,cd:0.7,melee:false,atkRange:450,ab1Range:700,ab2Range:350,isNew:true,
  ad:"Moon Launcher: fires one of your orbiting moons for 24 damage. It flies for 0.9 seconds and hits the first enemy it reaches (0.7 second cooldown). A launched moon leaves orbit and returns 3.5 seconds later, so your ammo is also your defense: shoot all three and you are exposed.",
  a1n:"Moon Tag",a1cd:9,a1d:"Needs a ready orbiting moon, and only one Moon Tag can be active at a time. Shoot a moon at the enemy in your crosshair. The moon cannot be broken, homes in on that enemy and floats above them. Press Ability 1 again to drop the moon for 20 damage and a 1.1 second stun. After the hit the moon goes dark and takes the normal 5 second recovery before it orbits again at full HP. If the target dies first, or you do not press again within 4 seconds of the tag landing, the moon returns without hitting and the same 5 second recovery starts. The 9 second cooldown starts when the tag is fired.",
- a2n:"Gravity Well",a2cd:13,a2d:"After a visible 0.5 second wind-up, creates a medium-sized well that pulls enemies toward its center for 5 seconds and slows them by 25%. The pull gets stronger the closer they are to the middle: in the center they cannot escape, near the edge they can walk out.",
+ a2n:"Gravity Well",a2cd:13,a2d:"Places a well 150 units ahead of you (less if a wall is in the way). A marker shows exactly where it will land during a 0.7 second wind-up, then it creates a large, glowing well (110 units wide) that pulls enemies toward its center for 5 seconds and slows them by 25%. The pull gets stronger the closer they are to the middle: in the center they cannot escape, near the edge they can walk out.",
  passiveName:"Orbiting Moons",passive:"Three moons orbit Cosmo (radius 28). Each has 20 HP. A projectile that hits a moon deals its damage to the moon instead of to Cosmo, and any extra damage is lost. A moon at 0 HP goes dark for 5 seconds, then returns at full HP. Moons only absorb projectiles (not beams, area blasts or ground zones) and never block your view or shots. Enemies touching a moon take 6 damage and a small shove every 0.6 seconds. While Cosmo is stunned the moons freeze in place: they stop orbiting and stop dealing damage, but still absorb projectiles. Slows do not freeze them.",
  d:"A ranged zoner whose moons are both his ammo and his armor. Keep them orbiting to stay safe, spend them to deal damage, and use Moon Tag and Gravity Well to pin enemies down."});
 HEROES.push({n:"Paul",e:"\ud83d\udd4a\ufe0f",w:"\u2709\ufe0f",wn:"Letters",role:"Apostle",roleCol:"#e6c27a",hp:150,sp:170,hpText:"150",spText:"170",col:0xc9a86a,cd:0.5,melee:false,atkRange:320,ab1Range:220,ab2Range:100,isNew:true,
@@ -1813,7 +1834,7 @@ const ACCOUNT_STORAGE_KEY = "bb_account_single_v2";
 
 const COSMETIC_HERO_COUNT = HEROES.length;
 
-const MENU_ANNOUNCEMENT = "NEW UPDATE COMING SOON!";
+const MENU_ANNOUNCEMENT = "\u2b50 SEASON 1 IS HERE! \u2b50 Two new champions, new crates, mastery challenges and more \u2014 jump in!";
 const NAMEPLATE_CATEGORIES = [
   { key: "nameColors", label: "Nametag Colors", cratePrice: 250, crateName: "Prismatic Color Crate", crateIcon: "\ud83c\udf08", items: [
     { id: "ember-soul", name: "Ember Soul", rarity: "Common", color: { from: "#fff0a6", to: "#ff552e" } },
@@ -3170,8 +3191,8 @@ function bbHeartTick() {
   if(!caged) { if(bbHeart.on) { bbHeart.on = false; bbHeart.sent = false; if(bbHeart.el) bbHeart.el.style.display = "none"; for(const b of bbHeart.beats) if(b.el) b.el.remove(); bbHeart.beats = []; } return; }
   if(!bbHeart.el) {
     const el = document.createElement("div"); el.id = "bb-heart";
-    el.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:520px;max-width:92vw;height:90px;z-index:70;pointer-events:auto;border-radius:16px;background:rgba(10,8,18,.55);border:2px solid #ffffff22;overflow:hidden";
-    el.innerHTML = '<div id="bb-heart-core" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:46px;filter:drop-shadow(0 0 8px #ff4d6d)">\u2764\ufe0f</div><div style="position:absolute;left:8px;top:4px;font:800 10px Outfit,sans-serif;letter-spacing:2px;color:#ffe9a8">CAGED \u00b7 BLUE = ABILITY 1 \u00b7 RED = ABILITY 2</div>';
+    el.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:560px;max-width:94vw;height:128px;z-index:70;pointer-events:auto;border-radius:16px;background:rgba(10,8,18,.72);border:2px solid #ffe9a866;overflow:hidden";
+    el.innerHTML = '<div id="bb-heart-help" style="position:absolute;left:0;right:0;top:5px;text-align:center;font:800 12px Outfit,sans-serif;color:#fff"></div><div id="bb-heart-zone" style="position:absolute;left:50%;top:58%;width:74px;height:74px;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed #ffe9a8;box-shadow:0 0 14px #ffe9a888"></div><div id="bb-heart-core" style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font-size:44px;filter:drop-shadow(0 0 8px #ff4d6d)">\u2764\ufe0f</div><div id="bb-heart-prog" style="position:absolute;right:10px;bottom:4px;font:900 12px Outfit,sans-serif;letter-spacing:2px;color:#ffe9a8"></div><div id="bb-heart-msg" style="position:absolute;left:10px;bottom:4px;font:900 12px Outfit,sans-serif;letter-spacing:1px;color:#7af0a8"></div>';
     el.addEventListener("pointerdown", ev => { const r = el.getBoundingClientRect(); bbHeartPress(ev.clientX < r.left + r.width / 2 ? 0 : 1); });
     document.body.appendChild(el); bbHeart.el = el;
     addEventListener("keydown", ev => { if(!bbHeart.on || ev.repeat) return; const k = bbHeartKeys(); if(ev.code === k.blue) bbHeartPress(0); else if(ev.code === k.red) bbHeartPress(1); });
@@ -3182,10 +3203,16 @@ function bbHeartTick() {
     if(!b.res && now > b.t + 0.15) { bbHeartMiss(b); continue; }
     const p = (now - (b.t - 0.9)) / 0.9; // 0 at the edge, 1 at the heart
     if(p < 0 || b.res) { if(b.el) b.el.style.display = "none"; continue; }
-    if(!b.el) { b.el = document.createElement("div"); b.el.style.cssText = "position:absolute;top:50%;width:26px;height:40px;margin-top:-20px;border-radius:" + (b.c ? "0 40px 40px 0" : "40px 0 0 40px") + ";background:" + (b.c ? "#ff4d5e" : "#4da6ff") + ";box-shadow:0 0 10px " + (b.c ? "#ff4d5e" : "#4da6ff"); bbHeart.el.appendChild(b.el); }
+    if(!b.el) { b.el = document.createElement("div"); b.el.style.cssText = "position:absolute;top:58%;width:30px;height:46px;margin-top:-23px;border-radius:" + (b.c ? "0 40px 40px 0" : "40px 0 0 40px") + ";background:" + (b.c ? "#ff4d5e" : "#4da6ff") + ";box-shadow:0 0 10px " + (b.c ? "#ff4d5e" : "#4da6ff"); bbHeart.el.appendChild(b.el); }
     b.el.style.display = "block"; const half = W / 2 - 13, x = (b.c ? 1 : -1) * half * (1 - Math.min(1.1, p));
     b.el.style.left = (W / 2 + x - 13 + (b.c ? 14 : -1)) + "px";
   }
+
+  const keyName = c => ({ KeyQ: "Q", KeyE: "E", Slash: "/", ShiftRight: "R-SHIFT", KeyF: "F" }[c] || c);
+  const hk = bbHeartKeys(), help = document.getElementById("bb-heart-help");
+  if(help && help.dataset.k !== hk.blue + hk.red) { help.dataset.k = hk.blue + hk.red; help.innerHTML = 'YOU ARE CAGED! Press <b style="background:#4da6ff;color:#001a33;padding:1px 7px;border-radius:5px">[' + keyName(hk.blue) + '] when BLUE</b> touches the heart and <b style="background:#ff4d5e;color:#2a0006;padding:1px 7px;border-radius:5px">[' + keyName(hk.red) + '] when RED</b> does. Finish all beats to break out!'; }
+  const prog = document.getElementById("bb-heart-prog"); if(prog) prog.textContent = "BEATS " + bbHeart.done + " / " + bbHeart.total;
+  const msg = document.getElementById("bb-heart-msg"); if(msg) { const locked = performance.now() < bbHeart.lock; msg.textContent = locked ? "MISSED! WAIT..." : (bbHeart.flash < 0 ? "GOOD!" : ""); msg.style.color = locked ? "#ff8a8a" : "#7af0a8"; }
   const core = document.getElementById("bb-heart-core");
   if(core) { bbHeart.flash = bbHeart.flash > 0 ? Math.max(0, bbHeart.flash - 0.04) : (bbHeart.flash < 0 ? Math.min(0, bbHeart.flash + 0.06) : 0); const locked = performance.now() < bbHeart.lock; core.style.filter = (bbHeart.flash > 0 || locked) ? "saturate(3) brightness(1.5) drop-shadow(0 0 14px #ff0000)" : (bbHeart.flash < 0 ? "drop-shadow(0 0 16px #7af0a8)" : "drop-shadow(0 0 8px #ff4d6d)"); core.style.opacity = locked ? "0.45" : String(0.7 + 0.3 * Math.abs(Math.sin(now * 5))); }
 }
@@ -3247,7 +3274,7 @@ function bbCosmoAttack(e) {
   const m = e.moons[best], p = bbCosmoMoonPos(e, best);
   m.s = 2; m.t = hasUp(e, 15, 1) ? 3 : 3.5; e.c1 = 0.7;
   try { Snd.play("shoot"); } catch(_) {}
-  shot(e, e.a, { t: "s", vis: "moon", glow: 0xbfd0ff, s: 500, d: hasUp(e, 15, 2) ? 28 : 24, kb: 90, life: 0.9, x: p.x, z: p.z });
+  shot(e, e.a, { t: "s", vis: "moon", glow: 0xbfd0ff, s: 500, d: hasUp(e, 15, 2) ? 28 : 24, kb: 90, life: 0.9 });
 }
 // Ability 1: Moon Tag. First press tags the enemy in your crosshair, second press drops the moon on them.
 function bbCosmoA1(e) {
@@ -3304,10 +3331,9 @@ function bbMoonTagTick(q, dt) {
 // Ability 2: Gravity Well
 function bbCosmoA2(e) {
   if(e.dead || (e.stun || 0) > 0 || e.c3 > 0 || (e.wellWind || 0) > 0 || startupAbilityCooldownRemaining() > 0) return;
-  let d = 220, x = e.x, z = e.z;
-  for(; d >= 40; d -= 20) { x = e.x + Math.cos(e.a) * d; z = e.z + Math.sin(e.a) * d; if(!blockedTerrain(x, z, 30)) break; }
-  e.c3 = 13; e.wellWind = 0.5; e.wellX = x; e.wellZ = z;
-  spawn3DRing(x, z, 110, 0x9fb8ff); spawn3DRing(x, z, 60, 0xffffff); try { Snd.play("ability"); } catch(_) {}
+  let d = 150, x = e.x, z = e.z;
+  for(; d >= 40; d -= 15) { x = e.x + Math.cos(e.a) * d; z = e.z + Math.sin(e.a) * d; if(!blockedTerrain(x, z, 30)) break; }
+  e.c3 = 13; e.wellWind = 0.7; e.wellX = x; e.wellZ = z; try { Snd.play("ability"); } catch(_) {}
 }
 function bbCosmoWellCreate(e) {
   if(e.dead) return;
@@ -3322,6 +3348,25 @@ function bbWellTick(q, dt) {
     if(d > q.r + t.r * 0.5) continue;
     if(d > 3) { const f = Math.max(0, 1 - d / q.r), v = 270 * f * f * 0.6 + 270 * f * 0.4; t.kx = (t.kx || 0) + dx / d * 8 * v * dt; t.kz = (t.kz || 0) + dz / d * 8 * v * dt; } // the closer to the middle, the harder the pull
     t.wellSlowT = 0.3; t.wellSlowMul = slow;
+  }
+}
+
+// Gravity Well: a clear preview of where it will land during the 0.7s wind-up
+function bbWellPreviewTick() {
+  const dt = 1 / 60;
+  for(const e of E) {
+    const on = e.ci === 15 && !e.dead && (e.wellWind || 0) > 0;
+    if(!on) { if(e.wellPrev) { disposeHierarchy(e.wellPrev); e.wellPrev = null; } continue; }
+    if(!e.wellPrev) {
+      const g = new THREE.Group(), mat = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false });
+      const edge = new THREE.Mesh(new THREE.RingGeometry(100, 110, 64).rotateX(-Math.PI / 2), mat(0xffe27a, 0.95)), fill = new THREE.Mesh(new THREE.CircleGeometry(110, 56).rotateX(-Math.PI / 2), mat(0x9fb8ff, 0.1)), mid = new THREE.Mesh(new THREE.RingGeometry(48, 52, 40).rotateX(-Math.PI / 2), mat(0xffffff, 0.8));
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 120, 12, 1, true), mat(0xffe27a, 0.35)); beam.position.y = 60;
+      for(const o of [edge, fill, mid, beam]) { o.userData.bbNoOutline = true; o.position.y = o.position.y || 1.4; }
+      g.add(fill, edge, mid, beam); g.position.set(e.wellX, 0, e.wellZ); scene.add(g); g.userData = { edge, fill, mid, beam }; e.wellPrev = g;
+    }
+    const u = e.wellPrev.userData, p = 1 - Math.max(0, e.wellWind) / 0.7;
+    u.fill.material.opacity = 0.08 + 0.3 * p; u.mid.scale.setScalar(1.6 - 0.9 * p); u.mid.rotation.y += dt * 4; u.edge.scale.setScalar(1 + 0.04 * Math.sin(performance.now() / 70));
+    u.beam.material.opacity = 0.15 + 0.4 * p;
   }
 }
 // Visuals: moons are small, see-through and never block the view or shots.
@@ -3391,19 +3436,19 @@ function bbMicaBars(e) {
   const m = e.mesh; if(!m || !m.hpGrp) return;
   let u = m.userData.micaBar;
   if(!u) {
-    const bg = new THREE.Mesh(new THREE.PlaneGeometry(20, 2.4), new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.DoubleSide }));
-    const fill = new THREE.Mesh(new THREE.PlaneGeometry(19, 1.6), new THREE.MeshBasicMaterial({ color: 0x7d8794, side: THREE.DoubleSide }));
-    bg.position.set(0, 45.5, 0.05); fill.position.set(0, 45.5, 0.12); m.hpGrp.add(bg, fill);
-    u = m.userData.micaBar = { bg, fill, key: "", label: null };
+    const mkBar = (y, col) => {
+      const bg = new THREE.Mesh(new THREE.PlaneGeometry(26, 2.4), new THREE.MeshBasicMaterial({ color: 0x0b0b10, side: THREE.DoubleSide }));
+      const fill = new THREE.Mesh(new THREE.PlaneGeometry(25, 1.6), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide }));
+      bg.position.set(0, y, 0.05); fill.position.set(0, y, 0.12); m.hpGrp.add(bg, fill); return { bg, fill };
+    };
+    u = m.userData.micaBar = { sk: mkBar(53.6, 0x8ff3ff), ba: mkBar(57.2, 0xc9b8ff) };
   }
-  const rest = bbMicaRestHp(e), max = bbMicaRestMax(e), r = Math.max(0, Math.min(1, rest / max));
-  u.fill.scale.x = Math.max(0.001, r); u.fill.position.x = -9.5 * (1 - r);
-  const sk = Math.round(e.form === 1 ? rest : e.hp), ba = Math.round(e.form === 1 ? e.hp : rest), key = sk + "/" + ba;
-  if(u.key !== key) {
-    u.key = key;
-    if(u.label) { m.remove(u.label); disposeHierarchy(u.label); u.label = null; }
-    try { const lb = makeTextSprite("Skitter " + sk + " / Bastion " + ba, e.form === 1 ? "#c9b8ff" : "#8ff3ff", 22); lb.position.y = 74; lb.scale.set(96, 16, 1); m.add(lb); u.label = lb; } catch(_) {}
-  }
+  // both forms' HP as small bars right above the normal HP bar (hidden behind walls like the normal bar)
+  const rest = bbMicaRestHp(e), restMax = bbMicaRestMax(e);
+  const skHp = e.form === 1 ? rest : e.hp, skMax = e.form === 1 ? restMax : e.mhp;
+  const baHp = e.form === 1 ? e.hp : rest, baMax = e.form === 1 ? e.mhp : restMax;
+  const set = (b, hp, mx, active) => { const r = Math.max(0, Math.min(1, hp / Math.max(1, mx))); b.fill.scale.x = Math.max(0.001, r); b.fill.position.x = -12.5 * (1 - r); b.fill.material.opacity = 1; b.bg.material.color.setHex(active ? 0x3a3a46 : 0x0b0b10); };
+  set(u.sk, skHp, skMax, e.form !== 1); set(u.ba, baHp, baMax, e.form === 1);
 }
 function bbMicaA2(e) {
   if(e.dead || e.stun > 0 || e.c3 > 0 || bbMicaBusy(e) || (e.micaFlashWind || 0) > 0 || startupAbilityCooldownRemaining() > 0) return;
@@ -3685,10 +3730,20 @@ function bbStructMesh(q) {
     const mm = new THREE.Mesh(new THREE.SphereGeometry(7, 16, 12), new THREE.MeshBasicMaterial({ color: 0xcfdcff, transparent: true, opacity: 0.9 })); mm.position.y = 14; g.add(mm);
     const halo = new THREE.Mesh(new THREE.RingGeometry(10, 12, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x9fb8ff, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false })); halo.position.y = 3; halo.userData.bbNoOutline = true; g.add(halo);
   } else if(q.kind === "well") {
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(110, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x6f7fe0, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false })); disc.position.y = 1; disc.userData.bbNoOutline = true; g.add(disc);
-    const ring = new THREE.Mesh(new THREE.RingGeometry(104, 110, 56).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xbfd0ff, transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false })); ring.position.y = 1.4; ring.userData.bbNoOutline = true; g.add(ring);
-    const core = new THREE.Mesh(new THREE.RingGeometry(10, 16, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false })); core.position.y = 1.8; core.userData.bbNoOutline = true; g.add(core);
-    g.userData.spin = core; g.userData.ring = ring;
+    // a big, bright vortex: glowing disc, thick edge ring, spinning spiral arms, dark core and a light pillar
+    const mk = (geo, color, op, y) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false })); m.position.y = y; m.userData.bbNoOutline = true; g.add(m); return m; };
+    mk(new THREE.CircleGeometry(110, 56).rotateX(-Math.PI / 2), 0x6f7fe0, 0.3, 1);
+    mk(new THREE.CircleGeometry(60, 40).rotateX(-Math.PI / 2), 0x9f8fff, 0.22, 1.2);
+    const ring = mk(new THREE.RingGeometry(99, 110, 64).rotateX(-Math.PI / 2), 0xe8f0ff, 0.9, 1.6);
+    mk(new THREE.RingGeometry(66, 69, 56).rotateX(-Math.PI / 2), 0xbfd0ff, 0.55, 1.5);
+    mk(new THREE.RingGeometry(33, 36, 48).rotateX(-Math.PI / 2), 0xffffff, 0.6, 1.5);
+    const swirl = new THREE.Group();
+    for(let i = 0; i < 4; i++) for(let k = 0; k < 3; k++) { const r0 = 24 + k * 26, arc = new THREE.Mesh(new THREE.RingGeometry(r0, r0 + 6, 24, 1, i * Math.PI / 2 + k * 0.5, 1.0).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: k === 1 ? 0xffffff : 0xbfd0ff, transparent: true, opacity: 0.75 - k * 0.12, side: THREE.DoubleSide, depthWrite: false })); arc.position.y = 2; arc.userData.bbNoOutline = true; swirl.add(arc); }
+    g.add(swirl);
+    const coreBall = new THREE.Mesh(new THREE.SphereGeometry(11, 16, 12), new THREE.MeshBasicMaterial({ color: 0x0a0818 })); coreBall.position.y = 12; g.add(coreBall);
+    mk(new THREE.SphereGeometry(17, 16, 12), 0xcfdcff, 0.35, 12);
+    mk(new THREE.CylinderGeometry(12, 30, 110, 20, 1, true), 0xbfd0ff, 0.22, 55);
+    g.userData.spin = swirl; g.userData.ring = ring;
   } else if(q.kind === "key") {
     const gold = M(0xf2c14e, { metalness: 0.9, roughness: 0.25 });
     const bow = new THREE.Mesh(new THREE.TorusGeometry(3.4, 1.2, 8, 14), gold); bow.rotation.y = Math.PI / 2; bow.position.set(-7, 14, 0);
@@ -3839,6 +3894,7 @@ function bbTickStructs(dt) {
         if(q.kind === "guardian" && !q.owner.dead && q.owner.form === 0) q.owner.c2 = 14; // cooldown starts when she dies or fades
         if(q.kind === "moontag") bbMoonTagEnd(q);
         if(q.kind === "cage") bbCageFree(q);
+        q.dead = true;
         if(q.kind === "aegis") { q.owner.aegisOut = false; if(!q.owner.dead && q.owner.form === 0) q.owner.c3 = 11; } // cooldown starts when the shield returns
         disposeHierarchy(q.mesh); Structs.splice(i, 1); continue;
       }
@@ -8076,6 +8132,18 @@ function aiDodgeAngle(e,difficulty){
  for(const s of [side,-side]){const ang=base+s*Math.PI/2;if(!blocked(e.x+Math.cos(ang)*30,e.z+Math.sin(ang)*30,e.r))return ang;}
  return null;
 }
+
+// Bots also go after an enemy Royal Rescue Guardian when it is close (it is attacking them or their allies' space).
+function bbAiGuardianTarget(e) {
+  let best = null, bd = 1e9;
+  for(const q of Structs) {
+    if(q.kind !== "guardian" || q.hp <= 0 || !q.owner || q.owner === e || !areEnemies(q.owner, e)) continue;
+    const d = Math.hypot(q.x - e.x, q.z - e.z);
+    if(d < bd) { bd = d; best = q; }
+  }
+  if(best) { best.dead = false; best.mhp = best.max || best.hp; best.ci = -1; best.stun = 0; best.form = 0; best.r = best.r || 14; best.netId = best.id; }
+  return best;
+}
 function updateAI(e, dt) {
  const difficulty=AI_DIFFICULTIES[e.ai.difficulty||"normal"];
  e.ai.pathTimer=(e.ai.pathTimer||0)-dt;
@@ -8109,6 +8177,7 @@ function updateAI(e, dt) {
         }
       }
     }
+    { const g = bbAiGuardianTarget(e); if(g) { const dg = Math.hypot(g.x - e.x, g.z - e.z); if(dg < 230 && hasLOS(e.x, e.z, g.x, g.z) && (!found || dg < Math.hypot(found.x - e.x, found.z - e.z) * 0.9)) found = g; } }
     if(found || !curT || curT.dead) e.ai.currentTarget = found;
   }
   if(e.ai.currentTarget && bbKamoHidden(e.ai.currentTarget)) e.ai.currentTarget = null;
@@ -10365,7 +10434,7 @@ function bbAbilityRows(c) {
 function championBadgeHTML(champion,detail=false){
  const base=detail?"cd-rarity":"hc-rarity";
  if(champion.isNew)return `<span class="${base} ${detail?"cd-new":"hc-new"}${" patch-new"}">NEW!</span>`;
- return champion.rarity?`<span class="${base}">${escapeHtml(champion.rarity)}${detail?" CHAMPION":""}</span>`:"";
+ return "";
 }
 
 function champDetailHTML(ci) {
@@ -10383,7 +10452,7 @@ function champDetailHTML(ci) {
     <div class="cd-hero">
       <span class="cd-emoji">${ci===8?patchEmblem():c.e}</span>
       <div>
-        <div class="cd-name">${c.n}</div>${ci===8?`<div class="patch-unlock-price">${ownsChampion(8)?"OWNED":"UNLOCK · 250 SHINIES"}</div>`:""}${ci===10?`<div class="patch-unlock-price">${ownsChampion(10)?"OWNED":"UNLOCK · 750 SHINIES"}</div>`:""}
+        <div class="cd-name">${c.n}</div>${ci===8&&!ownsChampion(8)?`<div class="patch-unlock-price">UNLOCK · 250 SHINIES</div>`:""}${ci===10&&!ownsChampion(10)?`<div class="patch-unlock-price">UNLOCK · 750 SHINIES</div>`:""}${(ci===15||ci===16)&&!ownsChampion(ci)?`<div class="patch-unlock-price">UNLOCK · 750 SHINIES</div>`:""}
         ${championBadgeHTML(c,true)}
         <div class="cd-role" style="color:${c.roleCol};">${c.role} \u00b7 ${c.rangeLabel || (c.melee ? "Melee" : "Ranged")}</div>
       </div>
@@ -10425,9 +10494,9 @@ function menu(msg) {
 
    ov.innerHTML = `
     <div class="menu-head">
-      <div class="brand-title">BRAWLBOUND</div>
+      <div class="brand-title">BRAWLBOUND <span class="s1-badge">SEASON 1</span></div>
       <div class="menu-announcement" id="menu-announcement"></div>
-      <div class="tagline">Pick a champion \u00b7 Survive the shrinking storm \u00b7 Last one standing wins</div>
+      <div class="tagline">Season 1 \u00b7 Pick a champion \u00b7 Survive the shrinking storm \u00b7 Last one standing wins</div>
       <div class="subtitle">${msg}</div>
     </div>
 
@@ -10473,7 +10542,7 @@ function menu(msg) {
               ${i===7&&!ownsChampion(7)?`<div class="jackpot-unlock-price" style="color:${(activeProfile()?.shinies||0)>=500?'#45d988':'#ff6262'}">LOCKED - 500 Shinies</div>`:""}
               ${i===10&&!ownsChampion(10)?`<div class="patch-unlock-price">LOCKED · 750 SHINIES</div>`:""}
               ${i===8&&!ownsChampion(8)?`<div class="patch-unlock-price">LOCKED · 250 SHINIES</div>`:""}
-              ${i>=11&&!ownsChampion(i)?`<div class="patch-unlock-price">LOCKED · 1000 SHINIES</div>`:""}
+              ${i>=11&&!ownsChampion(i)?`<div class="patch-unlock-price">LOCKED · ${(i===15||i===16)?750:1000} SHINIES</div>`:""}
               <div class="hc-role" style="color:${c.roleCol};">${c.role}</div>
               <div class="hc-stats"><span>\u2764 ${c.hpText||c.hp}</span><span>\u26a1 ${c.spText||c.sp}</span></div>
             </div>
@@ -11950,6 +12019,7 @@ function upd(dt) {
   try { bbOsFxTick(); } catch(_) {}
   try { bbCosmoFxTick(); } catch(_) {}
   try { bbRrFxTick(); } catch(_) {}
+  try { bbWellPreviewTick(); } catch(_) {}
   try { bbHeartTick(); } catch(_) {}
   try { bbLingerTick(1 / 60); } catch(_) {}
 
@@ -12652,6 +12722,18 @@ function bbGruffDetails(grp,headGrp){
  const chest=new THREE.Mesh(new THREE.SphereGeometry(8,12,10),white);chest.scale.set(.95,1,.5);chest.position.set(0,14,9.3);grp.add(chest);
 }
 
+
+function bbMoonHud() {
+  let el = document.getElementById("bb-moon-hud");
+  const foc = isSpectating ? spectateTarget : pl;
+  if(!(state === "play" && foc && foc.ci === 15 && !foc.dead && foc.moons)) { if(el) el.style.display = "none"; return; }
+  if(!el) { el = document.createElement("div"); el.id = "bb-moon-hud"; document.body.appendChild(el); }
+  const ready = foc.moons.filter(m => m.s === 0).length;
+  const key = foc.moons.map(m => m.s).join("");
+  if(el.dataset.k !== key) { el.dataset.k = key; el.innerHTML = "\ud83c\udf19 MOONS ACTIVE " + ready + " / 3<div class=\"mh-pips\">" + foc.moons.map(m => "<i class=\"" + (m.s === 0 ? "on" : "away") + "\"></i>").join("") + "</div>"; }
+  el.style.display = "block";
+}
+setInterval(() => { try { bbMoonHud(); } catch(_) {} }, 100);
 function bbUpChip(){
  let el=document.getElementById('bb-up-chip');
  const foc=isSpectating?spectateTarget:pl;
@@ -13337,6 +13419,14 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "SEASON 1",
   "game": [
+    "Season 1 is here! The menu, tab title and match intro now say Season 1, with a new banner and badge.",
+    "Cosmo: moons now launch from straight in front of you, where you aim. A new moon counter above Level Aim shows how many moons are active.",
+    "Cosmo: Gravity Well is placed 150 units ahead (closer), has a 0.7s wind-up with a marker showing where it lands, and the well itself is much bigger and brighter.",
+    "Paul: the heartbeat mini-game now explains itself on screen with the exact keys, a hit zone, a beat counter and GOOD / MISSED feedback.",
+    "Valor (Sir Dentley) now sits above Level Aim with a nicer look, and the upgrade box has a new design.",
+    "Mica: both forms' HP now show as small bars above her normal HP bar and are hidden behind walls (no more name through walls).",
+    "AI champions now attack Sir Dentley's Guardian when it is close.",
+    "Removed the extra label above HP and SPD on champion cards.",
     "Cosmo and Paul now each have champion and weapon skins in the crates (including Epic and Legendary ones) and their own champion challenges that unlock their mastery skins.",
     "Cosmo and Paul cost 750 Shinies each. Cosmo has a new look: horned hood, star cape and a redesigned Moon Launcher.",
     "Arena voting pictures now show the whole map instead of cutting it off.",
@@ -13384,29 +13474,17 @@ const VERSION_UPDATES = {
 ],
   "champions": [
     {
-        "type": "buff",
-        "text": "Jackpot (Gambler) buff:\nOne Shot cooldown 12s \u2192 11s, and it now fires 65% of the time (was 60%); a backfire is now 15% (was 20%).\nAll In cooldown 16s \u2192 15s and lasts 9s (was 8s).\nLuck now lasts 12s (was 10s), and Coin Flip starts at 55% heads (was 50%). Lucky Streak now starts Coin Flip at 65% heads (was 60%), and Luck lasts 15s with Four-Leaf Clover.\nBullet damage 12 \u2192 13 and All In bullets 16 \u2192 17."
-    },
-    {
         "type": "rework",
         "text": "Body sizes:\nEvery champion now has a body size from Extra Large to Extra Small, and the higher a champion's HP, the bigger they are (Patch is the exception and sits between Jackpot and Tether). Bigger bodies are easier to hit, so size is a real downside. The champion screen now shows the size name and the actual hitbox radius.\nRadius (HP): Bruno 19 (300), Dentley 18 (250), Oink 17.2 (220), Tinker 16.5 (200), Gruff 16 (180), Cosmo 16 (180), Mycelis 15.5 (170), Tether 15.2 (165), Patch 14.9 (185), Jackpot 14.6 (155), Paul 14.3 (150), Mango 14 (145), Sizzle 13.5 (135), Mica 13.2 (130), Kamo 12.8 (125), Phoenix 12.3 (110), Quackbot 12 (100)."
     },
     {
         "type": "rework",
-        "text": "Cosmo (Moonweaver) changes:\nHP 175 \u2192 180 and speed 150 \u2192 145. Gravity Well now pulls harder the closer an enemy is to the middle: in the center they cannot escape, near the edge they can walk out. New body, hood, cape and a redesigned Moon Launcher. Costs 750 Shinies, has champion and weapon skins in the crates, and champion challenges."
+        "text": "Mica Rework: Two Bodies:\nSkitter has 130 HP and speed 180. Bastion has 230 HP and speed 120. Each form keeps its own health. The form you leave rests and heals 4 HP per second once Mica has taken no damage for 1 second, up to 50% of that form's max HP per swap.\nShapeshift takes 1.7s with a 5s cooldown, and you move at 80% less speed while changing. Mica is still vulnerable while changing.\nPrismatic Glare: 0.6s warning, goes off within 150 units.\nDying: if the active form hits 0 HP and Emergency Shift is not ready, Mica is dead even if the other form still has HP.\nEmergency Shift: when the active form would die and the resting form has at least 25% of its max HP, Mica swaps instantly instead, is invulnerable for 0.5s and arrives with the resting form's current HP. Cooldown 30s from use, with an icon and sound when it is ready and when it triggers.\nReadability: both forms' HP show as small bars right above Mica's own HP bar, and they cannot be seen through walls.\nSkitter's darts and Bastion's cannon and Focused Prism are unchanged."
     },
     {
         "type": "rework",
-        "text": "Paul (Apostle) changes:\nHP 180 \u2192 150 and speed 145 \u2192 170. Paul no longer holds a weapon, he just throws letters. Prison Cell cooldown 14s \u2192 15s, the key is now a visible projectile that can be dodged, and prisoners take 1 damage each second (5 total). A missed heartbeat now locks you for 0.7s and keeps your progress instead of restarting, so even a miss frees you before 5 seconds. Unharmed now reaches allies within 120 units (was 100) and shows a lingering ring. Costs 750 Shinies, with champion and weapon skins in the crates and champion challenges."
+        "text": "Sir Dentley Rework:\nRole: duelist. HP 250, speed 120. Longsword combo 15 / 15 / 25 (third hit is a lunge of up to 60 units), one swing every 0.7s. Squire dagger 9 damage every 0.4s.\nValor (0 to 40, ticks at 10 / 20 / 30 / 40): sword hit +3, damage taken +1 per 5, Aegis Throw hit +4 per enemy, Guardian hit +2, elimination +10. No decay, frozen while Squire, and Royal Rescue and Aegis Throw each spend all of it.\nRoyal Rescue: after a 1s wind-up with a calling animation (Dentley stands still and is vulnerable; the path and end spot are shown and cannot change once you click) a Guardian rushes 150 units at 400/s for 20 damage (knockback 160 at 80-140 units, 90 elsewhere), then walks at 120 speed to the nearest enemy and hits for 12 every 1.2s within 60 units. 80 HP, stays 6s, 14s cooldown from when she dies or fades. Each 10 Valor: +15 HP, +2 charge damage, +20 knockback (140 HP, 28 damage, 240 knockback at full). Bots now fight the Guardian when it is close.\nAegis Throw: the shield flies 220 units at 520/s for 14 damage and a 0.6s stun (once per enemy), bounces off walls, and returns at 650/s for 8 damage and a 40-unit pull. You take 10% more damage while it is away. 11s cooldown from when it returns. Full Valor: 260 range, 1.2s stun, 24 damage.\nHollow Armor: breaks once per match into a 75 HP Squire with 200 speed. The burst deals 25 damage, the Squire takes 50% less damage for 1s, and the husk has 100 HP, a visible HP bar and lasts 10s.\nSquire: Buckler shows a shield and blocks 75% of damage from the front for 1.3s, 9s cooldown. Recall Armor unlocks 3s after the break: the armor faces the spot and walks there at 110 speed, then shows a circle of radius 45. Stand still in it for 1.5s (no damage) to rearm with the armor's HP plus your Valor, between 50 and 150."
     },
-    {
-        "type": "rework",
-        "text": "Mica Rework: Two Bodies:\nSkitter has 130 HP and speed 180. Bastion has 230 HP (was 240) and speed 120. Each form now keeps its own health. The form you leave rests and heals 4 HP per second once Mica has taken no damage for 1 second, up to 50% of that form's max HP per swap.\nShapeshift: 2.2s \u2192 1.7s, cooldown 6s \u2192 5s, and you move at 80% less speed while changing (was 70%). Mica is still vulnerable while changing.\nPrismatic Glare: the warning is 0.6s (was 0.4s) and it goes off within 150 units (was 140).\nDying: if the active form hits 0 HP and Emergency Shift is not ready, Mica is dead even if the other form still has HP.\nEmergency Shift (new): when the active form would die and the resting form has at least 25% of its max HP, Mica swaps instantly instead, is invulnerable for 0.5s and arrives with the resting form's current HP. Cooldown 30s from use, with an icon and sound when it is ready and when it triggers.\nReadability: enemies see a small grey HP bar for the resting form and a readout above her head, like \"Skitter 40 / Bastion 180\".\nSkitter's darts and Bastion's cannon and Focused Prism are unchanged."
-},
-    {
-        "type": "rework",
-        "text": "Sir Dentley Rework:\nRole: duelist. HP 250, speed 120. Longsword combo 15 / 15 / 25 (third hit is a lunge of up to 60 units), now one swing every 0.7s (was 0.5s). Squire dagger 9 damage, now every 0.4s (was 0.3s).\nValor (new, 0 to 40, ticks at 10 / 20 / 30 / 40): sword hit +3, damage taken +1 per 5, Aegis Throw hit +4 per enemy, Guardian hit +2, elimination +10. No decay, frozen while Squire, and Royal Rescue and Aegis Throw each spend all of it.\nRoyal Rescue (replaces Shield Guard): after a 1s wind-up with a calling animation (Dentley stands still and is vulnerable; the path and end spot are shown and cannot change once you click) a Guardian rushes 150 units at 400/s for 20 damage (knockback 160 at 80-140 units, 90 elsewhere), then walks at 120 speed to the nearest enemy and hits for 12 every 1.2s within 60 units. 80 HP, stays 6s, 14s cooldown from when she dies or fades. Each 10 Valor: +15 HP, +2 charge damage, +20 knockback (140 HP, 28 damage, 240 knockback at full).\nAegis Throw (replaces Counter Lunge): the shield flies 220 units at 520/s for 14 damage and a 0.6s stun (once per enemy), bounces off walls, and returns at 650/s for 8 damage and a 40-unit pull. You take 10% more damage while it is away. 11s cooldown from when it returns. Full Valor: 260 range, 1.2s stun, 24 damage.\nHollow Armor: breaks once per match into a 75 HP Squire (was 60) with 200 speed. The burst deals 25 damage, the Squire takes 50% less damage for 1s, and the husk has 100 HP (was 110) and lasts 10s.\nSquire: Buckler (replaces Dagger Feint) shows a shield and blocks 75% of damage from the front for 1.3s, 9s cooldown. Recall Armor unlocks 3s after the break (was 5s): the armor faces the spot and walks there at 110 speed, then shows a circle of radius 45. Stand still in it for 1.5s (no damage) to rearm with the armor's HP plus your Valor, between 50 and 150 (was 90)."
-},
     {
         "type": "rework",
         "text": "Captain Oink - Chain Hook: the hook no longer pulls him to walls. A wall hit now leaves him rooted and vulnerable for 0.8s while the chain reels back (a miss into open space is still 1.15s). The old Boarding Hook upgrade is replaced by Long Chain: +20% hook range."
@@ -13415,7 +13493,6 @@ const VERSION_UPDATES = {
         "type": "rework",
         "text": "Melee reach - Bruno: 80 \u2192 90 units. Sir Dentley: sword 70 \u2192 80 units (dagger unchanged at 50). Gruff: 90 \u2192 70 units. Bruno now has the longest reach, then Sir Dentley, then Gruff."
     },
-
     {
         "type": "buff",
         "text": "Patch - Medkit: taking damage now pauses the heal for 1 second instead of cancelling it, then it resumes where it left off, so the full 30 HP still arrives."
@@ -13433,10 +13510,9 @@ const VERSION_UPDATES = {
         "text": "SPEED CHANGES\nBruno: 110 \u2192 100\nSir Dentley: 130 \u2192 120\nCaptain Oink: 140 \u2192 130\nMango: 180 \u2192 185\nChef Sizzle: 155 \u2192 160\nQuackbot: 190 \u2192 200\nMycelis: 150 (no change)\nJackpot: 165 (no change)\nPatch: 175 \u2192 180\nTether: 155 (no change)\nPhoenix: 185 \u2192 190\nMica: 180 / 125 \u2192 180 / 120\nTinker: 145 \u2192 140\nKamo: 175 \u2192 180\nGruff: 150 \u2192 145\n(Mica: Skitter / Bastion)"
     },
     {
-        "type": "buff",
-        "text": "Jackpot (Gambler), compared with before Season 1:\nLucky Revolver: base bullet damage 7 \u2192 13, range 450 \u2192 400. Every shot is now weighted: 80% normal, 10% crit (200% damage), 10% weak (50% damage), 1.05x on average.\nLuck (new, from heads): up to 3 stacks, each +2 base bullet damage, +1s on All In and +5% movement speed, lasts 12s. Bad Luck (new, from tails): up to 4 stacks, each +10% damage taken, lasts 6s.\nQ: Roll the Dice (random die result) \u2192 One Shot (11s): costs 2 Luck, 1s wind-up (the result is rolled at the start and only you are told what you got), 65% a 50-damage long-range shot with a 1s stun, 20% dud (half the cooldown refunded), 15% backfire (20 damage to you and One Shot locked for 6s). Each Luck above the 2 spent adds +10% to the fire chance.\nE: All In (15s): bullets 15-30 random damage \u2192 base 17 plus 2 per Luck stack, +30% speed \u2192 +25% speed on top of the Luck bonus, lasts 8s plus 1s per Luck stack. Wager is still 20% of current HP; every kill heals twice the wager and restarts the window. Costs 1 Luck.\nF: Coin Flip (2.5s cooldown, 1s flip): instead of loading your next shot with 7 or 20 damage, heads gives +1 Luck and tails gives +1 Bad Luck. Starts at 55% heads, each tails adds +10% to the next flip (up to 90%), heads resets it. You can shoot while the coin is in the air.\nDamage by Luck stacks (normal bullets, then All In): 0: base 13 | base 17. 1: base 15 | base 19. 2: base 17 | base 21. 3: base 19 | base 23.\nSpeed by Luck stacks (normal, then during All In): 0: 165 | 206. 1: 173 | 215. 2: 182 | 223. 3: 190 | 231.\nHP 155 and speed 165 are unchanged."
+        "type": "rework",
+        "text": "Jackpot (Gambler) Rework:\nLucky Revolver: base bullet damage 13, range 400, one shot every 0.7s. Every shot is weighted: 80% normal, 10% crit (200% damage), 10% weak (50% damage), 1.05x on average.\nLuck (from heads): up to 3 stacks, each +2 base bullet damage, +1s on All In and +5% movement speed, lasts 12s. Bad Luck (from tails): up to 4 stacks, each +10% damage taken, lasts 6s.\nQ: One Shot (11s cooldown): costs 2 Luck, 1s wind-up (the result is rolled at the start and only you are told what you got), 65% a 50-damage long-range shot with a 1s stun, 20% dud (half the cooldown refunded), 15% backfire (20 damage to you and One Shot locked for 6s). Each Luck above the 2 spent adds +10% to the fire chance.\nE: All In (15s cooldown): wager 20% of your current HP. Bullets use a base 17 damage plus 2 per Luck stack, +25% speed on top of the Luck bonus, lasts 9s plus 1s per Luck stack. Every kill heals twice the wager and restarts the window. Costs 1 Luck.\nF: Coin Flip (2.5s cooldown, 1s flip): heads gives +1 Luck and tails gives +1 Bad Luck. Starts at 55% heads, each tails adds +10% to the next flip (up to 90%), heads resets it. You can shoot while the coin is in the air.\nDamage by Luck stacks (normal bullets, then All In): 0: 13 | 17. 1: 15 | 19. 2: 17 | 21. 3: 19 | 23.\nSpeed by Luck stacks (normal, then during All In): 0: 165 | 206. 1: 173 | 215. 2: 182 | 223. 3: 190 | 231.\nHP 155 and speed 165."
     },
-
     {
         "type": "rework",
         "text": "Tinker Rework:\nSpanner Toss: 20 damage every 1s (range 300). On his own buildings it does no damage, boosts them by 50% for 1s per hit (refreshes, does not stack), and repairs the Turret for 10 HP.\nTinker's Turret: 55 HP (was 60), build 1.2s (was 1.5s), wind-up 0.6s (was 0.5s) and it resets if the target is hidden for 0.25s, spacing 60 (was 70), slow lasts 1s (was 0.6s), a wrench hit makes it fire 50% faster for 1s.\nMed Station is now Med Canister: thrown up to 150 units, no build time, no HP (hits pass through it), 4s, 70 units, heals 6 HP/s (was about 5), enemies 1.5 HP/s, cooldown 11s (was 13s), a wrench hit adds +50% healing for 1s."
@@ -13470,8 +13546,8 @@ const VERSION_UPDATES = {
         "text": "Chef Sizzle - Backdraft: the flame patches now act as a small barrier, so enemies cannot walk into them."
     }
 ],
-  "freshChampions": 22,
-  "freshGame": 19
+  "freshChampions": 1,
+  "freshGame": 27
 };
 
 // =================== END EDIT SECTION ===================
