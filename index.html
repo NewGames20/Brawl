@@ -3843,7 +3843,7 @@ function bbQmTick() {
   else if(roster.length < 2) status = "You are the only one here. Waiting for opponents\u2026";
   else if(qmClientCountdown !== null && qmClientCountdown > 0) status = "Opponent found! Match starts in " + qmClientCountdown + "s";
   else status = "Opponent found! Getting ready\u2026";
-  p.querySelector("#qm-status").textContent = status + (bb2v2 && !searching && roster.length >= 2 && roster.length < 4 ? " \u00b7 empty spots will be filled with bots" : "");
+  p.querySelector("#qm-status").textContent = (bb2v2 && !searching && roster.length < 4) ? ("Waiting for players (" + roster.length + "/4) \u00b7 bots never fill empty seats") : status;
   p.querySelector(".qm-title").textContent = bb2v2 ? "\u2694\ufe0f 2V2 QUICK MATCH" : "\u26a1 FFA QUICK MATCH";
   p.querySelector("#qm-timer").textContent = elapsed;
   const n = window.bbOnlineCount || 0;
@@ -6526,7 +6526,7 @@ function startSpectating() {
 }
 
 function findNextSpectateTarget(step = 1) {
-  const aliveOthers = E.filter(e => !e.dead && e !== pl);
+  const aliveOthers = E.filter(e => !e.dead && e !== pl && !(teamMode && pl && e.team !== pl.team));
   if(aliveOthers.length === 0) {
     spectateTarget = null;
     return;
@@ -7842,7 +7842,10 @@ function endMatch(winnerId, winnerTeam = null) {
     const done = bbTv.score[0] >= 2 || bbTv.score[1] >= 2;
     bbTv.keep = !done; bbTv.done = done;
     if(done) { bbTv.teams = null; bbTv.launched = false; }
-    tv = { score: bbTv.score.slice(), done };
+    const afk = bbTv.round === 1 ? E.filter(e => !e.ai && e.netId && !e.acted).map(e => e.netId) : [];
+    bbTv.leavers = bbTv.leavers || []; bbTv.leaverTeams = bbTv.leaverTeams || {};
+    for(const id of afk) { if(!bbTv.leavers.includes(id)) bbTv.leavers.push(id); const en = E.find(e => e.netId === id); bbTv.leaverTeams[id] = en ? (en.team | 0) : 0; }
+    tv = { score: bbTv.score.slice(), done, leavers: bbTv.leavers.slice(), leaverTeams: Object.assign({}, bbTv.leaverTeams), afk, forfeit: bbTv.forfeit || null };
   }
   if(isMultiplayer && isLobbyLeader) {
     outgoingSeq++;
@@ -7988,12 +7991,12 @@ function tickRoundVote(){
  if(!roundVote)return;if(isMultiplayer&&!isLobbyLeader){renderRoundVote();return;}
  if(Date.now()>=roundVote.endsAt){
   if(roundVote.phase==="rematch"){beginMapVote();return;}
-  selectedMapIndex=chooseVotedMap(roundVote.votes,roundMembers());for(const r of roster)if(Number.isInteger(roundVote.heroes[r.id]))r.hero=roundVote.heroes[r.id];p1HeroChoice=roundVote.heroes[myNetId]??p1HeroChoice;const multi=isMultiplayer,roundId=roundVote.id;clearRoundVote();if(multi){if(bb2v2&&!bbTv.launched)bbTvAfterMap(roundId);else launchVotedMatch(roundId);}else launchSoloChosen();return;
+  selectedMapIndex=chooseVotedMap(roundVote.votes,roundMembers());for(const r of roster)if(Number.isInteger(roundVote.heroes[r.id]))r.hero=roundVote.heroes[r.id];p1HeroChoice=roundVote.heroes[myNetId]??p1HeroChoice;const multi=isMultiplayer,roundId=roundVote.id;clearRoundVote();if(multi){if(bb2v2)bbTvAfterMap(roundId);else launchVotedMatch(roundId);}else launchSoloChosen();return;
  }
  renderRoundVote();broadcastRoundVote();
 }
 setInterval(tickRoundVote,250);
-window.startLobbyMatch=function(){if(!isLobbyLeader)return;if(roster.length<2){showEconomyToast("Need at least two players to start.");return;}if(bb2v2){if(!bbTvF&&!roundVote)bbTvBegin();return;}beginInitialMapVote();};function beginSoloMapVote(){
+window.startLobbyMatch=function(){if(!isLobbyLeader)return;if(roster.length<2){showEconomyToast("Need at least two players to start.");return;}if(bb2v2){if(roster.length<4){showEconomyToast("2v2 needs 4 players. Bots never fill empty seats.");return;}if(!bbTvF&&!roundVote)bbTvBegin();return;}beginInitialMapVote();};function beginSoloMapVote(){
   if(roundVote||isMultiplayer)return;
   lastRoundStatePacket=null;lastRoundStartPacket=null;pendingStartGamePacket=null;
   const ready=Object.create(null),heroes=Object.create(null);for(const r of roundMembers()){ready[r.id]=true;heroes[r.id]=p1HeroChoice;}
@@ -8144,6 +8147,7 @@ function setupConnectionEvents(conn) {
     const wasLobbyMember=roster.some(r=>r.id===conn.peer);
     roster = roster.filter(r => r.id !== conn.peer);
     removePeerEntity(conn.peer);
+    try{bbTvOnPeerLeft(conn.peer,wasLobbyMember);}catch(e){}
 
     // Keep every client's roster in sync when someone leaves
     if(isLobbyLeader) {
@@ -8180,6 +8184,7 @@ function setupConnectionEvents(conn) {
     const wasLobbyMember=roster.some(r=>r.id===conn.peer);
     roster=roster.filter(r=>r.id!==conn.peer);
     removePeerEntity(conn.peer);
+    try{bbTvOnPeerLeft(conn.peer,wasLobbyMember);}catch(e){}
     if(isLobbyLeader&&wasLobbyMember){
       outgoingSeq++;
       broadcastToPeers({type:"ROSTER_SYNC",roster,leaderId,quickMatch:!!(quickMatchHosted||lobbyIsQuickMatch||matchIsQuickMatch),seq:outgoingSeq});
@@ -8297,6 +8302,9 @@ function startReceivedRound(data) {
 }
 
 function handleIncomingData(conn, data) {
+ if(data?.type==="TV_CANCEL"){if(!isLobbyLeader&&conn.peer===leaderId)bbTvRequeue(String(data.reason||"The match was cancelled. Requeuing you now, no penalty.").replace(/[<>]/g,""));return;}
+ if(data?.type==="TV_LEAVER"){if(!isLobbyLeader&&conn.peer===leaderId){bbTv.leavers=bbTv.leavers||[];bbTv.leaverTeams=bbTv.leaverTeams||{};if(!bbTv.leavers.includes(data.id)){bbTv.leavers.push(data.id);bbTv.leaverTeams[data.id]=data.team|0;try{showEconomyToast("A player left. The match continues.");}catch(e){}}}return;}
+ if(data?.type==="TV_FORFEIT"){if(isLobbyLeader)bbTvOnForfeit(conn.peer);return;}
  if(data?.type==="TV_FLOW"){if(!isLobbyLeader&&conn.peer===leaderId)bbTvOnFlow(data);return;}
  if(data?.type==="TV_ACT"){if(isLobbyLeader)bbTvOnAct(conn.peer,data);return;}
  if(data?.type==="PATCH_INPUT"){if(isLobbyLeader&&conn.peer!==data.id)return;const e=E.find(e=>e.netId===data.id);if(!e)return;e.verticalAim=!!data.vertical;if(Number.isFinite(data.pitch))e.pitch=Math.max(-1.42,Math.min(1.42,data.pitch));if(data.release){if(Number.isFinite(data.a))e.a=Math.atan2(Math.sin(data.a),Math.cos(data.a));releasePatchGrenade(e,!!data.drop);}if(isLobbyLeader)broadcastToPeers(data);return;}
@@ -8870,6 +8878,7 @@ setInterval(() => {
     if(now - lastSeen > 6000) {
       removePeerEntity(id);
       roster = roster.filter(r => r.id !== id);
+      if(isLobbyLeader) { try { bbTvOnPeerLeft(id, true); } catch(e) {} }
       const conn = peerConnections.get(id);
       if(conn) conn.close();
       peerConnections.delete(id);
@@ -9326,7 +9335,7 @@ function tryNextQuickMatchRoom() {
 // FFA Quick Match lobbies auto-start 15s after a second player joins (host side)
 let qmLastShown = -1;
 setInterval(() => {
-  if(quickMatchHosted&&isMultiplayer&&isLobbyLeader&&state==="menu"&&!roundVote&&!bbTvF&&roster.length>=2) {
+  if(quickMatchHosted&&isMultiplayer&&isLobbyLeader&&state==="menu"&&!roundVote&&!bbTvF&&roster.length>=(bb2v2?4:2)) {
     if(!quickMatchAutoStart) quickMatchAutoStart = Date.now() + QM_START_DELAY*1000;
     if(roster.length>=(bb2v2?4:6)&&quickMatchAutoStart-Date.now()>QM_FULL_DELAY*1000) quickMatchAutoStart = Date.now() + QM_FULL_DELAY*1000;
     const remaining = Math.max(0, Math.ceil((quickMatchAutoStart - Date.now()) / 1000));
@@ -10041,13 +10050,12 @@ function bbTvMembers() {
   for(const b of (bbTv.bots || [])) list.push({ id: b.id, name: b.username, team: (bbTv.teams && bbTv.teams[b.id]) | 0, bot: true });
   return list;
 }
-function bbTvSig() { return roster.map(r => r.id).sort().join(",") + "|" + Math.max(0, 4 - roster.length); }
+function bbTvSig() { return roster.map(r => r.id).sort().join(","); }
 function bbTvAssign() {
-  const humans = roster.map(r => r.id), needBots = Math.max(0, 4 - humans.length), bots = [];
-  for(let i = 1; i <= needBots; i++) bots.push({ id: "bot_tv" + i, hero: Math.floor(Math.random() * HEROES.length), username: "Bot " + i });
+  const humans = roster.map(r => r.id), bots = []; // bots never fill empty seats
   const people = bbTvShuffle([...humans, ...bots.map(b => b.id)]), teams = {};
   people.forEach((id, idx) => { teams[id] = idx < 2 ? 0 : 1; });
-  bbTv.teams = teams; bbTv.bots = bots; bbTv.ids = bbTvSig(); bbTv.score = [0, 0]; bbTv.round = 1; bbTv.done = false; bbTv.launched = false; bbTv.picks = {};
+  bbTv.teams = teams; bbTv.bots = bots; bbTv.ids = bbTvSig(); bbTv.score = [0, 0]; bbTv.round = 1; bbTv.done = false; bbTv.launched = false; bbTv.picks = {}; bbTv.banned = []; bbTv.leavers = []; bbTv.hist = []; bbTv.totals = null; bbTv.accRound = 0;
 }
 function bbTvBegin() {
   if(roundVote || !isLobbyLeader || !isMultiplayer || roster.length < 2) return;
@@ -10056,8 +10064,14 @@ function bbTvBegin() {
   bbTvBroadcast();
 }
 function bbTvAfterMap(roundId) {
-  const fresh = !bbTv.teams || bbTv.ids !== bbTvSig();
+  const fresh = !bbTv.teams || (!bbTv.launched && bbTv.ids !== bbTvSig());
   if(fresh) bbTvAssign();
+  if(bbTv.launched && !fresh) { // between rounds: counter-picks only (bans stay for the whole match)
+    bbTvF = { phase: "pick", endsAt: Date.now() + BB_TV_PICK_MS, bans: {}, picks: {}, banned: (bbTv.banned || []).slice(), roundId };
+    for(const m of bbTvMembers()) { const p = bbTv.picks && bbTv.picks[m.id]; if(Number.isInteger(p) && !bbTvF.banned.includes(p) && bbTvAvail(m.id, p)) bbTvF.picks[m.id] = p; }
+    bbTvBroadcast();
+    return;
+  }
   bbTvF = { phase: "teams", endsAt: Date.now() + BB_TV_TEAMS_MS, bans: {}, picks: {}, banned: [], roundId };
   if(!fresh) bbTvStartBan();
   else bbTvBroadcast();
@@ -10150,7 +10164,7 @@ function bbTvTick() {
   } else if(bbTvF.phase === "pick") {
     if(now < bbTvF.endsAt) return;
     for(const m of humans) if(bbTvF.picks[m.id] === undefined) bbTvPickFor(m.id); // nobody picked: random from the remaining champions
-    bbTv.picks = Object.assign({}, bbTvF.picks);
+    bbTv.picks = Object.assign({}, bbTvF.picks); bbTv.banned = (bbTvF.banned || []).slice();
     const roundId = bbTvF.roundId; bbTvF = null; bbTvClosePhase();
     launchVotedMatch(roundId);
   }
@@ -10250,7 +10264,7 @@ function bbTvShuffle(a) { const r = a.slice(); for(let i = r.length - 1; i > 0; 
 // Host: builds the teams, bots and spawn positions for one round of 2v2 (mutates spawnMap and heroMap)
 function bbTvSetup(spawnMap, heroMap) {
   const humans = roster.map(r => r.id);
-  if(!bbTv.teams || bbTv.ids !== bbTvSig()) bbTvAssign();
+  if(!bbTv.teams || (!bbTv.launched && bbTv.ids !== bbTvSig())) bbTvAssign();
   if(bbTv.launched) bbTv.round += 1; else bbTv.round = 1;
   bbTv.launched = true; bbTv.keep = false;
   const all = arenaSpawnPoints().slice().sort((a, b) => a[0] - b[0]);
@@ -10266,6 +10280,67 @@ function bbTvSetup(spawnMap, heroMap) {
   for(const b of bbTv.bots) if(!Number.isInteger(bbTv.picks[b.id])) heroMap[b.id] = b.hero;
   return { teams: bbTv.teams, bots: bbTv.bots, score: bbTv.score.slice(), round: bbTv.round };
 }
+
+
+// ===== 2v2 MATCH MANAGEMENT: cancel/requeue, leavers, AFK, forfeit, rewards =====
+function bbTvRequeue(msg) {
+  try { showEconomyToast(msg); } catch(e) {}
+  bbTvF = null; try { bbTvPageClose(); } catch(e) {}
+  try { localStorage.removeItem("bb_2v2_active"); } catch(e) {}
+  leaveLobby(msg);
+  setTimeout(() => { try { window.bbQuickMatchStart(true); } catch(e) {} }, 700);
+}
+function bbTvOnPeerLeft(id, wasMember) {
+  if(!bb2v2 || !isLobbyLeader || !isMultiplayer || !wasMember) return;
+  if(!bbTv.launched) { // round 1 has not started yet: cancel the match and requeue everyone, no penalty
+    if(bbTvF || roundVote || bbTv.teams) {
+      outgoingSeq++;
+      broadcastToPeers({ type: "TV_CANCEL", reason: "A player left before the match started. Requeuing you now, no penalty.", seq: outgoingSeq });
+      bbTvRequeue("A player left before the match started. Requeuing you now, no penalty.");
+    }
+    return;
+  }
+  if(bbTv.done) return;
+  bbTv.leavers = bbTv.leavers || [];
+  if(bbTv.leavers.includes(id)) return;
+  bbTv.leavers.push(id);
+  bbTv.leaverTeams = bbTv.leaverTeams || {}; bbTv.leaverTeams[id] = (bbTv.teams && bbTv.teams[id]) | 0;
+  outgoingSeq++;
+  broadcastToPeers({ type: "TV_LEAVER", id, team: bbTv.leaverTeams[id], seq: outgoingSeq });
+  try { showEconomyToast("A player left. The match continues."); } catch(e) {}
+}
+function bbTvOnForfeit(id) {
+  if(!isLobbyLeader || !bb2v2 || !teamMode || state !== "play" || matchOver) return;
+  const team = (bbTv.teams && bbTv.teams[id]) | 0, other = 1 - team;
+  bbTv.forfeit = id;
+  bbTv.score[other] = Math.max(bbTv.score[other], 1);
+  endMatch(null, other);
+}
+function bbTvForfeitBtn() {
+  let b = document.getElementById("bb-forfeit");
+  const show = bb2v2 && teamMode && pl && bbTv.launched && !bbTv.done && (state === "play") && !matchOver && E.filter(e => e.team === pl.team && !e.ai).length <= 1;
+  if(!show) { if(b) b.style.display = "none"; return; }
+  if(!b) {
+    b = document.createElement("button"); b.id = "bb-forfeit"; b.type = "button"; b.textContent = "FORFEIT MATCH";
+    b.style.cssText = "position:fixed;left:14px;bottom:96px;z-index:90;padding:8px 14px;border:2px solid #6a2a3a;border-radius:10px;background:#1a0a10e6;color:#ffb0b0;font:800 12px Outfit,system-ui,sans-serif;letter-spacing:1px;cursor:pointer";
+    b.onclick = () => {
+      if(!confirm("Forfeit the match? Your team loses with no leaver penalty.")) return;
+      if(isLobbyLeader) bbTvOnForfeit(myNetId);
+      else { const c = leaderId && peerConnections.get(leaderId); if(c && c.open) c.send({ type: "TV_FORFEIT" }); }
+    };
+    document.body.appendChild(b);
+  }
+  b.style.display = "block";
+}
+setInterval(() => { try { bbTvForfeitBtn(); } catch(e) {} }, 500);
+window.addEventListener("beforeunload", () => {
+  try { if(bb2v2 && teamMode && bbTv.launched && !bbTv.done) localStorage.setItem("bb_2v2_active", JSON.stringify({ t: Date.now() })); } catch(e) {}
+});
+const _bbRtm2 = window.returnToMenu;
+window.returnToMenu = function() {
+  try { if(bb2v2 && teamMode && bbTv.launched && !bbTv.done && window.bb2vLeaverPenalty) window.bb2vLeaverPenalty(); } catch(e) {}
+  return _bbRtm2.apply(this, arguments);
+};
 
 // Full-screen win / lose screen with the match score along the top.
 function bbEndFsShow(o) {
@@ -10288,6 +10363,25 @@ function bbTvResultText(winnerTeam, tv) {
     resultDesc.innerText = "Round " + bbTv.round + " \u00b7 Team 1 " + bbTv.score[0] + " \u2013 " + bbTv.score[1] + " Team 2" + (done ? ". The match is over." : ". Next round starts soon.");
     const w = document.getElementById("bb-result-winner");
     bbTv.hist = bbTv.round <= 1 ? [] : (bbTv.hist || []); bbTv.hist[bbTv.round - 1] = winnerTeam;
+    bbTv.myHeroes = bbTv.round <= 1 ? [] : (bbTv.myHeroes || []); if(pl) bbTv.myHeroes[bbTv.round - 1] = pl.ci;
+    if(done && pl && !bbTv.paid) {
+      bbTv.paid = true;
+      try { localStorage.removeItem("bb_2v2_active"); } catch(e) {}
+      const kills = (bbTv.totals && bbTv.totals[myNetId]) ? bbTv.totals[myNetId].k : (pl.kills || 0);
+      const reward = (won ? 60 : 0) + kills * 10; // slightly below FFA (win 75, kill 15)
+      let paid = 0;
+      if(reward > 0) { try { paid = awardShinies(reward, "2v2 Quick Match", false) || reward; } catch(e) {} }
+      if(paid) resultDesc.innerText += " You earned +" + reward + " Shinies.";
+      try {
+        const lv = (tv && tv.leavers) || [], lt = (tv && tv.leaverTeams) || {};
+        window.bb2vReport && window.bb2vReport({
+          won, mine: bbTv.score[me], theirs: bbTv.score[1 - me],
+          teammateLeft: lv.some(id => id !== myNetId && (lt[id] | 0) === me),
+          iAfk: !!(tv && Array.isArray(tv.afk) && tv.afk.includes(myNetId)),
+          heroes: (bbTv.myHeroes || []).filter(h => Number.isInteger(h))
+        });
+      } catch(e) { console.warn("2v2 report", e); }
+    }
     if(pl) {
       const dots = `<div class="ef-dots">${[0, 1, 2].map(i => { const h = bbTv.hist[i]; return h === undefined ? "<i></i>" : (h === null ? "<i>-</i>" : (h === me ? "<i class=\"w\">W</i>" : "<i class=\"l\">L</i>")); }).join("")}</div>`;
       const mine = bbTv.score[me], theirs = bbTv.score[1 - me];
@@ -10318,7 +10412,7 @@ function launchMeshMatch(spawnMap, heroMap = {}, identityMap = {}, quickMatch = 
   bbTvPageClose();
   clearSceneEntities();
   teamMode = !!twoV; bb2v2 = !!twoV;
-  if(twoV) { bbTv.score = Array.isArray(twoV.score) ? twoV.score.slice(0, 2) : [0, 0]; bbTv.round = twoV.round | 0 || 1; }
+  if(twoV) { bbTv.score = Array.isArray(twoV.score) ? twoV.score.slice(0, 2) : [0, 0]; bbTv.round = twoV.round | 0 || 1; if(bbTv.round === 1) { bbTv.paid = false; bbTv.myHeroes = []; if(!isLobbyLeader) { bbTv.leavers = []; bbTv.leaverTeams = {}; } } }
   if(!isMultiplayer)setArenaLayout(Math.floor(Math.random()*4294967295));
   const chosenMap = MAPS[selectedMapIndex];
   currentRects = chosenMap.rects;
@@ -10904,6 +10998,7 @@ function upd(dt) {
     e.marSlowT=Math.max(0,(e.marSlowT||0)-dt); e.slow -= dt; e.fire -= dt; e.c1 -= dt; if(!(e.ci === 13 && (e.kamoCamoT || 0) > 0) && !(e.ci === 14 && e.plumT > 0)) e.c3 -= dt*(startupAbilityCooldownRemaining()>0?1:(e.upCooldown||1)); e.c4 -= dt; e.guard -= dt; e.bashT=Math.max(0,(e.bashT||0)-dt); e.guardBoost=Math.max(0,(e.guardBoost||0)-dt); e.comboT -= dt; e.grace -= dt; e.feintInvuln = Math.max(0, e.feintInvuln - dt);
     e.jackpotSlowT=Math.max(0,(e.jackpotSlowT||0)-dt);
     updateAbilityTimers(e,dt);
+    if(bb2v2 && !e.acted && !e.ai) { if(e.spx === undefined) { e.spx = e.x; e.spz = e.z; } else if(Math.hypot(e.x - e.spx, e.z - e.spz) > 25 || e.c1 > 0.05) e.acted = true; }
     e.fl -= dt; e.swing -= dt; e.speedBoost -= dt;
 
     if(e.chain) updateChain(e, dt);
@@ -12465,6 +12560,8 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "SEASON 1",
   "game": [
+    "2v2 Quick Match full design: only real players (bots never fill empty seats and the match starts at 4), best of three, one ban phase per match, counter-picks between rounds (no banned champions, no duplicates on a team), dead players can only spectate their teammate, and a lone player keeps playing if a teammate leaves. Leaving before round 1 cancels the match and requeues everyone with no penalty; leaving later, or staying AFK through round 1, costs the leaver 30 points and halves the loss for their teammate. A lone player can forfeit with no penalty, and repeat leavers get a short queue cooldown. 2v2 pays Shinies (win +60, +10 per elimination).",
+    "2v2 has its own points ladder (win 2-0 +30, 2-1 +25, loss 1-2 -10, 0-2 -15, leaver -30, never below 0, resets each season) with points, W-L, round win rate and most-played champion. The FFA points ladder (1st +25, 2nd +10, last places -10, +2 per kill) is built and waits for the leaderboard freeze to end.",
     "Lag fixes for lobbies with 4+ players: smaller and smarter network updates, a lower update rate when many players are connected, fewer duplicate messages, and an automatic Performance graphics mode (lower resolution, no shadows, fewer effects) that switches on in big lobbies and back off in the menu.",
     "2v2 Quick Match: each team now gets one shared ban (two bans total). Either teammate can choose it; the last pick counts, and NO BAN is allowed.",
     "Jackpot HUD: Coin Flip (F) now shows with the other two abilities at the bottom, and a large Luck / Bad Luck panel sits above them instead of the small top-left card.",
@@ -12503,10 +12600,6 @@ const VERSION_UPDATES = {
 ],
   "champions": [
     {
-        "type": "buff",
-        "text": "Bruno - Moving Mountain (upgrade): incoming knockback reduction raised from 40% to 50%."
-    },
-    {
         "type": "rework",
         "text": "Captain Oink - Chain Hook: the hook no longer pulls him to walls. A wall hit now leaves him rooted and vulnerable for 0.8s while the chain reels back (a miss into open space is still 1.15s). The old Boarding Hook upgrade is replaced by Long Chain: +20% hook range."
     },
@@ -12517,10 +12610,6 @@ const VERSION_UPDATES = {
     {
         "type": "nerf",
         "text": "Melee reach - Gruff: 90 \u2192 70 units. Bruno now has the longest reach, then Sir Dentley, then Gruff."
-    },
-    {
-        "type": "rework",
-        "text": "Jackpot: base bullet damage 13 \u2192 12 and All In bullet damage 17 \u2192 16. One Shot now fires 60% of the time (was 45%) for 50 damage (was 35) and a 1s stun (was 0.8s); duds are 20% (was 30%) and backfires are 20% (was 25%). Coin Flip cooldown 2.5s \u2192 3s and the first flip is 50% heads (was 55%); Lucky Streak now raises it from 50% to 60%. The Coin Flip ability is now shown in the bottom bar and Luck / Bad Luck have a big panel above it."
     },
     {
         "type": "buff",
@@ -12539,9 +12628,10 @@ const VERSION_UPDATES = {
         "text": "SPEED CHANGES\nBruno: 110 \u2192 100\nSir Dentley: 130 \u2192 120\nCaptain Oink: 140 \u2192 130\nMango: 180 \u2192 185\nChef Sizzle: 155 \u2192 160\nQuackbot: 190 \u2192 200\nMycelis: 150 (no change)\nJackpot: 165 (no change)\nPatch: 175 \u2192 180\nTether: 155 (no change)\nPhoenix: 185 \u2192 190\nMica: 180 / 125 \u2192 190 / 120\nTinker: 145 \u2192 140\nKamo: 175 \u2192 180\nGruff: 150 \u2192 145\n(Mica: Skitter / Bastion)"
     },
     {
-        "type": "rework",
-        "text": "Jackpot Rework (Gambler):\nBase stats: 155 HP, 165 speed. Lucky Revolver fires every 0.7s, range 400 (was 450), base bullet damage 13 (about 19.5 DPS).\nWeighted bullets: every shot is 80% normal, 10% crit (200% damage) or 10% weak (50% damage). Average 1.05x.\nLuck (heads): max 3 stacks. Each stack: +2 base bullet damage, +1s on All In, +5% movement speed. Lasts 10s and every heads refreshes all stacks.\nBad Luck (tails): max 4 stacks. Each stack: +15% damage taken. Lasts 6s.\nQ - One Shot (12s cooldown): costs 2 Luck, 0.8s wind-up. 45%: long-range shot for 35 damage and a 0.8s stun. 30%: dud, half the cooldown is refunded. 25%: backfire, you take 20 damage and One Shot is locked for 6s. Each Luck stack above the 2 spent adds +10% to the fire chance.\nE - All In (16s cooldown): wager 20% of your current HP. Lasts 8s plus 1s per Luck stack. +25% movement speed, added to the Luck speed bonus. Bullets use a base damage of 17 plus 2 per Luck stack. Every kill heals you for twice the wager and restarts the window with no new wager. Payouts can push you above max HP; normal healing cannot refill the excess.\nF - Coin Flip (2.5s cooldown, 1s flip): heads gives +1 Luck, tails gives +1 Bad Luck. Starts at 55% heads. Each tails adds +10% to the next flip (65%, 75%, 85%, up to 90%); a heads resets it to 55%. Heads comes up about 60% of the time. You can keep shooting while the coin is in the air.\nDamage by Luck stacks (normal bullets, then All In): 0: base 13, 19.5 DPS | base 17, 25.5 DPS. 1: base 15, 22.5 DPS | base 19, 28.5 DPS. 2: base 17, 25.5 DPS | base 21, 31.5 DPS. 3: base 19, 28.5 DPS | base 23, 34.5 DPS.\nSpeed by Luck stacks (normal, then during All In): 0: 165 | 206. 1: 173 | 215. 2: 182 | 223. 3: 190 | 231.\nRemoved: Roll the Dice (the old Q) and the old Coin Flip that loaded the next shot with 7 or 20 damage.\nUpgrades: Quick Draw (fire every 0.6s), Safe Bet (backfire deals 10 damage and locks One Shot for 3s), Lucky Streak (Coin Flip starts at 60% heads), Extended Credit (All In +1s), Four-Leaf Clover (Luck lasts 14s)."
+        "type": "buff",
+        "text": "Jackpot (Gambler), compared with before Season 1:\nLucky Revolver: base bullet damage 7 \u2192 12, range 450 \u2192 400. Every shot is now weighted: 80% normal, 10% crit (200% damage), 10% weak (50% damage), 1.05x on average.\nLuck (new, from heads): up to 3 stacks, each +2 base bullet damage, +1s on All In and +5% movement speed, lasts 10s. Bad Luck (new, from tails): up to 4 stacks, each +15% damage taken, lasts 6s.\nQ: Roll the Dice (random die result) \u2192 One Shot (12s): costs 2 Luck, 0.8s wind-up, 60% a 50-damage long-range shot with a 1s stun, 20% dud (half the cooldown refunded), 20% backfire (20 damage to you and One Shot locked for 6s). Each Luck above the 2 spent adds +10% to the fire chance.\nE: All In (16s): bullets 15-30 random damage \u2192 base 16 plus 2 per Luck stack, +30% speed \u2192 +25% speed on top of the Luck bonus, lasts 8s plus 1s per Luck stack. Wager is still 20% of current HP; every kill heals twice the wager and restarts the window. Costs 1 Luck.\nF: Coin Flip (3s cooldown, 1s flip): instead of loading your next shot with 7 or 20 damage, heads gives +1 Luck and tails gives +1 Bad Luck. Starts at 50% heads, each tails adds +10% to the next flip (up to 90%), heads resets it. You can shoot while the coin is in the air.\nDamage by Luck stacks (normal bullets, then All In): 0: base 12 | base 16. 1: base 14 | base 18. 2: base 16 | base 20. 3: base 18 | base 22.\nSpeed by Luck stacks (normal, then during All In): 0: 165 | 206. 1: 173 | 215. 2: 182 | 223. 3: 190 | 231.\nHP 155 and speed 165 are unchanged."
     },
+
     {
         "type": "rework",
         "text": "Tinker Rework:\nSpanner Toss: 20 damage every 1s (range 300). On his own buildings it does no damage, boosts them by 50% for 1s per hit (refreshes, does not stack), and repairs the Turret for 10 HP.\nTinker's Turret: 55 HP (was 60), build 1.2s (was 1.5s), wind-up 0.6s (was 0.5s) and it resets if the target is hidden for 0.25s, spacing 60 (was 70), slow lasts 1s (was 0.6s), a wrench hit makes it fire 50% faster for 1s.\nMed Station is now Med Canister: thrown up to 150 units, no build time, no HP (hits pass through it), 4s, 70 units, heals 6 HP/s (was about 5), enemies 1.5 HP/s, cooldown 11s (was 13s), a wrench hit adds +50% healing for 1s."
@@ -12575,8 +12665,8 @@ const VERSION_UPDATES = {
         "text": "Chef Sizzle - Backdraft: the flame patches now act as a small barrier, so enemies cannot walk into them."
     }
 ],
-  "freshChampions": 18,
-  "freshGame": 10
+  "freshChampions": 16,
+  "freshGame": 12
 };
 
 // =================== END EDIT SECTION ===================
@@ -12734,10 +12824,11 @@ const VERSION_UPDATES = {
     const list = panel.querySelector("#updates-upgrades-list");
     if (!list || typeof HEROES === "undefined") return;
     // Only champions whose upgrades changed are listed, and only the upgrades that changed: [name, before, now].
-    const CHANGES = {1:[["Reel and Roast","After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.","After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s."]],
+    const CHANGES = {0:[["Moving Mountain","Take 40% less knockback.","Take 50% less knockback."]],
+      1:[["Reel and Roast","After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.","After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s."]],
       5:[["Quick Cultivation","Spore Pod cooldown: 7s \u2192 6.5s.","Spore Pod cooldown: 7.5s \u2192 6.5s."]],
       7:[["Safe Bet (changed)","Rolling a 1 on the dice healed you 10 HP instead of dealing 15 damage to you.","Backfire deals 10 damage instead of 20, and One Shot is locked for 3s instead of 6s."],
-         ["Lucky Streak (changed)","Bullets could never roll 5 damage.","Coin Flip starts at 60% heads instead of 55%."],
+         ["Lucky Streak (changed)","Bullets could never roll 5 damage.","Coin Flip starts at 60% heads instead of 50%."],
          ["Extended Credit (changed)","Your first All In lasted 9s instead of 8s.","All In lasts 1s longer."],
          ["Four-Leaf Clover (replaces Pocket Aces)","Every 5th bullet was a guaranteed 30-damage bullet.","Luck lasts 14s instead of 10s."]],
       10:[["Quick Flare","Flare Streak cooldown: 10s \u2192 8.5s.","Flare Streak cooldown: 11s \u2192 8.5s."],["Second Spark","Ashen Return invulnerability: 2s \u2192 2.5s.","Ashen Return invulnerability: 1.5s \u2192 2s."]],
@@ -13693,8 +13784,11 @@ async function showLeaderboard(tab,hero){
  const bind=()=>{['qm','so','ch'].forEach(k=>{if($('lbt-'+k))$('lbt-'+k).onclick=()=>showLeaderboard(k);});if($('lb-x'))$('lb-x').onclick=hide;};
  const head='<h3>&#127942; LEADERBOARD</h3>';
   if(tab==='so'){
-  panel(head+tabs()+'<div class="sub">'+'Season '+SEASON+' &middot; 2v2 Quick Match<br><small>'+seasonLine()+'</small></div><div class="tut-ico" style="font-size:72px">\u2694\ufe0f</div><h3 class="jr-title">2V2 QUICK MATCH</h3><div class="sub" style="margin:6px 0 12px">2v2 rankings will appear here once 2v2 Quick Match opens.</div><button class="big dark" id="lb-x">CLOSE</button>',true);
-  card.classList.add('wide');bind();return;
+  panel(head+tabs()+'<div class="sub">Season '+SEASON+' &middot; 2v2 Quick Match &middot; points ladder<br><small>'+seasonLine()+'</small></div><div class="msg" id="bb-msg">Loading...</div>',true);card.classList.add('wide');bind();
+  const r2=await sbc.rpc('get_2v2_leaderboard',{p_limit:50});
+  if(r2.error){setMsg('2v2 rankings are not available yet.');card.insertAdjacentHTML('beforeend','<button class="big dark" id="lb-x">CLOSE</button>');bind();return;}
+  const rows2=bb2vRowsHTML(bbLbClean(r2.data));
+  panel(head+tabs()+'<div class="sub">Season '+SEASON+' &middot; 2v2 Quick Match &middot; points ladder<br><small>'+seasonLine()+'</small></div>'+(rows2?'<div class="lb-list">'+rows2+'</div>':'<div class="sub" style="margin:18px 0">No one is ranked in 2v2 yet this season.</div>')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">Win 2-0: +30 &middot; Win 2-1: +25 &middot; Loss 1-2: -10 &middot; Loss 0-2: -15 &middot; Leaving: -30. Points never drop below 0 and reset each season.</div>',true);card.classList.add('wide');bind();return;
  }
  if(tab==='ch'&&hero==null){
   panel(head+tabs()+'<div class="sub">FFA Quick Match champion rankings \u2014 pick a champion to see its best players</div>'+lbFinalHTML()+'<div class="lb-heroes">'+HEROES.map((c,i)=>'<button class="lb-hero" data-h="'+i+'"><span>'+c.e+'</span><b>'+esc(c.n)+'</b></button>').join('')+'</div><button class="big dark" id="lb-x">CLOSE</button>',true);
@@ -13703,14 +13797,14 @@ async function showLeaderboard(tab,hero){
   return;
  }
  const isHero=tab==='ch';
- const title='Season '+SEASON+' &middot; '+(isHero?esc(HEROES[hero].n)+' Rankings &middot; FFA Quick Matches':'FFA Quick Match &middot; ranked by K/D, then wins')+'<br><small>'+seasonLine()+'</small>';
+ const title='Season '+SEASON+' &middot; '+(isHero?esc(HEROES[hero].n)+' Rankings &middot; FFA Quick Matches':(BB_FFA_POINTS?'FFA Quick Match &middot; points ladder':'FFA Quick Match &middot; ranked by K/D, then wins'))+'<br><small>'+seasonLine()+'</small>';
  panel(head+tabs()+'<div class="sub">'+title+'</div><div class="msg" id="bb-msg">Loading...</div>',true);card.classList.add('wide');bind();
- const {data,error}=isHero?await sbc.rpc('get_hero_leaderboard',{p_hero:hero,p_limit:50}):await sbc.rpc('get_leaderboard',{p_limit:50});
+ const {data,error}=isHero?await sbc.rpc('get_hero_leaderboard',{p_hero:hero,p_limit:50}):(BB_FFA_POINTS?await sbc.rpc('get_ffa_points_leaderboard',{p_limit:50}):await sbc.rpc('get_leaderboard',{p_limit:50}));
  if(error){setMsg(isHero?'Champion rankings are not available yet.':'Could not load: '+error.message);card.insertAdjacentHTML('beforeend','<button class="big dark" id="lb-x">CLOSE</button>');bind();return;}
- const rows=lbRowsHTML(bbLbClean(data));
+ const rows=(BB_FFA_POINTS&&!isHero)?lbPtsRowsHTML(bbLbClean(data)):lbRowsHTML(bbLbClean(data));
  panel(head+tabs()+'<div class="sub">'+title+'</div>'+lbFinalHTML()+
   (rows?'<div class="lb-list">'+rows+'</div>':'<div class="sub" style="margin:18px 0">'+(isHero?'No one was ranked on this champion this season.':'No one was ranked this season.')+'</div>')+
-  (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button><button class="big" id="lb-next">NEXT CHAMPION \u2192</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins, in FFA Quick Matches.':'K/D is kills per death, rounded to 2 decimals.')+'</div>',true);card.classList.add('wide');bind();
+  (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button><button class="big" id="lb-next">NEXT CHAMPION \u2192</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins, in FFA Quick Matches.':(BB_FFA_POINTS?'1st +25 &middot; 2nd +10 &middot; last places -10 &middot; each kill +2 (up to 10 kills). Players need 10 matches to appear. Matches with bots give no points.':'K/D is kills per death, rounded to 2 decimals.'))+'</div>',true);card.classList.add('wide');bind();
  if($('lb-back'))$('lb-back').onclick=()=>showLeaderboard('ch');
  if($('lb-next'))$('lb-next').onclick=()=>showLeaderboard('ch',(hero+1)%HEROES.length);
 }
@@ -13734,11 +13828,86 @@ async function bbShinyClaim(){
  showLeaderboard('qm');
 }
 
+
+/* ===== 2v2 points ladder (separate from FFA) ===== */
+const BB_2V2_PEND='bb_2v2_pending';
+function bb2vPoints(r){
+ if(r.iAfk)return -30;
+ let p;
+ if(r.won)p=(r.mine-r.theirs>=2)?30:25;
+ else p=(r.mine===0)?-15:-10;
+ if(!r.won&&r.teammateLeft)p=-Math.ceil(Math.abs(p)/2);
+ return p;
+}
+function bb2vQueue(it){let q=[];try{q=JSON.parse(LS.get(BB_2V2_PEND)||'[]');}catch(e){}q.push(it);LS.set(BB_2V2_PEND,JSON.stringify(q.slice(-50)));}
+async function bb2vFlush(){
+ if(!user)return;let q=[];try{q=JSON.parse(LS.get(BB_2V2_PEND)||'[]');}catch(e){}
+ if(!q.length)return;
+ try{const p=activeProfile();if(p&&claimed&&p.username!==claimed){const r=await sbc.rpc('claim_username',{p_name:p.username});if(!r.error)claimed=p.username;}}catch(e){}
+ while(q.length){
+  const it=q[0];
+  const {data,error}=await sbc.rpc('submit_2v2_match',{p_points:it.pts|0,p_won:!!it.won,p_rounds_w:it.rw|0,p_rounds_l:it.rl|0,p_heroes:it.h||[],p_leaver:!!it.leaver});
+  if(error||data===false)break;
+  q.shift();
+ }
+ LS.set(BB_2V2_PEND,JSON.stringify(q));
+}
+window.bb2vReport=function(r){
+ bb2vQueue({pts:bb2vPoints(r),won:!!r.won&&!r.iAfk,rw:r.mine|0,rl:r.theirs|0,h:r.heroes||[],leaver:!!r.iAfk});
+ setTimeout(bb2vFlush,1200);
+};
+window.bb2vLeaverPenalty=function(){
+ bb2vQueue({pts:-30,won:false,rw:0,rl:0,h:[],leaver:true});
+ try{const a=JSON.parse(LS.get('bb_2v2_leaves')||'[]');a.push(Date.now());LS.set('bb_2v2_leaves',JSON.stringify(a.slice(-10)));}catch(e){}
+ setTimeout(bb2vFlush,1200);
+};
+(function(){let a=null;try{a=JSON.parse(localStorage.getItem('bb_2v2_active')||'null');}catch(e){}
+ if(a){try{localStorage.removeItem('bb_2v2_active');}catch(e){}window.bb2vLeaverPenalty();}})();
+setInterval(bb2vFlush,25000);
+(function wrapQ(){
+ if(typeof window.bbQuickMatchStart!=='function'){setTimeout(wrapQ,500);return;}
+ if(window.__bbQcd)return;window.__bbQcd=true;const orig=window.bbQuickMatchStart;
+ window.bbQuickMatchStart=function(mode){
+  if(mode){let a=[];try{a=JSON.parse(LS.get('bb_2v2_leaves')||'[]');}catch(e){}
+   const now=Date.now();a=a.filter(x=>now-x<30*60000);
+   if(a.length>=2){const wait=a[a.length-1]+90000-now;if(wait>0){try{showEconomyToast('Queue cooldown for leaving matches: '+Math.ceil(wait/1000)+'s');}catch(e){}return;}}}
+  return orig.apply(this,arguments);
+ };
+})();
+function bb2vRowsHTML(data){
+ const medals={1:'\ud83d\udc51',2:'\ud83e\udd48',3:'\ud83e\udd49'};
+ return (data||[]).map(r=>{
+  const cls='lb-row'+(r.pos<=3?' r'+r.pos:'')+(r.is_me?' me':'');
+  const rank=medals[r.pos]||('#'+r.pos);
+  const rw=Number(r.rounds_w)||0,rl=Number(r.rounds_l)||0,rate=(rw+rl)?Math.round(rw/(rw+rl)*100):0;
+  const hero=(r.top_hero!=null&&HEROES[r.top_hero])?(' '+HEROES[r.top_hero].e+' '+esc(HEROES[r.top_hero].n)):'';
+  return '<div class="'+cls+'"><span class="lb-rank">'+rank+'</span><span class="lb-name">'+esc(r.username)+(r.is_me?' <small>(you)</small>':'')+'<small style="display:block;opacity:.75">'+rate+'% rounds won'+(hero?' &middot; most played'+hero:'')+'</small></span><span class="lb-kd">'+(r.points|0)+'<em>pts</em></span><span class="lb-w">'+(r.match_w|0)+'-'+(r.match_l|0)+'<em>W-L</em></span></div>';
+ }).join('');
+}
+/* ===== FFA points ladder (used once BB_LB_FROZEN is switched off) ===== */
+const BB_FFA_POINTS=true;
+function ffaPoints(stats,meId){
+ const n=stats.length;if(n<2)return null;
+ const order=stats.slice().sort((a,b)=>((a.dead?1:0)-(b.dead?1:0))||((b.t||0)-(a.t||0))||((b.k||0)-(a.k||0)));
+ const idx=order.findIndex(s=>s.id===meId);if(idx<0)return null;
+ let pts=0;
+ if(idx===0)pts=25;else if(idx===1&&n>=4)pts=10;else if(idx>=2&&n>=3&&idx>=n-Math.ceil(n/3))pts=-10;else if(n===2&&idx===1)pts=-10;
+ pts+=Math.min(10,Math.max(0,order[idx].k|0))*2;
+ return {pts,place:idx+1,players:n};
+}
+function lbPtsRowsHTML(data){
+ const medals={1:'\ud83d\udc51',2:'\ud83e\udd48',3:'\ud83e\udd49'};
+ return (data||[]).map(r=>{
+  const cls='lb-row'+(r.pos<=3?' r'+r.pos:'')+(r.is_me?' me':'');
+  return '<div class="'+cls+'"><span class="lb-rank">'+(medals[r.pos]||('#'+r.pos))+'</span><span class="lb-name">'+esc(r.username)+(r.is_me?' <small>(you)</small>':'')+'</span><span class="lb-kd">'+(r.points|0)+'<em>pts</em></span><span class="lb-w">'+(r.wins|0)+'<em>wins</em></span></div>';
+ }).join('');
+}
+
 /* FFA Quick Match result tracking */
 const BB_LB_FROZEN=true; // FFA Quick Match + champion leaderboards are frozen: results are no longer sent to the server
-function queueResult(kills,died,won,hero){
+function queueResult(kills,died,won,hero,ff){
  hero=hero|0;let q=[];try{q=JSON.parse(LS.get(PEND)||'[]');}catch(e){}
- if(!BB_LB_FROZEN){q.push({k:kills,d:died?1:0,w:won?1:0,h:hero});LS.set(PEND,JSON.stringify(q.slice(-50)));}
+ if(!BB_LB_FROZEN){q.push({k:kills,d:died?1:0,w:won?1:0,h:hero,pts:ff?ff.pts:undefined,pl:ff?ff.place:0,np:ff?ff.players:0});LS.set(PEND,JSON.stringify(q.slice(-50)));}
  const s=readQM();s.k+=kills;s.d+=died?1:0;s.w+=won?1:0;s.m+=1;
  const hs=s.h[hero]||{m:0,k:0,d:0,w:0};hs.m+=1;hs.k+=kills;hs.d+=died?1:0;hs.w+=won?1:0;s.h[hero]=hs;
  LS.set(QM,JSON.stringify(s));
@@ -13750,7 +13919,7 @@ async function flushPending(){
  try{const p=activeProfile();if(p&&claimed&&p.username!==claimed){const r=await sbc.rpc('claim_username',{p_name:p.username});if(!r.error)claimed=p.username;}}catch(e){}
  while(q.length){
   const it=q[0];
-  const {data,error}=await sbc.rpc('submit_qm_match',{p_kills:it.k,p_died:!!it.d,p_won:!!it.w,p_hero:it.h|0});
+  const {data,error}=(BB_FFA_POINTS&&it.pts!==undefined)?await sbc.rpc('submit_ffa_points',{p_points:it.pts|0,p_kills:it.k|0,p_place:it.pl|0,p_players:it.np|0,p_won:!!it.w,p_hero:it.h|0}):await sbc.rpc('submit_qm_match',{p_kills:it.k,p_died:!!it.d,p_won:!!it.w,p_hero:it.h|0});
   if(error||data===false)break;
   try{await sbc.rpc('submit_qm_hero',{p_hero:it.h|0,p_kills:it.k,p_died:!!it.d,p_won:!!it.w,p_name:claimed||''});}catch(e){}
   q.shift();
@@ -13764,7 +13933,7 @@ function hookResults(){
   try{
    if(state!=='result'&&matchIsQuickMatch&&!demoActive&&pl&&pl.netId===myNetId&&Array.isArray(stats)){
     const me=stats.find(x=>x.id===myNetId);
-    if(me)queueResult(Math.max(0,Math.round(Number(me.k)||0)),!!me.dead,!!isVictory,pl.ci);
+    if(me)queueResult(Math.max(0,Math.round(Number(me.k)||0)),!!me.dead,!!isVictory,pl.ci,ffaPoints(stats,myNetId));
    }
   }catch(e){console.warn(e);}
   const out=orig.apply(this,arguments);
