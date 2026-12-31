@@ -9498,6 +9498,10 @@ function dentleyGuard(e, c) {
   spawn3DRing(e.x, e.z, 22, 0xcfd8ea); try { Snd.play("pickup"); } catch(_) {}
 }
 
+function bbValor(e, n) { if(e && e.ci === 6 && e.form === 0 && !e.dead) e.riposte = Math.min(40, (e.riposte || 0) + n); }
+function dentleyValorSteps(v) { return Math.floor(Math.max(0, Math.min(40, v || 0)) / 10 + 1e-6); }
+
+// Armored A2 - Aegis Throw. Squire A2 is Recall Armor (see recallDentleyHusk).
 function dentleyLunge(e) {
   if(e.form === 1) { e.c3 = 0; return; }
   if(e.aegisOut) return;
@@ -12720,6 +12724,7 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "SEASON 1",
   "game": [
+    "Testing: 2v2 Quick Match currently fills empty spots with bots so it can be tested with fewer players. Matches that include bots do not count for the 2v2 points ladder.",
     "2v2 Quick Match full design: only real players (bots never fill empty seats and the match starts at 4), best of three, one ban phase per match, counter-picks between rounds (no banned champions, no duplicates on a team), dead players can only spectate their teammate, and a lone player keeps playing if a teammate leaves. Leaving before round 1 cancels the match and requeues everyone with no penalty; leaving later, or staying AFK through round 1, costs the leaver 30 points and halves the loss for their teammate. A lone player can forfeit with no penalty, and repeat leavers get a short queue cooldown. 2v2 pays Shinies (win +60, +10 per elimination).",
     "2v2 has its own points ladder (win 2-0 +30, 2-1 +25, loss 1-2 -10, 0-2 -15, leaver -30, never below 0, resets each season) with points, W-L, round win rate and most-played champion. The FFA points ladder (1st +25, 2nd +10, last places -10, +2 per kill) is built and waits for the leaderboard freeze to end.",
     "Lag fixes for lobbies with 4+ players: smaller and smarter network updates, a lower update rate when many players are connected, fewer duplicate messages, and an automatic Performance graphics mode (lower resolution, no shadows, fewer effects) that switches on in big lobbies and back off in the menu.",
@@ -12759,6 +12764,14 @@ const VERSION_UPDATES = {
     "You can only play champions you have unlocked, and Random only picks from your unlocked champions."
 ],
   "champions": [
+    {
+        "type": "rework",
+        "text": "Mica Rework: Two Bodies:\nSkitter has 130 HP and Bastion has 240 HP, and each form now keeps its own health. The form you leave rests and heals 4 HP per second once Mica has taken no damage for 1 second, up to 50% of that form's max HP per swap.\nShapeshift: 2.2s \u2192 1.5s, cooldown 6s \u2192 5s. Mica is still vulnerable while changing.\nDying: if the active form hits 0 HP and Emergency Shift is not ready, Mica is dead even if the other form still has HP.\nEmergency Shift (new): when the active form would die and the resting form has at least 25% of its max HP, Mica swaps instantly instead, is invulnerable for 0.5s and arrives with the resting form's current HP. Cooldown 30s from use, with an icon and sound when it is ready and when it triggers.\nReadability: enemies see a small grey HP bar for the resting form and a readout above her head, like \"Skitter 40 / Bastion 180\".\nSkitter's darts and Prismatic Glare and Bastion's cannon and Focused Prism are unchanged."
+},
+    {
+        "type": "rework",
+        "text": "Sir Dentley Rework:\nRole: duelist. HP 250, speed 120. Longsword combo 15 / 15 / 25 (third hit is a lunge of up to 60 units), now one swing every 0.6s (was 0.5s). Squire dagger 9 damage, now every 0.4s (was 0.3s).\nValor (new, 0 to 40, ticks at 10 / 20 / 30 / 40): sword hit +3, damage taken +1 per 5, Aegis Throw hit +4 per enemy, Guardian hit +2, elimination +10. No decay, frozen while Squire, and Royal Rescue and Aegis Throw each spend all of it.\nRoyal Rescue (replaces Shield Guard): after a 0.9s wind-up a Guardian rushes 160 units at 420/s for 20 damage (knockback 160 at 80-140 units, 90 elsewhere), then walks at 120 speed to the nearest enemy and hits for 12 every 1.2s within 60 units. 80 HP, stays 6s, 14s cooldown from when she dies or fades. Each 10 Valor: +15 HP, +2 charge damage, +20 knockback (140 HP, 28 damage, 240 knockback at full).\nAegis Throw (replaces Counter Lunge): the shield flies 220 units at 520/s for 14 damage and a 0.6s stun (once per enemy), bounces off walls, and returns at 650/s for 8 damage and a 40-unit pull. You take 10% more damage while it is away. 11s cooldown from when it returns. Full Valor: 260 range, 1.2s stun, 24 damage.\nHollow Armor: breaks once per match into a 75 HP Squire (was 60) with 200 speed. The burst deals 25 damage, the Squire takes 50% less damage for 1s, and the husk has 110 HP and lasts 8s (was 10s).\nSquire: Buckler (replaces Dagger Feint) blocks 70% of damage from the front for 1.2s, 8s cooldown. Recall Armor unlocks 3s after the break (was 5s): the armor walks to where you stood at 90 speed, then shows a circle of radius 45. Stand still in it for 1s (was 1.5s) to rearm with the armor's HP plus your Valor, between 50 and 150 (was 90)."
+},
     {
         "type": "rework",
         "text": "Captain Oink - Chain Hook: the hook no longer pulls him to walls. A wall hit now leaves him rooted and vulnerable for 0.8s while the chain reels back (a miss into open space is still 1.15s). The old Boarding Hook upgrade is replaced by Long Chain: +20% hook range."
@@ -12825,8 +12838,8 @@ const VERSION_UPDATES = {
         "text": "Chef Sizzle - Backdraft: the flame patches now act as a small barrier, so enemies cannot walk into them."
     }
 ],
-  "freshChampions": 16,
-  "freshGame": 12
+  "freshChampions": 18,
+  "freshGame": 13
 };
 
 // =================== END EDIT SECTION ===================
@@ -12984,15 +12997,7 @@ const VERSION_UPDATES = {
     const list = panel.querySelector("#updates-upgrades-list");
     if (!list || typeof HEROES === "undefined") return;
     // Only champions whose upgrades changed are listed, and only the upgrades that changed: [name, before, now].
-    const CHANGES = {0:[["Moving Mountain","Take 40% less knockback.","Take 50% less knockback."]],
-      1:[["Reel and Roast","After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.","After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s."]],
-      5:[["Quick Cultivation","Spore Pod cooldown: 7s \u2192 6.5s.","Spore Pod cooldown: 7.5s \u2192 6.5s."]],
-      7:[["Safe Bet (changed)","Rolling a 1 on the dice healed you 10 HP instead of dealing 15 damage to you.","Backfire deals 10 damage instead of 20, and One Shot is locked for 3s instead of 6s."],
-         ["Lucky Streak (changed)","Bullets could never roll 5 damage.","Coin Flip starts at 60% heads instead of 50%."],
-         ["Extended Credit (changed)","Your first All In lasted 9s instead of 8s.","All In lasts 1s longer."],
-         ["Four-Leaf Clover (replaces Pocket Aces)","Every 5th bullet was a guaranteed 30-damage bullet.","Luck lasts 14s instead of 10s."]],
-      10:[["Quick Flare","Flare Streak cooldown: 10s \u2192 8.5s.","Flare Streak cooldown: 11s \u2192 8.5s."],["Second Spark","Ashen Return invulnerability: 2s \u2192 2.5s.","Ashen Return invulnerability: 1.5s \u2192 2s."]],
-      12:[["Extended Canister (replaces Reinforced Station)","Med Station had 70 HP instead of 50.","Med Canister lasts 5s instead of 4s."],["Quick Restock (replaces Quick Build)","Med Station cooldown: 13s \u2192 11s.","Med Canister cooldown: 11s \u2192 9s."]]};
+    const CHANGES = {"0": [["Moving Mountain", "Take 40% less knockback.", "Take 50% less knockback."]], "1": [["Reel and Roast", "After a hook pulls an enemy in, your next shotgun blast deals 50% more damage within 3s.", "After a hook pulls an enemy in, your next shotgun blast deals 25% more damage within 3s."], ["Quick Cannon", "Cannonball cooldown: 10s \u2192 8.5s.", "Cannonball cooldown: 10s \u2192 9s."]], "2": [["Long Return", "Banana Boomerang distance: about 147 \u2192 about 169 units.", "Banana Boomerang distance: about 150 \u2192 175 units."], ["Delayed Harvest", "Cluster Bomb: 4 bananas at once, then 4 more 0.7s later for 11 damage each.", "Cluster Bomb: 4 bananas at once, then 4 more 0.8s later for 10 damage each."]], "3": [["Quick Prep", "Meatball attack interval: 1.15s \u2192 1.05s.", "Meatball attack interval: 1.15s \u2192 1s."]], "5": [["Quick Cultivation", "Spore Pod cooldown: 7s \u2192 6.5s.", "Spore Pod cooldown: 7.5s \u2192 6.5s."], ["Potent Spores", "Spore Pod poison: 20 \u2192 28 total damage over the same 5s.", "Spore Pod poison: 20 \u2192 27 total damage over the same 5s."], ["Sharper Spores (replaces Wide Pod)", "Wide Pod: Spore Pod burst radius 55 \u2192 65 units (rarely made a difference).", "Spore bolt damage: 20 \u2192 22."]], "6": [["Royal Guard (replaces Walking Fortress)", "Shield Guard slow: 25% \u2192 15%.", "Guardian HP: +30 (110 with no Valor, 170 at full Valor)."], ["Long Throw (replaces Longer Lunge)", "Counter Lunge distance: 15% farther.", "Aegis Throw range: +40 units (260, or 300 at full Valor)."], ["Second Wind (changed)", "Squire starting HP: 60 \u2192 80.", "Squire starting HP: 75 \u2192 90."], ["Quick Repairs (changed)", "Rearming time: 1.5s \u2192 1s.", "Rearming time: 1s \u2192 0.6s."], ["Heavy Shield (replaces Heavy Bash)", "Shield Bash damage: 10 \u2192 17.", "Aegis Throw outbound damage: +4 (18, or 28 at full Valor)."]], "7": [["Safe Bet (changed)", "Rolling a 1 on the dice healed you 10 HP instead of dealing 15 damage to you.", "Backfire deals 10 damage instead of 20, and One Shot is locked for 3s instead of 6s."], ["Lucky Streak (changed)", "Bullets could never roll 5 damage.", "Coin Flip starts at 60% heads instead of 50%."], ["Extended Credit (changed)", "Your first All In lasted 9s instead of 8s.", "All In lasts 1s longer."], ["Four-Leaf Clover (replaces Pocket Aces)", "Every 5th bullet was a guaranteed 30-damage bullet.", "Luck lasts 15s instead of 10s."]], "10": [["Hot Rounds", "Ember SMG damage falloff starts later: 100 \u2192 130 units.", "Ember SMG damage falloff starts later: 100 \u2192 140 units."], ["Wide Embers", "Flare Streak trail width: 30 \u2192 45 units.", "Flare Streak trail width: 30 \u2192 50 units."], ["Quick Flare", "Flare Streak cooldown: 10s \u2192 8.5s.", "Flare Streak cooldown: 11s \u2192 9s."], ["Second Spark", "Ashen Return invulnerability: 2s \u2192 2.5s.", "Ashen Return invulnerability: 1.5s \u2192 3s."], ["Cinder Armor", "Ashen Return revive HP: 50% \u2192 65%.", "Ashen Return revive HP: 50% \u2192 75%."]], "11": [["Quick Shift", "Shapeshift time: 2.2s \u2192 1.8s.", "Shapeshift time: 1.5s \u2192 1.2s (the base time is now 1.5s)."]], "12": [["Extended Canister (replaces Reinforced Station)", "Med Station had 70 HP instead of 50.", "Med Canister lasts 5s instead of 4s."], ["Quick Restock (replaces Quick Build)", "Med Station cooldown: 13s \u2192 11s.", "Med Canister cooldown: 11s \u2192 9.5s."], ["Spare Parts", "Turret lifetime: 8s \u2192 9.5s.", "Turret lifetime: 8s \u2192 9s."]], "13": [["Long Tongue", "Tongue Snatch reach: 270 \u2192 320 units.", "Tongue Snatch reach: 270 \u2192 350 units."], ["Sticky Gloop", "Tag Spitter damage: 10 \u2192 12 per glob.", "Tag Spitter damage: 10 \u2192 13 per glob."]], "14": [["Thick Down", "Plumage shield has 60 HP instead of 50.", "Plumage shield has 65 HP instead of 50."], ["Meteor Drop", "Skyfall landing radius: 70 \u2192 85 units.", "Skyfall landing radius: 70 \u2192 90 units."]]};
     Object.keys(CHANGES).forEach(k => {
       const hero = HEROES[k]; if (!hero) return;
       const li = document.createElement("li");
