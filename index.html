@@ -1755,6 +1755,7 @@ function stormDps() { const p = Math.max(0, Math.min(1, (initialStormRadius - st
 let matchTime = 0;
 let teamMode = false;      // true only in 2v2 Quick Match
 let bb2v2 = false;         // current lobby/match is 2v2 Quick Match
+const BB_2V2_TEST_BOTS = true; // TESTING: bots fill empty 2v2 seats. Set to false for the real rule (4 real players, bots never fill seats).
 const bbTv = { teams: null, ids: "", score: [0, 0], keep: false, round: 1, done: false };
 const BB_TV_NAMES = ["BLUE", "RED"];
 
@@ -3843,7 +3844,7 @@ function bbQmTick() {
   else if(roster.length < 2) status = "You are the only one here. Waiting for opponents\u2026";
   else if(qmClientCountdown !== null && qmClientCountdown > 0) status = "Opponent found! Match starts in " + qmClientCountdown + "s";
   else status = "Opponent found! Getting ready\u2026";
-  p.querySelector("#qm-status").textContent = (bb2v2 && !searching && roster.length < 4) ? ("Waiting for players (" + roster.length + "/4) \u00b7 bots never fill empty seats") : status;
+  p.querySelector("#qm-status").textContent = (bb2v2 && !searching && !BB_2V2_TEST_BOTS && roster.length < 4) ? ("Waiting for players (" + roster.length + "/4) \u00b7 bots never fill empty seats") : status + (bb2v2 && BB_2V2_TEST_BOTS && !searching && roster.length >= 2 && roster.length < 4 ? " \u00b7 testing: empty spots will be filled with bots" : "");
   p.querySelector(".qm-title").textContent = bb2v2 ? "\u2694\ufe0f 2V2 QUICK MATCH" : "\u26a1 FFA QUICK MATCH";
   p.querySelector("#qm-timer").textContent = elapsed;
   const n = window.bbOnlineCount || 0;
@@ -7996,7 +7997,7 @@ function tickRoundVote(){
  renderRoundVote();broadcastRoundVote();
 }
 setInterval(tickRoundVote,250);
-window.startLobbyMatch=function(){if(!isLobbyLeader)return;if(roster.length<2){showEconomyToast("Need at least two players to start.");return;}if(bb2v2){if(roster.length<4){showEconomyToast("2v2 needs 4 players. Bots never fill empty seats.");return;}if(!bbTvF&&!roundVote)bbTvBegin();return;}beginInitialMapVote();};function beginSoloMapVote(){
+window.startLobbyMatch=function(){if(!isLobbyLeader)return;if(roster.length<2){showEconomyToast("Need at least two players to start.");return;}if(bb2v2){if(roster.length<(BB_2V2_TEST_BOTS?2:4)){showEconomyToast(BB_2V2_TEST_BOTS?"Need at least two players to start.":"2v2 needs 4 players. Bots never fill empty seats.");return;}if(!bbTvF&&!roundVote)bbTvBegin();return;}beginInitialMapVote();};function beginSoloMapVote(){
   if(roundVote||isMultiplayer)return;
   lastRoundStatePacket=null;lastRoundStartPacket=null;pendingStartGamePacket=null;
   const ready=Object.create(null),heroes=Object.create(null);for(const r of roundMembers()){ready[r.id]=true;heroes[r.id]=p1HeroChoice;}
@@ -9335,7 +9336,7 @@ function tryNextQuickMatchRoom() {
 // FFA Quick Match lobbies auto-start 15s after a second player joins (host side)
 let qmLastShown = -1;
 setInterval(() => {
-  if(quickMatchHosted&&isMultiplayer&&isLobbyLeader&&state==="menu"&&!roundVote&&!bbTvF&&roster.length>=(bb2v2?4:2)) {
+  if(quickMatchHosted&&isMultiplayer&&isLobbyLeader&&state==="menu"&&!roundVote&&!bbTvF&&roster.length>=((bb2v2&&!BB_2V2_TEST_BOTS)?4:2)) {
     if(!quickMatchAutoStart) quickMatchAutoStart = Date.now() + QM_START_DELAY*1000;
     if(roster.length>=(bb2v2?4:6)&&quickMatchAutoStart-Date.now()>QM_FULL_DELAY*1000) quickMatchAutoStart = Date.now() + QM_FULL_DELAY*1000;
     const remaining = Math.max(0, Math.ceil((quickMatchAutoStart - Date.now()) / 1000));
@@ -10050,9 +10051,10 @@ function bbTvMembers() {
   for(const b of (bbTv.bots || [])) list.push({ id: b.id, name: b.username, team: (bbTv.teams && bbTv.teams[b.id]) | 0, bot: true });
   return list;
 }
-function bbTvSig() { return roster.map(r => r.id).sort().join(","); }
+function bbTvSig() { return roster.map(r => r.id).sort().join(",") + (BB_2V2_TEST_BOTS ? "|" + Math.max(0, 4 - roster.length) : ""); }
 function bbTvAssign() {
-  const humans = roster.map(r => r.id), bots = []; // bots never fill empty seats
+  const humans = roster.map(r => r.id), needBots = BB_2V2_TEST_BOTS ? Math.max(0, 4 - humans.length) : 0, bots = [];
+  for(let i = 1; i <= needBots; i++) bots.push({ id: "bot_tv" + i, hero: Math.floor(Math.random() * HEROES.length), username: "Bot " + i });
   const people = bbTvShuffle([...humans, ...bots.map(b => b.id)]), teams = {};
   people.forEach((id, idx) => { teams[id] = idx < 2 ? 0 : 1; });
   bbTv.teams = teams; bbTv.bots = bots; bbTv.ids = bbTvSig(); bbTv.score = [0, 0]; bbTv.round = 1; bbTv.done = false; bbTv.launched = false; bbTv.picks = {}; bbTv.banned = []; bbTv.leavers = []; bbTv.hist = []; bbTv.totals = null; bbTv.accRound = 0;
@@ -10318,7 +10320,7 @@ function bbTvOnForfeit(id) {
 }
 function bbTvForfeitBtn() {
   let b = document.getElementById("bb-forfeit");
-  const show = bb2v2 && teamMode && pl && bbTv.launched && !bbTv.done && (state === "play") && !matchOver && E.filter(e => e.team === pl.team && !e.ai).length <= 1;
+  const show = bb2v2 && teamMode && pl && bbTv.launched && !bbTv.done && (state === "play") && !matchOver && E.filter(e => e.team === pl.team).length <= 1;
   if(!show) { if(b) b.style.display = "none"; return; }
   if(!b) {
     b = document.createElement("button"); b.id = "bb-forfeit"; b.type = "button"; b.textContent = "FORFEIT MATCH";
@@ -10374,7 +10376,7 @@ function bbTvResultText(winnerTeam, tv) {
       if(paid) resultDesc.innerText += " You earned +" + reward + " Shinies.";
       try {
         const lv = (tv && tv.leavers) || [], lt = (tv && tv.leaverTeams) || {};
-        window.bb2vReport && window.bb2vReport({
+        if(!bbTv.hasBots) window.bb2vReport && window.bb2vReport({
           won, mine: bbTv.score[me], theirs: bbTv.score[1 - me],
           teammateLeft: lv.some(id => id !== myNetId && (lt[id] | 0) === me),
           iAfk: !!(tv && Array.isArray(tv.afk) && tv.afk.includes(myNetId)),
@@ -10412,7 +10414,7 @@ function launchMeshMatch(spawnMap, heroMap = {}, identityMap = {}, quickMatch = 
   bbTvPageClose();
   clearSceneEntities();
   teamMode = !!twoV; bb2v2 = !!twoV;
-  if(twoV) { bbTv.score = Array.isArray(twoV.score) ? twoV.score.slice(0, 2) : [0, 0]; bbTv.round = twoV.round | 0 || 1; if(bbTv.round === 1) { bbTv.paid = false; bbTv.myHeroes = []; if(!isLobbyLeader) { bbTv.leavers = []; bbTv.leaverTeams = {}; } } }
+  if(twoV) { bbTv.score = Array.isArray(twoV.score) ? twoV.score.slice(0, 2) : [0, 0]; bbTv.round = twoV.round | 0 || 1; bbTv.hasBots = !!(twoV.bots && twoV.bots.length); if(bbTv.round === 1) { bbTv.paid = false; bbTv.myHeroes = []; if(!isLobbyLeader) { bbTv.leavers = []; bbTv.leaverTeams = {}; } } }
   if(!isMultiplayer)setArenaLayout(Math.floor(Math.random()*4294967295));
   const chosenMap = MAPS[selectedMapIndex];
   currentRects = chosenMap.rects;
@@ -13776,19 +13778,56 @@ function lbRowsHTML(data){
   return '<div class="'+cls+'"><span class="lb-rank">'+rank+'</span><span class="lb-name">'+esc(r.username)+(r.is_me?' <small>(you)</small>':'')+'</span><span class="lb-kd">'+Number(r.kd).toFixed(2)+'<em>K/D</em></span><span class="lb-w">'+r.wins+'<em>wins</em></span></div>';
  }).join('');
 }
+
+/* ===== leaderboard info pages (separate for FFA and 2v2) ===== */
+function showLBInfo(which){
+ which=which==='so'?'so':'qm';
+ const head='<h3>&#127942; HOW THE LEADERBOARDS WORK</h3>';
+ const sw='<div class="lb-tabs"><button id="lbi-qm" class="'+(which==='qm'?'on':'')+'">\u26a1 FFA Quick Match</button><button id="lbi-so" class="'+(which==='so'?'on':'')+'">\u2694\ufe0f 2v2 Quick Match</button></div>';
+ const st='style="text-align:left;font:600 13px/1.55 Outfit,sans-serif;color:#e4dcff;max-height:52vh;overflow-y:auto;padding:4px 6px"';
+ const h=x=>'<div style="margin:10px 0 3px;font:400 15px \'Lilita One\',sans-serif;color:#ffe27a;letter-spacing:1px">'+x+'</div>';
+ const row=(a,b)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 8px;background:#ffffff0d;border-radius:6px;margin:2px 0"><span>'+a+'</span><b style="color:#7af0a8;white-space:nowrap">'+b+'</b></div>';
+ let body;
+ if(which==='so'){
+  body=h('WHAT THIS BOARD IS')+'<p>A points ladder just for 2v2 Quick Match. It is completely separate from FFA. Every match you finish adds or removes points, and you are ranked by your total.</p>'+
+  h('POINTS PER MATCH (best of 3)')+row('Win 2-0','+30')+row('Win 2-1','+25')+row('Lose 1-2','-10')+row('Lose 0-2','-15')+row('Leave the match, or stay AFK through round 1','-30')+
+  h('WHEN A TEAMMATE LEAVES')+'<p>If your teammate leaves or goes AFK and your team <b>loses</b>, you only lose <b>half</b> the normal loss (-5 for a 1-2 loss, -8 for a 0-2 loss). If your team <b>wins</b>, you get the full win points. The leaver takes -30.</p>'+
+  h('THE ZERO FLOOR')+'<p>Your points can never go below 0. If you are at 0 and lose, you stay at 0.</p>'+
+  h('HOW PLAYERS ARE RANKED')+'<p>1) Total points, highest first. 2) If tied, the better round win rate (rounds won out of rounds played). 3) If still tied, more matches played. 4) If still tied, whoever reached that score first.</p>'+
+  h('WHAT THE COLUMNS MEAN')+'<p><b>pts</b> = your points. <b>W-L</b> = matches won and lost. The line under your name shows your round win rate and the champion you have played the most rounds with.</p>'+
+  h('IF YOU ONLY PLAY ONE MATCH')+'<p><b>One win</b> puts you on the board right away: 30 points for a 2-0 win or 25 for a 2-1 win, with a 1-0 record. <b>One loss</b> leaves you at 0 points with a 0-1 record, listed at the bottom of the board. You appear after your first finished match.</p>'+
+  h('GOOD TO KNOW')+'<p>Matches that include bots do not count for the ladder. Finishing a 2v2 match also pays Shinies. The board resets every season, and Season 1 ends February 16, 2027.</p>';
+ }else{
+  body=(BB_LB_FROZEN?'<p style="color:#ffb0b0"><b>Status:</b> FFA results are not being recorded right now because the leaderboards are frozen. Nothing you play counts until that is switched back on.</p>':'')+
+  h('WHAT THIS BOARD IS')+'<p>A points ladder for FFA Quick Match (real players only). Where you finish in each match and how many eliminations you get decide your points. It does not use K/D, so you cannot climb by avoiding fights.</p>'+
+  h('POINTS PER MATCH')+row('1st place (last one standing)','+25')+row('2nd place (matches with 4 or more players)','+10')+row('Middle places','0')+row('Last places (bottom third, at least 3 players)','-10')+row('Loser of a 2-player match','-10')+row('Each elimination (up to 10 per match)','+2')+
+  h('HOW PLACEMENT IS DECIDED')+'<p>The winner is first. Everyone else is ordered by how long they lasted, so dying later is better. If two players die at the same time, the one with more eliminations places higher.</p>'+
+  h('THE ZERO FLOOR')+'<p>Your points can never go below 0.</p>'+
+  h('WHEN YOU APPEAR ON THE BOARD')+'<p>Your points start counting from your very first match, but you only show up on the board after <b>10 matches</b>.</p>'+
+  h('HOW PLAYERS ARE RANKED')+'<p>1) Points, highest first. 2) If tied, more wins. 3) If still tied, more eliminations.</p>'+
+  h('INACTIVITY')+'<p>If you do not play FFA for more than 7 days, you lose 1 displayed point for each extra day. Playing a match stops it.</p>'+
+  h('IF YOU ONLY PLAY ONE MATCH')+'<p><b>One win</b> in a 6-player match is 25 points plus 2 per elimination, for example 31 points with 3 eliminations, but you stay hidden until your 10th match. <b>One last-place finish</b> is -10, which leaves you at 0.</p>'+
+  h('GOOD TO KNOW')+'<p>Matches with bots do not award points. The Champions tab is separate and still ranks players by K/D on each champion. The board resets every season.</p>';
+ }
+ panel(head+sw+'<div '+st+'>'+body+'</div><button class="big dark" id="lbi-back">\u2190 BACK TO LEADERBOARD</button>',true);card.classList.add('wide');
+ if($('lbi-qm'))$('lbi-qm').onclick=()=>showLBInfo('qm');
+ if($('lbi-so'))$('lbi-so').onclick=()=>showLBInfo('so');
+ if($('lbi-back'))$('lbi-back').onclick=()=>showLeaderboard(which);
+}
+
 async function showLeaderboard(tab,hero){
  if(typeof tab!=='string')tab='qm';
  if(document.pointerLockElement)document.exitPointerLock();
  const on=k=>tab===k?'on':'';
- const tabs=()=>'<div class="lb-tabs"><button id="lbt-qm" class="'+on('qm')+'">\u26a1 FFA Quick Match</button><button id="lbt-so" class="'+on('so')+'">\u2694\ufe0f 2v2 Quick Match</button><button id="lbt-ch" class="'+on('ch')+'">\ud83d\udee1 Champions</button></div>';
- const bind=()=>{['qm','so','ch'].forEach(k=>{if($('lbt-'+k))$('lbt-'+k).onclick=()=>showLeaderboard(k);});if($('lb-x'))$('lb-x').onclick=hide;};
+ const tabs=()=>'<div class="lb-tabs"><button id="lbt-qm" class="'+on('qm')+'">\u26a1 FFA Quick Match</button><button id="lbt-so" class="'+on('so')+'">\u2694\ufe0f 2v2 Quick Match</button><button id="lbt-ch" class="'+on('ch')+'">\ud83d\udee1 Champions</button><button id="lbt-info" style="flex:0 0 auto" title="How the leaderboards work">\u2139 Info</button></div>';
+ const bind=()=>{['qm','so','ch'].forEach(k=>{if($('lbt-'+k))$('lbt-'+k).onclick=()=>showLeaderboard(k);});if($('lb-x'))$('lb-x').onclick=hide;if($('lbt-info'))$('lbt-info').onclick=()=>showLBInfo(tab);};
  const head='<h3>&#127942; LEADERBOARD</h3>';
   if(tab==='so'){
   panel(head+tabs()+'<div class="sub">Season '+SEASON+' &middot; 2v2 Quick Match &middot; points ladder<br><small>'+seasonLine()+'</small></div><div class="msg" id="bb-msg">Loading...</div>',true);card.classList.add('wide');bind();
   const r2=await sbc.rpc('get_2v2_leaderboard',{p_limit:50});
   if(r2.error){setMsg('2v2 rankings are not available yet.');card.insertAdjacentHTML('beforeend','<button class="big dark" id="lb-x">CLOSE</button>');bind();return;}
   const rows2=bb2vRowsHTML(bbLbClean(r2.data));
-  panel(head+tabs()+'<div class="sub">Season '+SEASON+' &middot; 2v2 Quick Match &middot; points ladder<br><small>'+seasonLine()+'</small></div>'+(rows2?'<div class="lb-list">'+rows2+'</div>':'<div class="sub" style="margin:18px 0">No one is ranked in 2v2 yet this season.</div>')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">Win 2-0: +30 &middot; Win 2-1: +25 &middot; Loss 1-2: -10 &middot; Loss 0-2: -15 &middot; Leaving: -30. Points never drop below 0 and reset each season.</div>',true);card.classList.add('wide');bind();return;
+  panel(head+tabs()+'<div class="sub">Season '+SEASON+' &middot; 2v2 Quick Match &middot; points ladder<br><small>'+seasonLine()+'</small></div>'+(rows2?'<div class="lb-list">'+rows2+'</div>':'<div class="sub" style="margin:18px 0">No one is ranked in 2v2 yet this season.</div>')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">Win 2-0: +30 &middot; Win 2-1: +25 &middot; Loss 1-2: -10 &middot; Loss 0-2: -15 &middot; Leaving: -30. Points never drop below 0 and reset each season. One 2-0 win puts you on the board with 30 points. A single loss leaves you at 0 points (you are listed with a 0-1 record at the bottom), because points cannot go negative.</div>',true);card.classList.add('wide');bind();return;
  }
  if(tab==='ch'&&hero==null){
   panel(head+tabs()+'<div class="sub">FFA Quick Match champion rankings \u2014 pick a champion to see its best players</div>'+lbFinalHTML()+'<div class="lb-heroes">'+HEROES.map((c,i)=>'<button class="lb-hero" data-h="'+i+'"><span>'+c.e+'</span><b>'+esc(c.n)+'</b></button>').join('')+'</div><button class="big dark" id="lb-x">CLOSE</button>',true);
@@ -13804,7 +13843,7 @@ async function showLeaderboard(tab,hero){
  const rows=(BB_FFA_POINTS&&!isHero)?lbPtsRowsHTML(bbLbClean(data)):lbRowsHTML(bbLbClean(data));
  panel(head+tabs()+'<div class="sub">'+title+'</div>'+lbFinalHTML()+
   (rows?'<div class="lb-list">'+rows+'</div>':'<div class="sub" style="margin:18px 0">'+(isHero?'No one was ranked on this champion this season.':'No one was ranked this season.')+'</div>')+
-  (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button><button class="big" id="lb-next">NEXT CHAMPION \u2192</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins, in FFA Quick Matches.':(BB_FFA_POINTS?'1st +25 &middot; 2nd +10 &middot; last places -10 &middot; each kill +2 (up to 10 kills). Players need 10 matches to appear. Matches with bots give no points.':'K/D is kills per death, rounded to 2 decimals.'))+'</div>',true);card.classList.add('wide');bind();
+  (isHero?'<button class="big dark" id="lb-back">\u2190 ALL CHAMPIONS</button><button class="big" id="lb-next">NEXT CHAMPION \u2192</button>':'')+'<button class="big dark" id="lb-x">CLOSE</button><div class="hint">'+(isHero?'Ranked by K/D, then wins, in FFA Quick Matches.':(BB_FFA_POINTS?'1st +25 &middot; 2nd +10 &middot; last places -10 &middot; each kill +2 (up to 10 kills). Points count from your first match, but you appear on the board after 10 matches. One win in a 6-player match is worth 25 points plus 2 per kill; one last-place finish is -10, which leaves you at 0. Matches with bots give no points. After 7 days without playing you lose 1 point a day.':'K/D is kills per death, rounded to 2 decimals.'))+'</div>',true);card.classList.add('wide');bind();
  if($('lb-back'))$('lb-back').onclick=()=>showLeaderboard('ch');
  if($('lb-next'))$('lb-next').onclick=()=>showLeaderboard('ch',(hero+1)%HEROES.length);
 }
@@ -13846,7 +13885,7 @@ async function bb2vFlush(){
  try{const p=activeProfile();if(p&&claimed&&p.username!==claimed){const r=await sbc.rpc('claim_username',{p_name:p.username});if(!r.error)claimed=p.username;}}catch(e){}
  while(q.length){
   const it=q[0];
-  const {data,error}=await sbc.rpc('submit_2v2_match',{p_points:it.pts|0,p_won:!!it.won,p_rounds_w:it.rw|0,p_rounds_l:it.rl|0,p_heroes:it.h||[],p_leaver:!!it.leaver});
+  const {data,error}=await sbc.rpc('submit_2v2_match',{p_points:it.pts|0,p_won:!!it.won,p_rounds_w:it.rw|0,p_rounds_l:it.rl|0,p_heroes:it.h||[],p_leaver:!!it.leaver,p_name:claimed||''});
   if(error||data===false)break;
   q.shift();
  }
@@ -13919,7 +13958,7 @@ async function flushPending(){
  try{const p=activeProfile();if(p&&claimed&&p.username!==claimed){const r=await sbc.rpc('claim_username',{p_name:p.username});if(!r.error)claimed=p.username;}}catch(e){}
  while(q.length){
   const it=q[0];
-  const {data,error}=(BB_FFA_POINTS&&it.pts!==undefined)?await sbc.rpc('submit_ffa_points',{p_points:it.pts|0,p_kills:it.k|0,p_place:it.pl|0,p_players:it.np|0,p_won:!!it.w,p_hero:it.h|0}):await sbc.rpc('submit_qm_match',{p_kills:it.k,p_died:!!it.d,p_won:!!it.w,p_hero:it.h|0});
+  const {data,error}=(BB_FFA_POINTS&&it.pts!==undefined)?await sbc.rpc('submit_ffa_points',{p_points:it.pts|0,p_kills:it.k|0,p_place:it.pl|0,p_players:it.np|0,p_won:!!it.w,p_hero:it.h|0,p_name:claimed||''}):await sbc.rpc('submit_qm_match',{p_kills:it.k,p_died:!!it.d,p_won:!!it.w,p_hero:it.h|0});
   if(error||data===false)break;
   try{await sbc.rpc('submit_qm_hero',{p_hero:it.h|0,p_kills:it.k,p_died:!!it.d,p_won:!!it.w,p_name:claimed||''});}catch(e){}
   q.shift();
