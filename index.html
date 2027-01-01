@@ -752,6 +752,8 @@ html, body {
 #menu-updates-panel .change-buff .change-label {color:#70e59a;background:#173b25;border-color:#70e59a;}
 #menu-updates-panel .change-nerf .change-label {color:#ff858d;background:#481d25;border-color:#ff858d;}
 #menu-updates-panel .change-rework .change-label {color:#ffe071;background:#443b16;border-color:#ffe071;}
+#menu-updates-panel .updates-content li.change-new {color:#c4e8ff;}
+#menu-updates-panel .change-new .change-label {color:#6ed0ff;background:#12334a;border-color:#6ed0ff;}
 </style>
 <style id="bb-misc-css">
 #bb-crate-page{position:fixed;inset:0;z-index:99979;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:'Lilita One','Outfit',sans-serif;color:#fff;animation:bcpIn .35s ease-out}
@@ -13599,165 +13601,183 @@ requestAnimationFrame(loop);
 const VERSION_UPDATES = {
   "version": "SEASON 1",
   "game": [
-    "Gruff: Stone Talons deal 12 damage (was 13) every 0.7s in a narrower 70-degree arc (was 90), and each swing slows him by 35% for 0.3s. Skyfall hovers for up to 2.5s (was 3s) with a 14s cooldown (was 15s). The Granite Claws, Thermals and Hollow Bones upgrades were adjusted to match.",
-    "Chef Sizzle: new passive, Steady Hands. Standing still for 1 second makes her next meatball fly 20% faster (480 units per second) with the same range. Moving, stuns and pulls cancel it.",
-    "Patch: Grenade is now just called Grenade. The fuse is 2 seconds (was 3), its damage falls off in steps of 0.1, and the ability bar no longer says READY.",
-    "Every weapon now shows its DPS, and every projectile weapon shows its projectile speed.",
-    "Upgrades: Long Chain reaches 250 units, Heavy Cannonball deals 32 damage, Fast Fade is 12s, Overcharged Prism deals 60 damage.",
-    "Paul: Prison Cell lasts 5s (5 damage in total). The heartbeat mini-game gives a 0.2s heads-up and takes 2.5s for all 4 beats. Unharmed heals 3 HP per second for 3 seconds with a 12s cooldown. Shots from the prisoner's allies hurt the cage for 50% and never hurt the prisoner.",
-    "Cosmo: Gravity Well is a little weaker with a 0.8s wind-up.",
-    "Mica: Bastion is 220 HP with 125 speed.",
-    "Sir Dentley: the Guardian has 70 HP and 110 speed. The third sword strike lunges up to 50 units.",
-    "Captain Oink: Chain Hook stuns for 0.5s after pulling (0.1s shorter), and the Scrap Cannon reaches about 125 units and fires every 1.15s.",
-    "Chef Sizzle: 140 HP and slightly faster meatballs. Backdraft lasts 2.5s with patches 25 units wide and 20 apart. Since they work as barriers, they no longer burn or slow.",
-    "NEW MAP: Rail Yard. Three freight tracks run across the arena. When the signal lamps flash red and a TRAIN INCOMING warning shows (2.6 seconds), get off the track: the train then sweeps across in 2.4 seconds and deals 35 damage, a big shove and a 0.7s stun to anyone it hits. Containers give cover between the tracks. Built for up to 6 players.",
-    "Solo games can now start with up to 5 bots (6 players in total).",
-    "Sir Dentley: the Second Wind upgrade is replaced by Battle Rhythm (+50% Valor from every source). Mica's Second Wind upgrade is renamed Quick Recovery.",
-    "Quick Match now shows how many players are in that mode (FFA or 2v2) and updates live.",
-    "Mica upgrades tuned: Bastion Plating is 10% less damage, Flash Bulb takes Prismatic Glare to 8s, and the healing upgrade is now Recovery Cells (5 HP/s up to 60%).",
-    "Jackpot: Four-Leaf Clover now makes Luck last 16s. Phoenix: Wide Embers is replaced by Slow Burn. Paul: Swift Key is replaced by Wide Key (a much bigger key hitbox).",
-    "Kamo: Camouflage can now be used while caged or snared and frees him. Fixed Kamo's tongue staying stuck in the world between rounds.",
-    "Level Aim (vertical aiming) has been removed. Patch and everyone else always aim level, and the C key no longer does anything.",
-    "The online counter now shows how many players are in FFA and in 2v2 instead of everyone in the game, and Quick Match shows the number for its own mode.",
-    "Mica has five brand new upgrades: Overcharged Prism, Skitter Rush, Flash Bulb, Bastion Plating and Second Wind. Bastion's HP is 230 everywhere now.",
-    "Jackpot: the Luck and Bad Luck box is bigger and easier to read, and sits right above where Level Aim used to be.",
-    "Paul: speed 175. Unharmed's circle is much brighter and lingers longer. Heartbeat mini-game: Q is always blue (left) and E is always red (right). A cage now flashes, shakes, shows damage numbers and changes color as it takes damage from other players' shots.",
-    "Cosmo: Moon Tag's moon floats higher so you can still see the target's HP bar.",
-    "The controls hint (Mouse look, WASD move...) moved next to the WASD / Arrow Keys buttons. The browser tab now just says BRAWLBOUND.",
-    "Menu: new bigger buttons and fonts for Play Solo, FFA Quick Match and the rest of the main menu.",
-    "Jackpot: the Coin Flip coin has a brand new, much nicer look.",
-    "Paul: Prison Cell now lasts 4s with a 200 unit key, the cage has 25 HP, a missed key always refunds 3s and never spawns a cage. The heartbeat mini-game takes about 2s and a miss locks you for 0.5s. Unharmed works while stunned, slowed or trapped.",
-    "Sir Dentley: you can rearm at the dropped armor without calling Recall Armor (just not while it is walking). Aegis Throw cooldown is 12s.",
-    "Cosmo: moons now have 15 HP.",
-    "Season 1 is here! The menu, tab title and match intro now say Season 1, with a new banner and badge.",
-    "Cosmo: moons now launch from straight in front of you, where you aim. A new moon counter above Level Aim shows how many moons are active.",
-    "Cosmo: Gravity Well is placed 150 units ahead (closer), has a 0.8s wind-up with a marker showing where it lands, and the well itself is much bigger and brighter.",
-    "Paul: the heartbeat mini-game now explains itself on screen with the exact keys, a hit zone, a beat counter and GOOD / MISSED feedback.",
-    "Valor (Sir Dentley) now sits above Level Aim with a nicer look, and the upgrade box has a new design.",
-    "Mica: both forms' HP now show as small bars above her normal HP bar and are hidden behind walls (no more name through walls).",
-    "AI champions now attack Sir Dentley's Guardian when it is close.",
-    "Removed the extra label above HP and SPD on champion cards.",
-    "Cosmo and Paul now each have champion and weapon skins in the crates (including Epic and Legendary ones) and their own champion challenges that unlock their mastery skins.",
-    "Cosmo and Paul cost 750 Shinies each. Cosmo has a new look: horned hood, star cape and a redesigned Moon Launcher.",
-    "Arena voting pictures now show the whole map instead of cutting it off.",
-    "Jackpot's ALL IN text above his head is smaller and fades out the farther you are from him.",
-    "The bot-match Shinies notice now shows only once instead of repeating.",
-    "New champion: Paul (Apostle, 150 HP, speed 175). His Letters hit for 10 every 0.5s, and every third letter on the same enemy delivers +7 bonus damage. Prison Cell (Q, 15s) throws a key up to 200 units: if it hits an enemy a cage closes around them for 5 seconds, and a miss refunds 3s of the cooldown. Shots through the bars lose half their damage, and caged players escape early (about 2.5 seconds) by matching blue and red halves to their heartbeat. Unharmed (E) frees him from stuns, slows and traps, cuts damage taken, and heals Paul and allies within 120 units. Unlock him for 750 Shinies.",
-    "New champion: Cosmo (Moonweaver, 180 HP, speed 145). Three moons orbit him and absorb projectiles (15 HP each), but they are also his ammo: his Moon Launcher fires a moon for 24 damage and it returns 3.5s later. Moon Tag (Q) sends a moon to hover over an enemy and a second press drops it for 20 damage and a 1.1s stun. Gravity Well (E) pulls enemies in harder the closer they are to the middle and slows them by 25%. Enemies touching a moon take 6 damage and a shove, and his moons freeze while he is stunned. Unlock him for 750 Shinies.",
-    "2v2 Quick Match full design: only real players (bots never fill empty seats and the match starts at 4), best of three, one ban phase per match, counter-picks between rounds (no banned champions, no duplicates on a team), dead players can only spectate their teammate, and a lone player keeps playing if a teammate leaves. Leaving before round 1 cancels the match and requeues everyone with no penalty; leaving later, or staying AFK through round 1, costs the leaver 30 points and halves the loss for their teammate. A lone player can forfeit with no penalty, and repeat leavers get a short queue cooldown. 2v2 pays Shinies (win +60, +10 per elimination).",
-    "2v2 has its own points ladder (win 2-0 +30, 2-1 +25, loss 1-2 -10, 0-2 -15, leaver -30, never below 0, resets each season) with points, W-L, round win rate and most-played champion. The FFA points ladder (1st +25, 2nd +10, last places -10, +2 per kill) is built and waits for the leaderboard freeze to end.",
-    "Lag fixes for lobbies with 4+ players: smaller and smarter network updates, a lower update rate when many players are connected, fewer duplicate messages, and an automatic Performance graphics mode (lower resolution, no shadows, fewer effects) that switches on in big lobbies and back off in the menu.",
-    "2v2 Quick Match: each team now gets one shared ban (two bans total). Either teammate can choose it; the last pick counts, and NO BAN is allowed.",
-    "Jackpot HUD: Coin Flip (F) now shows with the other two abilities at the bottom, and a large Luck / Bad Luck panel sits above them instead of the small top-left card.",
-    "2v2 Quick Match has its own flow: no champion choice while waiting, then a Teams page, map vote, ban page (red; one shared ban per team), banned-champions reveal, and a pick page (blue) where your teammate's pick is grayed out. Bans last 15s and picks 10s, and the timer only ends at 0. Teams are called Team 1 and Team 2, and the result screen says which team won. In the match your teammate has a blue outline you can see through walls, plus a HUD card with their HP, champion and upgrade.",
-    "BBQ Bay: the cracks between heat zones are now thick, glowing fissures that are much easier to see.",
-    "Jackpot: Coin Flip (F) works again, and you now get a CRIT or WEAK message in the middle of the screen when a bullet rolls one. His bullets travel 400 units.",
-    "Quick Match: if a guest leaves your lobby before the match starts, you now stay in your lobby and keep it open instead of being kicked out.",
-    "Map voting got a full redesign for every mode: big arena cards with map art, tags, who voted for what, and a clear countdown bar.",
-    "Fixed: refreshing a 2v2 search no longer switches you to FFA, and FFA and 2v2 players can no longer land in each other's lobbies.",
-    "Leaderboards are frozen until further notice.",
-    "Completed Champion Challenges now use a softer, richer gold.",
-    "Leaderboards: the Shinies leaderboard is gone and the Leaderboard now has FFA Quick Match, 2v2 Quick Match and Champions tabs. The old Final Standings message was removed.",
-    "Jackpot has been reworked into a coin-flip gambler: Luck and Bad Luck from Coin Flip (F), a risky One Shot (Q), a new All In (E), weighted bullets and a 400 range. See Balance Changes for every number.",
-    "Season 1 has started: the FFA Quick Match and champion leaderboards were reset, and your Quick Match by Champion stats start fresh. Season 1 ends on February 16, 2027.",
-    "Limited BETA TESTER nametag design: everyone can claim it from the menu until January 11, 2027.",
-    "Storm damage now ramps up in 0.1 steps: 3.0 per second when the storm starts, rising to 12.0 per second as it closes in. The current damage shows next to the storm size at the top right.",
-    "Clockwork Workshop: the storm now stops at a slightly bigger circle in the middle.",
-    "Victory celebration: confetti and a banner play for about 4 seconds on the result screen. Click or press any key to skip it.",
-    "Quick Match: new Refresh lobbies button while you wait alone (and Search again while searching), lobbies are removed right away when a host closes the tab, and a host who loses connection reconnects instead of staying listed.",
-    "Clockwork Workshop: the gap between the middle walls in the first wall shift is wider, so every champion (Gruff, Bruno, Oink and Mica's Bastion included) can fit through.",
-    "Shinies Shop is now its own full page, like Inventory, with a sidebar for the crates and the Daily Market.",
-    "Tether now has a weapon skin (Candy Spool) and a champion skin (Carnival Tether) in the crates.",
-    "Play Solo now uses the normal map vote screen before the first round.",
-    "BBQ Bay: the old fire vents are gone. Heat Rotation: the whole floor is split into five cracked zones (four corners and a big centre) that take turns heating up, one at a time, never the same one twice in a row. Gruff is not hurt by it while he is flying.",
-    "How it works: a zone blinks red for 3s as a warning, burns orange for 8s, then blinks blue for 2s before it cools. Standing on a heated zone deals damage over time.",
-    "Inventory: a small reminder next to the title says you can press Space to close it.",
-    "Crates: Mica, Tinker and Kamo now have one weapon skin and one champion skin each. The extra skins were removed from the game.",
-    "Controls menu: it now shows the correct Ability 1 and Ability 2 keys for your selected champion (Q is Ability 1 for most champions).",
-    "Gruff now has a weapon skin (Basalt Talons) and a champion skin (Stormwing Gruff) in the crates.",
-    "Health bars now sit a little higher above every champion.",
-    "Bot matches now earn more Shinies: +3 per elimination and +15 per win, up to 150 a day.",
-    "Champion Challenges button turns gold once all of that champion's challenges are finished.",
-    "While waiting in FFA Quick Match you can now play vs bots, visit the Shinies Shop, open your Inventory and view the leaderboards.",
-    "Crates: new Auto Open option opens crate after crate until you stop it or run out of Shinies.",
-    "You can only play champions you have unlocked, and Random only picks from your unlocked champions."
-],
+      "Every weapon now shows its DPS, and every projectile weapon shows its projectile speed.",
+      "NEW MAP: Rail Yard. Three freight tracks run across the arena. When the signal lamps flash red and a TRAIN INCOMING warning shows (2.6 seconds), get off the track: the train then sweeps across in 2.4 seconds and deals 35 damage, a big shove and a 0.7s stun to anyone it hits. Containers give cover between the tracks. Built for up to 6 players.",
+      "Solo games can now start with up to 5 bots (6 players in total).",
+      "Quick Match now shows how many players are in that mode (FFA or 2v2) and updates live.",
+      "Level Aim (vertical aiming) has been removed. Everyone always aims level, and the C key no longer does anything.",
+      "The online counter now shows how many players are in FFA and in 2v2 instead of everyone in the game, and Quick Match shows the number for its own mode.",
+      "The controls hint (Mouse look, WASD move...) moved next to the WASD / Arrow Keys buttons. The browser tab now just says BRAWLBOUND.",
+      "Menu: new bigger buttons and fonts for Play Solo, FFA Quick Match and the rest of the main menu.",
+      "Season 1 is here! The menu, tab title and match intro now say Season 1, with a new banner and badge.",
+      "Removed the extra label above HP and SPD on champion cards.",
+      "Cosmo and Paul now each have champion and weapon skins in the crates (including Epic and Legendary ones) and their own champion challenges that unlock their mastery skins.",
+      "Cosmo and Paul cost 750 Shinies each. Cosmo has a new look: horned hood, star cape and a redesigned Moon Launcher.",
+      "Arena voting pictures now show the whole map instead of cutting it off.",
+      "The bot-match Shinies notice now shows only once instead of repeating.",
+      "2v2 Quick Match full design: only real players (bots never fill empty seats and the match starts at 4), best of three, one ban phase per match, counter-picks between rounds (no banned champions, no duplicates on a team), dead players can only spectate their teammate, and a lone player keeps playing if a teammate leaves. Leaving before round 1 cancels the match and requeues everyone with no penalty; leaving later, or staying AFK through round 1, costs the leaver 30 points and halves the loss for their teammate. A lone player can forfeit with no penalty, and repeat leavers get a short queue cooldown. 2v2 pays Shinies (win +60, +10 per elimination).",
+      "2v2 has its own points ladder (win 2-0 +30, 2-1 +25, loss 1-2 -10, 0-2 -15, leaver -30, never below 0, resets each season) with points, W-L, round win rate and most-played champion. The FFA points ladder (1st +25, 2nd +10, last places -10, +2 per kill) is built and waits for the leaderboard freeze to end.",
+      "Lag fixes for lobbies with 4+ players: smaller and smarter network updates, a lower update rate when many players are connected, fewer duplicate messages, and an automatic Performance graphics mode (lower resolution, no shadows, fewer effects) that switches on in big lobbies and back off in the menu.",
+      "2v2 Quick Match: each team now gets one shared ban (two bans total). Either teammate can choose it; the last pick counts, and NO BAN is allowed.",
+      "2v2 Quick Match has its own flow: no champion choice while waiting, then a Teams page, map vote, ban page (red; one shared ban per team), banned-champions reveal, and a pick page (blue) where your teammate's pick is grayed out. Bans last 15s and picks 10s, and the timer only ends at 0. Teams are called Team 1 and Team 2, and the result screen says which team won. In the match your teammate has a blue outline you can see through walls, plus a HUD card with their HP, champion and upgrade.",
+      "BBQ Bay: the cracks between heat zones are now thick, glowing fissures that are much easier to see.",
+      "Quick Match: if a guest leaves your lobby before the match starts, you now stay in your lobby and keep it open instead of being kicked out.",
+      "Map voting got a full redesign for every mode: big arena cards with map art, tags, who voted for what, and a clear countdown bar.",
+      "Fixed: refreshing a 2v2 search no longer switches you to FFA, and FFA and 2v2 players can no longer land in each other's lobbies.",
+      "Leaderboards are frozen until further notice.",
+      "Completed Champion Challenges now use a softer, richer gold.",
+      "Leaderboards: the Shinies leaderboard is gone and the Leaderboard now has FFA Quick Match, 2v2 Quick Match and Champions tabs. The old Final Standings message was removed.",
+      "Season 1 has started: the FFA Quick Match and champion leaderboards were reset, and your Quick Match by Champion stats start fresh. Season 1 ends on February 16, 2027.",
+      "Limited BETA TESTER nametag design: everyone can claim it from the menu until January 11, 2027.",
+      "Storm damage now ramps up in 0.1 steps: 3.0 per second when the storm starts, rising to 12.0 per second as it closes in. The current damage shows next to the storm size at the top right.",
+      "Clockwork Workshop: the storm now stops at a slightly bigger circle in the middle.",
+      "Victory celebration: confetti and a banner play for about 4 seconds on the result screen. Click or press any key to skip it.",
+      "Quick Match: new Refresh lobbies button while you wait alone (and Search again while searching), lobbies are removed right away when a host closes the tab, and a host who loses connection reconnects instead of staying listed.",
+      "Clockwork Workshop: the gap between the middle walls in the first wall shift is wider, so every champion (Gruff, Bruno, Oink and Mica's Bastion included) can fit through.",
+      "Shinies Shop is now its own full page, like Inventory, with a sidebar for the crates and the Daily Market.",
+      "Tether now has a weapon skin (Candy Spool) and a champion skin (Carnival Tether) in the crates.",
+      "Play Solo now uses the normal map vote screen before the first round.",
+      "BBQ Bay: the old fire vents are gone. Heat Rotation: the whole floor is split into five cracked zones (four corners and a big centre) that take turns heating up, one at a time, never the same one twice in a row. Gruff is not hurt by it while he is flying.",
+      "How it works: a zone blinks red for 3s as a warning, burns orange for 8s, then blinks blue for 2s before it cools. Standing on a heated zone deals damage over time.",
+      "Inventory: a small reminder next to the title says you can press Space to close it.",
+      "Crates: Mica, Tinker and Kamo now have one weapon skin and one champion skin each. The extra skins were removed from the game.",
+      "Controls menu: it now shows the correct Ability 1 and Ability 2 keys for your selected champion (Q is Ability 1 for most champions).",
+      "Gruff now has a weapon skin (Basalt Talons) and a champion skin (Stormwing Gruff) in the crates.",
+      "Health bars now sit a little higher above every champion.",
+      "Bot matches now earn more Shinies: +3 per elimination and +15 per win, up to 150 a day.",
+      "Champion Challenges button turns gold once all of that champion's challenges are finished.",
+      "While waiting in FFA Quick Match you can now play vs bots, visit the Shinies Shop, open your Inventory and view the leaderboards.",
+      "Crates: new Auto Open option opens crate after crate until you stop it or run out of Shinies.",
+      "You can only play champions you have unlocked, and Random only picks from your unlocked champions."
+  ],
   "champions": [
-    {
-        "type": "rework",
-        "text": "HEALTH CHANGES\nBruno: 290 \u2192 300\nSir Dentley: 230 \u2192 250\nCaptain Oink: 210 \u2192 220\nMango: 145 (no change)\nChef Sizzle: 135 \u2192 140\nQuackbot: 105 \u2192 100\nMycelis: 175 \u2192 170\nJackpot: 155 (no change)\nPatch: 185 (no change)\nTether: 165 (no change)\nPhoenix: 110 (no change)\nMica: 130 / 240 \u2192 130 / 220\nTinker: 200 (no change)\nKamo: 130 \u2192 125\nGruff: 180 \u2192 185\n(Mica: Skitter / Bastion)"
-    },
-    {
-        "type": "rework",
-        "text": "SPEED CHANGES\nBruno: 110 \u2192 100\nSir Dentley: 130 \u2192 120\nCaptain Oink: 140 \u2192 130\nMango: 180 \u2192 185\nChef Sizzle: 155 \u2192 160\nQuackbot: 190 \u2192 200\nMycelis: 150 (no change)\nJackpot: 165 (no change)\nPatch: 175 \u2192 180\nTether: 155 (no change)\nPhoenix: 185 \u2192 190\nMica: 180 / 125 \u2192 180 / 125\nTinker: 145 \u2192 140\nKamo: 175 \u2192 180\nGruff: 150 \u2192 145\n(Mica: Skitter / Bastion)"
-    },
-    {
-        "type": "rework",
-        "text": "Melee reach - Bruno: 80 \u2192 90 units. Sir Dentley: sword 70 \u2192 80 units (dagger unchanged at 50). Gruff: 90 \u2192 70 units. Bruno now has the longest reach, then Sir Dentley, then Gruff."
-    },
-    {
-        "type": "rework",
-        "text": "Body sizes:\nEvery champion now has a body size from Extra Large to Extra Small, and the higher a champion's HP, the bigger they are (Patch is the exception and sits between Jackpot and Tether). Bigger bodies are easier to hit, so size is a real downside. The champion screen now shows the size name and the actual hitbox radius.\nRadius (HP): Bruno 19 (300), Dentley 18 (250), Oink 17.2 (220), Tinker 16.5 (200), Gruff 16.2 (185), Cosmo 16 (180), Mycelis 15.5 (170), Tether 15.2 (165), Patch 14.9 (185), Jackpot 14.6 (155), Paul 14.3 (150), Mango 14 (145), Sizzle 13.7 (140), Mica 13.2 (130), Kamo 12.8 (125), Phoenix 12.3 (110), Quackbot 12 (100)."
-    },
-    {
-        "type": "rework",
-        "text": "Mica Rework: Two Bodies:\nSkitter has 130 HP and speed 180. Bastion has 220 HP and speed 125. Each form keeps its own health. The form you leave rests and heals 4 HP per second once Mica has taken no damage for 1 second, up to 50% of that form's max HP per swap.\nShapeshift takes 1.7s with a 5s cooldown, and you move at 80% less speed while changing. Mica is still vulnerable while changing.\nPrismatic Glare: 0.6s warning, goes off within 150 units.\nDying: if the active form hits 0 HP and Emergency Shift is not ready, Mica is dead even if the other form still has HP.\nEmergency Shift: when the active form would die and the resting form has at least 25% of its max HP, Mica swaps instantly instead, is invulnerable for 0.5s and arrives with the resting form's current HP. Cooldown 30s from use, with an icon and sound when it is ready and when it triggers.\nReadability: both forms' HP show as small bars right above Mica's own HP bar, and they cannot be seen through walls.\nSkitter's darts and Bastion's cannon and Focused Prism are unchanged."
-    },
-    {
-        "type": "rework",
-        "text": "Sir Dentley Rework:\nRole: duelist. HP 250, speed 120. Longsword combo 15 / 15 / 25 (third hit is a lunge of up to 50 units), one swing every 0.7s. Squire dagger 9 damage every 0.4s.\nValor (0 to 40, ticks at 10 / 20 / 30 / 40): sword hit +3, damage taken +1 per 5, Aegis Throw hit +4 per enemy, Guardian hit +2, elimination +10. No decay, frozen while Squire, and Royal Rescue and Aegis Throw each spend all of it.\nRoyal Rescue: after a 1s wind-up with a calling animation (Dentley stands still and is vulnerable; the path and end spot are shown and cannot change once you click) a Guardian rushes 150 units at 400/s for 20 damage (knockback 160 at 80-140 units, 90 elsewhere), then walks at 110 speed to the nearest enemy and hits for 12 every 1.2s within 60 units. 70 HP, stays 6s, 14s cooldown from when she dies or fades. Each 10 Valor: +15 HP, +2 charge damage, +20 knockback (140 HP, 28 damage, 240 knockback at full). Bots now fight the Guardian when it is close.\nAegis Throw: the shield flies 220 units at 520/s for 14 damage and a 0.6s stun (once per enemy), bounces off walls, and returns at 650/s for 8 damage and a 40-unit pull. You take 10% more damage while it is away. 12s cooldown from when it returns. Full Valor: 260 range, 1.2s stun, 24 damage.\nHollow Armor: breaks once per match into a 75 HP Squire with 200 speed. The burst deals 25 damage, the Squire takes 50% less damage for 1s, and the husk has 100 HP, a visible HP bar and lasts 10s.\nSquire: Buckler shows a shield and blocks 75% of damage from the front for 1.3s, 9s cooldown. Recall Armor unlocks 3s after the break: the armor faces the spot and walks there at 110 speed. The armor shows a circle of radius 45 right where it drops, so you can also rearm there without calling it (not while it is walking): stand still in it for 1.5s (no damage) to rearm with the armor's HP plus your Valor, between 50 and 150."
-    },
-    {
-        "type": "rework",
-        "text": "Jackpot (Gambler) Rework:\nLucky Revolver: base bullet damage 13, range 400, one shot every 0.7s. Every shot is weighted: 80% normal, 10% crit (200% damage), 10% weak (50% damage), 1.05x on average.\nLuck (from heads): up to 3 stacks, each +2 base bullet damage, +1s on All In and +5% movement speed, lasts 12s. Bad Luck (from tails): up to 4 stacks, each +10% damage taken, lasts 6s.\nQ: One Shot (11s cooldown): costs 2 Luck, 1s wind-up (the result is rolled at the start and only you are told what you got), 65% a 50-damage long-range shot with a 1s stun, 20% dud (half the cooldown refunded), 15% backfire (20 damage to you and One Shot locked for 6s). Each Luck above the 2 spent adds +10% to the fire chance.\nE: All In (15s cooldown): wager 20% of your current HP. Bullets use a base 17 damage plus 2 per Luck stack, +25% speed on top of the Luck bonus, lasts 9s plus 1s per Luck stack. Every kill heals twice the wager and restarts the window. Costs 1 Luck.\nF: Coin Flip (2.5s cooldown, 1s flip): heads gives +1 Luck and tails gives +1 Bad Luck. Starts at 55% heads, each tails adds +10% to the next flip (up to 90%), heads resets it. You can shoot while the coin is in the air.\nDamage by Luck stacks (normal bullets, then All In): 0: 13 | 17. 1: 15 | 19. 2: 17 | 21. 3: 19 | 23.\nSpeed by Luck stacks (normal, then during All In): 0: 165 | 206. 1: 173 | 215. 2: 182 | 223. 3: 190 | 231.\nHP 155 and speed 165."
-    },
-    {
-        "type": "rework",
-        "text": "Tinker Rework:\nSpanner Toss: 20 damage every 1s (range 300). On his own buildings it does no damage, boosts them by 50% for 1s per hit (refreshes, does not stack), and repairs the Turret for 10 HP.\nTinker's Turret: 55 HP (was 60), build 1.2s (was 1.5s), wind-up 0.6s (was 0.5s) and it resets if the target is hidden for 0.25s, spacing 60 (was 70), slow lasts 1s (was 0.6s), a wrench hit makes it fire 50% faster for 1s.\nMed Station is now Med Canister: thrown up to 150 units, no build time, no HP (hits pass through it), 4s, 70 units, heals 6 HP/s (was about 5), enemies 1.5 HP/s, cooldown 11s (was 13s), a wrench hit adds +50% healing for 1s."
-    },
-    {
-        "type": "rework",
-        "text": "Captain Oink - Chain Hook: the hook no longer pulls him to walls. A wall hit now leaves him rooted and vulnerable for 0.8s while the chain reels back (a miss into open space is still 1.15s). The old Boarding Hook upgrade is replaced by Long Chain: +20% hook range."
-    },
-    {
-        "type": "rework",
-        "text": "Chef Sizzle - Backdraft: the flame patches now act as a small barrier, so enemies cannot walk into them."
-    },
-    {
-        "type": "buff",
-        "text": "Patch - Medkit: taking damage now pauses the heal for 1 second instead of cancelling it, then it resumes where it left off, so the full 30 HP still arrives."
-    },
-    {
-        "type": "buff",
-        "text": "Kamo - Camouflage: while camouflaged, Kamo still sets off traps (Spore Pod, Peel Trap, Bungee Snare anchors), using them up, but takes none of their effects."
-    },
-    {
-        "type": "nerf",
-        "text": "Tether - Yo-Yo Whirl:\nCooldown: 10s \u2192 11s\nDamage reduction while spinning: 30% \u2192 25%\nSpeed bonus while spinning: +25% \u2192 +20%\nRing damage: 4 every 0.2s \u2192 4 every 0.25s (20 DPS \u2192 16 DPS, 40 \u2192 32 total over 2s)\nSlow: 25% \u2192 15%"
-    },
-    {
-        "type": "nerf",
-        "text": "Mycelis:\nRoot Entangle cooldown: 9s \u2192 10s\nRoot Entangle root duration: 1.8s \u2192 1.7s\nSpore Pod cooldown: 7s \u2192 7.5s"
-    },
-    {
-        "type": "nerf",
-        "text": "Phoenix - Flare Streak and Rising Blaze:\nFlare Streak cooldown: 10s \u2192 11s\nFlare Streak ignite: 14 \u2192 12 damage over 3s\nRising Blaze cooldown: 13s \u2192 14s"
-    },
-    {
-        "type": "buff",
-        "text": "Phoenix - Ashen Return:\nFrozen for 0.5s, then you can move and shoot for 1s more, invulnerable for the full 1.5s (before: frozen 1.5s, invulnerable 2s)\nBigger knockback on revive (90 \u2192 190)\nDying to the storm now triggers a revival"
-    },
-    {
-        "type": "buff",
-        "text": "Kamo - Tongue Snatch: can now snatch the weapon of Tinker's Turret, jamming it for 2.5s."
-    },
-    {
-        "type": "buff",
-        "text": "Chef Sizzle - Marinara: slow 40% \u2192 50%."
-    }
-],
-  "freshChampions": 1,
-  "freshGame": 43
+      {
+          "type": "new",
+          "text": "New champion: Paul (Apostle, 150 HP, speed 175). His Letters hit for 10 every 0.5s, and every third letter on the same enemy delivers +7 bonus damage. Prison Cell (Q, 15s) throws a key up to 200 units: if it hits an enemy a cage closes around them for 5 seconds, and a miss refunds 3s of the cooldown. Shots through the bars lose half their damage, and caged players escape early (about 2.5 seconds) by matching blue and red halves to their heartbeat. Unharmed (E) frees him from stuns, slows and traps, cuts damage taken, and heals Paul and allies within 120 units. Unlock him for 750 Shinies."
+      },
+      {
+          "type": "new",
+          "text": "New champion: Cosmo (Moonweaver, 180 HP, speed 145). Three moons orbit him and absorb projectiles (15 HP each), but they are also his ammo: his Moon Launcher fires a moon for 24 damage and it returns 3.5s later. Moon Tag (Q) sends a moon to hover over an enemy and a second press drops it for 20 damage and a 1.1s stun. Gravity Well (E) pulls enemies in harder the closer they are to the middle and slows them by 25%. Enemies touching a moon take 6 damage and a shove, and his moons freeze while he is stunned. Unlock him for 750 Shinies."
+      },
+      {
+          "type": "rework",
+          "text": "HEALTH CHANGES\nBruno: 290 \u2192 300\nSir Dentley: 230 \u2192 250\nCaptain Oink: 210 \u2192 220\nMango: 145 (no change)\nChef Sizzle: 135 \u2192 140\nQuackbot: 105 \u2192 100\nMycelis: 175 \u2192 170\nJackpot: 155 (no change)\nPatch: 185 (no change)\nTether: 165 (no change)\nPhoenix: 110 (no change)\nMica: 130 / 240 \u2192 130 / 220\nTinker: 200 (no change)\nKamo: 130 \u2192 125\nGruff: 180 \u2192 185\n(Mica: Skitter / Bastion)"
+      },
+      {
+          "type": "rework",
+          "text": "SPEED CHANGES\nBruno: 110 \u2192 100\nSir Dentley: 130 \u2192 120\nCaptain Oink: 140 \u2192 130\nMango: 180 \u2192 185\nChef Sizzle: 155 \u2192 160\nQuackbot: 190 \u2192 200\nMycelis: 150 (no change)\nJackpot: 165 (no change)\nPatch: 175 \u2192 180\nTether: 155 (no change)\nPhoenix: 185 \u2192 190\nMica: 180 / 125 \u2192 180 / 125\nTinker: 145 \u2192 140\nKamo: 175 \u2192 180\nGruff: 150 \u2192 145\n(Mica: Skitter / Bastion)"
+      },
+      {
+          "type": "rework",
+          "text": "Melee reach - Bruno: 80 \u2192 90 units. Sir Dentley: sword 70 \u2192 80 units (dagger unchanged at 50). Gruff: 90 \u2192 70 units. Bruno now has the longest reach, then Sir Dentley, then Gruff."
+      },
+      {
+          "type": "rework",
+          "text": "Body sizes:\nEvery champion now has a body size from Extra Large to Extra Small, and the higher a champion's HP, the bigger they are (Patch is the exception and sits between Jackpot and Tether). Bigger bodies are easier to hit, so size is a real downside. The champion screen now shows the size name and the actual hitbox radius.\nRadius (HP): Bruno 19 (300), Dentley 18 (250), Oink 17.2 (220), Tinker 16.5 (200), Gruff 16.2 (185), Cosmo 16 (180), Mycelis 15.5 (170), Tether 15.2 (165), Patch 14.9 (185), Jackpot 14.6 (155), Paul 14.3 (150), Mango 14 (145), Sizzle 13.7 (140), Mica 13.2 (130), Kamo 12.8 (125), Phoenix 12.3 (110), Quackbot 12 (100)."
+      },
+      {
+          "type": "rework",
+          "text": "Mica Rework: Two Bodies:\nSkitter has 130 HP and speed 180. Bastion has 220 HP and speed 125. Each form keeps its own health. The form you leave rests and heals 4 HP per second once Mica has taken no damage for 1 second, up to 50% of that form's max HP per swap.\nShapeshift takes 1.7s with a 5s cooldown, and you move at 80% less speed while changing. Mica is still vulnerable while changing.\nPrismatic Glare: 0.6s warning, goes off within 150 units.\nDying: if the active form hits 0 HP and Emergency Shift is not ready, Mica is dead even if the other form still has HP.\nEmergency Shift: when the active form would die and the resting form has at least 25% of its max HP, Mica swaps instantly instead, is invulnerable for 0.5s and arrives with the resting form's current HP. Cooldown 30s from use, with an icon and sound when it is ready and when it triggers.\nReadability: both forms' HP show as small bars right above Mica's own HP bar, and they cannot be seen through walls.\nSkitter's darts and Bastion's cannon and Focused Prism are unchanged."
+      },
+      {
+          "type": "rework",
+          "text": "Sir Dentley Rework:\nRole: duelist. HP 250, speed 120. Longsword combo 15 / 15 / 25 (third hit is a lunge of up to 50 units), one swing every 0.7s. Squire dagger 9 damage every 0.4s.\nValor (0 to 40, ticks at 10 / 20 / 30 / 40): sword hit +3, damage taken +1 per 5, Aegis Throw hit +4 per enemy, Guardian hit +2, elimination +10. No decay, frozen while Squire, and Royal Rescue and Aegis Throw each spend all of it.\nRoyal Rescue: after a 1s wind-up with a calling animation (Dentley stands still and is vulnerable; the path and end spot are shown and cannot change once you click) a Guardian rushes 150 units at 400/s for 20 damage (knockback 160 at 80-140 units, 90 elsewhere), then walks at 110 speed to the nearest enemy and hits for 12 every 1.2s within 60 units. 70 HP, stays 6s, 14s cooldown from when she dies or fades. Each 10 Valor: +15 HP (base 70 HP), +2 charge damage, +20 knockback (130 HP, 28 damage, 240 knockback at full). Bots now fight the Guardian when it is close.\nAegis Throw: the shield flies 220 units at 520/s for 14 damage and a 0.6s stun (once per enemy), bounces off walls, and returns at 650/s for 8 damage and a 40-unit pull. You take 10% more damage while it is away. 12s cooldown from when it returns. Full Valor: 260 range, 1.2s stun, 24 damage.\nHollow Armor: breaks once per match into a 75 HP Squire with 200 speed. The burst deals 25 damage, the Squire takes 50% less damage for 1s, and the husk has 100 HP, a visible HP bar and lasts 10s.\nSquire: Buckler shows a shield and blocks 75% of damage from the front for 1.3s, 9s cooldown. Recall Armor unlocks 3s after the break: the armor faces the spot and walks there at 110 speed. The armor shows a circle of radius 45 right where it drops, so you can also rearm there without calling it (not while it is walking): stand still in it for 1.5s (no damage) to rearm with the armor's HP plus your Valor, between 50 and 150."
+      },
+      {
+          "type": "rework",
+          "text": "Jackpot (Gambler) Rework:\nLucky Revolver: base bullet damage 13, range 400, one shot every 0.7s. Every shot is weighted: 80% normal, 10% crit (200% damage), 10% weak (50% damage), 1.05x on average.\nLuck (from heads): up to 3 stacks, each +2 base bullet damage, +1s on All In and +5% movement speed, lasts 12s. Bad Luck (from tails): up to 4 stacks, each +10% damage taken, lasts 6s.\nQ: One Shot (11s cooldown): costs 2 Luck, 1s wind-up (the result is rolled at the start and only you are told what you got), 65% a 50-damage long-range shot with a 1s stun, 20% dud (half the cooldown refunded), 15% backfire (20 damage to you and One Shot locked for 6s). Each Luck above the 2 spent adds +10% to the fire chance.\nE: All In (15s cooldown): wager 20% of your current HP. Bullets use a base 17 damage plus 2 per Luck stack, +25% speed on top of the Luck bonus, lasts 9s plus 1s per Luck stack. Every kill heals twice the wager and restarts the window. Costs 1 Luck.\nF: Coin Flip (2.5s cooldown, 1s flip): heads gives +1 Luck and tails gives +1 Bad Luck. Starts at 55% heads, each tails adds +10% to the next flip (up to 90%), heads resets it. You can shoot while the coin is in the air.\nDamage by Luck stacks (normal bullets, then All In): 0: 13 | 17. 1: 15 | 19. 2: 17 | 21. 3: 19 | 23.\nSpeed by Luck stacks (normal, then during All In): 0: 165 | 206. 1: 173 | 215. 2: 182 | 223. 3: 190 | 231.\nHP 155 and speed 165."
+      },
+      {
+          "type": "rework",
+          "text": "Tinker Rework:\nSpanner Toss: 20 damage every 1s (range 300). On his own buildings it does no damage, boosts them by 50% for 1s per hit (refreshes, does not stack), and repairs the Turret for 10 HP.\nTinker's Turret: 55 HP (was 60), build 1.2s (was 1.5s), wind-up 0.6s (was 0.5s) and it resets if the target is hidden for 0.25s, spacing 60 (was 70), slow lasts 1s (was 0.6s), a wrench hit makes it fire 50% faster for 1s.\nMed Station is now Med Canister: thrown up to 150 units, no build time, no HP (hits pass through it), 4s, 70 units, heals 6 HP/s (was about 5), enemies 1.5 HP/s, cooldown 11s (was 13s), a wrench hit adds +50% healing for 1s."
+      },
+      {
+          "type": "nerf",
+          "text": "Captain Oink - Chain Hook: the hook no longer pulls him to walls. A wall hit leaves him rooted and vulnerable for 0.8s while the chain reels back (a miss into open space is still 1.15s). Pulled enemies are stunned while they are dragged and for 0.5s after they arrive (0.1s shorter than before). Scrap Cannon: reach about 125 units, one volley every 1.15s (was 1.1s), 8 damage per pellet. Long Chain upgrade: hook range 200 \u2192 250 units."
+      },
+      {
+          "type": "rework",
+          "text": "Chef Sizzle - Backdraft: the flame patches are a barrier that enemies cannot walk into (they can still walk out). They last 2.5s, each patch is 25 units wide and they are 20 units apart. Burning and slowing were removed, because nobody can stand inside the barrier."
+      },
+      {
+          "type": "rework",
+          "text": "Chef Sizzle:\nHP 135 \u2192 140.\nCulinary Sniper Rifle meatballs are slightly faster: 380 \u2192 400 units per second, same range.\nNew passive, Steady Hands: standing still for 1s makes her next meatball fly 20% faster (480 units per second) with the same range. A gold ring pulses while it is ready. Moving, stuns and pulls cancel it, and firing uses it up."
+      },
+      {
+          "type": "rework",
+          "text": "Patch - Grenade: renamed from Cooked Grenade. The fuse is 2s instead of 3s, and the damage falls from 30 at the center to 25 at the edge of the blast in steps of 0.1. The ability bar no longer says READY. Level Aim (vertical aiming) was removed, so Patch always throws level."
+      },
+      {
+          "type": "rework",
+          "text": "Paul:\nSpeed 175, 150 HP.\nPrison Cell: the key reaches 200 units. A hit cages the target for 5s (1 damage per second, 5 in total); a miss or a wall hit makes no cage and refunds 3s of the cooldown. The cage has 25 HP. Shots through the bars do 50% damage and the other 50% hurts the cage. Shots from the prisoner's allies hurt the cage for 50% and never hurt the prisoner. A freed target cannot be caged again for 5s.\nHeartbeat escape: a 0.2s heads-up, then all 4 beats take 2.5s. Q is always the blue half (left) and E the red half (right). A miss locks the heart for 0.5s. The mini-game explains itself on screen with the exact keys, a hit zone, a beat counter and GOOD / MISSED feedback.\nUnharmed: works while stunned, slowed, rooted or caught in a trap. Heals 3 HP per second for 3s on Paul and on allies within 120 units, 12s cooldown, and its circle is brighter and lingers longer.\nUpgrades: Wide Key replaces Swift Key, Unharmed cooldown 12s \u2192 10.5s, Heavy Chains needs 6 beats (3.7s)."
+      },
+      {
+          "type": "rework",
+          "text": "Cosmo:\nMoons have 15 HP and now launch from straight in front of you, where you aim. A moon counter shows how many are active.\nGravity Well: placed 150 units ahead (closer if a wall is in the way), 0.8s wind-up with a marker showing where it lands, a little weaker pull than before and 25% slow.\nMoon Tag: the moon floats higher above the target so their HP bar stays visible."
+      },
+      {
+          "type": "rework",
+          "text": "Mica:\nBastion has 220 HP and 125 speed (Skitter is unchanged at 130 HP and speed 180).\nUpgrades replaced: Overcharged Prism (Focused Prism 50 \u2192 60 damage), Skitter Rush (+25% speed for 1.5s after changing into Skitter), Flash Bulb (Prismatic Glare cooldown 9s \u2192 8s), Bastion Plating (10% less damage taken) and Quick Recovery (the resting form heals 5 HP per second up to 60%)."
+      },
+      {
+          "type": "rework",
+          "text": "Sir Dentley:\nThe Guardian has 70 HP (was 80) and walks at 110 speed (was 120). The third sword strike lunges up to 50 units (was 60). Aegis Throw cooldown 12s.\nYou can rearm at the dropped armor without calling Recall Armor (just not while it is walking).\nValor has a new look above the ability bar, and the upgrade box has a new design. Second Wind is replaced by Battle Rhythm (+50% Valor from every source)."
+      },
+      {
+          "type": "rework",
+          "text": "Jackpot (visuals and HUD): the Coin Flip coin has a brand new look. The Luck and Bad Luck box is bigger and easier to read and sits above the ability bar, and Coin Flip (F) shows with the other two abilities. ALL IN text above his head is smaller and fades out the farther you are. CRIT and WEAK messages show in the middle of the screen when a bullet rolls one."
+      },
+      {
+          "type": "rework",
+          "text": "Jackpot: Four-Leaf Clover now makes Luck last 16s. Phoenix: Wide Embers is replaced by Slow Burn. Paul: Swift Key is replaced by Wide Key (a much bigger key hitbox)."
+      },
+      {
+          "type": "buff",
+          "text": "Patch - Medkit: taking damage now pauses the heal for 1 second instead of cancelling it, then it resumes where it left off, so the full 30 HP still arrives."
+      },
+      {
+          "type": "buff",
+          "text": "Kamo - Camouflage: while camouflaged, Kamo still sets off traps (Spore Pod, Peel Trap, Bungee Snare anchors), using them up, but takes none of their effects."
+      },
+      {
+          "type": "nerf",
+          "text": "Tether - Yo-Yo Whirl:\nCooldown: 10s \u2192 11s\nDamage reduction while spinning: 30% \u2192 25%\nSpeed bonus while spinning: +25% \u2192 +20%\nRing damage: 4 every 0.2s \u2192 4 every 0.25s (20 DPS \u2192 16 DPS, 40 \u2192 32 total over 2s)\nSlow: 25% \u2192 15%"
+      },
+      {
+          "type": "nerf",
+          "text": "Mycelis:\nRoot Entangle cooldown: 9s \u2192 10s\nRoot Entangle root duration: 1.8s \u2192 1.7s\nSpore Pod cooldown: 7s \u2192 7.5s"
+      },
+      {
+          "type": "nerf",
+          "text": "Phoenix - Flare Streak and Rising Blaze:\nFlare Streak cooldown: 10s \u2192 11s\nFlare Streak ignite: 14 \u2192 12 damage over 3s\nRising Blaze cooldown: 13s \u2192 14s"
+      },
+      {
+          "type": "buff",
+          "text": "Phoenix - Ashen Return:\nFrozen for 0.5s, then you can move and shoot for 1s more, invulnerable for the full 1.5s (before: frozen 1.5s, invulnerable 2s)\nBigger knockback on revive (90 \u2192 190)\nDying to the storm now triggers a revival"
+      },
+      {
+          "type": "buff",
+          "text": "Kamo - Tongue Snatch: can now snatch the weapon of Tinker's Turret, jamming it for 2.5s."
+      },
+      {
+          "type": "buff",
+          "text": "Chef Sizzle - Marinara: slow 40% \u2192 50%."
+      },
+      {
+          "type": "nerf",
+          "text": "Gruff:\nStone Talons: 13 \u2192 12 damage every 0.7s (DPS 18.6 \u2192 17.1) in a narrower 70 degree arc (was 90). Each swing slows him by 35% for 0.3s.\nSkyfall: hover up to 2.5s (was 3s), cooldown 14s (was 15s).\nUpgrades adjusted to match: Granite Claws 15 damage, Thermals +1s hover, Hollow Bones 12s cooldown."
+      },
+      {
+          "type": "nerf",
+          "text": "Upgrades: Long Chain (Captain Oink) hook range 250 units. Heavy Cannonball (Captain Oink) 32 damage. Fast Fade (Kamo) camouflage cooldown 12s. Overcharged Prism (Mica) 60 damage."
+      },
+      {
+          "type": "buff",
+          "text": "Kamo - Camouflage: can now be used while caged or snared and frees him. Fixed Kamo's tongue staying stuck in the world between rounds."
+      }
+  ],
+  "freshChampions": 2,
+  "freshGame": 8
 };
 
 // =================== END EDIT SECTION ===================
@@ -13876,7 +13896,7 @@ const VERSION_UPDATES = {
     let _ni = 0;
     for (const note of notes) {
       const _fresh = (_ni++) < (selector === "#updates-balance-list" ? (VERSION_UPDATES.freshChampions || 0) : (VERSION_UPDATES.freshGame || 0));
-      if(selector==="#updates-balance-list" && (!note || typeof note!=="object" || !["buff","nerf","rework"].includes(String(note.type||"").toLowerCase()))) {
+      if(selector==="#updates-balance-list" && (!note || typeof note!=="object" || !["buff","nerf","rework","new"].includes(String(note.type||"").toLowerCase()))) {
         console.error('Champion balance entries require a buff, nerf, or rework type:',note);continue;
       }
       const item = document.createElement("li");
@@ -13887,7 +13907,7 @@ const VERSION_UPDATES = {
       } else {
         const type = String(note.type || "").toLowerCase();
 
-        if (["buff", "nerf", "rework"].includes(type)) {
+        if (["buff", "nerf", "rework", "new"].includes(type)) {
           item.classList.add("change-" + type);
 
           const label = document.createElement("span");
